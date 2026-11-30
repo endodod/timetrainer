@@ -39,6 +39,7 @@
   const YEARS = /(?<!\d)(19\d\d|20[0-2]\d)(?![\ds])/g;
   const SKIP = /flag|map|coat.of.arms|wappen|logo|icon|symbol|commons-|wiki|edit-|question|portal|padlock|ambox|crystal|nuvola|loudspeaker|locat|emblem|signature|disambig|text-x|stub|blank|arrow/i;
   const BAD_EXT = /\.(ogg|ogv|webm|mp3|pdf|tiff?|gif)$/i;
+  const LOGO_LEAD = /\.svg$|logo|wordmark|icon|coat.of.arms|flag.of|seal.of|map/i;
 
   // Limit parallel requests so we stay polite with the API.
   let active = 0; const queue = [];
@@ -48,15 +49,19 @@
       active < 3 ? run() : queue.push(run);
     });
   }
+  // Consecutive failed API calls; the quiz gives up early instead of retrying for minutes.
+  const health = { fails: 0 };
   async function api(base, params) {
     const p = new URLSearchParams(Object.assign({ format: 'json', formatversion: '2', origin: '*' }, params));
     return limited(async () => {
       for (let attempt = 0; attempt < 4; attempt++) {
-        const r = await fetch(base + '?' + p.toString());
+        const r = await fetch(base + '?' + p.toString()).catch(e => { health.fails++; throw e; }); // offline / blocked
         if (r.status === 429) { await new Promise(res => setTimeout(res, 2000 * (attempt + 1))); continue; }
-        if (!r.ok) throw new Error('HTTP ' + r.status);
+        if (!r.ok) { health.fails++; throw new Error('HTTP ' + r.status); }
+        health.fails = 0;
         return r.json();
       }
+      health.fails++;
       throw new Error('rate limited');
     });
   }
@@ -94,7 +99,7 @@
   async function runLeadBatch(b) {
     for (let i = 0; i < b.titles.length; i += 50) {
       const chunk = b.titles.slice(i, i + 50);
-      const found = {};
+      const found = {}; let failed = false; const logoLead = [];
       try {
         const d = await api(WP, { action: 'query', prop: 'pageimages', piprop: 'thumbnail|name', pithumbsize: 800, redirects: 1, titles: chunk.join('|') });
         const q = d.query || {};
@@ -104,14 +109,25 @@
         const byTitle = {}; (q.pages || []).forEach(p => byTitle[p.title] = p);
         for (const t of chunk) {
           const p = byTitle[map[t]];
-          if (p && p.thumbnail) found[t] = { src: p.thumbnail.source, file: p.pageimage || '', page: p.title };
+          if (p && p.thumbnail) {
+            // Some articles lead with the organisation's logo: use the first real photo of the article instead.
+            if (LOGO_LEAD.test(p.pageimage || '')) logoLead.push([t, p.title]);
+            else found[t] = { src: p.thumbnail.source, file: p.pageimage || '', page: p.title };
+          }
         }
-      } catch (e) { console.warn('lead batch failed', e); }
+      } catch (e) { console.warn('lead batch failed', e); failed = true; }
+      for (const [t, page] of logoLead) {
+        try {
+          const ph = (await gallery(page)).find(x => /\.(jpe?g|png)$/i.test(x.file) && !LOGO_LEAD.test(x.file));
+          if (ph) found[t] = { src: ph.src, file: ph.file.replace(/^File:/, ''), page };
+        } catch (e) { /* keep null */ }
+      }
       for (const t of chunk) {
         // No search fallback on purpose: a near-miss title usually lands on the generic
         // article whose lead image is the CURRENT generation, i.e. the wrong car.
-        cache.lead[t] = found[t] || null;
-        b.waiters[t](cache.lead[t]);
+        // A failed request is not cached, so a rate-limited first visit doesn't hide the image for good.
+        if (!failed) cache.lead[t] = found[t] || null;
+        b.waiters[t](found[t] || null);
         delete pendingLead[t];
       }
       save();
@@ -156,7 +172,7 @@
     if (cache.logos[brand]) return Promise.resolve(cache.logos[brand]);
     if (pendingLogo[brand]) return pendingLogo[brand];
     pendingLogo[brand] = (async () => {
-      const files = {};
+      const files = {}; let failed = false;
       for (const c of cats) {
         try {
           const pages = await apiAll(COMMONS, { action: 'query', generator: 'categorymembers', gcmtitle: 'Category:' + c, gcmtype: 'file', gcmlimit: 50, prop: 'imageinfo', iiprop: 'url', iiurlwidth: 400 });
@@ -167,10 +183,10 @@
               files[p.title] = { src: ii.thumburl, file: p.title, from: ys[0], to: ys[1] > ys[0] ? ys[1] : null };
             }
           }
-        } catch (e) { /* category may not exist */ }
+        } catch (e) { failed = true; }
       }
       const list = Object.values(files).sort((a, b) => a.from - b.from || a.file.localeCompare(b.file));
-      cache.logos[brand] = list; save();
+      if (!failed) { cache.logos[brand] = list; save(); }
       delete pendingLogo[brand];
       return list;
     })();
@@ -236,5 +252,5 @@
   function clearCache() { cache = { lead: {}, gallery: {}, logos: {} }; catCache = {}; try { localStorage.removeItem(KEY); localStorage.removeItem(CAT_KEY); } catch (e) { } }
   function cacheSize() { return Object.keys(cache.lead).length + Object.keys(cache.gallery).length + Object.keys(cache.logos).length + Object.keys(catCache).length; }
 
-  window.Wiki = { lead, gallery, logos, category, fileUrl, clearCache, cacheSize };
+  window.Wiki = { lead, gallery, logos, category, fileUrl, clearCache, cacheSize, health };
 })();

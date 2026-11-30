@@ -10,7 +10,7 @@ from openpyxl.utils import get_column_letter
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 D = {m: json.load(open(os.path.join(ROOT, "data", m + ".json"), encoding="utf-8"))
-     for m in ["cars", "outfits", "languages", "plates", "logos", "landmarks", "countries", "clues", "photos", "military", "general", "architecture", "eras"]}
+     for m in ["cars", "outfits", "languages", "plates", "logos", "landmarks", "countries", "clues", "photos", "military", "general", "architecture", "eras", "houses"]}
 
 HEAD = PatternFill("solid", fgColor="E8A33D")
 TITLE = Font(bold=True, size=14)
@@ -86,6 +86,12 @@ def main():
         ("Buildings", ["Building", "City", "Style", "Built", "Tell"],
          [[b["n"], b["city"], sty[b["s"]]["n"], f'{b["y"]}–{b["yt"]}' if b.get("yt") else b["y"], b["tell"]] for b in sorted(ar["items"], key=lambda b: ([x["id"] for x in ar["styles"]].index(b["s"]), b["y"]))]),
     ], [36, 22, 30, 60, 60, 50])
+    ho = D["houses"]
+    add_sheet(wb, "Houses", ho["about"], [
+        ("House types by region", ["House type", "Region", "From", "To", "Look for", "Why it dates", "Don't confuse"],
+         [[h["n"], h["g"], h["f"], h["t"] if h["t"] < 2026 else "today", h["feat"], h["ex"], h["vs"]]
+          for h in sorted(ho["items"], key=lambda h: (ho["regions"].index(h["g"]), h["f"]))]),
+    ], [30, 22, 7, 7, 60, 50, 45])
     cl = D["clues"]
     add_sheet(wb, "Clues", cl["about"], [
         ("Not before… (and gone after)", ["Clue", "Category", "From", "Until"],
