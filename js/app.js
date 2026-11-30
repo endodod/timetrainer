@@ -97,6 +97,7 @@
   }
   const carSrc = c => ({ id: 'c:' + c.w, label: c.n, year: c.f, what: 'launched', get: () => Wiki.lead(c.w) });
   const markSrc = l => ({ id: 'l:' + l.w, label: `${l.n} (${l.city})`, year: l.y, what: 'completed', get: () => Wiki.lead(l.w) });
+  const archSrc = b => ({ id: 'a:' + b.w, label: `${b.n} (${b.city})`, year: b.y, what: 'built', get: () => Wiki.lead(b.w) });
   async function timelineItems(rng, kind) {
     if (kind === 'logos') {
       for (const b of shuffle(rng, brands).slice(0, 6)) {
@@ -106,7 +107,8 @@
       }
       return null;
     }
-    const pool = kind === 'cars' ? cars.map(carSrc) : kind === 'landmarks' ? marks.map(markSrc) : cars.map(carSrc).concat(marks.map(markSrc));
+    const archPool = () => D.architecture.items.filter(b => !b.yt && !marks.some(l => l.w === b.w)).map(archSrc);
+    const pool = kind === 'cars' ? cars.map(carSrc) : kind === 'landmarks' ? marks.map(markSrc) : kind === 'architecture' ? archPool() : cars.map(carSrc).concat(marks.map(markSrc), archPool());
     const items = spreadPick(rng, pool, 7, kind === 'mixed' ? 5 : 3);
     const imgs = await Promise.all(items.map(x => x.get()));
     const ok = items.filter((x, i) => (x.img = imgs[i]));
@@ -124,6 +126,74 @@
     .concat(marks.map(l => ({ text: `${l.n} on the skyline`, f: l.y, t: l.gone, cat: 'Landmarks', icon: '🏙️', w: l.w, what: 'This landmark' })));
   // Currency without the country adjective ('Swiss franc CHF' -> 'franc CHF') and without its history.
   const money = cur => cur.split(' (')[0].replace(/ since \d+/, '').replace(/^([A-Z][\w]*\s)+(?=[a-zł])/, '');
+
+  /* ---------- decade explanations ("Why this date?") ---------- */
+  const eras = D.eras.decades;
+  const eraOf = y => eras.find(e => e.d === decade(Math.max(1900, Math.min(y, eras[eras.length - 1].d)))) || eras[0];
+  const EX = { photo: '📷 Photo', people: '🧍 People & clothes', street: '🛣️ Street', cars: '🚗 Cars', tech: '📱 Tech', build: '🏛️ Buildings', events: '📜 History' };
+  /* A learning block for any dated picture: what this picture shows, what the decade looks like
+   * in the fields that matter for this mode, and how the neighbouring decades differ. */
+  function why(f, t, fields, o = {}) {
+    const hi = t == null ? NOW : t, e = eraOf(Math.round((f + hi) / 2));
+    const rows = fields.filter(k => e[k]).map(k => `<li><b>${EX[k]}:</b> ${esc(e[k])}</li>`).join('');
+    const vs = [e.vsPrev && `<li><b>⬅ ${e.d - 10}s instead?</b> ${esc(e.vsPrev.replace(/^\d{4}s:\s*/, ''))}</li>`, e.vsNext && `<li><b>➡ ${e.d + 10}s instead?</b> ${esc(e.vsNext.replace(/^\d{4}s:\s*/, ''))}</li>`].filter(Boolean).join('');
+    return `<details class="why"${o.closed ? '' : ' open'}><summary>💡 Why ${f === hi ? f : `${f}–${t == null ? 'today' : hi}`}? Learn the ${e.d}s</summary>
+      ${o.pic ? `<p class="thispic"><b>This picture:</b> ${esc(o.pic)}</p>` : ''}${o.lead || ''}
+      ${rows ? `<ul class="whylist">${rows}</ul>` : ''}${vs ? `<p class="vshead">Telling it apart from the neighbours</p><ul class="whylist vs">${vs}</ul>` : ''}</details>`;
+  }
+  const picDesc = img => img && img.desc && img.desc.length > 8 && !/^(own work|unknown|photo|image)\.?$/i.test(img.desc) ? img.desc : '';
+
+  /* ---------- per-year pictures from Commons (thousands of exactly dated images) ---------- */
+  const DEC_FILTERS = [{ id: 'all', label: 'All decades' }].concat(eras.map(e => ({ id: 'd' + e.d, label: `Focus: ${e.d}s` })));
+  function yearSpan(filter) {
+    const d = filter && /^d\d{4}$/.test(filter) ? +filter.slice(1) : null;
+    const f = d || MIN_YEAR, t = Math.min(d ? d + 9 : NOW, NOW - 1);
+    return Array.from({ length: t - f + 1 }, (_, i) => f + i);
+  }
+  // Narrow the slider when training one decade, so you practise the exact year, not the decade.
+  function sliderFor(filter) { const d = filter && /^d\d{4}$/.test(filter) ? +filter.slice(1) : null; return d ? { min: Math.max(MIN_YEAR, d - 10), max: Math.min(NOW, d + 19) } : {}; }
+  const YEAR_CATS = {
+    outfits: y => [`Fashion in ${y}`],
+    photos: y => [`${y} photographs`, `People in ${y}`]
+  };
+  async function yearPicture(mode, rng, filter, weight) {
+    const ys = yearSpan(filter);
+    for (let i = 0; i < 4; i++) {
+      const y = pick(rng, ys);
+      for (const cat of shuffle(rng, YEAR_CATS[mode](y))) {
+        const list = await Wiki.category(cat, { pages: 2 });
+        if (list.length >= 3) return { img: weightedPick(rng, list, x => weight(mode + ':' + x.file)), y, cat };
+      }
+    }
+    return null;
+  }
+
+  /* ---------- architecture ---------- */
+  const A = D.architecture;
+  const styles = A.styles, builds = A.items;
+  const styleById = Object.fromEntries(styles.map(s => [s.id, s]));
+  const styleRange = st => range(st.f, st.t > NOW ? null : st.t);
+  function stylesFor(filter) {
+    if (!filter || filter === 'all') return styles;
+    if (filter.startsWith('s:')) return styles.filter(s => s.id === filter.slice(2));
+    const e = A.eras.find(x => x.id === filter);
+    return e ? styles.filter(s => s.f >= e.f && s.f < e.t) : styles;
+  }
+  async function styleImages(st) {
+    const lists = await Promise.all(st.cats.map(c => Wiki.category(c, { pages: 1, sub: 3 })));
+    const seen = new Set(); return [].concat(...lists).filter(x => !seen.has(x.file) && seen.add(x.file));
+  }
+  function styleBlock(st, open = true) {
+    return `<details class="why"${open ? ' open' : ''}><summary>🏛️ ${esc(st.n)} · ${styleRange(st)}</summary>
+      <ul class="whylist"><li><b>Look for:</b> ${esc(st.feat)}</li><li><b>Why it dates:</b> ${esc(st.ex)}</li><li><b>Don't confuse:</b> ${esc(st.vs)}</li></ul></details>`;
+  }
+  const buildRange = b => b.yt ? `${b.y}–${b.yt}` : `${b.y}`;
+  function buildExplain(b) {
+    const st = styleById[b.s];
+    return `<b>${esc(b.n)}</b>, ${esc(b.city)} · built ${buildRange(b)} · ${esc(st.n)}<br><span class="tell">${esc(b.tell)}</span>
+      <p class="sub">A photo showing it can't be older than ${b.y}${b.yt ? ` (this type was built ${b.y}–${b.yt})` : ''}.</p>${styleBlock(st)}`;
+  }
+  const carRow = y => D.cars.sheet.find(r => r[0].startsWith(decade(Math.max(y, 1900)) + 's') || (y < 1920 && r[0].startsWith('1900s'))) || null;
 
   async function outfitPool(arts = outfitArts) {
     const lists = await Promise.all(arts.map(a => Wiki.gallery(a.w)));
@@ -156,7 +226,10 @@
         const c = weightedPick(rng, pool, x => weight('cars:' + x.w));
         const img = await Wiki.lead(c.w);
         if (!img) return null;
-        const reveal = `<b>${esc(c.n)}</b> · built ${range(c.f, c.t)} · ${esc(c.r)}<br><span class="tell">${esc(c.tell)}</span>`;
+        const row = carRow(c.f);
+        const reveal = `<b>${esc(c.n)}</b> · built ${range(c.f, c.t)} · ${esc(c.r)}<br><span class="tell">${esc(c.tell)}</span>
+          ${why(c.f, c.f, ['cars', 'street'], { lead: row ? `<p class="thispic"><b>${esc(row[0])} car shapes:</b> ${esc(row[1])} <small>(e.g. ${esc(row[2])})</small></p>` : '', closed: s.type === 'model' })}
+          <p class="sub">In a street photo this car means the picture is from ${c.f} or later; cars stay on the road for decades.</p>`;
         if (s.type === 'model') {
           const near = cars.filter(x => x !== c && Math.abs(x.f - c.f) <= 12);
           const opts = shuffle(rng, [c, ...shuffle(rng, near.length >= 3 ? near : cars.filter(x => x !== c)).slice(0, 3)]);
@@ -167,14 +240,25 @@
     },
     outfits: {
       icon: '👗', title: 'Outfits', blurb: 'Guess the year from clothes, hair and photo style. Fashion images by decade.',
-      types: [{ id: 'year', label: 'Guess the year (slider)' }],
+      types: [{ id: 'year', label: 'Exact year (thousands of dated Commons pictures)' }, { id: 'articles', label: 'Classic set (Wikipedia fashion articles)' }],
+      filters: DEC_FILTERS,
       async question(rng, s, weight) {
-        const pool = await (this._pool || (this._pool = outfitPool()));
-        if (!pool.length) { this._pool = null; return null; }
-        const it = weightedPick(rng, pool, x => weight('outfits:' + x.img.file));
+        let it = null, source = '';
+        if (s.type !== 'articles') {
+          const r = await yearPicture('outfits', rng, s.filter, weight);
+          if (r) { it = { img: r.img, f: r.y, t: r.y }; source = `Commons: ${r.cat}`; }
+        }
+        if (!it) {
+          const pool = await (this._pool || (this._pool = outfitPool()));
+          if (!pool.length) { this._pool = null; return null; }
+          const span = yearSpan(s.filter), sub = pool.filter(x => x.t >= span[0] && x.f <= span[span.length - 1]);
+          it = weightedPick(rng, sub.length ? sub : pool, x => weight('outfits:' + x.img.file));
+          source = it.art.w;
+        }
         const row = outfitRow(Math.round((it.f + it.t) / 2));
-        const reveal = `<b>${it.f === it.t ? it.f : range(it.f, it.t)}</b> (${esc(it.art.w)})${it.img.desc ? `<br><span class="desc">${esc(it.img.desc)}</span>` : ''}${row.length ? `<br><span class="tell">Women: ${esc(row[1])}<br>Men: ${esc(row[2])}</span>` : ''}`;
-        return { key: 'outfits:' + it.img.file, label: it.img.file.replace(/^File:/, ''), media: figure(it.img, 'historic fashion'), img: it.img, prompt: 'Which year is this outfit from?', kind: 'year', f: it.f, t: it.t, reveal };
+        const reveal = `<b>${it.f === it.t ? it.f : range(it.f, it.t)}</b> <small>(${esc(source)})</small>
+          ${why(it.f, it.t, ['photo'], { pic: picDesc(it.img), lead: row.length ? `<ul class="whylist"><li><b>👗 Women:</b> ${esc(row[1])}</li><li><b>🎩 Men:</b> ${esc(row[2])}</li><li><b>⚡ Quick tell:</b> ${esc(row[3])}</li></ul>` : '' })}`;
+        return Object.assign({ key: 'outfits:' + it.img.file, label: it.img.file.replace(/^File:/, ''), media: figure(it.img, 'historic fashion'), img: it.img, prompt: 'Which year is this outfit from?', kind: 'year', f: it.f, t: it.t, reveal }, sliderFor(s.filter));
       }
     },
     languages: {
@@ -234,20 +318,62 @@
         const l = weightedPick(rng, pool, x => weight('landmarks:' + x.w));
         const img = await Wiki.lead(l.w);
         if (!img) return null;
-        const reveal = `<b>${esc(l.n)}</b>, ${esc(l.city)} · completed ${l.y}${l.gone ? `, destroyed ${l.gone}` : ''}<br><span class="tell">${esc(l.tell)}</span>`;
+        const reveal = `<b>${esc(l.n)}</b>, ${esc(l.city)} · completed ${l.y}${l.gone ? `, destroyed ${l.gone}` : ''}<br><span class="tell">${esc(l.tell)}</span>
+          <p class="sub">In a photo it sets the floor: the picture is from ${l.y} or later${l.gone ? ` and from before ${l.gone}` : ''}. Look out for cranes: a half-built tower dates the photo to the construction years.</p>
+          ${why(l.y, l.y, ['build', 'events'], { closed: true })}`;
         return { key: 'landmarks:' + l.w, label: l.n, media: figure(img, 'a landmark'), img, prompt: 'When was this completed?', kind: 'year', f: l.y, t: l.y, reveal };
       }
     },
     photos: {
       icon: '📷', title: 'Photo era', blurb: 'Date a photo from its look alone: grain, colour cast, sharpness, flash. Pictures from the Wikipedia decade articles.',
-      types: [{ id: 'year', label: 'Guess the year (slider)' }],
+      types: [{ id: 'year', label: 'Exact year (thousands of dated Commons photos)' }, { id: 'articles', label: 'Classic set (Wikipedia decade articles)' }],
+      filters: DEC_FILTERS,
       async question(rng, s, weight) {
-        const pool = await (this._pool || (this._pool = outfitPool(photoDecs)));
-        if (!pool.length) { this._pool = null; return null; }
-        const it = weightedPick(rng, pool, x => weight('photos:' + x.img.file));
-        const dec = photoDecs.find(d => it.f >= d.f && it.f <= d.t) || it.art;
-        const reveal = `<b>${it.f === it.t ? it.f : range(it.f, it.t)}</b>${it.img.desc ? `<br><span class="desc">${esc(it.img.desc)}</span>` : ''}<br><span class="tell">Look of the ${dec.f}s: ${esc(dec.look)}</span>`;
-        return { key: 'photos:' + it.img.file, label: it.img.file.replace(/^File:/, ''), media: figure(it.img, 'historic photo'), img: it.img, prompt: 'Which year is this photo from?', kind: 'year', f: it.f, t: it.t, reveal };
+        let it = null, source = '';
+        if (s.type !== 'articles') {
+          const r = await yearPicture('photos', rng, s.filter, weight);
+          if (r) { it = { img: r.img, f: r.y, t: r.y }; source = `Commons: ${r.cat}`; }
+        }
+        if (!it) {
+          const pool = await (this._pool || (this._pool = outfitPool(photoDecs)));
+          if (!pool.length) { this._pool = null; return null; }
+          const span = yearSpan(s.filter), sub = pool.filter(x => x.t >= span[0] && x.f <= span[span.length - 1]);
+          it = weightedPick(rng, sub.length ? sub : pool, x => weight('photos:' + x.img.file));
+          source = it.art.w;
+        }
+        const reveal = `<b>${it.f === it.t ? it.f : range(it.f, it.t)}</b> <small>(${esc(source)})</small>
+          ${why(it.f, it.t, ['photo', 'people', 'street', 'cars', 'tech'], { pic: picDesc(it.img) })}`;
+        return Object.assign({ key: 'photos:' + it.img.file, label: it.img.file.replace(/^File:/, ''), media: figure(it.img, 'historic photo'), img: it.img, prompt: 'Which year is this photo from?', kind: 'year', f: it.f, t: it.t, reveal }, sliderFor(s.filter));
+      }
+    },
+    architecture: {
+      icon: '🏛️', title: 'Architecture', blurb: 'Date buildings and name their style: Art Nouveau, Art Deco, Bauhaus, Stalinist, Brutalism, panel blocks, Postmodern, Deconstructivism, parametric…',
+      types: [{ id: 'year', label: 'Year built (slider)' }, { id: 'style', label: 'Name the style (4 choices)' }, { id: 'stylepic', label: 'Date it from its style: more pictures (slider)' }],
+      filters: [{ id: 'all', label: 'All styles' }].concat(A.eras.map(e => ({ id: e.id, label: e.label }))).concat(styles.map(st => ({ id: 's:' + st.id, label: `Only: ${st.n}` }))),
+      async question(rng, s, weight) {
+        const sts = stylesFor(s.filter);
+        const pool = builds.filter(b => sts.some(st => st.id === b.s));
+        if (s.type === 'year' || !s.type) {
+          const b = weightedPick(rng, pool, x => weight('architecture:' + x.w));
+          const img = await Wiki.lead(b.w);
+          if (!img) return null;
+          return { key: 'architecture:' + b.w, label: b.n, media: figure(img, 'a building'), img, prompt: 'When was this built?', kind: 'year', f: b.y, t: b.yt || b.y, reveal: buildExplain(b) };
+        }
+        const st = weightedPick(rng, sts, x => weight('architecture:style:' + x.id));
+        let img = null, b = null;
+        const bs = pool.filter(x => x.s === st.id);
+        if (s.type === 'style' && bs.length && rng() < 0.5) { b = pick(rng, bs); img = await Wiki.lead(b.w); }
+        if (!img) { const list = await styleImages(st); if (list.length) img = pick(rng, list); }
+        if (!img && bs.length) { b = pick(rng, bs); img = await Wiki.lead(b.w); }
+        if (!img) return null;
+        const about = b ? buildExplain(b) : `<b>${esc(st.n)}</b> · ${styleRange(st)}${picDesc(img) ? `<p class="thispic"><b>This picture:</b> ${esc(picDesc(img))}</p>` : ''}${styleBlock(st)}`;
+        const key = 'architecture:style:' + st.id;
+        if (s.type === 'style') {
+          const near = styles.filter(x => x !== st).sort((a, c) => Math.abs(a.f - st.f) - Math.abs(c.f - st.f)).slice(0, 6);
+          const opts = shuffle(rng, [st, ...shuffle(rng, near).slice(0, 3)]);
+          return { key, label: st.n, media: figure(img, 'a building'), img, prompt: 'Which architectural style is this?', kind: 'choice', options: opts.map(o => ({ id: o.id, label: o.n })), answer: st.id, reveal: about };
+        }
+        return { key, label: st.n, media: figure(img, 'a building'), img, prompt: 'When was this built? (any year in the style\'s heyday counts)', kind: 'year', f: st.f, t: Math.min(st.t, NOW), reveal: about };
       }
     },
     uniforms: {
@@ -259,7 +385,7 @@
         const it = weightedPick(rng, pool, x => weight('uniforms:' + x.w));
         const img = await Wiki.lead(it.w);
         if (!img) return null;
-        const reveal = `<b>${esc(it.n)}</b> · ${esc(it.army)} · ${range(it.f, it.t)}<br><span class="tell">${esc(it.tell)}</span>`;
+        const reveal = `<b>${esc(it.n)}</b> · ${esc(it.army)} · ${range(it.f, it.t)}<br><span class="tell">${esc(it.tell)}</span>${why(it.f, it.t == null ? NOW : Math.min(it.t, it.f + 9), ['events', 'photo'], { closed: true })}`;
         const base = { key: 'uniforms:' + it.w, label: it.n, media: figure(img, it.k.toLowerCase()), img, reveal };
         if (s.type === 'name') {
           const opts = shuffle(rng, [it, ...shuffle(rng, mil.filter(x => x !== it && x.k === it.k)).slice(0, 3)]);
@@ -316,7 +442,7 @@
     },
     timeline: {
       icon: '📅', title: 'Timeline', noLearn: true, blurb: 'Put 4 pictures in order, oldest to newest. Trains the core skill: spotting which thing in a photo is the newest.',
-      types: [{ id: 'mixed', label: 'Cars + landmarks' }, { id: 'cars', label: 'Cars only' }, { id: 'landmarks', label: 'Landmarks only' }, { id: 'logos', label: 'Logos of one brand' }],
+      types: [{ id: 'mixed', label: 'Cars + landmarks + buildings' }, { id: 'cars', label: 'Cars only' }, { id: 'landmarks', label: 'Landmarks only' }, { id: 'architecture', label: 'Buildings only' }, { id: 'logos', label: 'Logos of one brand' }],
       async question(rng, s) {
         const items = await timelineItems(rng, s.type || 'mixed');
         if (!items) return null;
@@ -326,11 +452,11 @@
       }
     },
     gauntlet: {
-      icon: '🏆', title: 'Gauntlet (mixed)', noLearn: true, blurb: 'Everything mixed like a real round: cars, outfits, landmarks, logos, plates and languages.',
+      icon: '🏆', title: 'Gauntlet (mixed)', noLearn: true, blurb: 'Everything mixed like a real round: cars, outfits, photos, buildings, landmarks, logos, plates and languages.',
       types: [{ id: 'mix', label: 'Mixed' }],
       async question(rng, s, weight) {
-        const m = pick(rng, ['cars', 'cars', 'outfits', 'outfits', 'photos', 'landmarks', 'uniforms', 'logos', 'plates', 'languages', 'location', 'clues']);
-        const type = { cars: rng() < 0.6 ? 'year' : 'model', outfits: 'year', photos: 'year', landmarks: 'year', uniforms: 'year', logos: 'year', plates: 'country', languages: 'lang', location: 'country', clues: 'named' }[m];
+        const m = pick(rng, ['cars', 'cars', 'outfits', 'outfits', 'photos', 'photos', 'architecture', 'landmarks', 'uniforms', 'logos', 'plates', 'languages', 'location', 'clues']);
+        const type = { cars: rng() < 0.6 ? 'year' : 'model', outfits: 'year', photos: 'year', architecture: rng() < 0.6 ? 'year' : 'style', landmarks: 'year', uniforms: 'year', logos: 'year', plates: 'country', languages: 'lang', location: 'country', clues: 'named' }[m];
         const q = await MODES[m].question.call(MODES[m], rng, { type, filter: 'all' }, missWeight(m));
         if (q) q.sub = m;
         return q;
@@ -353,7 +479,8 @@
     app.innerHTML = `
       <section class="hero">
         <h1>Train for TimeGuessr 2v2 ranked</h1>
-        <p>Picture-first drills for the things that win rounds: <b>cars</b>, <b>outfits</b>, <b>landmarks</b>, <b>signage languages</b>, <b>license plates</b> and <b>logo changes</b>.
+        <p>Picture-first drills for the things that win rounds: <b>cars</b>, <b>outfits</b>, <b>photo look</b>, <b>architecture</b>, <b>landmarks</b>, <b>signage languages</b>, <b>license plates</b> and <b>logo changes</b>.
+        Outfits and Photo era draw from thousands of exactly dated Wikimedia Commons pictures, and you can focus on a single decade. After every round a <b>💡 Why this date?</b> box explains the tells.
         Every mode has a <a href="#/sheets">cheat sheet</a> (also as <a href="TimeTrainer_Cheatsheets.xlsx">Excel file</a>). Your misses come back more often.</p>
         <p class="sub">Playing with a teammate? Start a mode, press <b>Challenge link</b> and send it. You both get the same rounds and can compare scores.</p>
       </section>
@@ -433,11 +560,15 @@
   function renderQuestion() {
     const g = game, q = g.q;
     let answerUi = '', stage = `<div class="stage">${q.media}</div>`;
+    const lo = q.min || MIN_YEAR, hi = q.max || NOW;
+    const start = Math.max(lo, Math.min(hi, g.lastGuess || Math.round((lo + hi) / 2)));
     if (q.kind === 'year') answerUi = `<div class="yearpick">
-          <div class="yearval" id="yv">${g.lastGuess || 1970}</div>
-          <input type="range" id="yr" min="${MIN_YEAR}" max="${NOW}" value="${g.lastGuess || 1970}">
+          <div class="yearval" id="yv">${start}</div>
+          <input type="range" id="yr" min="${lo}" max="${hi}" value="${start}">
           <div class="row center"><button class="btn sm" data-d="-10">−10</button><button class="btn sm" data-d="-1">−1</button><button class="btn sm" data-d="1">+1</button><button class="btn sm" data-d="10">+10</button></div>
-          <div class="decades">${Array.from({ length: Math.floor((NOW - MIN_YEAR) / 10) + 1 }, (_, i) => MIN_YEAR + i * 10).map(d => `<button class="chip" data-y="${d + 5}">${d}s</button>`).join('')}</div>
+          <div class="decades">${hi - lo <= 40
+            ? Array.from({ length: hi - lo + 1 }, (_, i) => lo + i).filter(y => y % 2 === 0 || hi - lo <= 20).map(y => `<button class="chip" data-y="${y}">${y}</button>`).join('')
+            : Array.from({ length: Math.floor((NOW - MIN_YEAR) / 10) + 1 }, (_, i) => MIN_YEAR + i * 10).map(d => `<button class="chip" data-y="${d + 5}">${d}s</button>`).join('')}</div>
           <button class="btn primary big" id="go">Guess ⏎</button></div>`;
     else if (q.kind === 'order') {
       stage = `<div class="ogrid">${q.items.map((x, i) => `<button class="ocard${x.logo ? ' logo' : ''}" data-i="${i}"><img src="${esc(x.img.src)}" alt="picture ${i + 1}"><kbd>${i + 1}</kbd><span class="rank"></span><span class="olab"></span></button>`).join('')}</div>`;
@@ -449,7 +580,7 @@
       <div id="reveal"></div>`;
     if (q.kind === 'year') {
       const yr = $('#yr'), yv = $('#yv');
-      const set = v => { v = Math.max(MIN_YEAR, Math.min(NOW, v)); yr.value = v; yv.textContent = v; };
+      const set = v => { v = Math.max(lo, Math.min(hi, v)); yr.value = v; yv.textContent = v; };
       yr.oninput = () => set(+yr.value);
       $$('[data-d]').forEach(b => b.onclick = () => set(+yr.value + +b.dataset.d));
       $$('[data-y]').forEach(b => b.onclick = () => set(+b.dataset.y));
@@ -552,6 +683,7 @@
     $('#again').onclick = () => { const q = new URLSearchParams(location.hash.split('?')[1] || ''); q.delete('seed'); location.hash = `#/play/${g.id}?${q}&r=${Date.now() % 1e5}`; };
   }
   document.addEventListener('keydown', e => {
+    if (e.key === 'Enter' && e.target.matches && e.target.matches('[data-lb]')) { e.target.click(); return; }
     if (!game || !$('.play')) return;
     if (e.target.tagName === 'INPUT' && e.target.type !== 'range') return;
     if (e.key === 'Enter') { const n = $('#next'); if (n) { e.preventDefault(); n.click(); } else if ($('#go')) { e.preventDefault(); $('#go').click(); } }
@@ -563,36 +695,90 @@
   const lazyObs = 'IntersectionObserver' in window ? new IntersectionObserver(ents => ents.forEach(en => { if (en.isIntersecting) { lazyObs.unobserve(en.target); en.target._load(); } }), { rootMargin: '400px' }) : null;
   function lazy(el, fn) { el._load = fn; lazyObs ? lazyObs.observe(el) : fn(); }
 
+  /* Lightbox: every picture in a learn gallery opens big, with its explanation. */
+  let LB = [];
+  const lb = fn => LB.push(fn) - 1;
+  function openLB(o) {
+    closeLB();
+    const el = document.createElement('div'); el.className = 'lightbox';
+    el.innerHTML = `<div class="lbbox" role="dialog" aria-modal="true" aria-label="${esc(o.title.replace(/<[^>]+>/g, ''))}"><button class="lbx" aria-label="Close">✕</button>
+      ${o.src ? `<div class="lbimg"><img src="${esc(o.src)}" alt=""></div>` : ''}<div class="lbtext"><h2>${o.title}</h2>${o.body}${o.file ? `<div class="credits">${credit({ file: o.file })}</div>` : ''}</div></div>`;
+    el.onclick = e => { if (e.target === el || e.target.closest('.lbx')) closeLB(); };
+    document.body.appendChild(el); document.body.classList.add('noscroll');
+    $('.lbx', el).focus();
+  }
+  function closeLB() { const l = $('.lightbox'); if (l) l.remove(); document.body.classList.remove('noscroll'); }
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLB(); });
+  app.addEventListener('click', e => {
+    const c = e.target.closest('[data-lb]'); if (!c || !LB[+c.dataset.lb]) return;
+    e.preventDefault(); const im = c.querySelector('img');
+    openLB(Object.assign({ src: im && im.src }, LB[+c.dataset.lb]()));
+    if (!im && c.dataset.w) Wiki.lead(c.dataset.w).then(img => { // card image not loaded yet
+      const box = $('.lightbox .lbbox'); if (img && box && !$('.lbimg', box)) box.insertAdjacentHTML('afterbegin', `<div class="lbimg"><img src="${esc(img.src)}" alt=""></div>`);
+    });
+  });
+  const leadCard = (w, inner, fn) => `<div class="card pic" data-w="${esc(w)}" data-lb="${lb(fn)}" tabindex="0"><div class="ph"></div>${inner}</div>`;
+  const loadLeads = () => $$('.pic[data-w]').forEach(el => lazy(el, async () => { const img = await Wiki.lead(el.dataset.w); el.querySelector('.ph').outerHTML = img ? `<img src="${esc(img.src)}" alt="" loading="lazy">` : '<div class="ph none">no image</div>'; if (img) el.dataset.file = img.file; }));
+  // Grid of Commons pictures with a "show all" button; body(img) gives the lightbox explanation.
+  function picGrid(el, list, cap, body, first = 12) {
+    const card = img => `<div class="card pic" tabindex="0" data-lb="${lb(() => Object.assign({ file: img.file }, body(img)))}"><img src="${esc(img.src)}" alt="" loading="lazy"><div class="cap">${cap(img)}</div></div>`;
+    if (!list.length) { el.innerHTML = '<p class="sub">No pictures found (Wikimedia may be busy; try again later).</p>'; return; }
+    el.innerHTML = list.slice(0, first).map(card).join('') + (list.length > first ? `<button class="btn sm ghost more">Show all ${list.length} ▾</button>` : '');
+    const more = $('.more', el); if (more) more.onclick = () => { more.remove(); el.insertAdjacentHTML('beforeend', list.slice(first).map(card).join('')); };
+  }
+  // Year-by-year learn page for outfits / photos: each year is its own lazily loaded Commons category.
+  function yearLearn(id, title, about, decadeNote, fields) {
+    const decs = eras.filter(e => e.d <= NOW - 1);
+    app.innerHTML = `<section>${learnHead(id, title, `<p class="sub">${esc(about)} Every picture below is filed under its exact year on Wikimedia Commons. Click one for the explanation.</p>`)}
+      <div class="chips">${decs.map(e => `<a class="chip" href="#dec${e.d}" data-jump="dec${e.d}">${e.d}s</a>`).join('')}</div>
+      ${decs.map(e => `<h2 id="dec${e.d}" class="dechead">${e.d}s</h2>${decadeNote(e)}
+        ${yearSpan('d' + e.d).map(y => `<h3 class="yearhead">${y}</h3><div class="grid gallery small" data-year="${y}"><div class="loading">Loading ${y}…</div></div>`).join('')}`).join('')}</section>`;
+    $$('[data-jump]').forEach(a => a.onclick = ev => { ev.preventDefault(); document.getElementById(a.dataset.jump).scrollIntoView({ behavior: 'smooth' }); });
+    $$('[data-year]').forEach(el => lazy(el, async () => {
+      const y = +el.dataset.year;
+      const lists = await Promise.all(YEAR_CATS[id](y).map(c => Wiki.category(c, { pages: 2 })));
+      const seen = new Set(); const list = [].concat(...lists).filter(x => !seen.has(x.file) && seen.add(x.file));
+      picGrid(el, list, img => `<em>${esc(img.desc || img.file.replace(/^File:/, ''))}</em>`, img => ({ title: `${y}`, body: why(y, y, fields, { pic: picDesc(img), lead: id === 'outfits' ? decadeNote(eraOf(y)) : '' }) }));
+    }));
+  }
+  function learnHead(id, t, extra = '') { return `<div class="crumb"><a href="#/">Train</a> / <a href="#/mode/${id}">${MODES[id].title}</a> / Learn</div><h1>${MODES[id].icon} ${t}</h1>${extra}`; }
+
   function viewLearn(id) {
-    setNav('home');
-    const head = (t, extra = '') => `<div class="crumb"><a href="#/">Train</a> / <a href="#/mode/${id}">${MODES[id].title}</a> / Learn</div><h1>${MODES[id].icon} ${t}</h1>${extra}`;
+    setNav('home'); LB = [];
+    const head = (t, extra = '') => learnHead(id, t, extra);
     if (id === 'cars') {
       const decs = [...new Set(cars.map(c => decade(c.f)))].sort((a, b) => a - b);
       app.innerHTML = `<section>${head('Car gallery', `<p class="sub">Sorted by launch year. Hover/tap a card for the tell. ${D.cars.about}</p>`)}
         <div class="chips">${decs.map(d => `<a class="chip" href="#dec${d}" onclick="document.getElementById('dec${d}').scrollIntoView({behavior:'smooth'});return false">${d}s</a>`).join('')}</div>
-        ${decs.map(d => `<h2 id="dec${d}" class="dechead">${d}s</h2><div class="grid gallery">${cars.filter(c => decade(c.f) === d).sort((a, b) => a.f - b.f).map(c => `<div class="card pic" data-w="${esc(c.w)}"><div class="ph"></div><div class="cap"><b>${esc(c.n)}</b><span>${range(c.f, c.t)} · ${esc(c.r)}</span><em>${esc(c.tell)}</em></div></div>`).join('')}</div>`).join('')}</section>`;
-      $$('.pic[data-w]').forEach(el => lazy(el, async () => { const img = await Wiki.lead(el.dataset.w); el.querySelector('.ph').outerHTML = img ? `<img src="${esc(img.src)}" alt="" loading="lazy">` : '<div class="ph none">no image</div>'; }));
+        ${decs.map(d => `<h2 id="dec${d}" class="dechead">${d}s</h2><div class="grid gallery">${cars.filter(c => decade(c.f) === d).sort((a, b) => a.f - b.f).map(c => leadCard(c.w, `<div class="cap"><b>${esc(c.n)}</b><span>${range(c.f, c.t)} · ${esc(c.r)}</span><em>${esc(c.tell)}</em></div>`,
+          () => { const row = carRow(c.f); return { title: `${esc(c.n)} <small>${range(c.f, c.t)}</small>`, body: `<p class="tell">${esc(c.tell)}</p>${why(c.f, c.f, ['cars', 'street'], { lead: row ? `<p class="thispic"><b>${esc(row[0])} car shapes:</b> ${esc(row[1])}</p>` : '' })}` }; })).join('')}</div>`).join('')}</section>`;
+      loadLeads();
     } else if (id === 'landmarks') {
       app.innerHTML = `<section>${head('Landmarks', `<p class="sub">${esc(D.landmarks.about)}</p>`)}
-        ${D.landmarks.regions.map(g => `<h2 class="dechead">${esc(g)}</h2><div class="grid gallery">${marks.filter(l => l.g === g).sort((a, b) => a.y - b.y).map(l => `<div class="card pic" data-w="${esc(l.w)}"><div class="ph"></div><div class="cap"><b>${esc(l.n)}</b><span>${markRange(l)} · ${esc(l.city)}</span><em>${esc(l.tell)}</em></div></div>`).join('')}</div>`).join('')}</section>`;
-      $$('.pic[data-w]').forEach(el => lazy(el, async () => { const img = await Wiki.lead(el.dataset.w); el.querySelector('.ph').outerHTML = img ? `<img src="${esc(img.src)}" alt="" loading="lazy">` : '<div class="ph none">no image</div>'; }));
+        ${D.landmarks.regions.map(g => `<h2 class="dechead">${esc(g)}</h2><div class="grid gallery">${marks.filter(l => l.g === g).sort((a, b) => a.y - b.y).map(l => leadCard(l.w, `<div class="cap"><b>${esc(l.n)}</b><span>${markRange(l)} · ${esc(l.city)}</span><em>${esc(l.tell)}</em></div>`,
+          () => ({ title: `${esc(l.n)} <small>${markRange(l)}</small>`, body: `<p class="tell">${esc(l.tell)}</p><p class="sub">${esc(l.city)}. A photo showing it is from ${l.y} or later${l.gone ? ` and before ${l.gone}` : ''}.</p>${why(l.y, l.y, ['build', 'events'])}` }))).join('')}</div>`).join('')}</section>`;
+      loadLeads();
     } else if (id === 'uniforms') {
       app.innerHTML = `<section>${head('Uniforms & helmets', `<p class="sub">${esc(D.military.about)}</p>`)}
-        ${D.military.kinds.map(k => `<h2 class="dechead">${esc(k)}</h2><div class="grid gallery">${mil.filter(x => x.k === k).sort((a, b) => a.f - b.f).map(x => `<div class="card pic" data-w="${esc(x.w)}"><div class="ph"></div><div class="cap"><b>${esc(x.n)}</b><span>${range(x.f, x.t)} · ${esc(x.army)}</span><em>${esc(x.tell)}</em></div></div>`).join('')}</div>`).join('')}</section>`;
-      $$('.pic[data-w]').forEach(el => lazy(el, async () => { const img = await Wiki.lead(el.dataset.w); el.querySelector('.ph').outerHTML = img ? `<img src="${esc(img.src)}" alt="" loading="lazy">` : '<div class="ph none">no image</div>'; }));
+        ${D.military.kinds.map(k => `<h2 class="dechead">${esc(k)}</h2><div class="grid gallery">${mil.filter(x => x.k === k).sort((a, b) => a.f - b.f).map(x => leadCard(x.w, `<div class="cap"><b>${esc(x.n)}</b><span>${range(x.f, x.t)} · ${esc(x.army)}</span><em>${esc(x.tell)}</em></div>`,
+          () => ({ title: `${esc(x.n)} <small>${range(x.f, x.t)}</small>`, body: `<p class="tell">${esc(x.tell)}</p><p class="sub">${esc(x.army)}</p>${why(x.f, x.t == null ? NOW : Math.min(x.t, x.f + 9), ['events', 'photo'])}` }))).join('')}</div>`).join('')}</section>`;
+      loadLeads();
     } else if (id === 'photos') {
-      app.innerHTML = `<section>${head('Photos by decade', `<p class="sub">${esc(D.photos.about)}</p>`)}
-        ${photoDecs.map(a => `<h2 class="dechead">${a.f}s</h2><p class="tell"><b>Look:</b> ${esc(a.look)}</p><div class="grid gallery small" data-art="${esc(a.w)}"><div class="loading">Loading…</div></div>`).join('')}</section>`;
-      $$('[data-art]').forEach(el => lazy(el, async () => {
-        const list = await Wiki.gallery(el.dataset.art);
-        el.innerHTML = list.map(img => `<a class="card pic" href="${esc(Wiki.fileUrl(img.file))}" target="_blank" rel="noopener"><img src="${esc(img.src)}" alt="" loading="lazy"><div class="cap">${img.year ? `<b>${img.year}</b>` : ''}<em>${esc(img.desc || img.file.replace(/^File:/, ''))}</em></div></a>`).join('') || '<p class="sub">No images found.</p>';
-      }));
+      yearLearn('photos', 'Photos year by year', D.photos.about, e => { const pd = photoDecs.find(x => x.f === e.d); return `<p class="tell"><b>📷 Look:</b> ${esc(pd ? pd.look : e.photo)}<br><b>🛣️ Street:</b> ${esc(e.street)}</p>`; }, ['photo', 'people', 'street', 'cars', 'tech']);
     } else if (id === 'outfits') {
-      app.innerHTML = `<section>${head('Fashion by decade', `<p class="sub">${D.outfits.about}</p>`)}
-        ${outfitArts.map(a => { const rows = D.outfits.sheet.filter(r => { const d = parseInt(r[0], 10); return d >= decade(a.f) && d <= a.t; }); return `<h2 class="dechead">${range(a.f, a.t)}</h2>${rows.map(row => `<p class="tell"><b>${esc(row[0])} women:</b> ${esc(row[1])}<br><b>Men:</b> ${esc(row[2])}<br><b>Quick tell:</b> ${esc(row[3])}</p>`).join('')}<div class="grid gallery small" data-art="${esc(a.w)}"><div class="loading">Loading…</div></div>`; }).join('')}</section>`;
-      $$('[data-art]').forEach(el => lazy(el, async () => {
-        const list = await Wiki.gallery(el.dataset.art);
-        el.innerHTML = list.map(img => `<a class="card pic" href="${esc(Wiki.fileUrl(img.file))}" target="_blank" rel="noopener"><img src="${esc(img.src)}" alt="" loading="lazy"><div class="cap">${img.year ? `<b>${img.year}</b>` : ''}<em>${esc(img.desc || img.file.replace(/^File:/, ''))}</em></div></a>`).join('') || '<p class="sub">No images found.</p>';
+      yearLearn('outfits', 'Fashion year by year', D.outfits.about, e => { const row = outfitRow(e.d); return row.length ? `<p class="tell"><b>👗 Women:</b> ${esc(row[1])}<br><b>🎩 Men:</b> ${esc(row[2])}<br><b>⚡ Quick tell:</b> ${esc(row[3])}</p>` : `<p class="tell">${esc(e.people)}</p>`; }, ['photo']);
+    } else if (id === 'architecture') {
+      app.innerHTML = `<section>${head('Architecture by style', `<p class="sub">${esc(A.about)} Click any picture for the explanation.</p>`)}
+        <div class="chips">${styles.map(st => `<a class="chip" href="#st-${st.id}" data-jump="st-${st.id}">${esc(st.n)}</a>`).join('')}</div>
+        ${styles.map(st => `<h2 id="st-${st.id}" class="dechead">${esc(st.n)} <small>${styleRange(st)}</small></h2>${styleBlock(st)}
+          <div class="grid gallery">${builds.filter(b => b.s === st.id).sort((a, b) => a.y - b.y).map(b => leadCard(b.w, `<div class="cap"><b>${esc(b.n)}</b><span>${buildRange(b)} · ${esc(b.city)}</span><em>${esc(b.tell)}</em></div>`,
+            () => ({ title: `${esc(b.n)} <small>${buildRange(b)}</small>`, body: buildExplain(b) }))).join('')}</div>
+          <h3 class="yearhead">More ${esc(st.n)} from Wikimedia Commons</h3><div class="grid gallery small" data-style="${st.id}"><div class="loading">Loading…</div></div>`).join('')}</section>`;
+      $$('[data-jump]').forEach(a => a.onclick = ev => { ev.preventDefault(); document.getElementById(a.dataset.jump).scrollIntoView({ behavior: 'smooth' }); });
+      loadLeads();
+      $$('[data-style]').forEach(el => lazy(el, async () => {
+        const st = styleById[el.dataset.style];
+        picGrid(el, await styleImages(st), img => `<em>${esc(img.desc || img.file.replace(/^File:/, ''))}</em>`, img => ({ title: esc(st.n), body: `${picDesc(img) ? `<p class="thispic"><b>This picture:</b> ${esc(picDesc(img))}</p>` : ''}${styleBlock(st)}` }));
       }));
     } else if (id === 'plates') {
       app.innerHTML = `<section>${head('Plates by country', `<p class="sub">${D.plates.about}</p>`)}
@@ -629,6 +815,8 @@
             groups: [{ ordered: true, items: D.general.baseline_tips.map(t => ({ body: t })) }] },
           { title: 'Era tells', cols: ['Category', 'Clue', 'Period'], rows: D.general.sheet,
             groups: groupBy(D.general.sheet, r => r[0]).map(([name, rs]) => ({ name: `${icons[name] || ''} ${name}`, items: rs.map(r => ({ tag: r[2], body: r[1] })) })) },
+          { title: 'Decade by decade', cols: ['Decade', 'Photo', 'People', 'Street', 'Cars', 'Tech', 'Buildings', 'History'], rows: eras.map(e => [`${e.d}s`, e.photo, e.people, e.street, e.cars, e.tech, e.build, e.events]),
+            groups: eras.map(e => ({ name: `${e.d}s`, items: [{ kv: Object.keys(EX).filter(k => e[k]).map(k => [EX[k].replace(/^\S+\s/, ''), e[k]]) }].concat(e.vsNext ? [{ note: `Next decade: ${e.vsNext}` }] : []) })) },
           { title: 'Objects that date a photo', cols: ['Clue', 'Year', 'Note'], rows: D.logos.sheet_extra,
             groups: [{ name: 'Not before…', items: D.logos.sheet_extra.slice().sort((a, b) => a[1] - b[1]).map(r => ({ tag: r[1], h: r[0], body: r[2] })) }] }];
       }
@@ -665,6 +853,11 @@
       case 'clues': return [
         { title: 'Not before… (and gone after)', cols: ['Clue', 'Category', 'From', 'Until'], rows: D.clues.items.map(x => [x.c, x.cat, x.f, x.t || '']),
           groups: groupBy(D.clues.items.slice().sort((a, b) => a.f - b.f), x => x.cat).map(([cat, xs]) => ({ name: `${CLUE_ICONS[cat] || ''} ${cat}`, items: xs.map(x => ({ tag: x.t ? `${x.f}–${x.t}` : `${x.f}+`, body: x.c })) })) }];
+      case 'architecture': return [
+        { title: 'Styles and their time windows', cols: ['Style', 'From', 'To', 'Look for', 'Why it dates', "Don't confuse"], rows: styles.map(st => [st.n, st.f, st.t > NOW ? 'today' : st.t, st.feat, st.ex, st.vs]),
+          groups: A.eras.map(e => ({ name: e.label, items: stylesFor(e.id).map(st => ({ tag: styleRange(st), h: st.n, kv: [['Look for', st.feat], ['Dates', st.ex], ['Not', st.vs]] })) })) },
+        { title: 'Buildings by style', cols: ['Building', 'City', 'Style', 'Built', 'Tell'], rows: builds.map(b => [b.n, b.city, styleById[b.s].n, buildRange(b), b.tell]),
+          groups: styles.map(st => ({ name: st.n, items: builds.filter(b => b.s === st.id).sort((a, b) => a.y - b.y).map(b => ({ tag: buildRange(b), h: b.n, sub: b.city, body: b.tell })) })) }];
       case 'landmarks': return [
         { title: 'Landmarks: not before…', cols: ['Landmark', 'City', 'Region', 'Completed', 'Gone', 'Tell'], rows: marks.map(l => [l.n, l.city, l.g, l.y, l.gone || '', l.tell]),
           groups: D.landmarks.regions.map(g => ({ name: g, items: marks.filter(l => l.g === g).sort((a, b) => a.y - b.y).map(l => ({ tag: markRange(l), h: l.n, sub: l.city, body: l.tell })) })) },
@@ -676,7 +869,7 @@
   function renderFact(f) {
     return `<li class="fact">${f.tag != null ? `<span class="tag">${esc(f.tag)}</span>` : ''}${f.h ? `<b>${esc(f.h)}</b>${f.sub ? ` <small>${esc(f.sub)}</small>` : ''}${f.body || f.kv ? '<br>' : ''}` : ''}${f.body ? `<span>${esc(f.body)}</span>` : ''}${(f.kv || []).map(([k, v]) => `<div class="kv"><span>${esc(k)}</span>${esc(v)}</div>`).join('')}${f.note ? `<div class="note">${esc(f.note)}</div>` : ''}</li>`;
   }
-  const SHEET_TABS = [['general', '🕰️ Era tells'], ['clues', '🧩 Clues'], ['cars', '🚗 Cars'], ['outfits', '👗 Outfits'], ['photos', '📷 Photos'], ['landmarks', '🏙️ Landmarks'], ['uniforms', '🪖 Military'],
+  const SHEET_TABS = [['general', '🕰️ Era tells'], ['clues', '🧩 Clues'], ['cars', '🚗 Cars'], ['outfits', '👗 Outfits'], ['photos', '📷 Photos'], ['landmarks', '🏙️ Landmarks'], ['architecture', '🏛️ Architecture'], ['uniforms', '🪖 Military'],
     ['location', '🌍 Countries'], ['languages', '🔤 Languages'], ['plates', '🚘 Plates'], ['logos', '🥤 Logos']];
   const SHEET_DATA = { location: 'countries', uniforms: 'military' };
   function hasSheet(id) { return SHEET_TABS.some(([k]) => k === id); }
@@ -736,6 +929,7 @@
   /* ------------------------------------------------------------ router */
   function route() {
     if (game) { game.token = Symbol(); clearInterval(game.timerId); } // cancel pending loads and the round timer
+    closeLB();
     const [path, qs] = (location.hash.slice(1) || '/').split('?');
     const parts = path.split('/').filter(Boolean);
     const q = new URLSearchParams(qs || '');

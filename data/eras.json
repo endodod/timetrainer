@@ -1,0 +1,160 @@
+{
+  "title": "Decade by decade",
+  "about": "What a picture from each decade looks like, and how to tell it apart from the decades next to it. This powers the 'Why this date?' explanation after every round.",
+  "decades": [
+    {
+      "d": 1900,
+      "photo": "Black & white glass plates or sepia prints; very sharp in sunlight but moving people blur into ghosts; stiff, posed groups",
+      "people": "Women in floor-length skirts, S-bend corsets, high lace collars, huge feathered hats; men in three-piece suits, stiff high collars, bowlers, boaters or top hats; big moustaches",
+      "street": "Horse carriages and carts dominate, horse-drawn or early electric trams, gas lamps, unpaved or cobbled streets, no road markings",
+      "cars": "Hardly any cars; the few are open 'horseless carriages' with tall spoked wheels and brass lamps",
+      "tech": "Telegraph poles with many wires, steam trains, early bicycles",
+      "build": "Beaux-Arts and Art Nouveau facades, first steel-frame skyscrapers in New York and Chicago",
+      "events": "Boer War (1899–1902), Russo-Japanese War (1904–05), San Francisco earthquake (1906)",
+      "vsNext": "1910s: skirts get narrower and shorter (ankles by 1915), more cars than carriages in big cities, WW1 uniforms"
+    },
+    {
+      "d": 1910,
+      "photo": "Still black & white or sepia; WW1 press and propaganda photos; rare autochromes (soft, grainy, pastel colour)",
+      "people": "Narrow 'hobble' skirts, ankles visible from ~1915, wide hats; men in narrower suits and flat caps; uniforms everywhere 1914–1918",
+      "street": "Cars and horses mixed, trams with overhead wires, first traffic police, still gas lamps in many cities",
+      "cars": "Ford Model T everywhere in the US; open tourers with folding tops, running boards, spoked wheels",
+      "tech": "Early aeroplanes (biplanes), Zeppelins, field telephones",
+      "build": "Art Nouveau fades, early skyscrapers (Woolworth 1913), first Expressionist and modernist experiments",
+      "events": "WW1 1914–1918 (trenches, Pickelhaube and Brodie helmets), Russian Revolution 1917, Spanish flu 1918–19",
+      "vsPrev": "1900s: floor-length skirts, almost no cars, Edwardian huge hats",
+      "vsNext": "1920s: knee-length dresses, bobbed hair, cloche hats, closed boxy cars"
+    },
+    {
+      "d": 1920,
+      "photo": "Black & white, softer press photos; many more amateur snapshots (Kodak Brownie), small prints with deckled edges",
+      "people": "Drop-waist dresses rising to the knee by 1925, bobbed hair, cloche hats pulled low; men in wide 'Oxford bag' trousers, boaters, fedoras, slicked-back hair",
+      "street": "Cars outnumber horses in cities, first traffic lights, petrol pumps at the kerb, electric street lamps spread",
+      "cars": "Upright boxy saloons, mostly black, separate fenders, running boards; Model T, Austin 7, Citroën",
+      "tech": "Radio sets, gramophones, biplanes and early airliners",
+      "build": "Art Deco arrives (1925 Paris expo), Bauhaus modernism (white cubes, ribbon windows), Expressionist brick",
+      "events": "Prohibition in the US (1920–33), hyperinflation in Germany 1923, Wall Street crash 1929",
+      "vsPrev": "1910s: long narrow skirts, wide hats, war uniforms",
+      "vsNext": "1930s: hemlines drop again to mid-calf, waist back at natural line, cars lower and rounder"
+    },
+    {
+      "d": 1930,
+      "photo": "Sharper 35 mm street photography (Leica); Depression documentary photos; Kodachrome colour slides from 1936 (very saturated reds and blues)",
+      "people": "Long bias-cut dresses, natural waist, small tilted hats, finger-waved hair; men in wide-shouldered double-breasted suits and fedoras; workers in flat caps",
+      "street": "Traffic lights and road markings, trams and trolleybuses, neon signs appear, first motorways (Autobahn)",
+      "cars": "Lower and rounder, sloping grilles, rounded fenders, headlights in separate pods; streamlining (Chrysler Airflow 1934)",
+      "tech": "Airships until 1937, DC-3 airliners, radio everywhere, early TV (very rare)",
+      "build": "Art Deco skyscrapers (Chrysler 1930, Empire State 1931), Streamline Moderne, monumental Nazi/Fascist/Stalinist classicism",
+      "events": "Great Depression, Nazi Germany from 1933 (swastika flags), Spanish Civil War 1936–39",
+      "vsPrev": "1920s: shorter drop-waist dresses, cloche hats, black upright cars",
+      "vsNext": "1940s: square padded shoulders, knee-length skirts, war uniforms, ruins"
+    },
+    {
+      "d": 1940,
+      "photo": "Mostly black & white war photography; rare but very saturated Kodachrome; Soviet and German propaganda photos",
+      "people": "Square padded shoulders, knee-length skirts, victory-roll hair, headscarves; uniforms everywhere until 1945; from 1947 Dior's 'New Look' long full skirts",
+      "street": "Bomb damage and rubble in European cities (1940–1950), blackout paint, ration queues, military vehicles",
+      "cars": "Few new cars in the war; Jeeps and army trucks. From 1946 headlights merge into fenders, first 'pontoon' bodies",
+      "tech": "Propeller warplanes, first jets late in the war, radar, early TV after 1946",
+      "build": "Wartime bunkers; after 1945 quick rebuilding, first International Style towers",
+      "events": "WW2 1939–1945 (Stahlhelm, M1, Brodie helmets), Indian independence 1947, Berlin airlift 1948",
+      "vsPrev": "1930s: long bias-cut dresses, no rubble, rounded pre-war cars",
+      "vsNext": "1950s: full circle skirts, chrome-laden pontoon cars, rebuilt cities"
+    },
+    {
+      "d": 1950,
+      "photo": "Black & white in the press; saturated Kodachrome/Ektachrome in travel shots and adverts; square medium-format prints",
+      "people": "Full circle skirts with petticoats or pencil skirts, cinched waists, gloves; men in grey suits, hats still common, thin ties late in the decade; greasers in jeans and leather jackets",
+      "street": "Neon signs, chrome diners, trams being removed in the US/UK/France, motor scooters (Vespa) in Italy",
+      "cars": "Pontoon bodies with lots of chrome, two-tone paint, US tail fins (peak 1959); Beetles, Fiat 600, bubble cars in Europe",
+      "tech": "TV sets in living rooms, jukeboxes, first jet airliners (Comet, 707 in 1958), Sputnik 1957",
+      "build": "Glass curtain-wall towers (Lever House, Seagram), Googie diners, Stalinist wedding-cake towers in the East, first Brutalism",
+      "events": "Korean War 1950–53, Cold War, Hungarian uprising 1956",
+      "vsPrev": "1940s: square shoulders, uniforms, ruins, pre-war cars",
+      "vsNext": "1960s: hats vanish, mini skirts, flatter fin-less cars, colour snapshots"
+    },
+    {
+      "d": 1960,
+      "photo": "Colour snapshots spread (often already fading to magenta/cyan), square prints with white borders; black & white still normal in the press",
+      "people": "Shift dresses, mini skirts from 1965, beehives and bobs, go-go boots; men in slim suits, skinny ties, hats disappear; long hair and beards in the late 60s (hippies)",
+      "street": "Concrete and glass everywhere, sodium street lamps, fewer trams in the West, Berlin Wall from 1961",
+      "cars": "Flatter, straighter lines, fins gone by ~1965, round headlights; Mini, Fiat 500, Renault 4, Mustang, Volga",
+      "tech": "Transistor radios, space race (Moon landing 1969), jet airliners everywhere",
+      "build": "Brutalism, prefab panel housing estates in East and West, Space Age Googie",
+      "events": "Vietnam War (M1 helmets, boonie hats), 1968 protests, Prague Spring 1968",
+      "vsPrev": "1950s: men in hats, chrome tail fins, full skirts",
+      "vsNext": "1970s: flares, wide collars, warm faded orange-brown colour, boxy wedge cars"
+    },
+    {
+      "d": 1970,
+      "photo": "Warm, faded orange/yellow colour cast, soft grain, muted greens; Polaroids with thick white bottom border",
+      "people": "Bell bottoms and flares, platform shoes, maxi dresses, earth tones (brown, orange, mustard); men with wide lapels and collars, sideburns, moustaches, long hair; afros",
+      "street": "Brown/orange interiors, concrete estates, first pedestrian zones, many payphones",
+      "cars": "Boxy wedge shapes, rectangular headlights, black plastic bumpers late in the decade, earth-tone paint; Golf Mk1, Lada, Volvo 240, Mercedes W123",
+      "tech": "Colour TV, cassette tapes, first pocket calculators, Concorde 1976, first home computers late 70s",
+      "build": "Peak Brutalism, glass box towers, panel blocks spread across the Eastern Bloc; Twin Towers 1973",
+      "events": "Oil crisis 1973, end of Vietnam War 1975, Iranian revolution 1979",
+      "vsPrev": "1960s: slim suits, mini skirts, rounder cars, colder colour",
+      "vsNext": "1980s: shoulder pads, neon, big permed hair, flash-lit glossy snapshots"
+    },
+    {
+      "d": 1980,
+      "photo": "Bright on-camera flash, red-eye, saturated colour negatives, orange date stamps in the corner",
+      "people": "Shoulder pads, big permed hair, neon and pastel, leg warmers, high-waist jeans; mullets, tracksuits, shell suits, oversized blazers",
+      "street": "Punk and graffiti, Walkmans, video rental shops, first cash machines",
+      "cars": "Square boxes with flush glass, pop-up headlights, aero shapes from the mid-80s (Sierra, Audi 100), Golf Mk2, BMW E30",
+      "tech": "Walkman, VHS, home computers (C64), first brick mobile phones (very rare), Space Shuttle",
+      "build": "Postmodernism (columns, pediments, pink and teal), High-tech (Lloyd's, HSBC), mirrored glass towers",
+      "events": "Chernobyl 1986, fall of the Berlin Wall 1989, Live Aid 1985",
+      "vsPrev": "1970s: flares, wide collars, browns and oranges, faded warm colour",
+      "vsNext": "1990s: baggy clothes and grunge, rounder 'jelly bean' cars, cleaner colour"
+    },
+    {
+      "d": 1990,
+      "photo": "Clean colour film, disposable cameras, date stamps; first low-resolution digital photos at the very end",
+      "people": "Baggy jeans, flannel grunge, slip dresses, chokers, the 'Rachel' cut; baseball caps, oversized sportswear, frosted tips late in the decade",
+      "street": "Satellite dishes on balconies, first mobile phone shops, 'www' on signs from ~1996, post-Soviet kiosks and ads in Eastern Europe",
+      "cars": "Rounded 'jelly bean' shapes, body-coloured bumpers, oval lights, metallic greens and teals, first MPVs and SUVs",
+      "tech": "Nokia phones, CRT computers, Game Boy, CDs, first internet cafés",
+      "build": "Late Postmodernism, Deconstructivism (Guggenheim Bilbao 1997), Asian supertowers (Petronas 1998)",
+      "events": "Collapse of the USSR 1991, Gulf War 1991 (desert camo), Yugoslav wars, EU single market 1993",
+      "vsPrev": "1980s: shoulder pads, perms, neon, boxy cars, flash red-eye",
+      "vsNext": "2000s: low-rise jeans, flip phones, early digital look, silver cars with clear headlights"
+    },
+    {
+      "d": 2000,
+      "photo": "Early digital: low resolution, blown-out white skies, purple fringing, noisy night shots, harsh flash",
+      "people": "Low-rise jeans, visible midriffs, velour tracksuits, UGG boots, big sunglasses; spiky gelled hair, cargo shorts, emo fringes mid-decade",
+      "street": "Euro prices from 2002, CCTV cameras, first flat screens in shops, white iPod earbuds (2003+)",
+      "cars": "Large clear-lens headlights, taller cars, retro designs (New Beetle, Mini), silver everywhere, first crossovers (Qashqai 2006)",
+      "tech": "Flip phones and Nokias, Razr, BlackBerry; iPhone from 2007 but rare until ~2010",
+      "build": "Glass towers boom in Dubai and China (Burj Khalifa 2009), Neo-futurism, Bird's Nest 2008",
+      "events": "9/11 (Twin Towers gone after 2001), Iraq War 2003 (desert DCU camo), 2008 financial crisis",
+      "vsPrev": "1990s: film look, baggy grunge, CRT screens",
+      "vsNext": "2010s: smartphones in every hand, skinny jeans, sharp HDR photos, LED light strips on cars"
+    },
+    {
+      "d": 2010,
+      "photo": "Sharp HDR phone photos, wide-angle, portrait-mode background blur, Instagram filters and square crops",
+      "people": "Skinny jeans, leggings, athleisure, beards and man-buns, sneakers with everything; selfie sticks",
+      "street": "Smartphones in every hand, LED street lights (white), bike-share docks, e-scooters from ~2018, QR codes",
+      "cars": "LED daytime running light strips, huge grilles, SUVs and crossovers everywhere, white/grey/black paint, first Teslas",
+      "tech": "Smartphones, tablets, wireless AirPods from 2017, drones",
+      "build": "Parametric curves (Heydar Aliyev Center), green facades (Bosco Verticale), supertall needles (432 Park Ave, Shanghai Tower)",
+      "events": "Arab Spring 2011, Brexit vote 2016, Syrian war",
+      "vsPrev": "2000s: flip phones, low-rise jeans, early-digital noise, clear-lens headlights",
+      "vsNext": "2020s: face masks (2020–22), EV light bars, wide-leg trousers"
+    },
+    {
+      "d": 2020,
+      "photo": "Very sharp computational phone photos, night mode, drone shots, vertical video stills",
+      "people": "Face masks in crowds 2020–2022, wide-leg jeans, oversized blazers, puffer jackets, AirPods",
+      "street": "EV chargers, e-scooters, contactless payment signs, delivery riders with big boxes",
+      "cars": "Full-width LED light bars, closed grilles on EVs, Chinese EV brands (BYD, MG, NIO)",
+      "tech": "Foldable phones, 5G masts, ring doorbells",
+      "build": "Mass timber, green roofs, very slim supertalls",
+      "events": "COVID-19 pandemic 2020–2022, war in Ukraine from 2022 (multicam, Ukrainian flags)",
+      "vsPrev": "2010s: no masks, skinny jeans, fewer EVs"
+    }
+  ]
+}

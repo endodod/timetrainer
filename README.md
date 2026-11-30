@@ -7,19 +7,23 @@ Picture-based training for **TimeGuessr** (1900–today), made for practising 2v
 | Mode | What you see | What you answer |
 |---|---|---|
 | 🚗 Cars | Photo of a car model (155 models, 1901–2024, incl. Eastern Bloc, Latin America, India) | Launch year (slider) or model name (4 choices) |
-| 👗 Outfits | Photos from the Wikipedia *fashion by decade* articles | Year (slider) |
+| 👗 Outfits | Thousands of pictures from the Commons *Fashion in 1900 … Fashion in 2025* categories (exact year), or the classic Wikipedia *fashion by decade* set; optional single-decade focus | Year (slider; narrowed to the decade when focusing) |
 | 🔤 Languages | Street signs in 54 languages: Spain vs Latin America, Portugal vs Brazil, Nordic, Baltic, Cyrillic, Central/Eastern Europe, East/South/Southeast Asia, Middle East | Language (4 choices from the same family) |
 | 🚘 Plates | Current and historic plates for 59 countries | Country (4 choices from the same region) |
 | 🥤 Logos | Historic logo files (Coca-Cola, Pepsi, Shell, BP, VW, Apple, Nokia, …) | Years the design was in use (slider) |
 | 🏙️ Landmarks | 67 towers, bridges and buildings 1902–2019 (Twin Towers, Burj Khalifa, Shard, Pudong, …) | Year completed (slider) |
-| 📷 Photo era | Photos from the Wikipedia decade articles 1900s–2010s | Year, from the photo's look alone (slider) |
+| 📷 Photo era | Thousands of photos from the Commons *1955 photographs* / *People in 1955* categories for every year, or the classic Wikipedia decade-article set; optional single-decade focus | Year, from the photo's look alone (slider) |
+| 🏛️ Architecture | 138 dated buildings in 16 styles (Art Nouveau → Art Deco → Bauhaus → Stalinist → Brutalism → panel blocks → Postmodern → Deconstructivism → parametric), plus extra pictures per style from Commons | Year built (slider), style (4 choices), or date a style picture (slider) |
 | 🪖 Uniforms & helmets | 21 helmets, headgear and camouflage patterns (Pickelhaube → UCP) | Years in use (slider) or name (4 choices) |
 | 🌍 Where is it? | A plate photo or street signs plus text clues (driving side, currency, web domain, other tells) for 60 countries | Country (4 choices from the same region) |
 | 🧩 Newest clue | A scene with 3–4 dated clues (objects, events, cars, landmarks; optionally as photos) | Earliest possible year (slider) |
 | 📅 Timeline | 4 pictures (cars, landmarks, or logos of one brand) | Order them oldest → newest |
 | 🏆 Gauntlet | Mix of all of the above | — |
 
-* **Learn galleries:** every mode has a browsable gallery with the tells.
+* **💡 Why this date?** After every round an explanation box shows what dates this exact picture: its Commons description,
+  the decade's tells (photo look, clothes, street, cars, tech, buildings, history) and how the decades before and after look different.
+* **Learn galleries:** every mode has a browsable gallery with the tells. Click any picture to open it big with its explanation.
+  Outfits and Photo era are browsable year by year (1900–today); Architecture is browsable style by style.
 * **Cheat sheets:** every mode has a sheet of its most important tells, grouped into cards (by era, region, brand, …),
   filterable, printable, and downloadable as CSV.
   Everything is also in [`TimeTrainer_Cheatsheets.xlsx`](TimeTrainer_Cheatsheets.xlsx) (one sheet per mode).
@@ -43,7 +47,8 @@ your browser. If nothing loads, check that an ad/privacy blocker isn't blocking 
 
 ## Editing content
 
-All content is in `data/*.json` (`cars`, `outfits`, `languages`, `plates`, `logos`, `landmarks`, `countries`, `clues`, `photos`, `military`, `general`).
+All content is in `data/*.json` (`cars`, `outfits`, `languages`, `plates`, `logos`, `landmarks`, `countries`, `clues`, `photos`, `military`, `general`, `architecture`, `eras`).
+`eras.json` holds the decade-by-decade tells behind the *Why this date?* explanations.
 After editing, rebuild the bundle and the Excel file:
 
 ```bash

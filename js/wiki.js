@@ -6,11 +6,29 @@
   const WP = 'https://en.wikipedia.org/w/api.php';
   const COMMONS = 'https://commons.wikimedia.org/w/api.php';
   const KEY = 'tt_imgcache_v1';
+  const CAT_KEY = 'tt_catcache_v1'; // separate key: category lists are big, so they live in their own bucket
   const baked = (window.TT_DATA && window.TT_DATA.images) || { lead: {}, gallery: {}, logos: {} };
 
   let cache;
   try { cache = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { cache = {}; }
   cache.lead = cache.lead || {}; cache.gallery = cache.gallery || {}; cache.logos = cache.logos || {};
+  baked.cats = baked.cats || {};
+  let catCache;
+  try { catCache = JSON.parse(localStorage.getItem(CAT_KEY)) || {}; } catch (e) { catCache = {}; }
+  let catTimer = null;
+  function saveCats() {
+    clearTimeout(catTimer);
+    catTimer = setTimeout(() => {
+      for (let i = 0; i < 6; i++) {
+        try { localStorage.setItem(CAT_KEY, JSON.stringify(catCache)); return; }
+        catch (e) { // quota: forget the oldest half and retry
+          const ks = Object.keys(catCache).sort((a, b) => (catCache[a].at || 0) - (catCache[b].at || 0));
+          if (!ks.length) return;
+          ks.slice(0, Math.ceil(ks.length / 2)).forEach(k => delete catCache[k]);
+        }
+      }
+    }, 500);
+  }
   let saveTimer = null;
   function save() {
     clearTimeout(saveTimer);
@@ -159,13 +177,64 @@
     return pendingLogo[brand];
   }
 
+  /* ---------- files in a Commons category (per-year fashion/photo categories, style categories) ----------
+   * opts.pages: how many pages of 50 files to read; opts.sub: also read files of up to N subcategories. */
+  const CAT_BAD = /\.(ogg|ogv|webm|mp3|wav|flac|mid|pdf|djvu|svg|gif|stl)$/i;
+  const CAT_SKIP = /logo|icon|map of|locator|coat.of.arms|flag of|diagram|chart|graph|plan of|floor.?plan|signature|seal of/i;
+  const pendingCat = {};
+  async function catFiles(cat, pages) {
+    const out = []; let cont = {};
+    for (let i = 0; i < pages; i++) {
+      const d = await api(COMMONS, Object.assign({ action: 'query', generator: 'categorymembers', gcmtitle: 'Category:' + cat, gcmtype: 'file', gcmlimit: 50,
+        prop: 'imageinfo', iiprop: 'url|extmetadata', iiurlwidth: 800, iiextmetadatafilter: 'ImageDescription|DateTimeOriginal' }, cont));
+      for (const p of (d.query && d.query.pages) || []) {
+        const ii = (p.imageinfo || [])[0] || {};
+        if (!ii.thumburl || CAT_BAD.test(p.title) || CAT_SKIP.test(p.title)) continue;
+        const em = ii.extmetadata || {};
+        const desc = strip(em.ImageDescription && em.ImageDescription.value);
+        const date = strip(em.DateTimeOriginal && em.DateTimeOriginal.value);
+        let year = null;
+        for (const s of [date, p.title]) { const m = YEAR.exec(s || ''); if (m) { year = +m[1]; break; } }
+        out.push({ src: ii.thumburl, file: p.title, desc, year });
+      }
+      if (!d.continue) break;
+      cont = d.continue;
+    }
+    return out;
+  }
+  function category(cat, opts = {}) {
+    const k = cat + '|' + (opts.pages || 1) + '|' + (opts.sub || 0);
+    if (baked.cats[cat] && baked.cats[cat].length) return Promise.resolve(baked.cats[cat]);
+    if (catCache[k]) return Promise.resolve(catCache[k].list);
+    if (pendingCat[k]) return pendingCat[k];
+    pendingCat[k] = (async () => {
+      let list = [];
+      try {
+        list = await catFiles(cat, opts.pages || 1);
+        if (opts.sub) {
+          const d = await api(COMMONS, { action: 'query', list: 'categorymembers', cmtitle: 'Category:' + cat, cmtype: 'subcat', cmlimit: 50 });
+          const subs = ((d.query && d.query.categorymembers) || []).map(c => c.title.replace(/^Category:/, ''))
+            .filter(t => !/by |stubs|templates|maintenance|people|interiors|details|drawings|plans/i.test(t));
+          // A random handful of subcategories, so every browser sees a slightly different set.
+          for (let i = subs.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [subs[i], subs[j]] = [subs[j], subs[i]]; }
+          for (const sc of subs.slice(0, opts.sub)) { try { list = list.concat(await catFiles(sc, 1)); } catch (e) { /* skip */ } }
+        }
+        const seen = new Set(); list = list.filter(x => !seen.has(x.file) && seen.add(x.file));
+        catCache[k] = { at: Date.now(), list }; saveCats();
+      } catch (e) { console.warn('category failed', cat, e); }
+      delete pendingCat[k];
+      return list;
+    })();
+    return pendingCat[k];
+  }
+
   function fileUrl(file) {
     if (!file) return null;
     const f = file.startsWith('File:') ? file : 'File:' + file;
     return 'https://commons.wikimedia.org/wiki/' + encodeURIComponent(f.replace(/ /g, '_'));
   }
-  function clearCache() { cache = { lead: {}, gallery: {}, logos: {} }; try { localStorage.removeItem(KEY); } catch (e) { } }
-  function cacheSize() { return Object.keys(cache.lead).length + Object.keys(cache.gallery).length + Object.keys(cache.logos).length; }
+  function clearCache() { cache = { lead: {}, gallery: {}, logos: {} }; catCache = {}; try { localStorage.removeItem(KEY); localStorage.removeItem(CAT_KEY); } catch (e) { } }
+  function cacheSize() { return Object.keys(cache.lead).length + Object.keys(cache.gallery).length + Object.keys(cache.logos).length + Object.keys(catCache).length; }
 
-  window.Wiki = { lead, gallery, logos, fileUrl, clearCache, cacheSize };
+  window.Wiki = { lead, gallery, logos, category, fileUrl, clearCache, cacheSize };
 })();

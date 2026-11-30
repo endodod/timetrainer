@@ -10,7 +10,7 @@ from openpyxl.utils import get_column_letter
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 D = {m: json.load(open(os.path.join(ROOT, "data", m + ".json"), encoding="utf-8"))
-     for m in ["cars", "outfits", "languages", "plates", "logos", "landmarks", "countries", "clues", "photos", "military", "general"]}
+     for m in ["cars", "outfits", "languages", "plates", "logos", "landmarks", "countries", "clues", "photos", "military", "general", "architecture", "eras"]}
 
 HEAD = PatternFill("solid", fgColor="E8A33D")
 TITLE = Font(bold=True, size=14)
@@ -54,6 +54,11 @@ def main():
         ("Baseline strategy", ["#", "Tip"], [[i + 1, t] for i, t in enumerate(g["baseline_tips"])]),
         ("Dating clues from brands & objects", ["Clue", "Year", "Note"], lg["sheet_extra"]),
     ], [16, 80, 30])
+    er = D["eras"]
+    add_sheet(wb, "Decades", er["about"], [
+        ("Decade by decade", ["Decade", "Photo", "People", "Street", "Cars", "Tech", "Buildings", "History", "Earlier decade looks like", "Next decade looks like"],
+         [[f'{e["d"]}s'] + [e.get(k, "") for k in ["photo", "people", "street", "cars", "tech", "build", "events", "vsPrev", "vsNext"]] for e in er["decades"]]),
+    ], [9, 40, 50, 40, 40, 30, 40, 35, 35, 35])
     add_sheet(wb, "Cars", c["about"], [
         ("Car shapes by era", ["Era", "What to look for", "Typical models"], c["sheet"]),
         ("Model list", ["Model", "From", "To", "Region", "Tell"],
@@ -73,6 +78,14 @@ def main():
         ("Landmarks: not before…", ["Landmark", "City", "Region", "Completed", "Gone", "Tell"],
          [[x["n"], x["city"], x["g"], x["y"], x.get("gone") or "", x["tell"]] for x in sorted(lm["items"], key=lambda x: (lm["regions"].index(x["g"]), x["y"]))]),
     ], [34, 20, 20, 11, 8, 80])
+    ar = D["architecture"]
+    sty = {x["id"]: x for x in ar["styles"]}
+    add_sheet(wb, "Architecture", ar["about"], [
+        ("Styles and their time windows", ["Style", "From", "To", "Look for", "Why it dates", "Don't confuse"],
+         [[x["n"], x["f"], x["t"] if x["t"] < 2100 else "today", x["feat"], x["ex"], x["vs"]] for x in ar["styles"]]),
+        ("Buildings", ["Building", "City", "Style", "Built", "Tell"],
+         [[b["n"], b["city"], sty[b["s"]]["n"], f'{b["y"]}–{b["yt"]}' if b.get("yt") else b["y"], b["tell"]] for b in sorted(ar["items"], key=lambda b: ([x["id"] for x in ar["styles"]].index(b["s"]), b["y"]))]),
+    ], [36, 22, 30, 60, 60, 50])
     cl = D["clues"]
     add_sheet(wb, "Clues", cl["about"], [
         ("Not before… (and gone after)", ["Clue", "Category", "From", "Until"],
