@@ -190,7 +190,6 @@
     {"n": "Marzahn", "w": "Marzahn", "y": 1977, "yt": 1990, "city": "East Berlin", "s": "panel", "tell": "Largest Plattenbau estate in Germany"},
     {"n": "Halle-Neustadt", "w": "Halle-Neustadt", "y": 1967, "yt": 1990, "city": "East Germany", "s": "panel", "tell": "Planned socialist new town of prefab slabs"},
 
-    {"n": "Centre Pompidou", "w": "Centre Pompidou", "y": 1977, "city": "Paris", "s": "hightech", "tell": "Colour-coded pipes and escalator tube on the outside"},
     {"n": "Sainsbury Centre", "w": "Sainsbury Centre for Visual Arts", "y": 1978, "city": "Norwich", "s": "hightech", "tell": "Aluminium-clad shed with exposed trusses (Foster)"},
     {"n": "HSBC Building", "w": "HSBC Main Building", "y": 1985, "city": "Hong Kong", "s": "hightech", "tell": "Coat-hanger steel trusses hanging the floors"},
     {"n": "Lloyd's building", "w": "Lloyd's building", "y": 1986, "city": "London", "s": "hightech", "tell": "Stainless-steel ducts, stairs and blue cranes outside"},
@@ -198,9 +197,7 @@
     {"n": "Kansai International Airport", "w": "Kansai International Airport", "y": 1994, "city": "Osaka", "s": "hightech", "tell": "1.7 km wing-shaped terminal on an artificial island"},
     {"n": "Millennium Dome", "w": "The O2", "y": 1999, "city": "London", "s": "hightech", "tell": "White tent dome with yellow masts sticking out"},
 
-    {"n": "Piazza d'Italia", "w": "Piazza d'Italia", "y": 1978, "city": "New Orleans", "s": "pomo", "tell": "Neon-lit stainless steel columns and an Italy-shaped fountain"},
     {"n": "Portland Building", "w": "Portland Building", "y": 1982, "city": "Portland, Oregon", "s": "pomo", "tell": "Cream box with giant flat maroon pilasters and keystone"},
-    {"n": "Les Espaces d'Abraxas", "w": "Espaces d'Abraxas", "y": 1982, "city": "Noisy-le-Grand, Paris", "s": "pomo", "tell": "Social housing as a giant concrete Roman theatre"},
     {"n": "550 Madison Avenue (AT&T Building)", "w": "550 Madison Avenue", "y": 1984, "city": "New York", "s": "pomo", "tell": "Pink granite tower with a 'Chippendale' broken pediment top"},
     {"n": "PPG Place", "w": "PPG Place", "y": 1984, "city": "Pittsburgh", "s": "pomo", "tell": "Mirrored glass castle with 231 Gothic spires"},
     {"n": "Neue Staatsgalerie", "w": "Staatsgalerie Stuttgart", "y": 1984, "city": "Stuttgart", "s": "pomo", "tell": "Sandstone ramps with bright pink and blue steel railings"},
@@ -211,14 +208,12 @@
     {"n": "Vitra Fire Station", "w": "Vitra Fire Station", "y": 1993, "city": "Weil am Rhein", "s": "decon", "tell": "Sharp concrete blades at angles (Zaha Hadid's first building)"},
     {"n": "Dancing House", "w": "Dancing House", "y": 1996, "city": "Prague", "s": "decon", "tell": "'Fred and Ginger': a pinched glass tower leaning on a straight one"},
     {"n": "Guggenheim Museum Bilbao", "w": "Guggenheim Museum Bilbao", "y": 1997, "city": "Bilbao", "s": "decon", "tell": "Curved titanium sheets (Gehry)"},
-    {"n": "Jewish Museum Berlin", "w": "Jewish Museum Berlin", "y": 2001, "city": "Berlin", "s": "decon", "tell": "Zinc zigzag with slashed windows (Libeskind)"},
     {"n": "Walt Disney Concert Hall", "w": "Walt Disney Concert Hall", "y": 2003, "city": "Los Angeles", "s": "decon", "tell": "Billowing stainless-steel sails"},
     {"n": "Seattle Central Library", "w": "Seattle Central Library", "y": 2004, "city": "Seattle", "s": "decon", "tell": "Shifted glass boxes in a diamond steel net (OMA)"},
     {"n": "Michael Lee-Chin Crystal", "w": "Michael Lee-Chin Crystal", "y": 2007, "city": "Toronto", "s": "decon", "tell": "Glass-and-aluminium shards bursting out of a 1914 museum"},
     {"n": "CCTV Headquarters", "w": "CCTV Headquarters", "y": 2012, "city": "Beijing", "s": "decon", "tell": "Bent loop of two leaning towers joined at the top"},
 
     {"n": "Burj Al Arab", "w": "Burj Al Arab", "y": 1999, "city": "Dubai", "s": "neofut", "tell": "Sail-shaped hotel on its own island"},
-    {"n": "City of Arts and Sciences", "w": "City of Arts and Sciences", "y": 2005, "city": "Valencia", "s": "neofut", "tell": "White ribbed shells and an eye-shaped IMAX (Calatrava, 1998–2009)"},
     {"n": "Selfridges Building", "w": "Selfridges Building, Birmingham", "y": 2003, "city": "Birmingham", "s": "neofut", "tell": "Blue blob covered in 15,000 aluminium discs"},
     {"n": "Beijing National Stadium", "w": "Beijing National Stadium", "y": 2008, "city": "Beijing", "s": "neofut", "tell": "'Bird's Nest' steel lattice for the 2008 Olympics"},
     {"n": "Marina Bay Sands", "w": "Marina Bay Sands", "y": 2010, "city": "Singapore", "s": "neofut", "tell": "Three towers carrying a ship-like SkyPark"},
@@ -229,7 +224,6 @@
     {"n": "Elbphilharmonie", "w": "Elbphilharmonie", "y": 2017, "city": "Hamburg", "s": "neofut", "tell": "Wavy glass top on an old brick warehouse"},
     {"n": "Museum of the Future", "w": "Museum of the Future", "y": 2022, "city": "Dubai", "s": "neofut", "tell": "Torus of steel with Arabic calligraphy windows"},
 
-    {"n": "8 Spruce Street", "w": "8 Spruce Street", "y": 2011, "city": "New York", "s": "green", "tell": "Rippled stainless-steel skin (Gehry)"},
     {"n": "Bosco Verticale", "w": "Bosco Verticale", "y": 2014, "city": "Milan", "s": "green", "tell": "Towers with 900 trees on the balconies"},
     {"n": "One Central Park", "w": "One Central Park", "y": 2014, "city": "Sydney", "s": "green", "tell": "Hanging gardens and a cantilevered heliostat mirror"},
     {"n": "Shanghai Tower", "w": "Shanghai Tower", "y": 2015, "city": "Shanghai", "s": "green", "tell": "Twisting glass supertall, 632 m"},
