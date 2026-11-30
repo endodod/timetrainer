@@ -773,7 +773,7 @@
         ${styles.map(st => `<h2 id="st-${st.id}" class="dechead">${esc(st.n)} <small>${styleRange(st)}</small></h2>${styleBlock(st)}
           <div class="grid gallery">${builds.filter(b => b.s === st.id).sort((a, b) => a.y - b.y).map(b => leadCard(b.w, `<div class="cap"><b>${esc(b.n)}</b><span>${buildRange(b)} · ${esc(b.city)}</span><em>${esc(b.tell)}</em></div>`,
             () => ({ title: `${esc(b.n)} <small>${buildRange(b)}</small>`, body: buildExplain(b) }))).join('')}</div>
-          <h3 class="yearhead">More ${esc(st.n)} from Wikimedia Commons</h3><div class="grid gallery small" data-style="${st.id}"><div class="loading">Loading…</div></div>`).join('')}</section>`;
+          ${st.cats.length ? `<h3 class="yearhead">More ${esc(st.n)} from Wikimedia Commons</h3><div class="grid gallery small" data-style="${st.id}"><div class="loading">Loading…</div></div>` : ''}`).join('')}</section>`;
       $$('[data-jump]').forEach(a => a.onclick = ev => { ev.preventDefault(); document.getElementById(a.dataset.jump).scrollIntoView({ behavior: 'smooth' }); });
       loadLeads();
       $$('[data-style]').forEach(el => lazy(el, async () => {

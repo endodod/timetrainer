@@ -13,7 +13,7 @@ Picture-based training for **TimeGuessr** (1900–today), made for practising 2v
 | 🥤 Logos | Historic logo files (Coca-Cola, Pepsi, Shell, BP, VW, Apple, Nokia, …) | Years the design was in use (slider) |
 | 🏙️ Landmarks | 67 towers, bridges and buildings 1902–2019 (Twin Towers, Burj Khalifa, Shard, Pudong, …) | Year completed (slider) |
 | 📷 Photo era | Thousands of photos from the Commons *1955 photographs* / *People in 1955* categories for every year, or the classic Wikipedia decade-article set; optional single-decade focus | Year, from the photo's look alone (slider) |
-| 🏛️ Architecture | 138 dated buildings in 16 styles (Art Nouveau → Art Deco → Bauhaus → Stalinist → Brutalism → panel blocks → Postmodern → Deconstructivism → parametric), plus extra pictures per style from Commons | Year built (slider), style (4 choices), or date a style picture (slider) |
+| 🏛️ Architecture | 136 dated buildings in 16 styles (Art Nouveau → Art Deco → Bauhaus → Stalinist → Brutalism → panel blocks → Postmodern → Deconstructivism → parametric), plus extra pictures per style from Commons | Year built (slider), style (4 choices), or date a style picture (slider) |
 | 🪖 Uniforms & helmets | 21 helmets, headgear and camouflage patterns (Pickelhaube → UCP) | Years in use (slider) or name (4 choices) |
 | 🌍 Where is it? | A plate photo or street signs plus text clues (driving side, currency, web domain, other tells) for 60 countries | Country (4 choices from the same region) |
 | 🧩 Newest clue | A scene with 3–4 dated clues (objects, events, cars, landmarks; optionally as photos) | Earliest possible year (slider) |
