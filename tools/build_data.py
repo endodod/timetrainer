@@ -16,7 +16,7 @@ UA = "TimeTrainer/1.0 (personal study tool; python urllib)"
 WP = "https://en.wikipedia.org/w/api.php"
 COMMONS = "https://commons.wikimedia.org/w/api.php"
 
-MODES = ["cars", "outfits", "languages", "plates", "logos", "landmarks", "military", "general", "architecture", "eras", "houses", "transport"]
+MODES = ["cars", "outfits", "languages", "plates", "logos", "landmarks", "military", "general", "architecture", "eras", "houses", "transport", "cheatsheet", "people"]
 
 
 def load(name):
@@ -166,8 +166,10 @@ def fetch_images(data):
             imgs["gallery"][h["w"]] = gallery(h["w"])
     print("transport: lead images", file=sys.stderr)
     imgs["lead"].update(lead_images([x["w"] for x in data["transport"]["items"]]))
+    print("people: lead images", file=sys.stderr)
+    imgs["lead"].update(lead_images([x["w"] for x in data["people"]["items"]]))
     print("military: lead images", file=sys.stderr)
-    imgs["lead"].update(lead_images([m["w"] for m in data["military"]["items"]]))
+    imgs["lead"].update(lead_images([m["w"] for m in data["military"]["items"] if m.get("w")]))
     print("outfits: galleries", file=sys.stderr)
     for a in data["outfits"]["articles"]:
         imgs["gallery"][a["w"]] = gallery(a["w"])

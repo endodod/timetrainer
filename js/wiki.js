@@ -5,8 +5,9 @@
 (function () {
   const WP = 'https://en.wikipedia.org/w/api.php';
   const COMMONS = 'https://commons.wikimedia.org/w/api.php';
-  const KEY = 'tt_imgcache_v1';
-  const CAT_KEY = 'tt_catcache_v1'; // separate key: category lists are big, so they live in their own bucket
+  const KEY = 'tt_imgcache_v2'; // v2: standard thumbnail widths (960 / 500)
+  const CAT_KEY = 'tt_catcache_v2';
+  try { localStorage.removeItem('tt_imgcache_v1'); localStorage.removeItem('tt_catcache_v1'); } catch (e) { /* old cache format */ } // separate key: category lists are big, so they live in their own bucket
   const baked = (window.TT_DATA && window.TT_DATA.images) || { lead: {}, gallery: {}, logos: {} };
 
   let cache;
@@ -46,7 +47,7 @@
   function limited(fn) {
     return new Promise((resolve, reject) => {
       const run = () => { active++; fn().then(resolve, reject).finally(() => { active--; if (queue.length) queue.shift()(); }); };
-      active < 3 ? run() : queue.push(run);
+      active < 4 ? run() : queue.push(run);
     });
   }
   // Consecutive failed API calls; the quiz gives up early instead of retrying for minutes.
@@ -101,7 +102,7 @@
       const chunk = b.titles.slice(i, i + 50);
       const found = {}; let failed = false; const logoLead = [];
       try {
-        const d = await api(WP, { action: 'query', prop: 'pageimages', piprop: 'thumbnail|name', pithumbsize: 800, redirects: 1, titles: chunk.join('|') });
+        const d = await api(WP, { action: 'query', prop: 'pageimages', piprop: 'thumbnail|name', pithumbsize: 960, redirects: 1, titles: chunk.join('|') });
         const q = d.query || {};
         const map = {}; chunk.forEach(t => map[t] = t);
         for (const n of q.normalized || []) for (const t in map) if (map[t] === n.from) map[t] = n.to;
@@ -143,7 +144,7 @@
     pendingGal[title] = (async () => {
       let list = [];
       try {
-        const pages = await apiAll(WP, { action: 'query', generator: 'images', titles: title, redirects: 1, gimlimit: 50, prop: 'imageinfo', iiprop: 'url|extmetadata', iiurlwidth: 800, iiextmetadatafilter: 'ImageDescription|DateTimeOriginal|ObjectName' });
+        const pages = await apiAll(WP, { action: 'query', generator: 'images', titles: title, redirects: 1, gimlimit: 50, prop: 'imageinfo', iiprop: 'url|extmetadata', iiurlwidth: 960, iiextmetadatafilter: 'ImageDescription|DateTimeOriginal|ObjectName' });
         for (const p of pages) {
           const ii = (p.imageinfo || [])[0] || {};
           const name = p.title;
@@ -175,7 +176,7 @@
       const files = {}; let failed = false;
       for (const c of cats) {
         try {
-          const pages = await apiAll(COMMONS, { action: 'query', generator: 'categorymembers', gcmtitle: 'Category:' + c, gcmtype: 'file', gcmlimit: 50, prop: 'imageinfo', iiprop: 'url', iiurlwidth: 400 });
+          const pages = await apiAll(COMMONS, { action: 'query', generator: 'categorymembers', gcmtitle: 'Category:' + c, gcmtype: 'file', gcmlimit: 50, prop: 'imageinfo', iiprop: 'url', iiurlwidth: 500 });
           for (const p of pages) {
             const ii = (p.imageinfo || [])[0] || {};
             const ys = (p.title.match(YEARS) || []).map(Number);
@@ -202,7 +203,7 @@
     const out = []; let cont = {};
     for (let i = 0; i < pages; i++) {
       const d = await api(COMMONS, Object.assign({ action: 'query', generator: 'categorymembers', gcmtitle: 'Category:' + cat, gcmtype: 'file', gcmlimit: 50,
-        prop: 'imageinfo', iiprop: 'url|extmetadata', iiurlwidth: 800, iiextmetadatafilter: 'ImageDescription|DateTimeOriginal' }, cont));
+        prop: 'imageinfo', iiprop: 'url|extmetadata', iiurlwidth: 960, iiextmetadatafilter: 'ImageDescription|DateTimeOriginal' }, cont));
       for (const p of (d.query && d.query.pages) || []) {
         const ii = (p.imageinfo || [])[0] || {};
         if (!ii.thumburl || CAT_BAD.test(p.title) || CAT_SKIP.test(p.title)) continue;
@@ -233,7 +234,8 @@
             .filter(t => !/by |stubs|templates|maintenance|people|interiors|details|drawings|plans/i.test(t));
           // A random handful of subcategories, so every browser sees a slightly different set.
           for (let i = subs.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [subs[i], subs[j]] = [subs[j], subs[i]]; }
-          for (const sc of subs.slice(0, opts.sub)) { try { list = list.concat(await catFiles(sc, 1)); } catch (e) { /* skip */ } }
+          const more = await Promise.all(subs.slice(0, opts.sub).map(sc => catFiles(sc, 1).catch(() => [])));
+          list = list.concat(...more);
         }
         const seen = new Set(); list = list.filter(x => !seen.has(x.file) && seen.add(x.file));
         catCache[k] = { at: Date.now(), list }; saveCats();

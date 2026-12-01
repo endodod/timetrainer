@@ -423,6 +423,12 @@ body.noscroll { overflow: hidden; }
 .sheethead h2 { margin: 0 0 8px; }
 .sgroups { columns: 320px; column-gap: 14px; }
 .sgroups.one { columns: 1; max-width: 820px; }
+.sgroups.gridded { columns: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; align-items: start; }
+.sgroups.gridded .sgroup { margin: 0; scroll-margin-top: 130px; }
+.sgroups.eras .sgroup h3 { font-size: 1.5rem; margin-bottom: 4px; }
+.sgroups.eras .sgroup .lead { color: var(--accent2); font-weight: 600; margin-bottom: 8px; }
+.sgroups.eras .fact .kv { grid-template-columns: 6.4em 1fr; margin-top: 5px; }
+.sgroups.eras .fact .kv span { font-size: .8rem; }
 .sgroup { break-inside: avoid; background: var(--card); border: 1px solid var(--line2); border-radius: var(--r); padding: 14px 16px; margin: 0 0 14px; display: inline-block; width: 100%; }
 .sgroup h3 { font-size: 1rem; color: var(--accent2); margin: 0 0 8px; font-family: var(--display); font-weight: 700; }
 .sgroup .lead { margin: 0 0 6px; font-weight: 600; font-size: .92rem; }

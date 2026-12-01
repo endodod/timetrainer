@@ -65,10 +65,12 @@
   function missWeight(mode) { const m = (stats().modes[mode] || {}).miss || {}; return key => 1 + 2 * (m[key] || 0); }
 
   /* ------------------------------------------------------------ media helpers */
+  // Wikimedia thumbnail at a smaller standard width (330 / 500 / 960): galleries don't need full-size pictures.
+  const thumb = (src, w) => String(src || '').replace(/\/(\d+)px-([^/]+)$/, (m, cur, rest) => +cur > w ? `/${w}px-${rest}` : m);
   function figure(img, alt) {
     if (!img) return `<div class="media empty">Image could not be loaded</div>`;
     // --img feeds the blurred backdrop that fills the letterbox around the picture.
-    return `<figure class="media" style="--img:url(&quot;${esc(img.src)}&quot;)"><img src="${esc(img.src)}" alt="${esc(alt || 'quiz image')}" loading="eager" decoding="async"></figure>`;
+    return `<figure class="media" style="--img:url(&quot;${esc(img.src)}&quot;)"><img src="${esc(img.src)}" alt="${esc(alt || 'quiz image')}" loading="eager" decoding="async" fetchpriority="high"></figure>`;
   }
 
   /* ------------------------------------------------------------ map guessing (Leaflet) */
@@ -113,6 +115,7 @@
   const markRange = l => l.gone ? `${l.y}–${l.gone}` : `${l.y}+`;
 
   const mil = D.military.items;
+  const PE = D.people, people = PE.items;
   /* ---------- public transport ---------- */
   const TR = D.transport, trans = TR.items;
   const KIND_EMOJI = { Tram: '🚋', Bus: '🚌', Trolleybus: '🚎', Metro: '🚇', Train: '🚆', Taxi: '🚕' };
@@ -125,11 +128,19 @@
     if (filter.startsWith('g:')) return trans.filter(x => x.g === filter.slice(2));
     return trans;
   }
-  async function transPics(x) {
-    const [lead, ...cats] = await Promise.all([Wiki.lead(x.w), ...(x.cats || []).map(c => Wiki.category(c, { pages: 1, sub: 3 }))]);
-    const seen = new Set(); const list = [].concat(...cats).filter(i => /\.(jpe?g|png)$/i.test(i.file) && !HOUSE_BAD.test(i.file + ' ' + (i.desc || '')) && !seen.has(normFile(i.file)) && seen.add(normFile(i.file)));
+  // Pictures of one item: its Wikipedia lead photo first, then its Commons categories (and up to 3 subcategories each).
+  const ITEM_BAD = /statue|monument|memorial|grave|tomb|signature|stamp|coin|banknote|medal|plaque|bust\b|mural|graffiti|painting|drawing|caricature|cartoon|poster|map\b|diagram|logo|flag|coat.of.arms|interior|museum/i;
+  async function itemPics(x, bad = HOUSE_BAD) {
+    const [lead, ...cats] = await Promise.all([x.w ? Wiki.lead(x.w) : null, ...(x.cats || []).map(c => Wiki.category(c, { pages: 1, sub: 3 }))]);
+    const seen = new Set(); const list = [].concat(...cats).filter(i => /\.(jpe?g|png)$/i.test(i.file) && !bad.test(i.file + ' ' + (i.desc || '')) && !seen.has(normFile(i.file)) && seen.add(normFile(i.file)));
     if (lead && !seen.has(normFile(lead.file))) list.unshift(lead);
     return list;
+  }
+  async function itemPic(rng, x, share, bad = HOUSE_BAD) {
+    const other = rng() < share; // decided before any network call, so challenge links stay identical
+    if (!other && x.w) { const lead = await Wiki.lead(x.w); if (lead) { (x.cats || []).forEach(c => Wiki.category(c, { pages: 1, sub: 3 })); return lead; } }
+    const pics = await itemPics(x, bad);
+    return pics.length ? (other && pics.length > 1 ? pick(rng, pics.slice(1)) : pics[0]) : null;
   }
   function transExplain(x, img) {
     return `<b>${KIND_EMOJI[x.k] || ''} ${esc(x.n)}</b> · ${esc(x.k)} · introduced ${x.f}${x.t ? `, in regular service until ${x.t}` : ', still running'}
@@ -452,9 +463,8 @@
         const type = !s.type || s.type === 'mix' ? (rng() < 0.5 ? 'where' : 'year') : s.type;
         const kp = type === 'where' ? 'transport:map:' : 'transport:';
         const x = weightedPick(rng, transFor(s.filter), y => weight(kp + y.w));
-        const pics = await transPics(x);
-        if (!pics.length) return null;
-        const img = pics.length > 1 && rng() < 0.4 ? pick(rng, pics.slice(1)) : pics[0];
+        const img = await itemPic(rng, x, 0.4);
+        if (!img) return null;
         const base = { key: kp + x.w, label: type === 'where' ? `${x.n} (where)` : x.n, media: figure(img, 'a ' + x.k.toLowerCase()), img, reveal: transExplain(x, img) };
         if (type === 'where') return Object.assign(base, { prompt: `Where does this ${x.k.toLowerCase()} run?`, kind: 'map', places: x.places, r: x.r });
         if (type === 'name') {
@@ -468,21 +478,50 @@
       }
     },
     uniforms: {
-      icon: '🪖', title: 'Uniforms & helmets', hue: 72, cover: 'Stahlhelm', blurb: 'Helmets and camouflage date soldiers to the war: Pickelhaube, Brodie, Stahlhelm, M1, PASGT, Woodland, desert, digital…',
-      types: [{ id: 'year', label: 'When was it in use? (slider)' }, { id: 'name', label: 'Name it (4 choices)' }],
+      icon: '🪖', title: 'Uniforms & helmets', hue: 72, cover: 'Stahlhelm', blurb: 'Helmets, headgear and camouflage date soldiers to the war and give away the army: Pickelhaube, Brodie, Stahlhelm, SSh-40, M1, Flecktarn, CADPAT, MultiCam…',
+      types: [{ id: 'mix', label: 'Mixed: year & map' }, { id: 'year', label: 'When was it in use? (slider)' }, { id: 'where', label: 'Which army? (pin it on the map)' }, { id: 'name', label: 'Name it (4 choices)' }],
       filters: [{ id: 'all', label: 'All' }].concat(D.military.kinds.map(k => ({ id: k, label: k }))),
       async question(rng, s, weight) {
+        const type = !s.type || s.type === 'mix' ? (rng() < 0.5 ? 'where' : 'year') : s.type;
         const pool = s.filter && s.filter !== 'all' ? mil.filter(x => x.k === s.filter) : mil;
-        const it = weightedPick(rng, pool, x => weight('uniforms:' + x.w));
-        const img = await Wiki.lead(it.w);
+        const kp = type === 'where' ? 'uniforms:map:' : 'uniforms:';
+        const it = weightedPick(rng, pool, x => weight(kp + (x.w || x.n)));
+        const img = await itemPic(rng, it, 0.5);
         if (!img) return null;
-        const reveal = `<b>${esc(it.n)}</b> · ${esc(it.army)} · ${range(it.f, it.t)}<br><span class="tell">${esc(it.tell)}</span>${why(it.f, it.t == null ? NOW : Math.min(it.t, it.f + 9), ['events', 'photo'], { closed: true, sum: 'When it was introduced:' })}`;
-        const base = { key: 'uniforms:' + it.w, label: it.n, media: figure(img, it.k.toLowerCase()), img, reveal };
-        if (s.type === 'name') {
+        const reveal = `<b>${esc(it.n)}</b> · ${esc(it.army)} · ${range(it.f, it.t)}<br><span class="tell">${esc(it.tell)}</span>${picDesc(img) ? `<p class="thispic"><b>This picture:</b> ${esc(picDesc(img))}</p>` : ''}${why(it.f, it.t == null ? NOW : Math.min(it.t, it.f + 9), ['events', 'photo'], { closed: true, sum: 'When it was introduced:' })}`;
+        const base = { key: kp + (it.w || it.n), label: type === 'where' ? `${it.n} (where)` : it.n, media: figure(img, it.k.toLowerCase()), img, reveal };
+        if (type === 'where') return Object.assign(base, { prompt: `Which army used this ${it.k.toLowerCase()}?`, kind: 'map', places: it.places, r: it.r });
+        if (type === 'name') {
           const opts = shuffle(rng, [it, ...shuffle(rng, mil.filter(x => x !== it && x.k === it.k)).slice(0, 3)]);
-          return Object.assign(base, { prompt: `Which ${it.k.toLowerCase()} is this?`, kind: 'choice', options: opts.map(o => ({ id: o.w, label: o.n })), answer: it.w });
+          return Object.assign(base, { prompt: `Which ${it.k.toLowerCase()} is this?`, kind: 'choice', options: opts.map(o => ({ id: o.n, label: o.n })), answer: it.n });
         }
         return Object.assign(base, { prompt: `When was this ${it.k.toLowerCase()} in use?`, kind: 'year', f: it.f, t: it.t == null ? NOW : it.t });
+      }
+    },
+    people: {
+      icon: '🧑‍💼', title: 'People', hue: 28, cover: 'Winston Churchill',
+      blurb: 'Leaders, royals, revolutionaries and icons: a face on a poster or at a rally dates a photo to a few years and pins the country. Who is it, when were they in power, and where?',
+      types: [{ id: 'mix', label: 'Mixed: who, when & where' }, { id: 'who', label: 'Who is this? (4 choices)' }, { id: 'when', label: 'When were they in power? (slider)' }, { id: 'where', label: 'Which country? (pin it on the map)' }],
+      filters: [{ id: 'all', label: 'Everyone' }].concat(PE.kinds.map(k => ({ id: 'k:' + k, label: `${k}s` }))).concat(PE.regions.map(g => ({ id: 'g:' + g, label: g }))),
+      async question(rng, s, weight) {
+        const type = !s.type || s.type === 'mix' ? pick(rng, ['who', 'when', 'when', 'where']) : s.type;
+        const f = s.filter || 'all';
+        const pool = f.startsWith('k:') ? people.filter(x => x.k === f.slice(2)) : f.startsWith('g:') ? people.filter(x => x.g === f.slice(2)) : people;
+        const kp = 'people:' + type + ':';
+        const x = weightedPick(rng, pool, y => weight(kp + y.w));
+        const img = await itemPic(rng, x, 0.35, ITEM_BAD);
+        if (!img) return null;
+        const reveal = `<b>${esc(x.n)}</b> · ${esc(x.place[0])} · ${esc(x.k)}, ${range(x.f, x.t >= NOW ? null : x.t)}<br><span class="tell">${esc(x.tell)}</span>
+          ${picDesc(img) ? `<p class="thispic"><b>This picture:</b> ${esc(picDesc(img))}</p>` : ''}
+          <p class="sub">A photo of them in public, or their portrait on a wall, usually means ${x.f}–${x.t >= NOW ? 'today' : x.t} in ${esc(x.place[0])}.</p>
+          ${why(x.f, Math.min(x.t, NOW), ['people', 'events'], { closed: true, sum: 'Their time:' })}`;
+        const base = { key: kp + x.w, label: x.n + (type === 'who' ? '' : ` (${type})`), media: figure(img, 'a person'), img, reveal };
+        if (type === 'where') return Object.assign(base, { prompt: 'Which country did this person lead or come from?', kind: 'map', place: x.place[0], lat: x.place[1], lon: x.place[2], r: x.r });
+        if (type === 'when') return Object.assign(base, { prompt: 'When was this person in power (or at their most famous)?', kind: 'year', f: x.f, t: Math.min(x.t, NOW) });
+        let others = people.filter(y => y !== x && Math.abs(y.f - x.f) <= 25);
+        if (others.length < 3) others = people.filter(y => y !== x);
+        const opts = shuffle(rng, [x, ...shuffle(rng, others).slice(0, 3)]);
+        return Object.assign(base, { prompt: 'Who is this?', kind: 'choice', options: opts.map(o => ({ id: o.w, label: o.n })), answer: x.w });
       }
     },
   };
@@ -516,10 +555,6 @@
       });
     });
   }
-  const HOME_GROUPS = [
-    { t: 'When is it?', d: 'Date the picture from clothes, cars, buildings and the photo itself.', ids: ['architecture', 'outfits', 'cars', 'uniforms', 'logos'] },
-    { t: 'Where is it?', d: 'Pin landmarks and vehicles on the map and read signs and plates.', ids: ['landmarks', 'transport', 'languages', 'plates'] }
-  ];
   const grade = p => p >= .85 ? 'Ranked-ready' : p >= .65 ? 'Solid round' : p >= .4 ? 'Getting there' : 'Keep training';
 
   function viewHome() {
@@ -557,10 +592,10 @@
       </section>
       <div class="ribbon" aria-hidden="true">${decs.map(d => `<span>${d}</span>`).join('')}</div>
       ${rounds ? `<div class="statline"><div><b>${rounds}</b><span>rounds played</span></div><div><b>${avg}</b><span>average points</span></div><div><b>${perfect}</b><span>spot on</span></div><div><b>${st.games.length}</b><span>games finished</span></div><a class="btn sm ghost" href="#/stats">Progress →</a></div>` : ''}
-      ${HOME_GROUPS.map((g, gi) => `<section class="modegroup">
-        <div class="grouphead"><h2>${g.t}</h2><p>${g.d}</p></div>
-        <div class="grid modes">${g.ids.map(card).join('')}${gi === HOME_GROUPS.length - 1 ? `
-          <a class="card mode" href="#/sheets/general" style="--h:20">${cover({ icon: '🕰️' })}<div class="body"><h3>Era tells</h3><p>The baseline for any photo: photo quality, phones, streetlights, landmarks, historical events.</p><div class="meta"><span>Cheat sheet</span></div></div></a>` : ''}</div></section>`).join('')}`;
+      <section class="modegroup"><div class="grid modes">${Object.keys(MODES).map(card).join('')}
+        <a class="card mode" href="#/sheets/eras" style="--h:20">${cover({ icon: '🕰️' })}<div class="body"><h3>Era cheat sheet</h3><p>Decade by decade: the most common photo look, cars, clothes, buildings and transport.</p><div class="meta"><span>Cheat sheet</span></div></div></a>
+        <a class="card mode" href="#/sheets/languages" style="--h:205">${cover({ icon: '📖' })}<div class="body"><h3>Language cheat sheet</h3><p>How to tell similar languages apart: Nordic, Cyrillic, Eastern Europe, Asian scripts…</p><div class="meta"><span>Cheat sheet</span></div></div></a>
+      </div></section>`;
     loadCovers();
   }
 
@@ -601,9 +636,8 @@
             ${Object.keys(ms.miss).length ? `<p class="sub small">Weak spots: ${Object.entries(ms.miss).sort((a, b) => b[1] - a[1]).slice(0, 4).map(([k]) => esc(ms.labels[k] || k)).join(', ')}</p>` : ''}</div>` : ''}
           <div class="panel links"><h3>Study</h3>
             ${!m.noLearn ? `<a href="#/learn/${id}">🖼️ Learn gallery<small>Every picture with its tells</small></a>` : ''}
-            ${hasSheet(id) ? `<a href="#/sheets/${id}">📋 Cheat sheet<small>The key facts on one page</small></a>` : ''}
-            ${id === 'architecture' ? `<a href="#/learn/houses">🏠 Everyday buildings<small>Homes, apartments and streets by region</small></a><a href="#/sheets/houses">📋 Everyday cheat sheet<small>Every building type with its years</small></a>` : ''}
-            <a href="#/sheets/general">🕰️ Era tells<small>Baseline clues for any photo</small></a>
+            <a href="#/sheets/${sheetFor(id)}">📋 Cheat sheet<small>${id === 'languages' ? 'Tell similar languages apart' : 'Decade by decade: cars, clothes, buildings…'}</small></a>
+            ${id === 'architecture' ? `<a href="#/learn/houses">🏠 Everyday buildings<small>Homes, apartments and streets by region</small></a>` : ''}
           </div>
           ${(D[SHEET_DATA[id] || id] || {}).about ? `<p class="sub small about">${esc((D[SHEET_DATA[id] || id] || {}).about)}</p>` : ''}
         </aside>
@@ -645,29 +679,42 @@
   }
   const roundImgs = q => [q.img].filter(Boolean);
   const preload = src => new Promise(res => { const im = new Image(); im.onload = () => res(true); im.onerror = () => res(false); im.src = src; setTimeout(() => res(true), 6000); });
+  // Make one round: pick a question and make sure its picture actually downloads. Rounds are made strictly
+  // one after another, so a challenge link produces the same rounds for both players.
+  function prepare(g) {
+    const prev = g.making || Promise.resolve();
+    const job = prev.then(async () => {
+      Wiki.health.fails = 0;
+      for (let i = 0; i < 10 && Wiki.health.fails < 2; i++) {
+        if (game !== g) return null;
+        let qn = null;
+        try { qn = await g.m.question.call(g.m, g.rng, g.s, g.weight); } catch (e) { console.warn(e); }
+        // A picture that fails to download (deleted file, blocked host) would leave an empty frame: pick another round.
+        if (qn && (await Promise.all(roundImgs(qn).map(im => preload(im.src)))).every(Boolean)) return qn;
+      }
+      return null;
+    });
+    g.making = job.catch(() => null);
+    return job;
+  }
   async function nextRound() {
     const g = game; const tok = g.token;
     clearInterval(g.timerId); dropMap(g);
     if (g.n && g.round >= g.n) return endGame();
     g.round++;
     app.innerHTML = `<section class="play">${hud(g, null, false)}<div class="loading"><span class="spinner"></span>Developing the next picture…</div></section>`;
-    let qn = null;
-    Wiki.health.fails = 0;
-    for (let i = 0; i < 10 && !qn && Wiki.health.fails < 2; i++) {
-      try { qn = await g.m.question.call(g.m, g.rng, g.s, g.weight); } catch (e) { console.warn(e); }
-      if (tok !== game.token) return;
-      // A picture that fails to download (deleted file, blocked host) would leave an empty frame: pick another round.
-      if (qn && !(await Promise.all(roundImgs(qn).map(im => preload(im.src)))).every(Boolean)) qn = null;
-      if (tok !== game.token) return;
-    }
+    const qn = await (g.next || prepare(g)); g.next = null;
+    if (tok !== game.token) return;
     if (!qn) {
       app.innerHTML = `<section class="panel narrow"><h2>Couldn't load pictures</h2><p>${Wiki.health.fails ? 'Wikipedia / Wikimedia Commons is not answering right now (busy or rate-limited). Wait a minute and try again.' : 'No usable picture was found for these settings.'} If it keeps happening, check your connection or whether an ad/privacy blocker blocks wikipedia.org and wikimedia.org.</p>
         <div class="row"><button class="btn primary" id="retry">Try again</button><a class="btn" href="#/mode/${g.id}">Back</a></div></section>`;
-      g.round--; $('#retry').onclick = () => { app.innerHTML = '<section class="play"></section>'; nextRound(); };
+      g.round--; g.next = null; $('#retry').onclick = () => { app.innerHTML = '<section class="play"></section>'; nextRound(); };
       return;
     }
     g.q = qn;
     renderQuestion();
+    // Prepare the following round in the background (question + downloaded picture), so "Next" is instant.
+    if (!g.n || g.round < g.n) g.next = prepare(g);
   }
   function renderQuestion() {
     const g = game, q = g.q;
@@ -812,7 +859,7 @@
         <div class="ring" style="--p:${(p * 100).toFixed(1)}"><div><b>${g.total.toLocaleString('en')}</b><small>of ${max.toLocaleString('en')}</small></div></div>
         <div><p class="eyebrow">${g.m.icon} ${g.m.title}${g.seed ? ` · challenge ${esc(g.seed)}` : ''}</p><h1>${grade(p)}</h1>
         <p class="sub">${spot} of ${g.log.length} spot on · ${Math.round(p * 100)}% of the maximum</p>
-        <div class="row"><button class="btn primary" id="again">Play again ▶</button><button class="btn" id="share">Copy result</button><a class="btn ghost" href="#/mode/${g.id}">Settings</a>${hasSheet(g.id) ? `<a class="btn ghost" href="#/sheets/${g.id}">Cheat sheet</a>` : ''}</div></div>
+        <div class="row"><button class="btn primary" id="again">Play again ▶</button><button class="btn" id="share">Copy result</button><a class="btn ghost" href="#/mode/${g.id}">Settings</a><a class="btn ghost" href="#/sheets/${sheetFor(g.id)}">Cheat sheet</a></div></div>
       </div>
       <ol class="results">${g.log.map(l => `<li class="${cls(l.pts)}"><span class="lab">${l.sub ? MODES[l.sub].icon + ' ' : ''}${esc(l.label)}</span><span class="bar"><i style="width:${l.pts / 10}%"></i></span><b>${l.pts}</b></li>`).join('')}</ol></section>`;
     $('#share').onclick = () => copyText(text + (g.seed ? '\n' + location.href : ''));
@@ -827,6 +874,8 @@
   });
 
   /* ---------------- learn galleries ---------------- */
+  // A small thumbnail that fails (picture smaller than the requested width) falls back to the full-size file.
+  document.addEventListener('error', e => { const t = e.target; if (t && t.tagName === 'IMG' && t.dataset.full && t.src !== t.dataset.full) t.src = t.dataset.full; }, true);
   const lazyObs = 'IntersectionObserver' in window ? new IntersectionObserver(ents => ents.forEach(en => { if (en.isIntersecting) { lazyObs.unobserve(en.target); en.target._load(); } }), { rootMargin: '400px' }) : null;
   function lazy(el, fn) { el._load = fn; lazyObs ? lazyObs.observe(el) : fn(); }
 
@@ -847,16 +896,20 @@
   app.addEventListener('click', e => {
     const c = e.target.closest('[data-lb]'); if (!c || !LB[+c.dataset.lb]) return;
     e.preventDefault(); const im = c.querySelector('img');
-    openLB(Object.assign({ src: im && im.src }, LB[+c.dataset.lb]()));
+    openLB(Object.assign({ src: im && (im.dataset.full || im.src) }, LB[+c.dataset.lb]()));
     if (!im && c.dataset.w) Wiki.lead(c.dataset.w).then(img => { // card image not loaded yet
       const box = $('.lightbox .lbbox'); if (img && box && !$('.lbimg', box)) box.insertAdjacentHTML('afterbegin', `<div class="lbimg"><img src="${esc(img.src)}" alt=""></div>`);
     });
   });
-  const leadCard = (w, inner, fn) => `<div class="card pic" data-w="${esc(w)}" data-lb="${lb(fn)}" tabindex="0"><div class="ph"></div>${inner}</div>`;
-  const loadLeads = () => $$('.pic[data-w]').forEach(el => lazy(el, async () => { const img = await Wiki.lead(el.dataset.w); el.querySelector('.ph').outerHTML = img ? `<img src="${esc(img.src)}" alt="" loading="lazy">` : '<div class="ph none">no image</div>'; if (img) el.dataset.file = img.file; }));
+  const leadCard = (w, inner, fn, cat) => `<div class="card pic" data-w="${esc(w || '')}"${cat ? ` data-cat="${esc(cat)}"` : ''} data-lb="${lb(fn)}" tabindex="0"><div class="ph"></div>${inner}</div>`;
+  const loadLeads = () => $$('.pic[data-w]').forEach(el => lazy(el, async () => {
+    let img = el.dataset.w ? await Wiki.lead(el.dataset.w) : null;
+    if (!img && el.dataset.cat) img = (await Wiki.category(el.dataset.cat, { pages: 1 }))[0] || null;
+    el.querySelector('.ph').outerHTML = img ? `<img src="${esc(thumb(img.src, 330))}" data-full="${esc(img.src)}" alt="" loading="lazy" decoding="async">` : '<div class="ph none">no image</div>'; if (img) el.dataset.file = img.file;
+  }));
   // Grid of Commons pictures with a "show all" button; body(img) gives the lightbox explanation.
   function picGrid(el, list, cap, body, first = 12) {
-    const card = img => `<div class="card pic" tabindex="0" data-lb="${lb(() => Object.assign({ file: img.file }, body(img)))}"><img src="${esc(img.src)}" alt="" loading="lazy"><div class="cap">${cap(img)}</div></div>`;
+    const card = img => `<div class="card pic" tabindex="0" data-lb="${lb(() => Object.assign({ file: img.file }, body(img)))}"><img src="${esc(thumb(img.src, 330))}" data-full="${esc(img.src)}" alt="" loading="lazy" decoding="async"><div class="cap">${cap(img)}</div></div>`;
     if (!list.length) { el.innerHTML = '<p class="sub">No pictures found (Wikimedia may be busy; try again later).</p>'; return; }
     el.innerHTML = list.slice(0, first).map(card).join('') + (list.length > first ? `<button class="btn sm ghost more">Show all ${list.length} ▾</button>` : '');
     const more = $('.more', el); if (more) more.onclick = () => { more.remove(); el.insertAdjacentHTML('beforeend', list.slice(first).map(card).join('')); };
@@ -913,10 +966,17 @@
           () => ({ title: `${esc(x.n)} <small>${transRange(x)}</small>`, body: transExplain(x, null) }))).join('')}</div>`).join('')}</section>`;
       $$('[data-jump]').forEach(a => a.onclick = ev => { ev.preventDefault(); document.getElementById(a.dataset.jump).scrollIntoView({ behavior: 'smooth' }); });
       loadLeads(); fillPlaceMap([].concat(...trans.map(x => x.places.map(([c, lat, lon]) => ({ lat, lon, n: `${KIND_EMOJI[x.k]} ${x.n}`, sub: `${c} · ${transRange(x)}` })))));
+    } else if (id === 'people') {
+      app.innerHTML = `<section>${head('People', `<p class="sub">${esc(PE.about)} Click any picture for the explanation.</p>`)}
+        <div class="chips">${PE.regions.map((g, i) => `<a class="chip" href="#pg${i}" data-jump="pg${i}">${esc(g)}</a>`).join('')}</div>
+        ${PE.regions.map((g, i) => `<h2 id="pg${i}" class="dechead">${esc(g)}</h2><div class="grid gallery">${people.filter(x => x.g === g).sort((a, b) => a.f - b.f).map(x => leadCard(x.w, `<div class="cap"><b>${esc(x.n)}</b><span>${range(x.f, x.t >= NOW ? null : x.t)} · ${esc(x.place[0])}</span><em>${esc(x.tell)}</em></div>`,
+          () => ({ title: `${esc(x.n)} <small>${range(x.f, x.t >= NOW ? null : x.t)}</small>`, body: `<p class="tell">${esc(x.tell)}</p><p class="sub">${esc(x.k)} · ${esc(x.place[0])}</p>${why(x.f, Math.min(x.t, NOW), ['people', 'events'], { sum: 'Their time:' })}` }))).join('')}</div>`).join('')}</section>`;
+      $$('[data-jump]').forEach(a => a.onclick = ev => { ev.preventDefault(); document.getElementById(a.dataset.jump).scrollIntoView({ behavior: 'smooth' }); });
+      loadLeads();
     } else if (id === 'uniforms') {
       app.innerHTML = `<section>${head('Uniforms & helmets', `<p class="sub">${esc(D.military.about)}</p>`)}
         ${D.military.kinds.map(k => `<h2 class="dechead">${esc(k)}</h2><div class="grid gallery">${mil.filter(x => x.k === k).sort((a, b) => a.f - b.f).map(x => leadCard(x.w, `<div class="cap"><b>${esc(x.n)}</b><span>${range(x.f, x.t)} · ${esc(x.army)}</span><em>${esc(x.tell)}</em></div>`,
-          () => ({ title: `${esc(x.n)} <small>${range(x.f, x.t)}</small>`, body: `<p class="tell">${esc(x.tell)}</p><p class="sub">${esc(x.army)}</p>${why(x.f, x.t == null ? NOW : Math.min(x.t, x.f + 9), ['events', 'photo'], { sum: 'When it was introduced:' })}` }))).join('')}</div>`).join('')}</section>`;
+          () => ({ title: `${esc(x.n)} <small>${range(x.f, x.t)}</small>`, body: `<p class="tell">${esc(x.tell)}</p><p class="sub">${esc(x.army)}</p>${why(x.f, x.t == null ? NOW : Math.min(x.t, x.f + 9), ['events', 'photo'], { sum: 'When it was introduced:' })}` }), (x.cats || [])[0])).join('')}</div>`).join('')}</section>`;
       loadLeads();
     } else if (id === 'outfits') {
       yearLearn('outfits', 'Fashion year by year', D.outfits.about, e => { const row = outfitRow(e.d); return row.length ? `<p class="tell"><b>👗 Women:</b> ${esc(row[1])}<br><b>🎩 Men:</b> ${esc(row[2])}<br><b>⚡ Quick tell:</b> ${esc(row[3])}</p>` : `<p class="tell">${esc(e.people)}</p>`; }, ['photo']);
@@ -971,89 +1031,58 @@
    * Each sheet is a list of sections. A section is shown as cards (one per group) and
    * keeps a flat table (cols/rows) for the CSV download. A fact is
    * { tag, h, sub, body, kv: [[label, text]], note }. */
+  const CS = D.cheatsheet;
+  const ERA_ROWS = [['photo', '📷 Photo'], ['cars', '🚗 Cars'], ['clothes', '👗 Clothes'], ['build', '🏠 Buildings'], ['transport', '🚋 Transport'], ['tech', '📱 Objects']];
+  // A few things from the training modes that first appear in this decade.
+  function eraFirsts(d) {
+    const inD = y => y >= d && y < d + 10;
+    const pickN = (arr, n) => arr.slice(0, n);
+    return [].concat(pickN(marks.filter(l => inD(l.y)).map(l => l.n), 2), pickN(trans.filter(x => inD(x.f)).map(x => x.n), 2),
+      pickN(houses.filter(h => inD(h.f)).map(h => h.n), 2)).slice(0, 5);
+  }
   function sheetSections(id) {
-    switch (id) {
-      case 'general': {
-        const icons = { Photo: '📷', People: '🧍', Street: '🛣️', Tech: '📺', History: '📜', Architecture: '🏛️' };
-        return [
-          { title: 'Work through a photo like this', cols: ['#', 'Tip'], rows: D.general.baseline_tips.map((t, i) => [i + 1, t]), one: true,
-            groups: [{ ordered: true, items: D.general.baseline_tips.map(t => ({ body: t })) }] },
-          { title: 'Era tells', cols: ['Category', 'Clue', 'Period'], rows: D.general.sheet,
-            groups: groupBy(D.general.sheet, r => r[0]).map(([name, rs]) => ({ name: `${icons[name] || ''} ${name}`, items: rs.map(r => ({ tag: r[2], body: r[1] })) })) },
-          { title: 'Decade by decade', cols: ['Decade', 'Photo', 'People', 'Street', 'Cars', 'Tech', 'Buildings', 'History'], rows: eras.map(e => [`${e.d}s`, e.photo, e.people, e.street, e.cars, e.tech, e.build, e.events]),
-            groups: eras.map(e => ({ name: `${e.d}s`, items: [{ kv: Object.keys(EX).filter(k => e[k]).map(k => [EX[k].replace(/^\S+\s/, ''), e[k]]) }].concat(e.vsNext ? [{ note: `Next decade: ${e.vsNext}` }] : []) })) },
-          { title: 'Objects that date a photo', cols: ['Clue', 'Year', 'Note'], rows: D.logos.sheet_extra,
-            groups: [{ name: 'Not before…', items: D.logos.sheet_extra.slice().sort((a, b) => a[1] - b[1]).map(r => ({ tag: r[1], h: r[0], body: r[2] })) }] }];
-      }
-      case 'cars': return [
-        { title: 'Car shapes by era', cols: ['Era', 'What to look for', 'Typical models'], rows: D.cars.sheet,
-          groups: D.cars.sheet.map(r => ({ name: r[0], items: [({ body: r[1], note: 'e.g. ' + r[2] })] })) },
-        { title: 'Models by launch decade', cols: ['Model', 'From', 'To', 'Region', 'Tell'], rows: cars.slice().sort((a, b) => a.f - b.f).map(c => [c.n, c.f, c.t == null ? 'today' : c.t, c.r, c.tell]),
-          groups: groupBy(cars.slice().sort((a, b) => a.f - b.f), c => decade(c.f)).map(([d, cs]) => ({ name: `${d}s`, items: cs.map(c => ({ tag: range(c.f, c.t), h: c.n, sub: c.r, body: c.tell })) })) }];
-      case 'outfits': return [
-        { title: 'Fashion by decade', cols: ['Decade', 'Women', 'Men', 'Quick tell'], rows: D.outfits.sheet,
-          groups: D.outfits.sheet.map(r => ({ name: r[0], lead: r[3], items: [({ kv: [['Women', r[1]], ['Men', r[2]]] })] })) }];
-      case 'languages': return [
-        { title: 'Languages & scripts', cols: ['Language', 'Script', 'Unique letters', 'Giveaway words', "Don't confuse with"], rows: langs.map(l => [l.n, l.script, l.uniq, l.words, l.vs]),
-          groups: Object.entries(D.languages.groups).map(([g, label]) => ({ name: label, items: langs.filter(l => l.g[0] === g).map(l => ({ h: l.n, sub: l.script, kv: [['Letters', l.uniq], ['Words', l.words], ['Not', l.vs]] })) })) }];
-      case 'plates': return [
-        { title: 'License plates', cols: ['Country', 'Region', 'Current format', 'Tells & history'], rows: plates.map(p => [p.c, p.g, p.now, p.tell]),
-          groups: plateGroups.map(gr => ({ name: gr, items: plates.filter(p => p.g === gr).map(p => ({ h: p.c, kv: [['Now', p.now]], body: p.tell })) })) }];
-      case 'logos': return [
-        { title: 'Logo changes', cols: ['Brand', 'Year', 'Change'], rows: brands.flatMap(b => b.timeline.map(([y, t]) => [b.b, y, t])),
-          groups: brands.map(b => ({ name: b.b, items: b.timeline.map(([y, t]) => ({ tag: y, body: t })) })) }];
-      case 'transport': return [
-        { title: 'Vehicles: introduced in…', cols: ['Vehicle', 'Kind', 'Introduced', 'Until', 'Region', 'Runs in', 'Tell'], rows: trans.map(x => [x.n, x.k, x.f, x.t || 'today', x.g, transPlaces(x), x.tell]),
-          groups: TR.kinds.map(k => ({ name: `${KIND_EMOJI[k]} ${plural(k)}`, items: trans.filter(x => x.k === k).sort((a, b) => a.f - b.f).map(x => ({ tag: transRange(x), h: x.n, sub: transPlaces(x), body: x.tell })) })) },
-        { title: 'Where: by region', cols: ['Region', 'Vehicles'], rows: TR.regions.map(g => [g, trans.filter(x => x.g === g).map(x => x.n).join(', ')]),
-          groups: TR.regions.map(g => ({ name: g, items: trans.filter(x => x.g === g).sort((a, b) => a.f - b.f).map(x => ({ tag: x.f, h: `${KIND_EMOJI[x.k]} ${x.n}`, body: transPlaces(x) })) })) }];
-      case 'uniforms': return [
-        { title: 'Uniforms & helmets', cols: ['Name', 'Kind', 'Army', 'From', 'To', 'Tell'], rows: mil.map(x => [x.n, x.k, x.army, x.f, x.t == null ? 'today' : x.t, x.tell]),
-          groups: D.military.kinds.map(k => ({ name: k, items: mil.filter(x => x.k === k).sort((a, b) => a.f - b.f).map(x => ({ tag: range(x.f, x.t), h: x.n, sub: x.army, body: x.tell })) })) }];
-      case 'houses': return [
-        { title: 'Everyday building types by region', cols: ['Building type', 'Region', 'From', 'To', 'Look for', 'Why it dates', "Don't confuse"], rows: houses.map(h => [h.n, h.g, h.f, h.t >= NOW ? 'today' : h.t, h.feat, h.ex, h.vs]),
-          groups: H.regions.map(g => ({ name: g, items: houses.filter(h => h.g === g).sort((a, b) => a.f - b.f).map(h => ({ tag: houseRange(h), h: h.n, kv: [['Look for', h.feat], ['Dates', h.ex], ['Not', h.vs]] })) })) },
-        { title: 'By decade', cols: ['Decade', 'New building types'], rows: groupBy(houses.slice().sort((a, b) => a.f - b.f), h => decade(Math.max(h.f, 1890))).map(([d, hs]) => [`${d === 1890 ? 'before 1900' : d + 's'}`, hs.map(h => h.n).join(', ')]),
-          groups: groupBy(houses.slice().sort((a, b) => a.f - b.f), h => decade(Math.max(h.f, 1890))).map(([d, hs]) => ({ name: `${d === 1890 ? 'Before 1900' : d + 's'}`, items: [{ body: hs.map(h => `${h.n} (${h.g})`).join(' · ') }] })) }];
-      case 'architecture': return [
-        { title: 'Styles and their time windows', cols: ['Style', 'From', 'To', 'Look for', 'Why it dates', "Don't confuse"], rows: styles.map(st => [st.n, st.f, st.t > NOW ? 'today' : st.t, st.feat, st.ex, st.vs]),
-          groups: A.eras.map(e => ({ name: e.label, items: stylesFor(e.id).map(st => ({ tag: styleRange(st), h: st.n, kv: [['Look for', st.feat], ['Dates', st.ex], ['Not', st.vs]] })) })) },
-        { title: 'Buildings by style', cols: ['Building', 'City', 'Style', 'Built', 'Tell'], rows: builds.map(b => [b.n, b.city, styleById[b.s].n, buildRange(b), b.tell]),
-          groups: styles.map(st => ({ name: st.n, items: builds.filter(b => b.s === st.id).sort((a, b) => a.y - b.y).map(b => ({ tag: buildRange(b), h: b.n, sub: b.city, body: b.tell })) })) }];
-      case 'landmarks': return [
-        { title: 'Landmarks: not before…', cols: ['Landmark', 'City', 'Region', 'Completed', 'Gone', 'Tell'], rows: marks.map(l => [l.n, l.city, l.g, l.y, l.gone || '', l.tell]),
-          groups: D.landmarks.regions.map(g => ({ name: g, items: marks.filter(l => l.g === g).sort((a, b) => a.y - b.y).map(l => ({ tag: markRange(l), h: l.n, sub: l.city, body: l.tell })) })) },
-        { title: 'By decade', cols: ['Decade', 'Landmarks'], rows: groupBy(marks.slice().sort((a, b) => a.y - b.y), l => decade(l.y)).map(([d, ls]) => [`${d}s`, ls.map(l => `${l.n} ${l.y}`).join(', ')]),
-          groups: groupBy(marks.slice().sort((a, b) => a.y - b.y), l => decade(l.y)).map(([d, ls]) => ({ name: `${d}s`, items: [({ body: ls.map(l => `${l.n} (${l.y})`).join(' · ') })] })) }];
+    if (id === 'languages') {
+      const fam = Object.entries(D.languages.groups);
+      return [
+        { title: 'Tell similar languages apart', cols: ['Family', 'If you see', 'It is'], rows: [].concat(...CS.deciders.map(f => f.rules.map(r => [f.name, r[0], r[1]]))), grid: true,
+          groups: CS.deciders.map(f => ({ name: f.name, items: f.rules.map(([clue, lang]) => ({ h: lang, body: clue })) })) },
+        { title: 'Every language', cols: ['Language', 'Script', 'Special letters', 'Giveaway words'], rows: langs.map(l => [l.n, l.script, l.uniq, l.words]), grid: true,
+          groups: fam.map(([g, label]) => ({ name: label, items: langs.filter(l => l.g[0] === g).map(l => ({ h: l.n, sub: l.script, kv: [['Letters', l.uniq], ['Words', l.words]] })) })) }];
     }
-    return [];
+    return [
+      { title: 'Decade by decade', cols: ['Decade', 'Giveaway', ...ERA_ROWS.map(r => r[1].replace(/^\S+\s/, ''))], rows: CS.eras.map(e => [`${e.d}s`, e.tell, ...ERA_ROWS.map(([k]) => e[k])]), grid: true, eras: true,
+        groups: CS.eras.map(e => { const f = eraFirsts(e.d); return { name: `${e.d}s`, id: `era${e.d}`, lead: `⚡ ${e.tell}`, items: [{ kv: ERA_ROWS.map(([k, l]) => [l, e[k]]) }].concat(f.length ? [{ note: `New this decade: ${f.join(' · ')}` }] : []) }; }) },
+      { title: 'Work through a photo like this', cols: ['#', 'Tip'], rows: D.general.baseline_tips.map((t, i) => [i + 1, t]), one: true,
+        groups: [{ ordered: true, items: D.general.baseline_tips.map(t => ({ body: t })) }] }];
   }
   function renderFact(f) {
     return `<li class="fact">${f.tag != null ? `<span class="tag">${esc(f.tag)}</span>` : ''}${f.h ? `<b>${esc(f.h)}</b>${f.sub ? ` <small>${esc(f.sub)}</small>` : ''}${f.body || f.kv ? '<br>' : ''}` : ''}${f.body ? `<span>${esc(f.body)}</span>` : ''}${(f.kv || []).map(([k, v]) => `<div class="kv"><span>${esc(k)}</span>${esc(v)}</div>`).join('')}${f.note ? `<div class="note">${esc(f.note)}</div>` : ''}</li>`;
   }
-  const SHEET_TABS = [['general', '🕰️ Era tells'], ['cars', '🚗 Cars'], ['outfits', '👗 Outfits'], ['landmarks', '🏙️ Landmarks'], ['architecture', '🏛️ Architecture'], ['houses', '🏠 Everyday buildings'], ['transport', '🚋 Transport'], ['uniforms', '🪖 Military'],
-['languages', '🔤 Languages'], ['plates', '🚘 Plates'], ['logos', '🥤 Logos']];
+  const SHEET_TABS = [['eras', '🕰️ By era'], ['languages', '🔤 Languages']];
   const SHEET_DATA = { uniforms: 'military' };
-  function hasSheet(id) { return SHEET_TABS.some(([k]) => k === id); }
+  // Which cheat sheet a mode links to.
+  const sheetFor = id => id === 'languages' ? 'languages' : 'eras';
   function viewSheets(id) {
     setNav('sheets');
-    if (!hasSheet(id)) id = 'general';
+    if (id !== 'languages') id = 'eras';
     const secs = sheetSections(id);
-    const about = (D[SHEET_DATA[id] || id] || {}).about || '';
+    const about = id === 'languages' ? CS.lang_about : CS.eras_about;
     app.innerHTML = `<section class="sheets">
       <p class="eyebrow">Study</p><h1>Cheat sheets</h1>
       <div class="tabs">${SHEET_TABS.map(([k, l]) => `<a class="tab${k === id ? ' on' : ''}" href="#/sheets/${k}">${l}</a>`).join('')}</div>
       ${about ? `<p class="sub about">${esc(about)}</p>` : ''}
-      <div class="sheettools"><input class="search" id="flt" placeholder="Filter… (e.g. 1970, Japan, chrome)"><button class="btn sm" id="print">Print</button><a class="btn sm ghost" href="TimeTrainer_Cheatsheets.xlsx">Excel ⬇</a></div>
+      ${id === 'eras' ? `<div class="chips">${CS.eras.map(e => `<a class="chip" href="#era${e.d}" data-jump="era${e.d}">${e.d}s</a>`).join('')}</div>` : ''}
+      <div class="sheettools"><input class="search" id="flt" placeholder="${id === 'eras' ? 'Filter… (e.g. tail fins, flares, panel)' : 'Filter… (e.g. Nordic, ř, Thai)'}"><button class="btn sm" id="print">Print</button><a class="btn sm ghost" href="TimeTrainer_Cheatsheets.xlsx">Excel ⬇</a></div>
       ${secs.map((t, i) => `<section class="sheet" data-sec>
         <div class="sheethead"><h2>${esc(t.title)}</h2><button class="btn sm ghost" data-csv="${i}">CSV ⬇</button></div>
-        <div class="sgroups${t.one ? ' one' : ''}">${t.groups.map(g => `<div class="sgroup" data-g>
+        <div class="sgroups${t.one ? ' one' : ''}${t.grid ? ' gridded' : ''}${t.eras ? ' eras' : ''}">${t.groups.map(g => `<div class="sgroup" data-g${g.id ? ` id="${g.id}"` : ''}>
           ${g.name ? `<h3>${esc(g.name)}</h3>` : ''}${g.lead ? `<p class="lead">${esc(g.lead)}</p>` : ''}
           <${g.ordered ? 'ol' : 'ul'} class="facts">${g.items.map(renderFact).join('')}</${g.ordered ? 'ol' : 'ul'}></div>`).join('')}</div></section>`).join('')}
       <p class="sub empty" id="none" hidden>Nothing matches.</p>
     </section>`;
     $$('[data-csv]').forEach(b => b.onclick = () => { const t = secs[+b.dataset.csv]; download(`timetrainer-${id}-${t.title.toLowerCase().replace(/\W+/g, '-').replace(/-$/, '')}.csv`, '﻿' + [t.cols, ...t.rows].map(r => r.map(csvCell).join(',')).join('\n'), 'text/csv'); });
     $('#print').onclick = () => window.print();
+    $$('[data-jump]').forEach(a => a.onclick = ev => { ev.preventDefault(); document.getElementById(a.dataset.jump).scrollIntoView({ behavior: 'smooth', block: 'start' }); });
     $('#flt').oninput = e => {
       const v = e.target.value.trim().toLowerCase(); let any = false;
       $$('[data-sec]').forEach(sec => {

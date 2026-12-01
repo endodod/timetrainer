@@ -48,11 +48,14 @@ def num(s):
     return int(s.replace(",", "").replace(" ", ""))
 
 
-def category(cat):
+def category(cat, depth=0):
     """(files, subcats) of a Commons category, or None if it doesn't exist."""
     t = fetch("https://commons.wikimedia.org/wiki/Category:" + urllib.parse.quote(cat.replace(" ", "_")))
     if not t or "noarticletext" in t:
         return None
+    red = re.search(r'redirect[^<]{0,200}<a href="/wiki/Category:([^"]+)"', t, re.I)
+    if red and "The following" not in t and depth < 2:  # soft category redirect: count the target instead
+        return category(urllib.parse.unquote(red.group(1)).replace("_", " "), depth + 1)
     files = re.search(r"The following ([\d,]+) files? (?:are|is) in this category, out of ([\d,]+) total", t)
     subs = re.search(r"the following ([\d,]+) subcategor(?:y|ies)", t, re.I)
     one_sub = "This category has only the following subcategory" in t
@@ -144,8 +147,9 @@ def main():
         return
     thin = report("houses.json", "Everyday buildings", False)
     coverage()
-    if os.path.exists(os.path.join(ROOT, "data", "transport.json")):
-        thin += report("transport.json", "Public transport", True)
+    for f, label in (("transport.json", "Public transport"), ("military.json", "Uniforms & helmets"), ("people.json", "People")):
+        if os.path.exists(os.path.join(ROOT, "data", f)):
+            thin += report(f, label, True)
     print(f"\n{thin} item(s) below {MIN_PICS} pictures")
 
 
