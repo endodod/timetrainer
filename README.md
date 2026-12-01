@@ -11,12 +11,12 @@ Picture-based training for **TimeGuessr** (1900–today), made for practising 2v
 | 🔤 Languages | Street signs in 54 languages: Spain vs Latin America, Portugal vs Brazil, Nordic, Baltic, Cyrillic, Central/Eastern Europe, East/South/Southeast Asia, Middle East | Language (4 choices from the same family) |
 | 🚘 Plates | Current and historic plates for 59 countries | Country (4 choices from the same region) |
 | 🥤 Logos | Historic logo files (Coca-Cola, Pepsi, Shell, BP, VW, Apple, Nokia, …) | Years the design was in use (slider) |
-| 🏙️ Landmarks | 67 towers, bridges and buildings 1902–2019 (Twin Towers, Burj Khalifa, Shard, Pudong, …) | Year completed (slider) |
+| 🏙️ Landmarks | 67 towers, bridges and buildings 1902–2019 (Twin Towers, Burj Khalifa, Shard, Pudong, …) | **Where is it?** Drop a pin on a world map (scored by distance), or year completed (slider) |
 | 📷 Photo era | Thousands of photos from the Commons *1955 photographs* / *People in 1955* categories for every year, or the classic Wikipedia decade-article set; optional single-decade focus | Year, from the photo's look alone (slider) |
-| 🏛️ Architecture | 130 dated buildings in 16 styles (Art Nouveau → Art Deco → Bauhaus → Stalinist → Brutalism → panel blocks → Postmodern → Deconstructivism → parametric), plus extra pictures per style from Commons | Year built (slider), style (4 choices), or date a style picture (slider) |
-| 🏠 Houses & streets | Everyday homes in 31 house types across North America, the UK, Western/Northern Europe, the Eastern Bloc and Asia-Pacific (Victorian terraces, Craftsman bungalows, 1930s semis, ranch houses, Khrushchyovkas, McMansions, …) with pictures from each type's Wikipedia article | Years the type was built (slider) or house type (4 choices) |
+| 🏛️ Architecture | 130 dated buildings in 16 styles (Art Nouveau → Art Deco → Bauhaus → Stalinist → Brutalism → panel blocks → Postmodern → Deconstructivism → parametric), plus extra pictures per style from Commons | Year built (slider), where it is (map pin), style (4 choices), or date a style picture (slider) |
+| 🏠 Houses & streets | Everyday homes in 31 house types across North America, the UK, Western/Northern Europe, the Eastern Bloc and Asia-Pacific (Victorian terraces, Craftsman bungalows, 1930s semis, ranch houses, Khrushchyovkas, McMansions, …) with pictures from each type's Wikipedia article | Years the type was built (slider), house type (4 choices) or region (4 choices) |
 | 🪖 Uniforms & helmets | 21 helmets, headgear and camouflage patterns (Pickelhaube → UCP) | Years in use (slider) or name (4 choices) |
-| 🌍 Where is it? | A plate photo or street signs plus text clues (driving side, currency, web domain, other tells) for 60 countries | Country (4 choices from the same region) |
+| 🌍 Which country? | A plate photo or street signs plus text clues (driving side, currency, web domain, other tells) for 60 countries | Country (4 choices from the same region) |
 | 🧩 Newest clue | A scene with 3–4 dated clues (objects, events, cars, landmarks; optionally as photos) | Earliest possible year (slider) |
 | 📅 Timeline | 4 pictures (cars, landmarks, or logos of one brand) | Order them oldest → newest |
 | 🏆 Gauntlet | Mix of all of the above | — |
@@ -29,6 +29,9 @@ Picture-based training for **TimeGuessr** (1900–today), made for practising 2v
   filterable, printable, and downloadable as CSV.
   Everything is also in [`TimeTrainer_Cheatsheets.xlsx`](TimeTrainer_Cheatsheets.xlsx) (one sheet per mode).
 * **Era tells:** baseline clues for any photo (photo quality, phones, streetlights, landmarks, events).
+* **Map guessing:** place questions (Landmarks, Architecture) are answered by dropping a pin on an OpenStreetMap map
+  (Leaflet). Within 25 km scores 1000; the score falls off with distance (~620 at 500 km, ~140 at 2,000 km).
+  The Landmarks and Architecture learn pages also show every place on a map.
 * **Timer:** optional 60 / 30 / 15 s per round, to practise under ranked pressure.
 * **Weak spots:** items you miss come back more often (stored in your browser).
 * **Challenge links:** press *Challenge link* and send it to your teammate. You both get the same rounds; compare scores with *Copy result*.
@@ -58,6 +61,12 @@ python3 tools/build_data.py
 
 ```bash
 python3 tools/build_xlsx.py
+```
+
+Map coordinates for landmarks and buildings (`lat`, `lon`) come from each item's Wikipedia article. After adding items, refresh them with:
+
+```bash
+python3 tools/add_coords.py
 ```
 
 Optional: `python3 tools/build_data.py --fetch` pre-resolves all image URLs into `data/images.json`

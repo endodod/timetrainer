@@ -67,8 +67,30 @@
   /* ------------------------------------------------------------ media helpers */
   function figure(img, alt) {
     if (!img) return `<div class="media empty">Image could not be loaded</div>`;
-    return `<figure class="media"><img src="${esc(img.src)}" alt="${esc(alt || 'quiz image')}" loading="eager" decoding="async"></figure>`;
+    // --img feeds the blurred backdrop that fills the letterbox around the picture.
+    return `<figure class="media" style="--img:url(&quot;${esc(img.src)}&quot;)"><img src="${esc(img.src)}" alt="${esc(alt || 'quiz image')}" loading="eager" decoding="async"></figure>`;
   }
+
+  /* ------------------------------------------------------------ map guessing (Leaflet) */
+  const hasMap = () => !!window.L;
+  const TILES = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
+  const TILE_ATTR = '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors';
+  function newMap(el, o = {}) {
+    const map = L.map(el, Object.assign({ worldCopyJump: true, minZoom: 1, maxZoom: 17, zoomSnap: 0.5, zoomDelta: 0.5, wheelPxPerZoomLevel: 90 }, o));
+    L.tileLayer(TILES, { maxZoom: 19, attribution: TILE_ATTR }).addTo(map);
+    map.setView([28, 12], el.clientWidth < 520 ? 1 : 2);
+    return map;
+  }
+  const pinIcon = cls => L.divIcon({ className: 'pin ' + cls, html: '<span></span>', iconSize: [28, 28], iconAnchor: [14, 28] });
+  function km(a, b) {
+    const r = Math.PI / 180, dLat = (b.lat - a.lat) * r, dLon = (b.lon - a.lon) * r;
+    const h = Math.sin(dLat / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(dLon / 2) ** 2;
+    return 2 * 6371 * Math.asin(Math.min(1, Math.sqrt(h)));
+  }
+  // Full marks within 25 km (same city), ~620 at 500 km, ~140 at 2,000 km.
+  const geoScore = d => d <= 25 ? 1000 : Math.round(1000 * Math.exp(-(d - 25) / 1000));
+  const fmtKm = d => d < 1 ? 'under 1 km' : `${Math.round(d).toLocaleString('en')} km`;
+  function dropMap(g) { if (g && g.map) { try { g.map.remove(); } catch (e) { } g.map = null; g.pinM = null; } }
   function credit(img) {
     if (!img || !img.file) return '';
     return `<a class="credit" href="${esc(Wiki.fileUrl(img.file))}" target="_blank" rel="noopener">${esc(img.file.replace(/^File:/, ''))} · Wikimedia Commons</a>`;
@@ -246,7 +268,7 @@
 
   const MODES = {
     cars: {
-      icon: '🚗', title: 'Cars', blurb: 'Date the car or name the model. In street scenes the newest car sets the earliest possible year.',
+      icon: '🚗', title: 'Cars', hue: 14, cover: 'Ford Model T', blurb: 'Date the car or name the model. In street scenes the newest car sets the earliest possible year.',
       types: [{ id: 'year', label: 'Launch year (slider)' }, { id: 'model', label: 'Name the model (4 choices)' }],
       filters: [{ id: 'all', label: 'All eras' }, { id: 'pre45', label: '1900–1945' }, { id: '45-80', label: '1945–1980' }, { id: '80-00', label: '1980–2000' }, { id: 'post00', label: '2000–today' }],
       async question(rng, s, weight) {
@@ -268,7 +290,7 @@
       }
     },
     outfits: {
-      icon: '👗', title: 'Outfits', blurb: 'Guess the year from clothes, hair and photo style. Fashion images by decade.',
+      icon: '👗', title: 'Outfits', hue: 330, cover: '1920s in Western fashion', blurb: 'Guess the year from clothes, hair and photo style. Fashion images by decade.',
       types: [{ id: 'year', label: 'Exact year (thousands of dated Commons pictures)' }, { id: 'articles', label: 'Classic set (Wikipedia fashion articles)' }],
       filters: DEC_FILTERS,
       async question(rng, s, weight) {
@@ -291,7 +313,7 @@
       }
     },
     languages: {
-      icon: '🔤', title: 'Languages', blurb: 'Read the signs and name the language: Spain vs Latin America, Portugal vs Brazil, Nordic, Cyrillic, Eastern Europe, Asia…',
+      icon: '🔤', title: 'Languages', hue: 205, signs: ['Farmacia', 'Ausgang', 'Улица', 'Rua'], blurb: 'Read the signs and name the language: Spain vs Latin America, Portugal vs Brazil, Nordic, Cyrillic, Eastern Europe, Asia…',
       types: [{ id: 'lang', label: 'Which language? (4 choices)' }],
       filters: [{ id: 'all', label: 'All' }].concat(Object.entries(D.languages.groups).map(([id, label]) => ({ id, label }))),
       async question(rng, s, weight) {
@@ -309,7 +331,7 @@
       }
     },
     plates: {
-      icon: '🚘', title: 'License plates', blurb: 'Which country is this plate from? Current and historic plates from Wikipedia.',
+      icon: '🚘', title: 'License plates', hue: 48, plate: 'TT · 1900', blurb: 'Which country is this plate from? Current and historic plates from Wikipedia.',
       types: [{ id: 'country', label: 'Which country? (4 choices)' }],
       filters: [{ id: 'all', label: 'All' }].concat(plateGroups.map(g => ({ id: g, label: g }))),
       async question(rng, s, weight) {
@@ -325,7 +347,7 @@
       }
     },
     logos: {
-      icon: '🥤', title: 'Logos & brands', blurb: 'When was this version of the logo in use? Coca-Cola, Pepsi, Shell, BP, VW, Apple…',
+      icon: '🥤', title: 'Logos & brands', hue: 356, blurb: 'When was this version of the logo in use? Coca-Cola, Pepsi, Shell, BP, VW, Apple…',
       types: [{ id: 'year', label: 'When was it in use? (slider)' }],
       async question(rng, s, weight) {
         const b = pick(rng, brands);
@@ -339,14 +361,21 @@
       }
     },
     landmarks: {
-      icon: '🏙️', title: 'Landmarks', blurb: 'When was it finished? Towers, bridges and skylines tell you the earliest possible year of a photo.',
-      types: [{ id: 'year', label: 'Year completed (slider)' }],
+      icon: '🏙️', title: 'Landmarks', hue: 188, cover: 'Golden Gate Bridge', blurb: 'Where in the world is it? Drop a pin on the map for towers, bridges and skylines, or date them: a landmark sets the earliest possible year.',
+      types: [{ id: 'where', label: 'Where is it? (pin it on the map)' }, { id: 'year', label: 'Year completed (slider)' }],
       filters: [{ id: 'all', label: 'All' }].concat(D.landmarks.regions.map(g => ({ id: g, label: g }))),
       async question(rng, s, weight) {
-        const pool = s.filter && s.filter !== 'all' ? marks.filter(l => l.g === s.filter) : marks;
-        const l = weightedPick(rng, pool, x => weight('landmarks:' + x.w));
+        const where = s.type === 'where';
+        const pool = (s.filter && s.filter !== 'all' ? marks.filter(l => l.g === s.filter) : marks).filter(l => !where || l.lat != null);
+        const kp = where ? 'landmarks:map:' : 'landmarks:';
+        const l = weightedPick(rng, pool, x => weight(kp + x.w));
         const img = await Wiki.lead(l.w);
         if (!img) return null;
+        if (where) {
+          const reveal = `<b>${esc(l.n)}</b> · ${esc(l.city)} <small>(${esc(l.g)})</small><br><span class="tell">${esc(l.tell)}</span>
+            <p class="sub">Completed ${l.y}${l.gone ? `, destroyed ${l.gone}` : ''}. Once you know the place, the landmark also dates the photo: ${l.y} or later${l.gone ? ` and before ${l.gone}` : ''}.</p>`;
+          return { key: kp + l.w, label: `${l.n} (where)`, media: figure(img, 'a landmark'), img, prompt: 'Where is this?', kind: 'map', lat: l.lat, lon: l.lon, place: `${l.n}, ${l.city}`, reveal };
+        }
         const reveal = `<b>${esc(l.n)}</b>, ${esc(l.city)} · completed ${l.y}${l.gone ? `, destroyed ${l.gone}` : ''}<br><span class="tell">${esc(l.tell)}</span>
           <p class="sub">In a photo it sets the floor: the picture is from ${l.y} or later${l.gone ? ` and from before ${l.gone}` : ''}. Look out for cranes: a half-built tower dates the photo to the construction years.</p>
           ${why(l.y, l.y, ['build', 'events'], { closed: true })}`;
@@ -354,7 +383,7 @@
       }
     },
     photos: {
-      icon: '📷', title: 'Photo era', blurb: 'Date a photo from its look alone: grain, colour cast, sharpness, flash. Pictures from the Wikipedia decade articles.',
+      icon: '📷', title: 'Photo era', hue: 34, cover: 'Migrant Mother', blurb: 'Date a photo from its look alone: grain, colour cast, sharpness, flash. Pictures from the Wikipedia decade articles.',
       types: [{ id: 'year', label: 'Exact year (thousands of dated Commons photos)' }, { id: 'articles', label: 'Classic set (Wikipedia decade articles)' }],
       filters: DEC_FILTERS,
       async question(rng, s, weight) {
@@ -376,8 +405,8 @@
       }
     },
     houses: {
-      icon: '🏠', title: 'Houses & streets', blurb: 'Date ordinary homes: Victorian terraces, Craftsman bungalows, 1930s semis, ranch houses, panel blocks, McMansions… the houses in the background of most rounds.',
-      types: [{ id: 'year', label: 'When was this type built? (slider)' }, { id: 'type', label: 'Name the house type (4 choices)' }],
+      icon: '🏠', title: 'Houses & streets', hue: 96, cover: 'Ranch-style house', blurb: 'Date ordinary homes: Victorian terraces, Craftsman bungalows, 1930s semis, ranch houses, panel blocks, McMansions… the houses in the background of most rounds.',
+      types: [{ id: 'year', label: 'When was this type built? (slider)' }, { id: 'type', label: 'Name the house type (4 choices)' }, { id: 'region', label: 'Where are houses like this? (4 regions)' }],
       filters: [{ id: 'all', label: 'All regions & eras' }].concat(H.regions.map(g => ({ id: g, label: g }))).concat([{ id: 'pre45', label: 'Types from before 1945' }, { id: 'post45', label: 'Types from 1945 on' }]),
       async question(rng, s, weight) {
         const pool = housesFor(s.filter);
@@ -386,6 +415,10 @@
         if (!pics.length) return null;
         const img = pick(rng, pics);
         const base = { key: 'houses:' + h.id, label: h.n, media: figure(img, 'a house'), img, reveal: houseExplain(h, img) };
+        if (s.type === 'region') {
+          const opts = shuffle(rng, [h.g, ...shuffle(rng, H.regions.filter(g => g !== h.g)).slice(0, 3)]);
+          return Object.assign(base, { key: 'houses:region:' + h.id, prompt: 'Where are houses like this?', kind: 'choice', options: opts.map(g => ({ id: g, label: g })), answer: h.g });
+        }
         if (s.type === 'type') {
           let others = houses.filter(x => x !== h && x.g === h.g);
           if (others.length < 3) others = houses.filter(x => x !== h);
@@ -398,12 +431,18 @@
       }
     },
     architecture: {
-      icon: '🏛️', title: 'Architecture', blurb: 'Date buildings and name their style: Art Nouveau, Art Deco, Bauhaus, Stalinist, Brutalism, panel blocks, Postmodern, Deconstructivism, parametric…',
-      types: [{ id: 'year', label: 'Year built (slider)' }, { id: 'style', label: 'Name the style (4 choices)' }, { id: 'stylepic', label: 'Date it from its style: more pictures (slider)' }],
+      icon: '🏛️', title: 'Architecture', hue: 262, cover: 'Fagus Factory', blurb: 'Date buildings and name their style: Art Nouveau, Art Deco, Bauhaus, Stalinist, Brutalism, panel blocks, Postmodern, Deconstructivism, parametric…',
+      types: [{ id: 'year', label: 'Year built (slider)' }, { id: 'where', label: 'Where is it? (pin it on the map)' }, { id: 'style', label: 'Name the style (4 choices)' }, { id: 'stylepic', label: 'Date it from its style: more pictures (slider)' }],
       filters: [{ id: 'all', label: 'All styles' }].concat(A.eras.map(e => ({ id: e.id, label: e.label }))).concat(styles.map(st => ({ id: 's:' + st.id, label: `Only: ${st.n}` }))),
       async question(rng, s, weight) {
         const sts = stylesFor(s.filter);
         const pool = builds.filter(b => sts.some(st => st.id === b.s));
+        if (s.type === 'where') {
+          const b = weightedPick(rng, pool.filter(x => x.lat != null), x => weight('architecture:map:' + x.w));
+          const img = b && await Wiki.lead(b.w);
+          if (!img) return null;
+          return { key: 'architecture:map:' + b.w, label: `${b.n} (where)`, media: figure(img, 'a building'), img, prompt: 'Where is this building?', kind: 'map', lat: b.lat, lon: b.lon, place: `${b.n}, ${b.city}`, reveal: buildExplain(b) };
+        }
         if (s.type === 'year' || !s.type) {
           const b = weightedPick(rng, pool, x => weight('architecture:' + x.w));
           const img = await Wiki.lead(b.w);
@@ -428,7 +467,7 @@
       }
     },
     uniforms: {
-      icon: '🪖', title: 'Uniforms & helmets', blurb: 'Helmets and camouflage date soldiers to the war: Pickelhaube, Brodie, Stahlhelm, M1, PASGT, Woodland, desert, digital…',
+      icon: '🪖', title: 'Uniforms & helmets', hue: 72, cover: 'Stahlhelm', blurb: 'Helmets and camouflage date soldiers to the war: Pickelhaube, Brodie, Stahlhelm, M1, PASGT, Woodland, desert, digital…',
       types: [{ id: 'year', label: 'When was it in use? (slider)' }, { id: 'name', label: 'Name it (4 choices)' }],
       filters: [{ id: 'all', label: 'All' }].concat(D.military.kinds.map(k => ({ id: k, label: k }))),
       async question(rng, s, weight) {
@@ -446,7 +485,7 @@
       }
     },
     location: {
-      icon: '🌍', title: 'Where is it?', noLearn: true, blurb: 'Location before year: name the country from signs, plates, driving side, currency and web addresses.',
+      icon: '🌍', title: 'Which country?', hue: 160, cover: 'Shibuya Crossing', noLearn: true, blurb: 'Location before year: name the country from signs, plates, driving side, currency and web addresses.',
       types: [{ id: 'country', label: 'Which country? (4 choices)' }],
       filters: [{ id: 'all', label: 'All' }].concat(plateGroups.map(g => ({ id: g, label: g }))),
       async question(rng, s, weight) {
@@ -467,7 +506,7 @@
       }
     },
     clues: {
-      icon: '🧩', title: 'Newest clue', noLearn: true, blurb: 'A scene with 3–4 clues: find the newest one and name the earliest year the photo could be from.',
+      icon: '🧩', title: 'Newest clue', hue: 285, cover: 'Times Square', noLearn: true, blurb: 'A scene with 3–4 clues: find the newest one and name the earliest year the photo could be from.',
       types: [{ id: 'named', label: 'Clues as text' }, { id: 'pics', label: 'Cars & landmarks as photos (harder)' }],
       async question(rng, s) {
         const src = pick(rng, ['obj', 'obj', 'car', 'mark']);
@@ -492,7 +531,7 @@
       }
     },
     timeline: {
-      icon: '📅', title: 'Timeline', noLearn: true, blurb: 'Put 4 pictures in order, oldest to newest. Trains the core skill: spotting which thing in a photo is the newest.',
+      icon: '📅', title: 'Timeline', hue: 222, noLearn: true, blurb: 'Put 4 pictures in order, oldest to newest. Trains the core skill: spotting which thing in a photo is the newest.',
       types: [{ id: 'mixed', label: 'Cars + landmarks + buildings' }, { id: 'cars', label: 'Cars only' }, { id: 'landmarks', label: 'Landmarks only' }, { id: 'architecture', label: 'Buildings only' }, { id: 'logos', label: 'Logos of one brand' }],
       async question(rng, s) {
         const items = await timelineItems(rng, s.type || 'mixed');
@@ -503,11 +542,11 @@
       }
     },
     gauntlet: {
-      icon: '🏆', title: 'Gauntlet (mixed)', noLearn: true, blurb: 'Everything mixed like a real round: cars, outfits, photos, buildings, houses, landmarks, logos, plates and languages.',
+      icon: '🏆', title: 'Gauntlet (mixed)', hue: 42, noLearn: true, blurb: 'Everything mixed like a real round: cars, outfits, photos, buildings, houses, landmarks, logos, plates and languages.',
       types: [{ id: 'mix', label: 'Mixed' }],
       async question(rng, s, weight) {
-        const m = pick(rng, ['cars', 'cars', 'outfits', 'outfits', 'photos', 'photos', 'architecture', 'houses', 'landmarks', 'uniforms', 'logos', 'plates', 'languages', 'location', 'clues']);
-        const type = { cars: rng() < 0.6 ? 'year' : 'model', outfits: 'year', photos: 'year', architecture: rng() < 0.6 ? 'year' : 'style', houses: rng() < 0.6 ? 'year' : 'type', landmarks: 'year', uniforms: 'year', logos: 'year', plates: 'country', languages: 'lang', location: 'country', clues: 'named' }[m];
+        const m = pick(rng, ['cars', 'cars', 'outfits', 'outfits', 'photos', 'photos', 'architecture', 'houses', 'landmarks', 'landmarks', 'uniforms', 'logos', 'plates', 'languages', 'location', 'clues']);
+        const type = { cars: rng() < 0.6 ? 'year' : 'model', outfits: 'year', photos: 'year', architecture: rng() < 0.5 ? 'year' : rng() < 0.5 ? 'where' : 'style', houses: rng() < 0.6 ? 'year' : rng() < 0.5 ? 'type' : 'region', landmarks: rng() < 0.6 ? 'where' : 'year', uniforms: 'year', logos: 'year', plates: 'country', languages: 'lang', location: 'country', clues: 'named' }[m];
         const q = await MODES[m].question.call(MODES[m], rng, { type, filter: 'all' }, weight === NO_WEIGHT ? NO_WEIGHT : missWeight(m));
         if (q) q.sub = m;
         return q;
@@ -518,51 +557,124 @@
   /* ------------------------------------------------------------ views */
   function setNav(id) { $$('header nav a').forEach(a => a.classList.toggle('on', a.dataset.nav === id)); }
 
+  /* Cover art for a mode: a Wikipedia lead picture, or a drawn sign / plate, over the mode's colour. */
+  function cover(m) {
+    const art = m.signs ? `<div class="cv-signs">${m.signs.map((t, i) => `<span class="sign ${SIGN_STYLES[i % SIGN_STYLES.length]}">${esc(t)}</span>`).join('')}</div>`
+      : m.plate ? `<div class="cv-plate"><span class="eu">EU</span>${esc(m.plate)}</div>` : '';
+    return `<div class="cover"${m.cover ? ` data-cover="${esc(m.cover)}"` : ''}>${art}<span class="cv-icon">${m.icon}</span></div>`;
+  }
+  // Cover pictures as direct Commons thumbnails, so the home page needs no API lookups; anything missing falls back to the article's lead image.
+  const COVER_SRC = {
+    "Fagus Factory": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Fagus_Gropius_Hauptgebaeude_200705_wiki_front.jpg/500px-Fagus_Gropius_Hauptgebaeude_200705_wiki_front.jpg",
+    "Ford Model T": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/1925_Ford_Model_T_touring.jpg/500px-1925_Ford_Model_T_touring.jpg",
+    "Golden Gate Bridge": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/GoldenGateBridge-001.jpg/500px-GoldenGateBridge-001.jpg",
+    "Migrant Mother": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/Lange-MigrantMother02.jpg/500px-Lange-MigrantMother02.jpg",
+    "Ranch-style house": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/HouseII2007.jpg/500px-HouseII2007.jpg",
+    "Shibuya Crossing": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Shibuya_Crossing%2C_Aerial.jpg/500px-Shibuya_Crossing%2C_Aerial.jpg",
+    "Stahlhelm": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Duitse_militaire_Stahlhelm_M.35%2C_grijsgroen_met_rijkswapen%2C_leren_binnenhelm_en_kinriem_met_gesp_050551.JPG/500px-Duitse_militaire_Stahlhelm_M.35%2C_grijsgroen_met_rijkswapen%2C_leren_binnenhelm_en_kinriem_met_gesp_050551.JPG",
+    "Times Square": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/New_york_times_square-terabass.jpg/500px-New_york_times_square-terabass.jpg"
+  };
+  function loadCovers(root = app) {
+    $$('[data-cover]', root).forEach(el => {
+      const src = COVER_SRC[el.dataset.cover];
+      (src ? Promise.resolve({ src }) : Wiki.lead(el.dataset.cover)).then(img => {
+        if (!img) return;
+        const im = new Image(); im.onload = () => { el.style.setProperty('--cv', `url("${img.src}")`); el.classList.add('has-img'); }; im.src = img.src;
+      });
+    });
+  }
+  const HOME_GROUPS = [
+    { t: 'When is it?', d: 'Date the picture from clothes, cars, buildings and the photo itself.', ids: ['photos', 'outfits', 'cars', 'architecture', 'houses', 'uniforms', 'logos'] },
+    { t: 'Where is it?', d: 'Pin landmarks on the map and read signs, plates and street tells.', ids: ['landmarks', 'location', 'languages', 'plates'] },
+    { t: 'Put it together', d: 'Combine clues the way a real round does.', ids: ['clues', 'timeline', 'gauntlet'] }
+  ];
+  const grade = p => p >= .85 ? 'Ranked-ready' : p >= .65 ? 'Solid round' : p >= .4 ? 'Getting there' : 'Keep training';
+
   function viewHome() {
     setNav('home');
     const st = stats();
-    const card = (id) => {
+    const card = id => {
       const m = MODES[id]; const ms = st.modes[id];
       const avg = ms && ms.rounds ? Math.round(ms.pts / ms.rounds) : null;
-      return `<a class="card mode" href="#/mode/${id}"><div class="icon">${m.icon}</div><h3>${m.title}</h3><p>${m.blurb}</p>
-        <div class="meta">${ms ? `${ms.rounds} rounds · avg ${avg}` : 'not played yet'}</div></a>`;
+      return `<a class="card mode" href="#/mode/${id}" style="--h:${m.hue}">${cover(m)}
+        <div class="body"><h3>${m.title}</h3><p>${m.blurb}</p>
+        <div class="meta">${ms ? `<span>${ms.rounds} rounds</span><span class="meter"><i style="width:${avg / 10}%"></i></span><b>${avg}</b>` : '<span>Not played yet</span>'}</div></div></a>`;
     };
+    const all = Object.values(st.modes); const rounds = all.reduce((a, m) => a + m.rounds, 0);
+    const avg = rounds ? Math.round(all.reduce((a, m) => a + m.pts, 0) / rounds) : 0;
+    const perfect = all.reduce((a, m) => a + m.perfect, 0);
+    const decs = Array.from({ length: Math.floor((NOW - 1900) / 10) + 1 }, (_, i) => 1900 + i * 10);
     app.innerHTML = `
       <section class="hero">
-        <h1>Train for TimeGuessr 2v2 ranked</h1>
-        <p>Picture-first drills for the things that win rounds: <b>cars</b>, <b>outfits</b>, <b>photo look</b>, <b>architecture</b>, <b>everyday houses</b>, <b>landmarks</b>, <b>signage languages</b>, <b>license plates</b> and <b>logo changes</b>.
-        Outfits and Photo era draw from thousands of exactly dated Wikimedia Commons pictures, and you can focus on a single decade. After every round a <b>💡 Why this date?</b> box explains the tells.
-        Every mode has a <a href="#/sheets">cheat sheet</a> (also as <a href="TimeTrainer_Cheatsheets.xlsx">Excel file</a>). Your misses come back more often.</p>
-        <p class="sub">Playing with a teammate? Start a mode, press <b>Challenge link</b> and send it. You both get the same rounds and can compare scores.</p>
+        <div class="hero-text">
+          <p class="eyebrow">Training ground for TimeGuessr</p>
+          <h1>Read any photo for <em>when</em> and <em>where</em>.</h1>
+          <p class="lede">Picture-first drills for the tells that win rounds: cars, clothes, photo look, buildings, houses, landmarks, signs, plates and logos.
+          Every round ends with a <b>💡 Why this date?</b> breakdown, and the pictures you miss come back more often.</p>
+          <div class="row">
+            <a class="btn primary big" href="#/play/gauntlet?type=mix&filter=all&n=10">Play the Gauntlet ▶</a>
+            <a class="btn big" href="#/play/landmarks?type=where&filter=all&n=10">📍 Pin landmarks</a>
+            <a class="btn ghost big" href="#/sheets">Cheat sheets</a>
+          </div>
+          <p class="sub small">Playing 2v2? Open a mode, press <b>Challenge link</b> and send it: you both get the same rounds.</p>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="film">${['Migrant Mother', 'Ford Model T', '1920s in Western fashion', 'Golden Gate Bridge', 'Fagus Factory', 'Times Square'].map((t, i) => `<div class="frame f${i}" data-cover="${esc(t)}"><span>${['1936', '1925', '1920s', '1937', '1913', 'today'][i]}</span></div>`).join('')}</div>
+        </div>
       </section>
-      <div class="grid modes">${Object.keys(MODES).map(card).join('')}
-        <a class="card mode" href="#/sheets/general"><div class="icon">🕰️</div><h3>Era tells</h3><p>The baseline: photo quality, phones, streetlights, landmarks, historical events.</p><div class="meta">cheat sheet</div></a>
-      </div>`;
+      <div class="ribbon" aria-hidden="true">${decs.map(d => `<span>${d}</span>`).join('')}</div>
+      ${rounds ? `<div class="statline"><div><b>${rounds}</b><span>rounds played</span></div><div><b>${avg}</b><span>average points</span></div><div><b>${perfect}</b><span>spot on</span></div><div><b>${st.games.length}</b><span>games finished</span></div><a class="btn sm ghost" href="#/stats">Progress →</a></div>` : ''}
+      ${HOME_GROUPS.map((g, gi) => `<section class="modegroup">
+        <div class="grouphead"><h2>${g.t}</h2><p>${g.d}</p></div>
+        <div class="grid modes">${g.ids.map(card).join('')}${gi === HOME_GROUPS.length - 1 ? `
+          <a class="card mode" href="#/sheets/general" style="--h:20">${cover({ icon: '🕰️' })}<div class="body"><h3>Era tells</h3><p>The baseline for any photo: photo quality, phones, streetlights, landmarks, historical events.</p><div class="meta"><span>Cheat sheet</span></div></div></a>` : ''}</div></section>`).join('')}`;
+    loadCovers();
   }
 
   function viewMode(id) {
     const m = MODES[id]; if (!m) return viewHome();
     setNav('home');
     const last = store.get('tt_last_' + id, {});
-    const sel = (name, list, cur) => `<label>${name}<select name="${name.toLowerCase()}">${list.map(o => `<option value="${o.id}"${o.id === cur ? ' selected' : ''}>${esc(o.label)}</option>`).join('')}</select></label>`;
+    const ms = stats().modes[id];
+    // Radio tiles: "Main label (detail)" shows the detail as a second line.
+    const seg = (name, key, list, cur, cls = '') => {
+      const c = list.some(o => o.id === cur) ? cur : list[0].id;
+      return `<fieldset class="seg ${cls}"><legend>${name}</legend><div class="opts">${list.map(o => {
+        const mm = /^(.*?)\s*\((.+)\)$/.exec(o.label); const main = mm ? mm[1] : o.label, det = mm ? mm[2] : '';
+        return `<label><input type="radio" name="${key}" value="${esc(o.id)}"${o.id === c ? ' checked' : ''}><span><b>${esc(main)}</b>${det ? `<small>${esc(det)}</small>` : ''}</span></label>`;
+      }).join('')}</div></fieldset>`;
+    };
     app.innerHTML = `
-      <section class="panel">
-        <div class="crumb"><a href="#/">Train</a> / ${m.title}</div>
-        <h1>${m.icon} ${m.title}</h1>
-        <p>${m.blurb}</p>
-        <p class="sub">${esc((D[SHEET_DATA[id] || id] || {}).about || '')}</p>
-        <form id="setup" class="setup">
-          ${sel('Type', m.types, last.type)}
-          ${m.filters ? sel('Filter', m.filters, last.filter) : ''}
-          ${sel('Rounds', [{ id: '5', label: '5' }, { id: '10', label: '10' }, { id: '20', label: '20' }, { id: '0', label: 'Endless' }], last.rounds || '10')}
-          ${sel('Timer', [{ id: '0', label: 'No time limit' }, { id: '60', label: '60 s per round' }, { id: '30', label: '30 s per round' }, { id: '15', label: '15 s per round (blitz)' }], last.timer || '0')}
-          <div class="row">
-            <button class="btn primary" type="submit">Start ▶</button>
-            <button class="btn" type="button" id="challenge">Challenge link 🔗</button>
-            ${!m.noLearn ? `<a class="btn ghost" href="#/learn/${id}">Learn gallery</a>` : ''}${hasSheet(id) ? `<a class="btn ghost" href="#/sheets/${id}">Cheat sheet</a>` : ''}
+      <section class="modehero" style="--h:${m.hue}">${cover(m)}
+        <div class="mh-text"><div class="crumb"><a href="#/">Train</a> / ${m.title}</div>
+        <h1>${m.title}</h1><p>${m.blurb}</p></div>
+      </section>
+      <div class="modepage">
+        <form id="setup" class="setup panel">
+          ${seg('Question', 'type', m.types, last.type, m.types.length > 2 ? 'wide' : '')}
+          ${m.filters ? `<label class="field"><span>Focus</span><select name="filter">${m.filters.map(o => `<option value="${o.id}"${o.id === last.filter ? ' selected' : ''}>${esc(o.label)}</option>`).join('')}</select></label>` : ''}
+          <div class="two">
+            ${seg('Rounds', 'rounds', [{ id: '5', label: '5' }, { id: '10', label: '10' }, { id: '20', label: '20' }, { id: '0', label: '∞' }], last.rounds || '10', 'compact')}
+            ${seg('Timer', 'timer', [{ id: '0', label: 'Off' }, { id: '60', label: '60s' }, { id: '30', label: '30s' }, { id: '15', label: '15s' }], last.timer || '0', 'compact')}
+          </div>
+          <div class="row actions">
+            <button class="btn primary big" type="submit">Start ▶</button>
+            <button class="btn big" type="button" id="challenge">🔗 Challenge link</button>
           </div>
         </form>
-      </section>`;
+        <aside class="side">
+          ${ms ? `<div class="panel mini-stats"><h3>Your record</h3><div class="ring sm" style="--p:${ms.pts / ms.rounds / 10}"><div><b>${Math.round(ms.pts / ms.rounds)}</b><small>avg</small></div></div>
+            <p>${ms.rounds} rounds · ${Math.round(100 * ms.perfect / ms.rounds)}% spot on</p>
+            ${Object.keys(ms.miss).length ? `<p class="sub small">Weak spots: ${Object.entries(ms.miss).sort((a, b) => b[1] - a[1]).slice(0, 4).map(([k]) => esc(ms.labels[k] || k)).join(', ')}</p>` : ''}</div>` : ''}
+          <div class="panel links"><h3>Study</h3>
+            ${!m.noLearn ? `<a href="#/learn/${id}">🖼️ Learn gallery<small>Every picture with its tells</small></a>` : ''}
+            ${hasSheet(id) ? `<a href="#/sheets/${id}">📋 Cheat sheet<small>The key facts on one page</small></a>` : ''}
+            <a href="#/sheets/general">🕰️ Era tells<small>Baseline clues for any photo</small></a>
+          </div>
+          ${(D[SHEET_DATA[id] || id] || {}).about ? `<p class="sub small about">${esc((D[SHEET_DATA[id] || id] || {}).about)}</p>` : ''}
+        </aside>
+      </div>`;
+    loadCovers();
     const params = () => { const f = new FormData($('#setup')); const o = { type: f.get('type'), filter: f.get('filter') || 'all', rounds: f.get('rounds'), timer: f.get('timer') || '0' }; store.set('tt_last_' + id, o); return o; };
     const qs = (p, n) => `type=${p.type}&filter=${encodeURIComponent(p.filter)}&n=${n}${+p.timer ? '&t=' + p.timer : ''}`;
     $('#setup').onsubmit = e => { e.preventDefault(); const p = params(); location.hash = `#/play/${id}?${qs(p, p.rounds)}`; };
@@ -585,18 +697,26 @@
     game.weight = seed ? NO_WEIGHT : missWeight(id);
     nextRound();
   }
+  const cls = pts => pts >= 900 ? 'good' : pts >= 400 ? 'ok' : 'bad';
+  function pips(g) {
+    if (!g.n || g.n > 20) return '';
+    return `<div class="pips">${Array.from({ length: g.n }, (_, i) => `<i class="${g.log[i] ? cls(g.log[i].pts) : i === g.round - 1 ? 'cur' : ''}"></i>`).join('')}</div>`;
+  }
   function hud(g, q, clock = true) {
-    return `<div class="hud"><span>${g.m.icon} ${g.m.title}${q && q.sub ? ' · ' + MODES[q.sub].title : ''}${g.seed ? ` · <span class="pill">challenge ${esc(g.seed)}</span>` : ''}</span>
-      <span>${g.limit && clock ? `<span class="clock" id="clock">⏱ ${g.limit}s</span> ` : ''}<span id="score">Round ${g.round}${g.n ? '/' + g.n : ''} · <b>${g.total}</b> pts</span></span></div>`;
+    return `<div class="hud" style="--h:${g.m.hue}">
+      <a class="hud-mode" href="#/mode/${g.id}"><span class="ic">${g.m.icon}</span><span>${g.m.title}${q && q.sub ? `<small>${MODES[q.sub].title}</small>` : ''}</span></a>
+      ${g.seed ? `<span class="pill">challenge ${esc(g.seed)}</span>` : ''}
+      <span class="hud-r">${g.limit && clock ? `<span class="clock" id="clock">⏱ ${g.limit}s</span>` : ''}<span id="score"><span class="rd">Round ${g.round}${g.n ? ' / ' + g.n : ''}</span><b>${g.total.toLocaleString('en')}</b><small>pts</small></span></span>
+    </div>${pips(g)}${g.limit && clock ? `<div class="timebar"><i style="animation-duration:${g.limit}s"></i></div>` : ''}`;
   }
   const roundImgs = q => (q.imgs || (q.items ? q.items.map(x => x.img) : [q.img])).filter(Boolean);
   const preload = src => new Promise(res => { const im = new Image(); im.onload = () => res(true); im.onerror = () => res(false); im.src = src; setTimeout(() => res(true), 6000); });
   async function nextRound() {
     const g = game; const tok = g.token;
-    clearInterval(g.timerId);
+    clearInterval(g.timerId); dropMap(g);
     if (g.n && g.round >= g.n) return endGame();
     g.round++;
-    app.innerHTML = `<section class="play">${hud(g, null, false)}<div class="loading">Loading picture…</div></section>`;
+    app.innerHTML = `<section class="play">${hud(g, null, false)}<div class="loading"><span class="spinner"></span>Developing the next picture…</div></section>`;
     let qn = null;
     Wiki.health.fails = 0;
     for (let i = 0; i < 10 && !qn && Wiki.health.fails < 2; i++) {
@@ -607,7 +727,7 @@
       if (tok !== game.token) return;
     }
     if (!qn) {
-      app.innerHTML = `<section class="panel"><h2>Couldn't load pictures</h2><p>${Wiki.health.fails ? 'Wikipedia / Wikimedia Commons is not answering right now (busy or rate-limited). Wait a minute and try again.' : 'No usable picture was found for these settings.'} If it keeps happening, check your connection or whether an ad/privacy blocker blocks wikipedia.org and wikimedia.org.</p>
+      app.innerHTML = `<section class="panel narrow"><h2>Couldn't load pictures</h2><p>${Wiki.health.fails ? 'Wikipedia / Wikimedia Commons is not answering right now (busy or rate-limited). Wait a minute and try again.' : 'No usable picture was found for these settings.'} If it keeps happening, check your connection or whether an ad/privacy blocker blocks wikipedia.org and wikimedia.org.</p>
         <div class="row"><button class="btn primary" id="retry">Try again</button><a class="btn" href="#/mode/${g.id}">Back</a></div></section>`;
       g.round--; $('#retry').onclick = () => { app.innerHTML = '<section class="play"></section>'; nextRound(); };
       return;
@@ -620,30 +740,51 @@
     let answerUi = '', stage = `<div class="stage">${q.media}</div>`;
     const lo = q.min || MIN_YEAR, hi = q.max || NOW;
     const start = Math.max(lo, Math.min(hi, g.lastGuess || Math.round((lo + hi) / 2)));
-    if (q.kind === 'year') answerUi = `<div class="yearpick">
-          <div class="yearval" id="yv">${start}</div>
-          <input type="range" id="yr" min="${lo}" max="${hi}" value="${start}">
-          <div class="row center"><button class="btn sm" data-d="-10">−10</button><button class="btn sm" data-d="-1">−1</button><button class="btn sm" data-d="1">+1</button><button class="btn sm" data-d="10">+10</button></div>
+    const pct = y => ((y - lo) / (hi - lo) * 100).toFixed(2) + '%';
+    if (q.kind === 'year') {
+      const step = hi - lo > 60 ? 25 : hi - lo > 30 ? 10 : 5;
+      const ticks = []; for (let y = Math.ceil(lo / step) * step; y <= hi; y += step) ticks.push(y);
+      answerUi = `<div class="yearpick">
+          <div class="yeardisplay"><button class="step" data-d="-1" aria-label="one year earlier">‹</button><div class="yearval" id="yv">${start}</div><button class="step" data-d="1" aria-label="one year later">›</button></div>
+          <div class="range"><input type="range" id="yr" min="${lo}" max="${hi}" value="${start}" style="--p:${pct(start)}" aria-label="year"><div class="ticks">${ticks.map(y => `<span style="left:${pct(y)}">${y}</span>`).join('')}</div></div>
           <div class="decades">${hi - lo <= 40
             ? Array.from({ length: hi - lo + 1 }, (_, i) => lo + i).filter(y => y % 2 === 0 || hi - lo <= 20).map(y => `<button class="chip" data-y="${y}">${y}</button>`).join('')
             : Array.from({ length: Math.floor((NOW - MIN_YEAR) / 10) + 1 }, (_, i) => MIN_YEAR + i * 10).map(d => `<button class="chip" data-y="${d + 5}">${d}s</button>`).join('')}</div>
-          <button class="btn primary big" id="go">Guess ⏎</button></div>`;
-    else if (q.kind === 'order') {
+          <div class="row center"><button class="btn sm ghost" data-d="-10">−10</button><button class="btn primary big" id="go">Lock in ⏎</button><button class="btn sm ghost" data-d="10">+10</button></div></div>`;
+    } else if (q.kind === 'map') {
+      answerUi = hasMap()
+        ? `<div class="mapbox"><div id="map" class="map"></div><div class="maphint" id="maphint">📍 Click the map to drop your pin · scroll or pinch to zoom</div></div>
+           <div class="row center"><button class="btn primary big" id="go" disabled>Lock in ⏎</button></div>`
+        : `<p class="sub center">The map could not load (is unpkg/cdnjs or the map tile server blocked?). Pick another question type for this mode.</p>`;
+    } else if (q.kind === 'order') {
       stage = `<div class="ogrid">${q.items.map((x, i) => `<button class="ocard${x.logo ? ' logo' : ''}" data-i="${i}"><img src="${esc(x.img.src)}" alt="picture ${i + 1}"><kbd>${i + 1}</kbd><span class="rank"></span><span class="olab"></span></button>`).join('')}</div>`;
       answerUi = `<div class="row center"><button class="btn ghost" id="undo">Undo</button><button class="btn primary big" id="go" disabled>Check order ⏎</button></div>`;
-    } else answerUi = `<div class="choices">${q.options.map((o, i) => `<button class="btn choice" data-id="${esc(o.id)}"><kbd>${i + 1}</kbd> ${esc(o.label)}</button>`).join('')}</div>`;
-    $('.play').innerHTML = `${hud(g, q)}${stage}
-      <h2 class="prompt">${q.prompt}</h2>
-      <div id="answer">${answerUi}</div>
+    } else answerUi = `<div class="choices">${q.options.map((o, i) => `<button class="btn choice" data-id="${esc(o.id)}"><kbd>${i + 1}</kbd><span>${esc(o.label)}</span></button>`).join('')}</div>`;
+    $('.play').innerHTML = `${hud(g, q)}<div class="board${q.kind === 'map' ? ' maplay' : ''}">${stage}
+      <div class="console"><h2 class="prompt">${q.prompt}</h2>
+      <div id="answer">${answerUi}</div></div></div>
       <div id="reveal"></div>`;
     if (q.kind === 'year') {
       const yr = $('#yr'), yv = $('#yv');
-      const set = v => { v = Math.max(lo, Math.min(hi, v)); yr.value = v; yv.textContent = v; };
+      const set = v => { v = Math.max(lo, Math.min(hi, v)); yr.value = v; yv.textContent = v; yr.style.setProperty('--p', pct(v)); };
       yr.oninput = () => set(+yr.value);
       $$('[data-d]').forEach(b => b.onclick = () => set(+yr.value + +b.dataset.d));
       $$('[data-y]').forEach(b => b.onclick = () => set(+b.dataset.y));
       $('#go').onclick = () => answer(+yr.value);
-      yr.focus();
+      yr.focus({ preventScroll: true });
+    } else if (q.kind === 'map') {
+      if (!hasMap()) return;
+      const map = g.map = newMap($('#map'));
+      g.pin = null; g.pinM = null;
+      const setPin = ll => { const w = ll.wrap(); g.pin = { lat: w.lat, lon: w.lng }; $('#go').disabled = false; $('#maphint').hidden = true; };
+      map.on('click', e => {
+        if (g.answered === g.round) return;
+        if (g.pinM) g.pinM.setLatLng(e.latlng);
+        else g.pinM = L.marker(e.latlng, { icon: pinIcon('guess'), draggable: true, keyboard: false }).addTo(map).on('dragend', ev => setPin(ev.target.getLatLng()));
+        setPin(e.latlng);
+      });
+      setTimeout(() => map.invalidateSize(), 60);
+      $('#go').onclick = () => { if (g.pin) answer(g.pin); };
     } else if (q.kind === 'order') {
       g.order = [];
       const paint = () => {
@@ -678,19 +819,45 @@
       clearInterval(g.timerId);
       const q = g.q;
       if (q.kind === 'year') answer(+$('#yr').value, true);
+      else if (q.kind === 'map') answer(g.pin || null, true);
       else if (q.kind === 'order') answer(g.order.concat(q.items.map((_, i) => i).filter(i => !g.order.includes(i))), true);
       else answer(null, true);
     }, 1000);
   }
+  function countUp(el, to) {
+    const t0 = performance.now(), dur = 700;
+    const step = t => { const k = Math.min(1, (t - t0) / dur); el.textContent = '+' + Math.round(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  }
   function answer(val, timedOut) {
     const g = game, q = g.q; if (g.answered === g.round) return; g.answered = g.round;
     clearInterval(g.timerId);
+    const tb = $('.timebar'); if (tb) tb.classList.add('stop');
     let pts, verdict;
     if (q.kind === 'year') {
       g.lastGuess = val;
       const r = yearScore(val, q.f, q.t); pts = r.pts;
       verdict = r.off === 0 ? `Spot on: <b>${val}</b>` : `You said <b>${val}</b>, ${r.off} year${r.off === 1 ? '' : 's'} off`;
       $('#answer').innerHTML = `<div class="yearline">${yearLine(val, q.f, q.t)}</div>`;
+    } else if (q.kind === 'map') {
+      const truth = { lat: q.lat, lon: q.lon };
+      const d = val ? km(val, truth) : null;
+      pts = val ? geoScore(d) : 0;
+      verdict = !val ? 'No pin dropped' : d <= 25 ? `Spot on: <b>${fmtKm(d)}</b> away` : `<b>${fmtKm(d)}</b> away`;
+      const map = g.map;
+      if (map) {
+        if (g.pinM) g.pinM.dragging.disable();
+        // Draw the answer on the same copy of the world as the pin, so the line takes the short way round.
+        const gl = g.pinM ? g.pinM.getLatLng().lng : q.lon; let tl = q.lon;
+        while (tl - gl > 180) tl -= 360; while (gl - tl > 180) tl += 360;
+        L.marker([q.lat, tl], { icon: pinIcon('truth'), keyboard: false }).addTo(map)
+          .bindTooltip(esc(q.place), { permanent: true, direction: 'top', offset: [0, -30], className: 'pintip' });
+        if (g.pinM) {
+          L.polyline([g.pinM.getLatLng(), [q.lat, tl]], { color: '#1d1a16', weight: 3, dashArray: '2 8', lineCap: 'round' }).addTo(map);
+          map.flyToBounds(L.latLngBounds([g.pinM.getLatLng(), [q.lat, tl]]).pad(0.35), { maxZoom: 11, duration: 0.8 });
+        } else map.flyTo([q.lat, tl], 6, { duration: 0.8 });
+      }
+      const go = $('#go'); if (go) go.closest('.row').remove();
     } else if (q.kind === 'order') {
       // Score = share of pairs that are in the right relative order.
       let good = 0, all = 0;
@@ -707,21 +874,25 @@
       $('#answer').innerHTML = '';
     } else {
       pts = val === q.answer ? 1000 : 0;
-      verdict = pts ? 'Correct!' : 'Not quite';
+      verdict = pts ? 'Correct!' : timedOut && val == null ? 'No answer' : 'Not quite';
       $$('.choice').forEach(b => { b.disabled = true; if (b.dataset.id === q.answer) b.classList.add('right'); else if (b.dataset.id === val) b.classList.add('wrong'); });
     }
     if (timedOut) verdict = `⏱ Time's up. ${verdict}`;
     g.total += pts;
     g.log.push({ label: q.label, pts, sub: q.sub });
     recordRound(q.sub || g.id, q.key, q.label, pts);
-    $('#score').innerHTML = `Round ${g.round}${g.n ? '/' + g.n : ''} · <b>${g.total}</b> pts`;
+    $('#score').innerHTML = `<span class="rd">Round ${g.round}${g.n ? ' / ' + g.n : ''}</span><b>${g.total.toLocaleString('en')}</b><small>pts</small>`;
+    const pp = $('.pips'); if (pp) pp.outerHTML = pips(g);
     const credits = `<div class="credits">${roundImgs(q).map(credit).join('')}</div>`;
-    $('#reveal').innerHTML = `<div class="reveal ${pts >= 900 ? 'good' : pts >= 400 ? 'ok' : 'bad'}">
-        <div class="verdict">${verdict} <span class="pts">+${pts}</span></div>
+    $('#reveal').innerHTML = `<div class="reveal ${cls(pts)}">
+        <div class="rhead"><div class="verdict">${verdict}</div><div class="ptsbox"><span class="pts" id="pts">+0</span><small>/ 1000</small></div></div>
+        <div class="scorebar"><i style="width:${pts / 10}%"></i></div>
         <div class="explain">${q.reveal}</div>${credits}
-        <div class="row"><button class="btn primary" id="next">${g.n && g.round >= g.n ? 'Results' : 'Next'} ⏎</button><a class="btn ghost" href="#/mode/${g.id}">Quit</a></div></div>`;
+        <div class="row"><button class="btn primary" id="next">${g.n && g.round >= g.n ? 'See results' : 'Next round'} ⏎</button><a class="btn ghost" href="#/mode/${g.id}">Quit</a></div></div>`;
+    countUp($('#pts'), pts);
     $('#next').onclick = nextRound;
-    $('#next').focus();
+    $('#next').focus({ preventScroll: true });
+    if (q.kind !== 'map' || window.innerWidth < 900) setTimeout(() => { const r = $('#reveal .reveal'); if (r && r.getBoundingClientRect().top > window.innerHeight * .75) r.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }, 80);
   }
   function yearLine(guess, f, t) {
     const pos = y => ((y - MIN_YEAR) / (NOW - MIN_YEAR) * 100).toFixed(2) + '%';
@@ -730,13 +901,18 @@
   }
   function endGame() {
     const g = game; const max = g.log.length * 1000;
-    const text = `TimeTrainer · ${g.m.title}${g.seed ? ' · challenge ' + g.seed : ''}: ${g.total}/${max} pts (${g.log.filter(l => l.pts >= 900).length}/${g.log.length} perfect)`;
+    const spot = g.log.filter(l => l.pts >= 900).length;
+    const text = `TimeTrainer · ${g.m.title}${g.seed ? ' · challenge ' + g.seed : ''}: ${g.total}/${max} pts (${spot}/${g.log.length} perfect)`;
     recordGame({ mode: g.id, pts: g.total, max, seed: g.seed || null, at: Date.now() });
-    app.innerHTML = `<section class="panel">
-      <h1>${g.m.icon} ${g.total} <small>/ ${max}</small></h1>
-      <p>${g.log.filter(l => l.pts >= 900).length} of ${g.log.length} spot on.</p>
-      <ol class="results">${g.log.map(l => `<li class="${l.pts >= 900 ? 'good' : l.pts >= 400 ? 'ok' : 'bad'}"><span>${esc(l.label)}</span><b>${l.pts}</b></li>`).join('')}</ol>
-      <div class="row"><button class="btn" id="share">Copy result</button><button class="btn primary" id="again">Play again</button><a class="btn ghost" href="#/mode/${g.id}">Settings</a>${hasSheet(g.id) ? `<a class="btn ghost" href="#/sheets/${g.id}">Cheat sheet</a>` : ''}</div></section>`;
+    const p = max ? g.total / max : 0;
+    app.innerHTML = `<section class="panel result" style="--h:${g.m.hue}">
+      <div class="result-top">
+        <div class="ring" style="--p:${(p * 100).toFixed(1)}"><div><b>${g.total.toLocaleString('en')}</b><small>of ${max.toLocaleString('en')}</small></div></div>
+        <div><p class="eyebrow">${g.m.icon} ${g.m.title}${g.seed ? ` · challenge ${esc(g.seed)}` : ''}</p><h1>${grade(p)}</h1>
+        <p class="sub">${spot} of ${g.log.length} spot on · ${Math.round(p * 100)}% of the maximum</p>
+        <div class="row"><button class="btn primary" id="again">Play again ▶</button><button class="btn" id="share">Copy result</button><a class="btn ghost" href="#/mode/${g.id}">Settings</a>${hasSheet(g.id) ? `<a class="btn ghost" href="#/sheets/${g.id}">Cheat sheet</a>` : ''}</div></div>
+      </div>
+      <ol class="results">${g.log.map(l => `<li class="${cls(l.pts)}"><span class="lab">${l.sub ? MODES[l.sub].icon + ' ' : ''}${esc(l.label)}</span><span class="bar"><i style="width:${l.pts / 10}%"></i></span><b>${l.pts}</b></li>`).join('')}</ol></section>`;
     $('#share').onclick = () => copyText(text + (g.seed ? '\n' + location.href : ''));
     $('#again').onclick = () => { const q = new URLSearchParams(location.hash.split('?')[1] || ''); q.delete('seed'); location.hash = `#/play/${g.id}?${q}&r=${Date.now() % 1e5}`; };
   }
@@ -799,7 +975,17 @@
       picGrid(el, list, img => `<em>${esc(img.desc || img.file.replace(/^File:/, ''))}</em>`, img => ({ title: `${y}`, body: why(y, y, fields, { pic: picDesc(img), lead: id === 'outfits' ? decadeNote(eraOf(y)) : '' }) }));
     }));
   }
-  function learnHead(id, t, extra = '') { return `<div class="crumb"><a href="#/">Train</a> / <a href="#/mode/${id}">${MODES[id].title}</a> / Learn</div><h1>${MODES[id].icon} ${t}</h1>${extra}`; }
+  // Overview map on the landmark / architecture learn pages.
+  let learnMap = null;
+  const placeMap = () => hasMap() ? `<div class="learnmap"><div id="lmap"></div><p class="sub small">Every place in this mode. Tap a dot for its name.</p></div>` : '';
+  function fillPlaceMap(list) {
+    const el = $('#lmap'); if (!el || !hasMap()) return;
+    const map = learnMap = newMap(el, { scrollWheelZoom: false });
+    list.forEach(x => L.circleMarker([x.lat, x.lon], { radius: 6, color: '#fff', weight: 1.5, fillColor: '#e8a33d', fillOpacity: 1 }).addTo(map)
+      .bindPopup(`<b>${esc(x.n)}</b><br>${esc(x.sub)}`));
+    if (list.length) map.fitBounds(L.latLngBounds(list.map(x => [x.lat, x.lon])).pad(0.08));
+  }
+  function learnHead(id, t, extra = '') { return `<div class="crumb"><a href="#/">Train</a> / <a href="#/mode/${id}">${MODES[id].title}</a> / Learn</div><p class="eyebrow">Learn gallery</p><h1>${MODES[id].icon} ${t}</h1>${extra}`; }
 
   function viewLearn(id) {
     setNav('home'); LB = [];
@@ -813,9 +999,10 @@
       loadLeads();
     } else if (id === 'landmarks') {
       app.innerHTML = `<section>${head('Landmarks', `<p class="sub">${esc(D.landmarks.about)}</p>`)}
+        ${placeMap()}
         ${D.landmarks.regions.map(g => `<h2 class="dechead">${esc(g)}</h2><div class="grid gallery">${marks.filter(l => l.g === g).sort((a, b) => a.y - b.y).map(l => leadCard(l.w, `<div class="cap"><b>${esc(l.n)}</b><span>${markRange(l)} · ${esc(l.city)}</span><em>${esc(l.tell)}</em></div>`,
           () => ({ title: `${esc(l.n)} <small>${markRange(l)}</small>`, body: `<p class="tell">${esc(l.tell)}</p><p class="sub">${esc(l.city)}. A photo showing it is from ${l.y} or later${l.gone ? ` and before ${l.gone}` : ''}.</p>${why(l.y, l.y, ['build', 'events'])}` }))).join('')}</div>`).join('')}</section>`;
-      loadLeads();
+      loadLeads(); fillPlaceMap(marks.map(l => ({ lat: l.lat, lon: l.lon, n: l.n, sub: `${l.city} · ${markRange(l)}` })));
     } else if (id === 'uniforms') {
       app.innerHTML = `<section>${head('Uniforms & helmets', `<p class="sub">${esc(D.military.about)}</p>`)}
         ${D.military.kinds.map(k => `<h2 class="dechead">${esc(k)}</h2><div class="grid gallery">${mil.filter(x => x.k === k).sort((a, b) => a.f - b.f).map(x => leadCard(x.w, `<div class="cap"><b>${esc(x.n)}</b><span>${range(x.f, x.t)} · ${esc(x.army)}</span><em>${esc(x.tell)}</em></div>`,
@@ -838,13 +1025,14 @@
       }));
     } else if (id === 'architecture') {
       app.innerHTML = `<section>${head('Architecture by style', `<p class="sub">${esc(A.about)} Click any picture for the explanation.</p>`)}
+        ${placeMap()}
         <div class="chips">${styles.map(st => `<a class="chip" href="#st-${st.id}" data-jump="st-${st.id}">${esc(st.n)}</a>`).join('')}</div>
         ${styles.map(st => `<h2 id="st-${st.id}" class="dechead">${esc(st.n)} <small>${styleRange(st)}</small></h2>${styleBlock(st)}
           <div class="grid gallery">${builds.filter(b => b.s === st.id).sort((a, b) => a.y - b.y).map(b => leadCard(b.w, `<div class="cap"><b>${esc(b.n)}</b><span>${buildRange(b)} · ${esc(b.city)}</span><em>${esc(b.tell)}</em></div>`,
             () => ({ title: `${esc(b.n)} <small>${buildRange(b)}</small>`, body: buildExplain(b) }))).join('')}</div>
           ${st.cats.length ? `<h3 class="yearhead">More ${esc(st.n)} from Wikimedia Commons</h3><div class="grid gallery small" data-style="${st.id}"><div class="loading">Loading…</div></div>` : ''}`).join('')}</section>`;
       $$('[data-jump]').forEach(a => a.onclick = ev => { ev.preventDefault(); document.getElementById(a.dataset.jump).scrollIntoView({ behavior: 'smooth' }); });
-      loadLeads();
+      loadLeads(); fillPlaceMap(builds.filter(b => b.lat != null).map(b => ({ lat: b.lat, lon: b.lon, n: b.n, sub: `${b.city} · ${buildRange(b)} · ${styleById[b.s].n}` })));
       $$('[data-style]').forEach(el => lazy(el, async () => {
         const st = styleById[el.dataset.style];
         picGrid(el, await styleImages(st), img => `<em>${esc(img.desc || img.file.replace(/^File:/, ''))}</em>`, img => ({ title: esc(st.n), body: `${picDesc(img) ? `<p class="thispic"><b>This picture:</b> ${esc(picDesc(img))}</p>` : ''}${styleBlock(st)}` }));
@@ -954,7 +1142,7 @@
     const secs = sheetSections(id);
     const about = (D[SHEET_DATA[id] || id] || {}).about || '';
     app.innerHTML = `<section class="sheets">
-      <h1>Cheat sheets</h1>
+      <p class="eyebrow">Study</p><h1>Cheat sheets</h1>
       <div class="tabs">${SHEET_TABS.map(([k, l]) => `<a class="tab${k === id ? ' on' : ''}" href="#/sheets/${k}">${l}</a>`).join('')}</div>
       ${about ? `<p class="sub about">${esc(about)}</p>` : ''}
       <div class="sheettools"><input class="search" id="flt" placeholder="Filter… (e.g. 1970, Japan, chrome)"><button class="btn sm" id="print">Print</button><a class="btn sm ghost" href="TimeTrainer_Cheatsheets.xlsx">Excel ⬇</a></div>
@@ -990,10 +1178,12 @@
     const s = stats();
     const ids = [...new Set([...Object.keys(MODES), ...Object.keys(s.modes)])].filter(k => s.modes[k]);
     app.innerHTML = `<section>
-      <h1>📈 Progress</h1>
-      ${ids.length ? `<div class="grid statgrid">${ids.map(k => { const m = s.modes[k]; return `<div class="card"><h3>${(MODES[k] || {}).icon || ''} ${(MODES[k] || { title: k }).title}</h3><div class="big">${Math.round(m.pts / m.rounds)}</div><p>avg points over ${m.rounds} rounds · ${Math.round(100 * m.perfect / m.rounds)}% spot on</p>
-        ${Object.keys(m.miss).length ? `<p><b>Weak spots</b> (come up more often):</p><ul class="weak">${Object.entries(m.miss).sort((a, b) => b[1] - a[1]).slice(0, 8).map(([key, n]) => `<li>${esc(m.labels[key] || key)} <small>×${n}</small></li>`).join('')}</ul>` : '<p class="sub">No weak spots right now.</p>'}</div>`; }).join('')}</div>` : '<p>No rounds played yet. <a href="#/">Start training</a>.</p>'}
-      ${s.games.length ? `<h2>Recent games</h2><table class="mini"><tbody>${s.games.slice(0, 15).map(g => `<tr><td>${new Date(g.at).toLocaleString()}</td><td>${(MODES[g.mode] || { title: g.mode }).title}</td><td>${g.pts}/${g.max}</td><td>${g.seed ? 'challenge ' + esc(g.seed) : ''}</td></tr>`).join('')}</tbody></table>` : ''}
+      <p class="eyebrow">Your training</p><h1>Progress</h1>
+      ${ids.length ? `<div class="grid statgrid">${ids.map(k => { const m = s.modes[k], M = MODES[k] || { title: k, icon: '', hue: 30 }, avg = Math.round(m.pts / m.rounds); return `<div class="card statcard" style="--h:${M.hue}">
+        <div class="sc-top"><div class="ring sm" style="--p:${avg / 10}"><div><b>${avg}</b><small>avg</small></div></div>
+        <div><h3>${M.icon} ${M.title}</h3><p class="sub small">${m.rounds} rounds · ${Math.round(100 * m.perfect / m.rounds)}% spot on</p>${MODES[k] ? `<a class="btn sm" href="#/mode/${k}">Train ▶</a>` : ''}</div></div>
+        ${Object.keys(m.miss).length ? `<p class="weakhead">Weak spots <small>(come up more often)</small></p><ul class="weak">${Object.entries(m.miss).sort((a, b) => b[1] - a[1]).slice(0, 8).map(([key, n]) => `<li><span>${esc(m.labels[key] || key)}</span><small>×${n}</small></li>`).join('')}</ul>` : '<p class="sub small">No weak spots right now.</p>'}</div>`; }).join('')}</div>` : '<div class="panel narrow empty-state"><p>No rounds played yet.</p><a class="btn primary" href="#/">Start training ▶</a></div>'}
+      ${s.games.length ? `<h2>Recent games</h2><div class="panel tablewrap"><table class="mini"><tbody>${s.games.slice(0, 15).map(g => `<tr><td>${new Date(g.at).toLocaleString()}</td><td>${(MODES[g.mode] || { icon: '' }).icon} ${(MODES[g.mode] || { title: g.mode }).title}</td><td class="num"><span class="bar"><i style="width:${g.max ? g.pts / g.max * 100 : 0}%"></i></span>${g.pts.toLocaleString('en')} / ${g.max.toLocaleString('en')}</td><td>${g.seed ? '<span class="pill">challenge ' + esc(g.seed) + '</span>' : ''}</td></tr>`).join('')}</tbody></table></div>` : ''}
       <div class="row"><button class="btn ghost" id="reset">Reset progress</button><button class="btn ghost" id="cache">Clear image cache (${Wiki.cacheSize()})</button></div>
     </section>`;
     $('#reset').onclick = () => { if (confirm('Reset all progress?')) { store.set(STATS, { modes: {}, games: [] }); viewStats(); } };
@@ -1002,7 +1192,8 @@
 
   /* ------------------------------------------------------------ router */
   function route() {
-    if (game) { game.token = Symbol(); clearInterval(game.timerId); } // cancel pending loads and the round timer
+    if (game) { game.token = Symbol(); clearInterval(game.timerId); dropMap(game); } // cancel pending loads, the round timer and the map
+    if (learnMap) { const lm = { map: learnMap }; learnMap = null; dropMap(lm); }
     closeLB();
     const [path, qs] = (location.hash.slice(1) || '/').split('?');
     const parts = path.split('/').filter(Boolean);
