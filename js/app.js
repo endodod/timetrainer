@@ -363,25 +363,19 @@
     },
     languages: {
       icon: '🔤', title: 'Languages', hue: 205, cover: 'Street name sign', blurb: 'Read the signs and name the language: Spain vs Latin America, Portugal vs Brazil, Nordic, Cyrillic, Eastern Europe, Asia…',
-      types: [{ id: 'lang', label: 'Which language? (4 choices)' }],
+      types: [{ id: 'lang', label: 'Which language? (4 choices)' }, { id: 'type', label: 'Type the language name (no choices)' }],
       filters: [{ id: 'all', label: 'All' }].concat(Object.entries(D.languages.groups).map(([id, label]) => ({ id, label }))),
       async question(rng, s, weight) {
+        if (s.type === 'type') {
+          const { l, texts } = langPick(rng, s, weight, 'lang:type:');
+          return { key: 'lang:type:' + l.id, label: `${l.n} (typed)`, media: signs(texts, rng), prompt: 'Which language is this? Type it', kind: 'text', lang: l, reveal: langReveal(l) };
+        }
         const { l, texts } = langPick(rng, s, weight, 'lang:');
         const g = s.filter && s.filter !== 'all' ? s.filter : l.g[0];
         let others = shuffle(rng, langs.filter(x => x !== l && x.g.includes(g)));
         if (others.length < 3) others = others.concat(shuffle(rng, langs.filter(x => x !== l && !others.includes(x))));
         const opts = shuffle(rng, [l, ...others.slice(0, 3)]);
         return { key: 'lang:' + l.id, label: l.n, media: signs(texts, rng), prompt: 'Which language is this?', kind: 'choice', options: opts.map(o => ({ id: o.id, label: o.n })), answer: l.id, reveal: langReveal(l) };
-      }
-    },
-    langtype: {
-      icon: '⌨️', title: 'Type the language', hue: 190, cover: 'Bilingual sign',
-      blurb: 'No choices to lean on: read the signs and type the language yourself. Right variant (Spain vs Latin America, Simplified vs Traditional) for full points, same family for a few.',
-      types: [{ id: 'type', label: 'Type the language name' }],
-      filters: [{ id: 'all', label: 'All' }].concat(Object.entries(D.languages.groups).map(([id, label]) => ({ id, label }))),
-      async question(rng, s, weight) {
-        const { l, texts } = langPick(rng, s, weight, 'langtype:');
-        return { key: 'langtype:' + l.id, label: l.n, media: signs(texts, rng), prompt: 'Which language is this? Type it', kind: 'text', lang: l, reveal: langReveal(l) };
       }
     },
     plates: {
@@ -585,7 +579,6 @@
   }
   // Cover pictures as direct Commons thumbnails, so the home page needs no API lookups; anything missing falls back to the article's lead image.
   const COVER_SRC = {
-    "Bilingual sign": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/K%C4%B1rklareli_5317.jpg/500px-K%C4%B1rklareli_5317.jpg",
     "AEC Routemaster": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/RM8_AEC_Routemaster.jpg/500px-RM8_AEC_Routemaster.jpg",
     "Winston Churchill": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/Sir_Winston_Churchill_-_19086236948_%28restored%29.jpg/500px-Sir_Winston_Churchill_-_19086236948_%28restored%29.jpg",
     "1920s in Western fashion": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/Douglas_Fairbanks_and_Mary_Pickford_02.jpg/500px-Douglas_Fairbanks_and_Mary_Pickford_02.jpg",
@@ -1128,7 +1121,7 @@
   const SHEET_TABS = [['eras', '🕰️ By era'], ['languages', '🔤 Languages']];
   const SHEET_DATA = { uniforms: 'military' };
   // Which cheat sheet a mode links to.
-  const sheetFor = id => id === 'languages' || id === 'langtype' ? 'languages' : 'eras';
+  const sheetFor = id => id === 'languages' ? 'languages' : 'eras';
   function viewSheets(id) {
     setNav('sheets');
     if (id !== 'languages') id = 'eras';
@@ -1200,6 +1193,8 @@
       q.set('type', t); if (q.get('filter') && q.get('filter') !== 'all' && !/^(pre45|postwar|post80)$/.test(q.get('filter'))) q.set('filter', 'r:' + q.get('filter'));
       return location.replace(`#/${parts[0]}/architecture${parts[0] === 'play' ? '?' + q : ''}`);
     }
+    // "Type the language" was briefly its own mode: it is a question type of Languages now.
+    if ((parts[0] === 'mode' || parts[0] === 'play') && parts[1] === 'langtype') { q.set('type', 'type'); return location.replace(`#/${parts[0]}/languages${parts[0] === 'play' ? '?' + q : ''}`); }
     if ((parts[0] === 'mode' || parts[0] === 'play' || parts[0] === 'learn') && parts[1] && !MODES[parts[1]] && parts[1] !== 'houses') return location.replace('#/');
     switch (parts[0]) {
       case 'mode': return viewMode(parts[1]);
