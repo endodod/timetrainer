@@ -87,8 +87,8 @@
     const h = Math.sin(dLat / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(dLon / 2) ** 2;
     return 2 * 6371 * Math.asin(Math.min(1, Math.sqrt(h)));
   }
-  // Full marks within 25 km (same city), ~620 at 500 km, ~140 at 2,000 km.
-  const geoScore = d => d <= 25 ? 1000 : Math.round(1000 * Math.exp(-(d - 25) / 1000));
+  // Full marks within r km (25 = same city), then ~620 at 500 km further, ~140 at 2,000 km further.
+  const geoScore = (d, r = 25) => d <= r ? 1000 : Math.round(1000 * Math.exp(-(d - r) / 1000));
   const fmtKm = d => d < 1 ? 'under 1 km' : `${Math.round(d).toLocaleString('en')} km`;
   function dropMap(g) { if (g && g.map) { try { g.map.remove(); } catch (e) { } g.map = null; g.pinM = null; } }
   function credit(img) {
@@ -112,43 +112,31 @@
   const marks = D.landmarks.items;
   const markRange = l => l.gone ? `${l.y}–${l.gone}` : `${l.y}+`;
 
-  /* Timeline: pick items whose years are far enough apart that the order is unambiguous. */
-  function spreadPick(rng, pool, n, gap) {
-    const out = [];
-    for (const x of shuffle(rng, pool)) { if (out.every(o => Math.abs(o.year - x.year) >= gap)) out.push(x); if (out.length === n) break; }
-    return out;
-  }
-  const carSrc = c => ({ id: 'c:' + c.w, label: c.n, year: c.f, what: 'launched', get: () => Wiki.lead(c.w) });
-  const markSrc = l => ({ id: 'l:' + l.w, label: `${l.n} (${l.city})`, year: l.y, what: 'completed', get: () => Wiki.lead(l.w) });
-  const archSrc = b => ({ id: 'a:' + b.w, label: `${b.n} (${b.city})`, year: b.y, what: 'built', get: () => Wiki.lead(b.w) });
-  async function timelineItems(rng, kind) {
-    if (kind === 'logos') {
-      for (const b of shuffle(rng, brands).slice(0, 6)) {
-        const list = await Wiki.logos(b.b, b.cats);
-        const items = spreadPick(rng, list.map(l => ({ id: 'g:' + l.file, label: `${b.b} logo`, year: l.from, what: 'introduced', img: l, logo: true })), 4, 3);
-        if (items.length >= 3) return items;
-      }
-      return null;
-    }
-    const archPool = () => D.architecture.items.filter(b => !b.yt && !marks.some(l => l.w === b.w)).map(archSrc);
-    const pool = kind === 'cars' ? cars.map(carSrc) : kind === 'landmarks' ? marks.map(markSrc) : kind === 'architecture' ? archPool() : cars.map(carSrc).concat(marks.map(markSrc), archPool());
-    const items = spreadPick(rng, pool, 7, kind === 'mixed' ? 5 : 3);
-    const imgs = await Promise.all(items.map(x => x.get()));
-    const ok = items.filter((x, i) => (x.img = imgs[i]));
-    return ok.length >= 4 ? ok.slice(0, 4) : null;
-  }
-
-  const countries = D.countries.items.filter(c => plates.some(p => p.c === c.c));
-  const plateByC = Object.fromEntries(plates.map(p => [p.c, p]));
-  const langById = Object.fromEntries(langs.map(l => [l.id, l]));
   const mil = D.military.items;
-  const photoDecs = D.photos.decades;
-  const CLUE_ICONS = { Transport: '✈️', 'Events & politics': '📜', Objects: '🧸', Street: '🛣️', People: '🧍', Money: '💶', Tech: '📱' };
-  const cluePool = D.clues.items.map(x => ({ text: x.c, f: x.f, t: x.t, cat: x.cat, icon: CLUE_ICONS[x.cat] || '•' }))
-    .concat(cars.map(c => ({ text: `${c.n} parked on the street`, f: c.f, cat: 'Cars', icon: '🚗', w: c.w, what: 'This car' })))
-    .concat(marks.map(l => ({ text: `${l.n} on the skyline`, f: l.y, t: l.gone, cat: 'Landmarks', icon: '🏙️', w: l.w, what: 'This landmark' })));
-  // Currency without the country adjective ('Swiss franc CHF' -> 'franc CHF') and without its history.
-  const money = cur => cur.split(' (')[0].replace(/ since \d+/, '').replace(/^([A-Z][\w]*\s)+(?=[a-zł])/, '');
+  /* ---------- public transport ---------- */
+  const TR = D.transport, trans = TR.items;
+  const KIND_EMOJI = { Tram: '🚋', Bus: '🚌', Trolleybus: '🚎', Metro: '🚇', Train: '🚆', Taxi: '🚕' };
+  const plural = k => k + (/s$/.test(k) ? 'es' : 's');
+  const transRange = x => x.t ? `${x.f}–${x.t}` : `${x.f}+`;
+  const transPlaces = x => x.places.map(p => p[0]).join(', ');
+  function transFor(filter) {
+    if (!filter || filter === 'all') return trans;
+    if (filter.startsWith('k:')) return trans.filter(x => x.k === filter.slice(2));
+    if (filter.startsWith('g:')) return trans.filter(x => x.g === filter.slice(2));
+    return trans;
+  }
+  async function transPics(x) {
+    const [lead, ...cats] = await Promise.all([Wiki.lead(x.w), ...(x.cats || []).map(c => Wiki.category(c, { pages: 1, sub: 3 }))]);
+    const seen = new Set(); const list = [].concat(...cats).filter(i => /\.(jpe?g|png)$/i.test(i.file) && !HOUSE_BAD.test(i.file + ' ' + (i.desc || '')) && !seen.has(normFile(i.file)) && seen.add(normFile(i.file)));
+    if (lead && !seen.has(normFile(lead.file))) list.unshift(lead);
+    return list;
+  }
+  function transExplain(x, img) {
+    return `<b>${KIND_EMOJI[x.k] || ''} ${esc(x.n)}</b> · ${esc(x.k)} · introduced ${x.f}${x.t ? `, in regular service until ${x.t}` : ', still running'}
+      <br><span class="tell">${esc(x.tell)}</span>${picDesc(img) ? `<p class="thispic"><b>This picture:</b> ${esc(picDesc(img))}</p>` : ''}
+      <p class="sub">Runs in: ${esc(transPlaces(x))}. In a street photo it means ${x.f} or later${x.t ? ` (and usually before ${x.t + 1})` : ''}, and it points to these cities.</p>
+      ${why(x.f, x.f, ['street', 'cars'], { closed: true, sum: 'When it was introduced:' })}`;
+  }
 
   /* ---------- decade explanations ("Why this date?") ---------- */
   const eras = D.eras.decades;
@@ -176,8 +164,7 @@
   // Narrow the slider when training one decade, so you practise the exact year, not the decade.
   function sliderFor(filter) { const d = filter && /^d\d{4}$/.test(filter) ? +filter.slice(1) : null; return d ? { min: Math.max(MIN_YEAR, d - 10), max: Math.min(NOW, d + 19) } : {}; }
   const YEAR_CATS = {
-    outfits: y => [`Fashion in ${y}`],
-    photos: y => [`${y} photographs`, `People in ${y}`]
+    outfits: y => [`Fashion in ${y}`]
   };
   async function yearPicture(mode, rng, filter, weight) {
     const ys = yearSpan(filter);
@@ -220,29 +207,35 @@
   const H = D.houses;
   const houses = H.items;
   const houseRange = h => range(h.f, h.t >= NOW ? null : h.t);
+  // Region filters (r:...) narrow the everyday buildings, era filters narrow both halves of the mode.
   function housesFor(filter) {
-    if (!filter || filter === 'all') return houses;
-    if (filter === 'pre45') return houses.filter(h => h.f < 1945);
-    if (filter === 'post45') return houses.filter(h => h.f >= 1945);
-    return houses.filter(h => h.g === filter);
+    if (!filter || filter === 'all' || filter.startsWith('s:')) return houses;
+    if (filter.startsWith('r:')) return houses.filter(h => h.g === filter.slice(2));
+    const e = A.eras.find(x => x.id === filter);
+    return e ? houses.filter(h => h.f < e.t && Math.min(h.t, NOW) >= e.f) : houses;
   }
+  const KIND_ICON = { House: '🏠', Apartments: '🏢', Street: '🛣️' };
   const HOUSE_BAD = /painting|gemälde|interior|kitchen|living.?room|bedroom|bathroom|floor.?plan|\bplan\b|diagram|drawing|sketch|elevation|furniture|chair|table|lamp|portrait|advert|catalog|cover|book|stamp/i;
   const normFile = f => (f || '').replace(/^File:/, '').replace(/_/g, ' ');
+  // Pictures of one everyday building type: its Wikipedia article plus its Commons categories (and a few of their subcategories).
   async function housePics(h) {
-    const [lead, gal] = await Promise.all([h.nolead ? null : Wiki.lead(h.w), Wiki.gallery(h.w)]);
-    const list = gal.filter(x => /\.(jpe?g|png)$/i.test(x.file) && !HOUSE_BAD.test(x.file + ' ' + (x.desc || '')));
-    if (lead && /\.(jpe?g|png)$/i.test(lead.file) && !list.some(x => normFile(x.file) === normFile(lead.file))) list.unshift(lead);
+    const [lead, gal, ...cats] = await Promise.all([h.nolead || !h.w ? null : Wiki.lead(h.w), h.w ? Wiki.gallery(h.w) : [],
+      ...(h.cats || []).map(c => Wiki.category(c, { pages: 1, sub: 2 }))]);
+    const seen = new Set();
+    const list = gal.concat(...cats).filter(x => /\.(jpe?g|png)$/i.test(x.file) && !HOUSE_BAD.test(x.file + ' ' + (x.desc || ''))
+      && !seen.has(normFile(x.file)) && seen.add(normFile(x.file)));
+    if (lead && /\.(jpe?g|png)$/i.test(lead.file) && !seen.has(normFile(lead.file))) list.unshift(lead);
     return list;
   }
   function houseBlock(h, open = true) {
-    return `<details class="why"${open ? ' open' : ''}><summary>🏠 ${esc(h.n)} · ${houseRange(h)}</summary>
+    return `<details class="why"${open ? ' open' : ''}><summary>${KIND_ICON[h.k] || '🏠'} ${esc(h.n)} · ${houseRange(h)}</summary>
       <ul class="whylist"><li><b>Look for:</b> ${esc(h.feat)}</li><li><b>Why it dates:</b> ${esc(h.ex)}</li><li><b>Don't confuse:</b> ${esc(h.vs)}</li></ul></details>`;
   }
   function houseExplain(h, img) {
     const mid = Math.round((h.f + Math.min(h.t, NOW)) / 2);
     return `<b>${esc(h.n)}</b> · ${esc(h.g)} · mainly built ${houseRange(h)}${picDesc(img) ? `<p class="thispic"><b>This picture:</b> ${esc(picDesc(img))}</p>` : ''}
-      ${houseBlock(h)}<p class="sub">In a street photo these houses mean ${h.f} or later; they stand for a century, so check cars and people for the real year.</p>
-      ${why(mid, mid, ['build', 'street', 'cars'], { closed: true, sum: 'Peak of this house type:' })}`;
+      ${houseBlock(h)}<p class="sub">In a street photo these buildings mean ${h.f} or later; they stand for a century, so check cars and people for the real year.</p>
+      ${why(mid, mid, ['build', 'street', 'cars'], { closed: true, sum: 'Peak of this building type:' })}`;
   }
   const carRow = y => D.cars.sheet.find(r => r[0].startsWith(decade(Math.max(y, 1900)) + 's') || (y < 1920 && r[0].startsWith('1900s'))) || null;
 
@@ -382,68 +375,29 @@
         return { key: 'landmarks:' + l.w, label: l.n, media: figure(img, 'a landmark'), img, prompt: 'When was this completed?', kind: 'year', f: l.y, t: l.y, reveal };
       }
     },
-    photos: {
-      icon: '📷', title: 'Photo era', hue: 34, cover: 'Migrant Mother', blurb: 'Date a photo from its look alone: grain, colour cast, sharpness, flash. Pictures from the Wikipedia decade articles.',
-      types: [{ id: 'year', label: 'Exact year (thousands of dated Commons photos)' }, { id: 'articles', label: 'Classic set (Wikipedia decade articles)' }],
-      filters: DEC_FILTERS,
-      async question(rng, s, weight) {
-        let it = null, source = '';
-        if (s.type !== 'articles') {
-          const r = await yearPicture('photos', rng, s.filter, weight);
-          if (r) { it = { img: r.img, f: r.y, t: r.y }; source = `Commons: ${r.cat}`; }
-        }
-        if (!it) {
-          const pool = await (this._pool || (this._pool = outfitPool(photoDecs)));
-          if (!pool.length) { this._pool = null; return null; }
-          const span = yearSpan(s.filter), sub = pool.filter(x => x.t >= span[0] && x.f <= span[span.length - 1]);
-          it = weightedPick(rng, sub.length ? sub : pool, x => weight('photos:' + x.img.file));
-          source = it.art.w;
-        }
-        const reveal = `<b>${it.f === it.t ? it.f : range(it.f, it.t)}</b> <small>(${esc(source)})</small>
-          ${why(it.f, it.t, ['photo', 'people', 'street', 'cars', 'tech'], { pic: picDesc(it.img) })}`;
-        return Object.assign({ key: 'photos:' + it.img.file, label: it.img.file.replace(/^File:/, ''), media: figure(it.img, 'historic photo'), img: it.img, prompt: 'Which year is this photo from?', kind: 'year', f: it.f, t: it.t, reveal }, sliderFor(s.filter));
-      }
-    },
-    houses: {
-      icon: '🏠', title: 'Houses & streets', hue: 96, cover: 'Ranch-style house', blurb: 'Date ordinary homes: Victorian terraces, Craftsman bungalows, 1930s semis, ranch houses, panel blocks, McMansions… the houses in the background of most rounds.',
-      types: [{ id: 'year', label: 'When was this type built? (slider)' }, { id: 'type', label: 'Name the house type (4 choices)' }, { id: 'region', label: 'Where are houses like this? (4 regions)' }],
-      filters: [{ id: 'all', label: 'All regions & eras' }].concat(H.regions.map(g => ({ id: g, label: g }))).concat([{ id: 'pre45', label: 'Types from before 1945' }, { id: 'post45', label: 'Types from 1945 on' }]),
-      async question(rng, s, weight) {
-        const pool = housesFor(s.filter);
-        const h = weightedPick(rng, pool, x => weight('houses:' + x.id));
-        const pics = await housePics(h);
-        if (!pics.length) return null;
-        const img = pick(rng, pics);
-        const base = { key: 'houses:' + h.id, label: h.n, media: figure(img, 'a house'), img, reveal: houseExplain(h, img) };
-        if (s.type === 'region') {
-          const opts = shuffle(rng, [h.g, ...shuffle(rng, H.regions.filter(g => g !== h.g)).slice(0, 3)]);
-          return Object.assign(base, { key: 'houses:region:' + h.id, prompt: 'Where are houses like this?', kind: 'choice', options: opts.map(g => ({ id: g, label: g })), answer: h.g });
-        }
-        if (s.type === 'type') {
-          let others = houses.filter(x => x !== h && x.g === h.g);
-          if (others.length < 3) others = houses.filter(x => x !== h);
-          // Prefer look-alikes from nearby years so the choice isn't trivial.
-          others = shuffle(rng, others.sort((a, b) => Math.abs(a.f - h.f) - Math.abs(b.f - h.f)).slice(0, 6));
-          const opts = shuffle(rng, [h, ...others.slice(0, 3)]);
-          return Object.assign(base, { prompt: 'Which type of house is this?', kind: 'choice', options: opts.map(o => ({ id: o.id, label: o.n })), answer: h.id });
-        }
-        return Object.assign(base, { prompt: 'When were houses like this built?', kind: 'year', f: h.f, t: Math.min(h.t, NOW) });
-      }
-    },
     architecture: {
-      icon: '🏛️', title: 'Architecture', hue: 262, cover: 'Fagus Factory', blurb: 'Date buildings and name their style: Art Nouveau, Art Deco, Bauhaus, Stalinist, Brutalism, panel blocks, Postmodern, Deconstructivism, parametric…',
-      types: [{ id: 'year', label: 'Year built (slider)' }, { id: 'where', label: 'Where is it? (pin it on the map)' }, { id: 'style', label: 'Name the style (4 choices)' }, { id: 'stylepic', label: 'Date it from its style: more pictures (slider)' }],
-      filters: [{ id: 'all', label: 'All styles' }].concat(A.eras.map(e => ({ id: e.id, label: e.label }))).concat(styles.map(st => ({ id: 's:' + st.id, label: `Only: ${st.n}` }))),
+      icon: '🏛️', title: 'Architecture', hue: 262, cover: 'Fagus Factory',
+      blurb: 'Date and place buildings, from famous landmarks to the ordinary streets in the background of most rounds: terraces, tenements, panel blocks, shophouses, favelas, suburbs, tower estates…',
+      types: [{ id: 'mix', label: 'Mixed: famous & everyday (slider)' }, { id: 'everyday', label: 'Everyday homes & streets: when built? (slider)' },
+        { id: 'everydaytype', label: 'Everyday: name the building type (4 choices)' }, { id: 'everydayregion', label: 'Everyday: which part of the world? (4 choices)' },
+        { id: 'year', label: 'Famous buildings: year built (slider)' }, { id: 'where', label: 'Famous buildings: where is it? (map pin)' },
+        { id: 'style', label: 'Name the style (4 choices)' }, { id: 'stylepic', label: 'Date it from its style (slider)' }],
+      filters: [{ id: 'all', label: 'Everything' }].concat(A.eras.map(e => ({ id: e.id, label: e.label })))
+        .concat(H.regions.map(g => ({ id: 'r:' + g, label: `Everyday: ${g}` })))
+        .concat(styles.map(st => ({ id: 's:' + st.id, label: `Style: ${st.n}` }))),
       async question(rng, s, weight) {
-        const sts = stylesFor(s.filter);
+        let type = s.type || 'mix';
+        if (type === 'mix') type = (s.filter || '').startsWith('s:') ? 'year' : (s.filter || '').startsWith('r:') ? 'everyday' : rng() < 0.6 ? 'everyday' : 'year';
+        if (type.startsWith('everyday')) return this.everyday(rng, type, s.filter, weight);
+        const sts = stylesFor((s.filter || '').startsWith('r:') ? 'all' : s.filter);
         const pool = builds.filter(b => sts.some(st => st.id === b.s));
-        if (s.type === 'where') {
+        if (type === 'where') {
           const b = weightedPick(rng, pool.filter(x => x.lat != null), x => weight('architecture:map:' + x.w));
           const img = b && await Wiki.lead(b.w);
           if (!img) return null;
           return { key: 'architecture:map:' + b.w, label: `${b.n} (where)`, media: figure(img, 'a building'), img, prompt: 'Where is this building?', kind: 'map', lat: b.lat, lon: b.lon, place: `${b.n}, ${b.city}`, reveal: buildExplain(b) };
         }
-        if (s.type === 'year' || !s.type) {
+        if (type === 'year') {
           const b = weightedPick(rng, pool, x => weight('architecture:' + x.w));
           const img = await Wiki.lead(b.w);
           if (!img) return null;
@@ -452,18 +406,65 @@
         const st = weightedPick(rng, sts, x => weight('architecture:style:' + x.id));
         let img = null, b = null;
         const bs = pool.filter(x => x.s === st.id);
-        if (s.type === 'style' && bs.length && rng() < 0.5) { b = pick(rng, bs); img = await Wiki.lead(b.w); }
+        if (type === 'style' && bs.length && rng() < 0.5) { b = pick(rng, bs); img = await Wiki.lead(b.w); }
         if (!img) { const list = await styleImages(st); if (list.length) img = pick(rng, list); }
         if (!img && bs.length) { b = pick(rng, bs); img = await Wiki.lead(b.w); }
         if (!img) return null;
         const about = b ? buildExplain(b) : `<b>${esc(st.n)}</b> · ${styleRange(st)}${picDesc(img) ? `<p class="thispic"><b>This picture:</b> ${esc(picDesc(img))}</p>` : ''}${styleBlock(st)}`;
         const key = 'architecture:style:' + st.id;
-        if (s.type === 'style') {
+        if (type === 'style') {
           const near = styles.filter(x => x !== st).sort((a, c) => Math.abs(a.f - st.f) - Math.abs(c.f - st.f)).slice(0, 6);
           const opts = shuffle(rng, [st, ...shuffle(rng, near).slice(0, 3)]);
           return { key, label: st.n, media: figure(img, 'a building'), img, prompt: 'Which architectural style is this?', kind: 'choice', options: opts.map(o => ({ id: o.id, label: o.n })), answer: st.id, reveal: about };
         }
         return { key, label: st.n, media: figure(img, 'a building'), img, prompt: 'When was this built? (any year in the style\'s heyday counts)', kind: 'year', f: st.f, t: Math.min(st.t, NOW), reveal: about };
+      },
+      // Everyday homes, apartment blocks and streets (data/houses.json).
+      async everyday(rng, type, filter, weight) {
+        const pool = housesFor(filter);
+        const h = weightedPick(rng, pool, x => weight('houses:' + x.id));
+        const pics = await housePics(h);
+        if (!pics.length) return null;
+        const img = pick(rng, pics);
+        const noun = { House: 'houses', Apartments: 'buildings', Street: 'streets' }[h.k] || 'buildings';
+        const base = { key: 'houses:' + h.id, label: h.n, media: figure(img, 'an everyday building'), img, reveal: houseExplain(h, img) };
+        if (type === 'everydayregion') {
+          const opts = shuffle(rng, [h.g, ...shuffle(rng, H.regions.filter(g => g !== h.g)).slice(0, 3)]);
+          return Object.assign(base, { key: 'houses:region:' + h.id, label: `${h.n} (where)`, prompt: `Where are ${noun} like this?`, kind: 'choice', options: opts.map(g => ({ id: g, label: g })), answer: h.g });
+        }
+        if (type === 'everydaytype') {
+          let others = houses.filter(x => x !== h && x.g === h.g);
+          if (others.length < 3) others = houses.filter(x => x !== h);
+          // Prefer look-alikes from nearby years so the choice isn't trivial.
+          others = shuffle(rng, others.sort((a, b) => Math.abs(a.f - h.f) - Math.abs(b.f - h.f)).slice(0, 6));
+          const opts = shuffle(rng, [h, ...others.slice(0, 3)]);
+          return Object.assign(base, { prompt: 'Which type of building is this?', kind: 'choice', options: opts.map(o => ({ id: o.id, label: o.n })), answer: h.id });
+        }
+        return Object.assign(base, { prompt: `When were ${noun} like this built?`, kind: 'year', f: h.f, t: Math.min(h.t, NOW) });
+      }
+    },
+    transport: {
+      icon: '🚋', title: 'Public transport', hue: 150, cover: 'AEC Routemaster',
+      blurb: 'Trams, buses, metros, trains and taxis: when was it introduced, and where in the world does it run? Liveries and models give away both the year and the city.',
+      types: [{ id: 'mix', label: 'Mixed: year & map' }, { id: 'where', label: 'Where does it run? (pin it on the map)' }, { id: 'year', label: 'When was it introduced? (slider)' }, { id: 'name', label: 'Name the vehicle (4 choices)' }],
+      filters: [{ id: 'all', label: 'All vehicles' }].concat(TR.kinds.map(k => ({ id: 'k:' + k, label: `${KIND_EMOJI[k]} ${plural(k)}` }))).concat(TR.regions.map(g => ({ id: 'g:' + g, label: g }))),
+      async question(rng, s, weight) {
+        const type = !s.type || s.type === 'mix' ? (rng() < 0.5 ? 'where' : 'year') : s.type;
+        const kp = type === 'where' ? 'transport:map:' : 'transport:';
+        const x = weightedPick(rng, transFor(s.filter), y => weight(kp + y.w));
+        const pics = await transPics(x);
+        if (!pics.length) return null;
+        const img = pics.length > 1 && rng() < 0.4 ? pick(rng, pics.slice(1)) : pics[0];
+        const base = { key: kp + x.w, label: type === 'where' ? `${x.n} (where)` : x.n, media: figure(img, 'a ' + x.k.toLowerCase()), img, reveal: transExplain(x, img) };
+        if (type === 'where') return Object.assign(base, { prompt: `Where does this ${x.k.toLowerCase()} run?`, kind: 'map', places: x.places, r: x.r });
+        if (type === 'name') {
+          let others = trans.filter(y => y !== x && y.k === x.k);
+          if (others.length < 3) others = trans.filter(y => y !== x);
+          others = shuffle(rng, others.sort((a, b) => Math.abs(a.f - x.f) - Math.abs(b.f - x.f)).slice(0, 6));
+          const opts = shuffle(rng, [x, ...others.slice(0, 3)]);
+          return Object.assign(base, { prompt: `Which ${x.k.toLowerCase()} is this?`, kind: 'choice', options: opts.map(o => ({ id: o.w, label: o.n })), answer: x.w });
+        }
+        return Object.assign(base, { prompt: `When was this ${x.k.toLowerCase()} introduced?`, kind: 'year', f: x.f, t: x.f });
       }
     },
     uniforms: {
@@ -484,74 +485,6 @@
         return Object.assign(base, { prompt: `When was this ${it.k.toLowerCase()} in use?`, kind: 'year', f: it.f, t: it.t == null ? NOW : it.t });
       }
     },
-    location: {
-      icon: '🌍', title: 'Which country?', hue: 160, cover: 'Shibuya Crossing', noLearn: true, blurb: 'Location before year: name the country from signs, plates, driving side, currency and web addresses.',
-      types: [{ id: 'country', label: 'Which country? (4 choices)' }],
-      filters: [{ id: 'all', label: 'All' }].concat(plateGroups.map(g => ({ id: g, label: g }))),
-      async question(rng, s, weight) {
-        const pool = s.filter && s.filter !== 'all' ? countries.filter(c => plateByC[c.c].g === s.filter) : countries;
-        const c = weightedPick(rng, pool, x => weight('location:' + x.c));
-        const p = plateByC[c.c];
-        let img = null, pic = '';
-        if (!c.l.length || rng() < 0.5) {
-          const gal = await Wiki.gallery(p.w, { allowSvg: true });
-          if (gal.length) { img = pick(rng, gal); pic = figure(img, 'license plate'); }
-        }
-        if (!pic && c.l.length) { const l = langById[pick(rng, c.l)]; pic = signs(shuffle(rng, l.s).slice(0, 2), rng); }
-        const text = shuffle(rng, [['🚗', `Traffic drives on the ${c.d.split(' ')[0].toLowerCase()}`], ['💰', `Price tags: ${money(c.cur)}`], ['🌐', `Web addresses on signs: ${c.tld.split(' (')[0]}`], ['👀', c.x]]).slice(0, pic ? 2 : 3);
-        const opts = shuffle(rng, [c, ...shuffle(rng, countries.filter(x => x !== c && plateByC[x.c].g === p.g)).slice(0, 3)]);
-        const media = `<div class="clueboard">${pic}<ul class="cluelist">${text.map(([i, t]) => `<li><span>${i}</span>${esc(t)}</li>`).join('')}</ul></div>`;
-        const reveal = `<b>${esc(c.c)}</b><br><span class="tell">Drives: ${esc(c.d)}<br>Money: ${esc(c.cur)}<br>Web: ${esc(c.tld)}<br>Plates: ${esc(p.now)}<br>${esc(c.x)}</span>`;
-        return { key: 'location:' + c.c, label: c.c, media, img, prompt: 'Which country is this?', kind: 'choice', options: opts.map(o => ({ id: o.c, label: o.c })), answer: c.c, reveal };
-      }
-    },
-    clues: {
-      icon: '🧩', title: 'Newest clue', hue: 285, cover: 'Times Square', noLearn: true, blurb: 'A scene with 3–4 clues: find the newest one and name the earliest year the photo could be from.',
-      types: [{ id: 'named', label: 'Clues as text' }, { id: 'pics', label: 'Cars & landmarks as photos (harder)' }],
-      async question(rng, s) {
-        const src = pick(rng, ['obj', 'obj', 'car', 'mark']);
-        const targets = cluePool.filter(x => x.f >= 1915 && (src === 'car' ? x.cat === 'Cars' : src === 'mark' ? x.cat === 'Landmarks' : !x.w));
-        const target = pick(rng, targets);
-        const cats = new Set([target.cat]); const others = [];
-        for (const x of shuffle(rng, cluePool)) {
-          if (others.length === (rng() < 0.5 ? 2 : 3)) break;
-          if (x.f <= target.f - 4 && (x.t == null || x.t >= target.f) && !cats.has(x.cat)) { others.push(x); cats.add(x.cat); }
-        }
-        if (others.length < 2) return null;
-        const scene = shuffle(rng, [target, ...others]).map(x => Object.assign({}, x));
-        if (s.type === 'pics') {
-          const imgs = await Promise.all(scene.map(x => x.w ? Wiki.lead(x.w) : null));
-          scene.forEach((x, i) => { x.img = imgs[i]; });
-        }
-        const media = `<div class="scene">${scene.map(x => x.img
-          ? `<figure class="sc pic"><img src="${esc(x.img.src)}" alt=""><figcaption>${x.icon} ${x.what} is in the photo</figcaption></figure>`
-          : `<div class="sc"><span class="ic">${x.icon}</span>${esc(x.text)}</div>`).join('')}</div>`;
-        const reveal = `The newest clue sets the floor:<ol class="timeline">${scene.slice().sort((a, b) => b.f - a.f).map(x => `<li${x === scene.find(y => y.text === target.text) ? ' class="hit"' : ''}><b>${x.f}${x.t ? '–' + x.t : '+'}</b> ${esc(x.text)}</li>`).join('')}</ol>`;
-        return { key: null, label: target.text, media, imgs: scene.map(x => x.img).filter(Boolean), prompt: 'What is the earliest year this photo could be from?', kind: 'year', f: target.f, t: target.f, reveal };
-      }
-    },
-    timeline: {
-      icon: '📅', title: 'Timeline', hue: 222, noLearn: true, blurb: 'Put 4 pictures in order, oldest to newest. Trains the core skill: spotting which thing in a photo is the newest.',
-      types: [{ id: 'mixed', label: 'Cars + landmarks + buildings' }, { id: 'cars', label: 'Cars only' }, { id: 'landmarks', label: 'Landmarks only' }, { id: 'architecture', label: 'Buildings only' }, { id: 'logos', label: 'Logos of one brand' }],
-      async question(rng, s) {
-        const items = await timelineItems(rng, s.type || 'mixed');
-        if (!items) return null;
-        const sorted = items.slice().sort((a, b) => a.year - b.year);
-        const reveal = `<ol class="timeline">${sorted.map(x => `<li><b>${x.year}</b> ${esc(x.label)} <small>(${x.what})</small></li>`).join('')}</ol>`;
-        return { key: null, label: 'Timeline: ' + sorted.map(x => x.year).join(' → '), items, prompt: 'Click them from oldest to newest', kind: 'order', reveal };
-      }
-    },
-    gauntlet: {
-      icon: '🏆', title: 'Gauntlet (mixed)', hue: 42, noLearn: true, blurb: 'Everything mixed like a real round: cars, outfits, photos, buildings, houses, landmarks, logos, plates and languages.',
-      types: [{ id: 'mix', label: 'Mixed' }],
-      async question(rng, s, weight) {
-        const m = pick(rng, ['cars', 'cars', 'outfits', 'outfits', 'photos', 'photos', 'architecture', 'houses', 'landmarks', 'landmarks', 'uniforms', 'logos', 'plates', 'languages', 'location', 'clues']);
-        const type = { cars: rng() < 0.6 ? 'year' : 'model', outfits: 'year', photos: 'year', architecture: rng() < 0.5 ? 'year' : rng() < 0.5 ? 'where' : 'style', houses: rng() < 0.6 ? 'year' : rng() < 0.5 ? 'type' : 'region', landmarks: rng() < 0.6 ? 'where' : 'year', uniforms: 'year', logos: 'year', plates: 'country', languages: 'lang', location: 'country', clues: 'named' }[m];
-        const q = await MODES[m].question.call(MODES[m], rng, { type, filter: 'all' }, weight === NO_WEIGHT ? NO_WEIGHT : missWeight(m));
-        if (q) q.sub = m;
-        return q;
-      }
-    }
   };
 
   /* ------------------------------------------------------------ views */
@@ -584,9 +517,8 @@
     });
   }
   const HOME_GROUPS = [
-    { t: 'When is it?', d: 'Date the picture from clothes, cars, buildings and the photo itself.', ids: ['photos', 'outfits', 'cars', 'architecture', 'houses', 'uniforms', 'logos'] },
-    { t: 'Where is it?', d: 'Pin landmarks on the map and read signs, plates and street tells.', ids: ['landmarks', 'location', 'languages', 'plates'] },
-    { t: 'Put it together', d: 'Combine clues the way a real round does.', ids: ['clues', 'timeline', 'gauntlet'] }
+    { t: 'When is it?', d: 'Date the picture from clothes, cars, buildings and the photo itself.', ids: ['architecture', 'outfits', 'cars', 'uniforms', 'logos'] },
+    { t: 'Where is it?', d: 'Pin landmarks and vehicles on the map and read signs and plates.', ids: ['landmarks', 'transport', 'languages', 'plates'] }
   ];
   const grade = p => p >= .85 ? 'Ranked-ready' : p >= .65 ? 'Solid round' : p >= .4 ? 'Getting there' : 'Keep training';
 
@@ -609,11 +541,12 @@
         <div class="hero-text">
           <p class="eyebrow">Training ground for TimeGuessr</p>
           <h1>Read any photo for <em>when</em> and <em>where</em>.</h1>
-          <p class="lede">Picture-first drills for the tells that win rounds: cars, clothes, photo look, buildings, houses, landmarks, signs, plates and logos.
+          <p class="lede">Picture-first drills for the tells that win rounds: buildings and streets, cars, trams and buses, clothes, landmarks, signs, plates and logos.
           Every round ends with a <b>💡 Why this date?</b> breakdown, and the pictures you miss come back more often.</p>
           <div class="row">
-            <a class="btn primary big" href="#/play/gauntlet?type=mix&filter=all&n=10">Play the Gauntlet ▶</a>
+            <a class="btn primary big" href="#/play/architecture?type=mix&filter=all&n=10">Date buildings ▶</a>
             <a class="btn big" href="#/play/landmarks?type=where&filter=all&n=10">📍 Pin landmarks</a>
+            <a class="btn big" href="#/mode/transport">🚋 Public transport</a>
             <a class="btn ghost big" href="#/sheets">Cheat sheets</a>
           </div>
           <p class="sub small">Playing 2v2? Open a mode, press <b>Challenge link</b> and send it: you both get the same rounds.</p>
@@ -669,6 +602,7 @@
           <div class="panel links"><h3>Study</h3>
             ${!m.noLearn ? `<a href="#/learn/${id}">🖼️ Learn gallery<small>Every picture with its tells</small></a>` : ''}
             ${hasSheet(id) ? `<a href="#/sheets/${id}">📋 Cheat sheet<small>The key facts on one page</small></a>` : ''}
+            ${id === 'architecture' ? `<a href="#/learn/houses">🏠 Everyday buildings<small>Homes, apartments and streets by region</small></a><a href="#/sheets/houses">📋 Everyday cheat sheet<small>Every building type with its years</small></a>` : ''}
             <a href="#/sheets/general">🕰️ Era tells<small>Baseline clues for any photo</small></a>
           </div>
           ${(D[SHEET_DATA[id] || id] || {}).about ? `<p class="sub small about">${esc((D[SHEET_DATA[id] || id] || {}).about)}</p>` : ''}
@@ -709,7 +643,7 @@
       <span class="hud-r">${g.limit && clock ? `<span class="clock" id="clock">⏱ ${g.limit}s</span>` : ''}<span id="score"><span class="rd">Round ${g.round}${g.n ? ' / ' + g.n : ''}</span><b>${g.total.toLocaleString('en')}</b><small>pts</small></span></span>
     </div>${pips(g)}${g.limit && clock ? `<div class="timebar"><i style="animation-duration:${g.limit}s"></i></div>` : ''}`;
   }
-  const roundImgs = q => (q.imgs || (q.items ? q.items.map(x => x.img) : [q.img])).filter(Boolean);
+  const roundImgs = q => [q.img].filter(Boolean);
   const preload = src => new Promise(res => { const im = new Image(); im.onload = () => res(true); im.onerror = () => res(false); im.src = src; setTimeout(() => res(true), 6000); });
   async function nextRound() {
     const g = game; const tok = g.token;
@@ -756,9 +690,6 @@
         ? `<div class="mapbox"><div id="map" class="map"></div><div class="maphint" id="maphint">📍 Click the map to drop your pin · scroll or pinch to zoom</div></div>
            <div class="row center"><button class="btn primary big" id="go" disabled>Lock in ⏎</button></div>`
         : `<p class="sub center">The map could not load (is unpkg/cdnjs or the map tile server blocked?). Pick another question type for this mode.</p>`;
-    } else if (q.kind === 'order') {
-      stage = `<div class="ogrid">${q.items.map((x, i) => `<button class="ocard${x.logo ? ' logo' : ''}" data-i="${i}"><img src="${esc(x.img.src)}" alt="picture ${i + 1}"><kbd>${i + 1}</kbd><span class="rank"></span><span class="olab"></span></button>`).join('')}</div>`;
-      answerUi = `<div class="row center"><button class="btn ghost" id="undo">Undo</button><button class="btn primary big" id="go" disabled>Check order ⏎</button></div>`;
     } else answerUi = `<div class="choices">${q.options.map((o, i) => `<button class="btn choice" data-id="${esc(o.id)}"><kbd>${i + 1}</kbd><span>${esc(o.label)}</span></button>`).join('')}</div>`;
     $('.play').innerHTML = `${hud(g, q)}<div class="board${q.kind === 'map' ? ' maplay' : ''}">${stage}
       <div class="console"><h2 class="prompt">${q.prompt}</h2>
@@ -785,24 +716,6 @@
       });
       setTimeout(() => map.invalidateSize(), 60);
       $('#go').onclick = () => { if (g.pin) answer(g.pin); };
-    } else if (q.kind === 'order') {
-      g.order = [];
-      const paint = () => {
-        $$('.ocard').forEach(b => { const r = g.order.indexOf(+b.dataset.i); b.classList.toggle('picked', r >= 0); b.querySelector('.rank').textContent = r >= 0 ? r + 1 : ''; });
-        $('#go').disabled = g.order.length < q.items.length;
-      };
-      $$('.ocard').forEach(b => b.onclick = () => {
-        if (g.answered === g.round) return;
-        const i = +b.dataset.i, r = g.order.indexOf(i);
-        if (r >= 0) g.order.splice(r); // un-pick this card and everything after it
-        else {
-          g.order.push(i);
-          if (g.order.length === q.items.length - 1) g.order.push(q.items.findIndex((_, k) => !g.order.includes(k))); // last one is forced
-        }
-        paint();
-      });
-      $('#undo').onclick = () => { if (g.answered !== g.round) { g.order.pop(); paint(); } };
-      $('#go').onclick = () => answer(g.order.slice());
     } else {
       $$('.choice').forEach(b => b.onclick = () => answer(b.dataset.id));
     }
@@ -820,7 +733,6 @@
       const q = g.q;
       if (q.kind === 'year') answer(+$('#yr').value, true);
       else if (q.kind === 'map') answer(g.pin || null, true);
-      else if (q.kind === 'order') answer(g.order.concat(q.items.map((_, i) => i).filter(i => !g.order.includes(i))), true);
       else answer(null, true);
     }, 1000);
   }
@@ -840,38 +752,28 @@
       verdict = r.off === 0 ? `Spot on: <b>${val}</b>` : `You said <b>${val}</b>, ${r.off} year${r.off === 1 ? '' : 's'} off`;
       $('#answer').innerHTML = `<div class="yearline">${yearLine(val, q.f, q.t)}</div>`;
     } else if (q.kind === 'map') {
-      const truth = { lat: q.lat, lon: q.lon };
-      const d = val ? km(val, truth) : null;
-      pts = val ? geoScore(d) : 0;
-      verdict = !val ? 'No pin dropped' : d <= 25 ? `Spot on: <b>${fmtKm(d)}</b> away` : `<b>${fmtKm(d)}</b> away`;
+      // A question can have several right places (a tram that runs in many cities): the nearest one counts.
+      const places = (q.places || [[q.place, q.lat, q.lon]]).map(([n, lat, lon]) => ({ n, lat, lon }));
+      const near = val ? places.reduce((a, b) => km(val, a) <= km(val, b) ? a : b) : places[0];
+      const d = val ? km(val, near) : null, r = q.r || 25;
+      pts = val ? geoScore(d, r) : 0;
+      verdict = !val ? 'No pin dropped' : d <= r ? `Spot on: <b>${fmtKm(d)}</b> from ${esc(near.n)}` : `<b>${fmtKm(d)}</b> from ${esc(near.n)}`;
       const map = g.map;
       if (map) {
         if (g.pinM) g.pinM.dragging.disable();
         // Draw the answer on the same copy of the world as the pin, so the line takes the short way round.
-        const gl = g.pinM ? g.pinM.getLatLng().lng : q.lon; let tl = q.lon;
-        while (tl - gl > 180) tl -= 360; while (gl - tl > 180) tl += 360;
-        L.marker([q.lat, tl], { icon: pinIcon('truth'), keyboard: false }).addTo(map)
-          .bindTooltip(esc(q.place), { permanent: true, direction: 'top', offset: [0, -30], className: 'pintip' });
+        const gl = g.pinM ? g.pinM.getLatLng().lng : near.lon;
+        const wrap = lon => { while (lon - gl > 180) lon -= 360; while (gl - lon > 180) lon += 360; return lon; };
+        places.filter(x => x !== near).forEach(x => L.circleMarker([x.lat, wrap(x.lon)], { radius: 6, color: '#fff', weight: 2, fillColor: '#2f9e5b', fillOpacity: 1 }).addTo(map).bindTooltip(esc(x.n)));
+        const tl = wrap(near.lon);
+        L.marker([near.lat, tl], { icon: pinIcon('truth'), keyboard: false }).addTo(map)
+          .bindTooltip(esc(q.places ? near.n : q.place), { permanent: true, direction: 'top', offset: [0, -30], className: 'pintip' });
         if (g.pinM) {
-          L.polyline([g.pinM.getLatLng(), [q.lat, tl]], { color: '#1d1a16', weight: 3, dashArray: '2 8', lineCap: 'round' }).addTo(map);
-          map.flyToBounds(L.latLngBounds([g.pinM.getLatLng(), [q.lat, tl]]).pad(0.35), { maxZoom: 11, duration: 0.8 });
-        } else map.flyTo([q.lat, tl], 6, { duration: 0.8 });
+          L.polyline([g.pinM.getLatLng(), [near.lat, tl]], { color: '#1d1a16', weight: 3, dashArray: '2 8', lineCap: 'round' }).addTo(map);
+          map.flyToBounds(L.latLngBounds([g.pinM.getLatLng(), [near.lat, tl]]).pad(0.35), { maxZoom: 11, duration: 0.8 });
+        } else map.flyTo([near.lat, tl], 6, { duration: 0.8 });
       }
       const go = $('#go'); if (go) go.closest('.row').remove();
-    } else if (q.kind === 'order') {
-      // Score = share of pairs that are in the right relative order.
-      let good = 0, all = 0;
-      for (let a = 0; a < val.length; a++) for (let b = a + 1; b < val.length; b++) { all++; if (q.items[val[a]].year < q.items[val[b]].year) good++; }
-      pts = Math.round(1000 * good / all);
-      verdict = pts === 1000 ? 'Perfect order!' : `${good} of ${all} pairs in the right order`;
-      const truth = q.items.map((x, i) => i).sort((a, b) => q.items[a].year - q.items[b].year);
-      $$('.ocard').forEach(b => {
-        const i = +b.dataset.i, mine = val.indexOf(i), right = truth.indexOf(i), x = q.items[i];
-        b.disabled = true; b.classList.remove('picked'); b.classList.add(mine === right ? 'right' : 'wrong');
-        b.querySelector('.rank').textContent = mine === right ? right + 1 : `${mine + 1}→${right + 1}`;
-        b.querySelector('.olab').innerHTML = `<b>${x.year}</b> ${esc(x.label)}`;
-      });
-      $('#answer').innerHTML = '';
     } else {
       pts = val === q.answer ? 1000 : 0;
       verdict = pts ? 'Correct!' : timedOut && val == null ? 'No answer' : 'Not quite';
@@ -921,8 +823,7 @@
     if (!game || !$('.play')) return;
     if (e.target.tagName === 'INPUT' && e.target.type !== 'range') return;
     if (e.key === 'Enter') { const n = $('#next'); if (n) { e.preventDefault(); n.click(); } else if ($('#go')) { e.preventDefault(); $('#go').click(); } }
-    if (/^[1-4]$/.test(e.key)) { const b = $$('.choice, .ocard')[+e.key - 1]; if (b && !b.disabled) b.click(); }
-    if (e.key === 'Backspace' && $('#undo')) { e.preventDefault(); $('#undo').click(); }
+    if (/^[1-4]$/.test(e.key)) { const b = $$('.choice')[+e.key - 1]; if (b && !b.disabled) b.click(); }
   });
 
   /* ---------------- learn galleries ---------------- */
@@ -985,6 +886,7 @@
       .bindPopup(`<b>${esc(x.n)}</b><br>${esc(x.sub)}`));
     if (list.length) map.fitBounds(L.latLngBounds(list.map(x => [x.lat, x.lon])).pad(0.08));
   }
+  const archTabs = on => `<div class="tabs">${[['architecture', '🏛️ Famous buildings & styles'], ['houses', '🏠 Everyday homes, apartments & streets']].map(([k, l]) => `<a class="tab${k === on ? ' on' : ''}" href="#/learn/${k}">${l}</a>`).join('')}</div>`;
   function learnHead(id, t, extra = '') { return `<div class="crumb"><a href="#/">Train</a> / <a href="#/mode/${id}">${MODES[id].title}</a> / Learn</div><p class="eyebrow">Learn gallery</p><h1>${MODES[id].icon} ${t}</h1>${extra}`; }
 
   function viewLearn(id) {
@@ -1003,20 +905,26 @@
         ${D.landmarks.regions.map(g => `<h2 class="dechead">${esc(g)}</h2><div class="grid gallery">${marks.filter(l => l.g === g).sort((a, b) => a.y - b.y).map(l => leadCard(l.w, `<div class="cap"><b>${esc(l.n)}</b><span>${markRange(l)} · ${esc(l.city)}</span><em>${esc(l.tell)}</em></div>`,
           () => ({ title: `${esc(l.n)} <small>${markRange(l)}</small>`, body: `<p class="tell">${esc(l.tell)}</p><p class="sub">${esc(l.city)}. A photo showing it is from ${l.y} or later${l.gone ? ` and before ${l.gone}` : ''}.</p>${why(l.y, l.y, ['build', 'events'])}` }))).join('')}</div>`).join('')}</section>`;
       loadLeads(); fillPlaceMap(marks.map(l => ({ lat: l.lat, lon: l.lon, n: l.n, sub: `${l.city} · ${markRange(l)}` })));
+    } else if (id === 'transport') {
+      app.innerHTML = `<section>${head('Public transport', `<p class="sub">${esc(TR.about)} Click any picture for the explanation.</p>`)}
+        ${placeMap()}
+        <div class="chips">${TR.kinds.map(k => `<a class="chip" href="#tk-${k}" data-jump="tk-${k}">${KIND_EMOJI[k]} ${plural(k)}</a>`).join('')}</div>
+        ${TR.kinds.map(k => `<h2 id="tk-${k}" class="dechead">${KIND_EMOJI[k]} ${plural(k)}</h2><div class="grid gallery">${trans.filter(x => x.k === k).sort((a, b) => a.f - b.f).map(x => leadCard(x.w, `<div class="cap"><b>${esc(x.n)}</b><span>${transRange(x)} · ${esc(x.places.slice(0, 3).map(p => p[0]).join(', '))}${x.places.length > 3 ? '…' : ''}</span><em>${esc(x.tell)}</em></div>`,
+          () => ({ title: `${esc(x.n)} <small>${transRange(x)}</small>`, body: transExplain(x, null) }))).join('')}</div>`).join('')}</section>`;
+      $$('[data-jump]').forEach(a => a.onclick = ev => { ev.preventDefault(); document.getElementById(a.dataset.jump).scrollIntoView({ behavior: 'smooth' }); });
+      loadLeads(); fillPlaceMap([].concat(...trans.map(x => x.places.map(([c, lat, lon]) => ({ lat, lon, n: `${KIND_EMOJI[x.k]} ${x.n}`, sub: `${c} · ${transRange(x)}` })))));
     } else if (id === 'uniforms') {
       app.innerHTML = `<section>${head('Uniforms & helmets', `<p class="sub">${esc(D.military.about)}</p>`)}
         ${D.military.kinds.map(k => `<h2 class="dechead">${esc(k)}</h2><div class="grid gallery">${mil.filter(x => x.k === k).sort((a, b) => a.f - b.f).map(x => leadCard(x.w, `<div class="cap"><b>${esc(x.n)}</b><span>${range(x.f, x.t)} · ${esc(x.army)}</span><em>${esc(x.tell)}</em></div>`,
           () => ({ title: `${esc(x.n)} <small>${range(x.f, x.t)}</small>`, body: `<p class="tell">${esc(x.tell)}</p><p class="sub">${esc(x.army)}</p>${why(x.f, x.t == null ? NOW : Math.min(x.t, x.f + 9), ['events', 'photo'], { sum: 'When it was introduced:' })}` }))).join('')}</div>`).join('')}</section>`;
       loadLeads();
-    } else if (id === 'photos') {
-      yearLearn('photos', 'Photos year by year', D.photos.about, e => { const pd = photoDecs.find(x => x.f === e.d); return `<p class="tell"><b>📷 Look:</b> ${esc(pd ? pd.look : e.photo)}<br><b>🛣️ Street:</b> ${esc(e.street)}</p>`; }, ['photo', 'people', 'street', 'cars', 'tech']);
     } else if (id === 'outfits') {
       yearLearn('outfits', 'Fashion year by year', D.outfits.about, e => { const row = outfitRow(e.d); return row.length ? `<p class="tell"><b>👗 Women:</b> ${esc(row[1])}<br><b>🎩 Men:</b> ${esc(row[2])}<br><b>⚡ Quick tell:</b> ${esc(row[3])}</p>` : `<p class="tell">${esc(e.people)}</p>`; }, ['photo']);
     } else if (id === 'houses') {
-      app.innerHTML = `<section>${head('Houses & streets', `<p class="sub">${esc(H.about)} Click any picture for the explanation.</p>`)}
+      app.innerHTML = `<section>${learnHead('architecture', 'Everyday buildings', `${archTabs('houses')}<p class="sub">${esc(H.about)} Click any picture for the explanation.</p>`)}
         <div class="chips">${H.regions.map((g, i) => `<a class="chip" href="#hr${i}" data-jump="hr${i}">${esc(g)}</a>`).join('')}</div>
         ${H.regions.map((g, i) => `<h2 id="hr${i}" class="dechead">${esc(g)}</h2>${houses.filter(h => h.g === g).sort((a, b) => a.f - b.f).map(h => `
-          <h3 class="yearhead">${esc(h.n)} <small>${houseRange(h)}</small></h3>${houseBlock(h, false)}
+          <h3 class="yearhead">${KIND_ICON[h.k] || ''} ${esc(h.n)} <small>${houseRange(h)}</small></h3>${houseBlock(h, false)}
           <div class="grid gallery small" data-house="${h.id}"><div class="loading">Loading…</div></div>`).join('')}`).join('')}</section>`;
       $$('[data-jump]').forEach(a => a.onclick = ev => { ev.preventDefault(); document.getElementById(a.dataset.jump).scrollIntoView({ behavior: 'smooth' }); });
       $$('[data-house]').forEach(el => lazy(el, async () => {
@@ -1024,7 +932,7 @@
         picGrid(el, await housePics(h), img => `<em>${esc(img.desc || normFile(img.file))}</em>`, img => ({ title: `${esc(h.n)} <small>${houseRange(h)}</small>`, body: houseExplain(h, img) }), 8);
       }));
     } else if (id === 'architecture') {
-      app.innerHTML = `<section>${head('Architecture by style', `<p class="sub">${esc(A.about)} Click any picture for the explanation.</p>`)}
+      app.innerHTML = `<section>${head('Famous buildings by style', `${archTabs('architecture')}<p class="sub">${esc(A.about)} Click any picture for the explanation.</p>`)}
         ${placeMap()}
         <div class="chips">${styles.map(st => `<a class="chip" href="#st-${st.id}" data-jump="st-${st.id}">${esc(st.n)}</a>`).join('')}</div>
         ${styles.map(st => `<h2 id="st-${st.id}" class="dechead">${esc(st.n)} <small>${styleRange(st)}</small></h2>${styleBlock(st)}
@@ -1094,26 +1002,18 @@
       case 'logos': return [
         { title: 'Logo changes', cols: ['Brand', 'Year', 'Change'], rows: brands.flatMap(b => b.timeline.map(([y, t]) => [b.b, y, t])),
           groups: brands.map(b => ({ name: b.b, items: b.timeline.map(([y, t]) => ({ tag: y, body: t })) })) }];
-      case 'photos': return [
-        { title: 'The look of each decade', cols: ['Decade', 'Look'], rows: photoDecs.map(d => [`${d.f}s`, d.look]), one: true,
-          groups: [{ items: photoDecs.map(d => ({ tag: `${d.f}s`, body: d.look })) }] },
-        { title: 'Photo tells', cols: ['Clue', 'Period'], rows: D.general.sheet.filter(r => r[0] === 'Photo').map(r => [r[1], r[2]]), one: true,
-          groups: [{ items: D.general.sheet.filter(r => r[0] === 'Photo').map(r => ({ tag: r[2], body: r[1] })) }] }];
+      case 'transport': return [
+        { title: 'Vehicles: introduced in…', cols: ['Vehicle', 'Kind', 'Introduced', 'Until', 'Region', 'Runs in', 'Tell'], rows: trans.map(x => [x.n, x.k, x.f, x.t || 'today', x.g, transPlaces(x), x.tell]),
+          groups: TR.kinds.map(k => ({ name: `${KIND_EMOJI[k]} ${plural(k)}`, items: trans.filter(x => x.k === k).sort((a, b) => a.f - b.f).map(x => ({ tag: transRange(x), h: x.n, sub: transPlaces(x), body: x.tell })) })) },
+        { title: 'Where: by region', cols: ['Region', 'Vehicles'], rows: TR.regions.map(g => [g, trans.filter(x => x.g === g).map(x => x.n).join(', ')]),
+          groups: TR.regions.map(g => ({ name: g, items: trans.filter(x => x.g === g).sort((a, b) => a.f - b.f).map(x => ({ tag: x.f, h: `${KIND_EMOJI[x.k]} ${x.n}`, body: transPlaces(x) })) })) }];
       case 'uniforms': return [
         { title: 'Uniforms & helmets', cols: ['Name', 'Kind', 'Army', 'From', 'To', 'Tell'], rows: mil.map(x => [x.n, x.k, x.army, x.f, x.t == null ? 'today' : x.t, x.tell]),
           groups: D.military.kinds.map(k => ({ name: k, items: mil.filter(x => x.k === k).sort((a, b) => a.f - b.f).map(x => ({ tag: range(x.f, x.t), h: x.n, sub: x.army, body: x.tell })) })) }];
-      case 'location': return [
-        { title: 'Country tells', cols: ['Country', 'Region', 'Drives', 'Currency', 'Web', 'Tell'], rows: countries.map(c => [c.c, plateByC[c.c].g, c.d, c.cur, c.tld, c.x]),
-          groups: plateGroups.map(g => ({ name: g, items: countries.filter(c => plateByC[c.c].g === g).map(c => ({ h: c.c, kv: [['Drives', c.d], ['Money', c.cur], ['Web', c.tld]], body: c.x })) })) },
-        { title: 'Driving on the left', cols: ['Country'], rows: leftDrive().map(x => [x]), one: true,
-          groups: [{ items: [{ body: leftDrive().join(' · ') }] }] }];
-      case 'clues': return [
-        { title: 'Not before… (and gone after)', cols: ['Clue', 'Category', 'From', 'Until'], rows: D.clues.items.map(x => [x.c, x.cat, x.f, x.t || '']),
-          groups: groupBy(D.clues.items.slice().sort((a, b) => a.f - b.f), x => x.cat).map(([cat, xs]) => ({ name: `${CLUE_ICONS[cat] || ''} ${cat}`, items: xs.map(x => ({ tag: x.t ? `${x.f}–${x.t}` : `${x.f}+`, body: x.c })) })) }];
       case 'houses': return [
-        { title: 'House types by region', cols: ['House type', 'Region', 'From', 'To', 'Look for', 'Why it dates', "Don't confuse"], rows: houses.map(h => [h.n, h.g, h.f, h.t >= NOW ? 'today' : h.t, h.feat, h.ex, h.vs]),
+        { title: 'Everyday building types by region', cols: ['Building type', 'Region', 'From', 'To', 'Look for', 'Why it dates', "Don't confuse"], rows: houses.map(h => [h.n, h.g, h.f, h.t >= NOW ? 'today' : h.t, h.feat, h.ex, h.vs]),
           groups: H.regions.map(g => ({ name: g, items: houses.filter(h => h.g === g).sort((a, b) => a.f - b.f).map(h => ({ tag: houseRange(h), h: h.n, kv: [['Look for', h.feat], ['Dates', h.ex], ['Not', h.vs]] })) })) },
-        { title: 'By decade', cols: ['Decade', 'New house types'], rows: groupBy(houses.slice().sort((a, b) => a.f - b.f), h => decade(Math.max(h.f, 1890))).map(([d, hs]) => [`${d === 1890 ? 'before 1900' : d + 's'}`, hs.map(h => h.n).join(', ')]),
+        { title: 'By decade', cols: ['Decade', 'New building types'], rows: groupBy(houses.slice().sort((a, b) => a.f - b.f), h => decade(Math.max(h.f, 1890))).map(([d, hs]) => [`${d === 1890 ? 'before 1900' : d + 's'}`, hs.map(h => h.n).join(', ')]),
           groups: groupBy(houses.slice().sort((a, b) => a.f - b.f), h => decade(Math.max(h.f, 1890))).map(([d, hs]) => ({ name: `${d === 1890 ? 'Before 1900' : d + 's'}`, items: [{ body: hs.map(h => `${h.n} (${h.g})`).join(' · ') }] })) }];
       case 'architecture': return [
         { title: 'Styles and their time windows', cols: ['Style', 'From', 'To', 'Look for', 'Why it dates', "Don't confuse"], rows: styles.map(st => [st.n, st.f, st.t > NOW ? 'today' : st.t, st.feat, st.ex, st.vs]),
@@ -1131,11 +1031,10 @@
   function renderFact(f) {
     return `<li class="fact">${f.tag != null ? `<span class="tag">${esc(f.tag)}</span>` : ''}${f.h ? `<b>${esc(f.h)}</b>${f.sub ? ` <small>${esc(f.sub)}</small>` : ''}${f.body || f.kv ? '<br>' : ''}` : ''}${f.body ? `<span>${esc(f.body)}</span>` : ''}${(f.kv || []).map(([k, v]) => `<div class="kv"><span>${esc(k)}</span>${esc(v)}</div>`).join('')}${f.note ? `<div class="note">${esc(f.note)}</div>` : ''}</li>`;
   }
-  const SHEET_TABS = [['general', '🕰️ Era tells'], ['clues', '🧩 Clues'], ['cars', '🚗 Cars'], ['outfits', '👗 Outfits'], ['photos', '📷 Photos'], ['landmarks', '🏙️ Landmarks'], ['architecture', '🏛️ Architecture'], ['houses', '🏠 Houses'], ['uniforms', '🪖 Military'],
-    ['location', '🌍 Countries'], ['languages', '🔤 Languages'], ['plates', '🚘 Plates'], ['logos', '🥤 Logos']];
-  const SHEET_DATA = { location: 'countries', uniforms: 'military' };
+  const SHEET_TABS = [['general', '🕰️ Era tells'], ['cars', '🚗 Cars'], ['outfits', '👗 Outfits'], ['landmarks', '🏙️ Landmarks'], ['architecture', '🏛️ Architecture'], ['houses', '🏠 Everyday buildings'], ['transport', '🚋 Transport'], ['uniforms', '🪖 Military'],
+['languages', '🔤 Languages'], ['plates', '🚘 Plates'], ['logos', '🥤 Logos']];
+  const SHEET_DATA = { uniforms: 'military' };
   function hasSheet(id) { return SHEET_TABS.some(([k]) => k === id); }
-  const leftDrive = () => countries.filter(c => /left/i.test(c.d)).map(c => c.d.startsWith('Left') ? c.c : `${c.c} (until ${c.d.match(/until (\d+)/)[1]})`);
   function viewSheets(id) {
     setNav('sheets');
     if (!hasSheet(id)) id = 'general';
@@ -1199,6 +1098,13 @@
     const parts = path.split('/').filter(Boolean);
     const q = new URLSearchParams(qs || '');
     window.scrollTo(0, 0);
+    // Removed / merged modes: Houses lives in Architecture now.
+    if ((parts[0] === 'mode' || parts[0] === 'play') && parts[1] === 'houses') {
+      const t = { year: 'everyday', type: 'everydaytype', region: 'everydayregion' }[q.get('type')] || 'everyday';
+      q.set('type', t); if (q.get('filter') && q.get('filter') !== 'all' && !/^(pre45|postwar|post80)$/.test(q.get('filter'))) q.set('filter', 'r:' + q.get('filter'));
+      return location.replace(`#/${parts[0]}/architecture${parts[0] === 'play' ? '?' + q : ''}`);
+    }
+    if ((parts[0] === 'mode' || parts[0] === 'play' || parts[0] === 'learn') && parts[1] && !MODES[parts[1]] && parts[1] !== 'houses') return location.replace('#/');
     switch (parts[0]) {
       case 'mode': return viewMode(parts[1]);
       case 'play': return viewPlay(parts[1], q);

@@ -12,26 +12,21 @@ Picture-based training for **TimeGuessr** (1900–today), made for practising 2v
 | 🚘 Plates | Current and historic plates for 59 countries | Country (4 choices from the same region) |
 | 🥤 Logos | Historic logo files (Coca-Cola, Pepsi, Shell, BP, VW, Apple, Nokia, …) | Years the design was in use (slider) |
 | 🏙️ Landmarks | 67 towers, bridges and buildings 1902–2019 (Twin Towers, Burj Khalifa, Shard, Pudong, …) | **Where is it?** Drop a pin on a world map (scored by distance), or year completed (slider) |
-| 📷 Photo era | Thousands of photos from the Commons *1955 photographs* / *People in 1955* categories for every year, or the classic Wikipedia decade-article set; optional single-decade focus | Year, from the photo's look alone (slider) |
-| 🏛️ Architecture | 130 dated buildings in 16 styles (Art Nouveau → Art Deco → Bauhaus → Stalinist → Brutalism → panel blocks → Postmodern → Deconstructivism → parametric), plus extra pictures per style from Commons | Year built (slider), where it is (map pin), style (4 choices), or date a style picture (slider) |
-| 🏠 Houses & streets | Everyday homes in 31 house types across North America, the UK, Western/Northern Europe, the Eastern Bloc and Asia-Pacific (Victorian terraces, Craftsman bungalows, 1930s semis, ranch houses, Khrushchyovkas, McMansions, …) with pictures from each type's Wikipedia article | Years the type was built (slider), house type (4 choices) or region (4 choices) |
+| 🏛️ Architecture | **Everyday homes, apartment blocks and streets**: about 60 building types across 11 world regions (North & Latin America, UK, Western/Northern & Southern Europe, Eastern Bloc, Middle East & Africa, South, East & Southeast Asia, Oceania), with pictures from each type's Wikipedia article and Commons categories. Plus 130 famous buildings in 16 styles (Art Nouveau → Art Deco → Bauhaus → Brutalism → Postmodern → parametric) | Mixed (default), when an everyday type was built (slider), its name or its part of the world (4 choices); famous buildings: year built (slider) or where (map pin); style (4 choices) |
+| 🚋 Public transport | About 80 trams, buses, trolleybuses, metros, trains and taxis (Routemaster, Tatra T3, Ikarus, PCC, Shinkansen, TGV, jeepney, …) | **Where does it run?** (map pin; the nearest city it runs in counts), year introduced (slider), or name (4 choices) |
 | 🪖 Uniforms & helmets | 21 helmets, headgear and camouflage patterns (Pickelhaube → UCP) | Years in use (slider) or name (4 choices) |
-| 🌍 Which country? | A plate photo or street signs plus text clues (driving side, currency, web domain, other tells) for 60 countries | Country (4 choices from the same region) |
-| 🧩 Newest clue | A scene with 3–4 dated clues (objects, events, cars, landmarks; optionally as photos) | Earliest possible year (slider) |
-| 📅 Timeline | 4 pictures (cars, landmarks, or logos of one brand) | Order them oldest → newest |
-| 🏆 Gauntlet | Mix of all of the above | — |
 
 * **💡 Why this date?** After every round an explanation box shows what dates this exact picture: its Commons description,
   the decade's tells (photo look, clothes, street, cars, tech, buildings, history) and how the decades before and after look different.
 * **Learn galleries:** every mode has a browsable gallery with the tells. Click any picture to open it big with its explanation.
-  Outfits and Photo era are browsable year by year (1900–today); Architecture is browsable style by style.
+  Outfits are browsable year by year (1900–today); Architecture has a famous-buildings page by style and an everyday-buildings page by region.
 * **Cheat sheets:** every mode has a sheet of its most important tells, grouped into cards (by era, region, brand, …),
   filterable, printable, and downloadable as CSV.
   Everything is also in [`TimeTrainer_Cheatsheets.xlsx`](TimeTrainer_Cheatsheets.xlsx) (one sheet per mode).
 * **Era tells:** baseline clues for any photo (photo quality, phones, streetlights, landmarks, events).
-* **Map guessing:** place questions (Landmarks, Architecture) are answered by dropping a pin on an OpenStreetMap map
-  (Leaflet). Within 25 km scores 1000; the score falls off with distance (~620 at 500 km, ~140 at 2,000 km).
-  The Landmarks and Architecture learn pages also show every place on a map.
+* **Map guessing:** place questions (Landmarks, Architecture, Public transport) are answered by dropping a pin on an OpenStreetMap map
+  (Leaflet). Within 25 km scores 1000 (for vehicles that run nationwide the radius is larger); the score then falls off with
+  distance (~620 at 500 km, ~140 at 2,000 km). The Landmarks, Architecture and Public transport learn pages show every place on a map.
 * **Timer:** optional 60 / 30 / 15 s per round, to practise under ranked pressure.
 * **Weak spots:** items you miss come back more often (stored in your browser).
 * **Challenge links:** press *Challenge link* and send it to your teammate. You both get the same rounds; compare scores with *Copy result*.
@@ -51,7 +46,9 @@ your browser. If nothing loads, check that an ad/privacy blocker isn't blocking 
 
 ## Editing content
 
-All content is in `data/*.json` (`cars`, `outfits`, `languages`, `plates`, `logos`, `landmarks`, `countries`, `clues`, `photos`, `military`, `general`, `architecture`, `eras`, `houses`).
+All content is in `data/*.json` (`cars`, `outfits`, `languages`, `plates`, `logos`, `landmarks`, `military`, `general`, `architecture`, `eras`, `houses`, `transport`).
+`houses.json` (everyday buildings) is generated by `tools/make_houses.py` and `transport.json` by `tools/make_transport.py`: edit those scripts, then run them.
+`python3 tools/check_pics.py` counts the pictures behind every building type and vehicle (and shows which regions and decades are covered); it reads the normal Wikipedia/Commons pages, so it works where the API is rate-limited.
 `eras.json` holds the decade-by-decade tells behind the *Why this date?* explanations.
 After editing, rebuild the bundle and the Excel file:
 

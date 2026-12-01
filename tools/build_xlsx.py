@@ -10,7 +10,7 @@ from openpyxl.utils import get_column_letter
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 D = {m: json.load(open(os.path.join(ROOT, "data", m + ".json"), encoding="utf-8"))
-     for m in ["cars", "outfits", "languages", "plates", "logos", "landmarks", "countries", "clues", "photos", "military", "general", "architecture", "eras", "houses"]}
+     for m in ["cars", "outfits", "languages", "plates", "logos", "landmarks", "military", "general", "architecture", "eras", "houses", "transport"]}
 
 HEAD = PatternFill("solid", fgColor="E8A33D")
 TITLE = Font(bold=True, size=14)
@@ -87,31 +87,22 @@ def main():
          [[b["n"], b["city"], sty[b["s"]]["n"], f'{b["y"]}–{b["yt"]}' if b.get("yt") else b["y"], b["tell"]] for b in sorted(ar["items"], key=lambda b: ([x["id"] for x in ar["styles"]].index(b["s"]), b["y"]))]),
     ], [36, 22, 30, 60, 60, 50])
     ho = D["houses"]
-    add_sheet(wb, "Houses", ho["about"], [
-        ("House types by region", ["House type", "Region", "From", "To", "Look for", "Why it dates", "Don't confuse"],
+    add_sheet(wb, "Everyday buildings", ho["about"], [
+        ("Building types by region", ["Building type", "Region", "From", "To", "Look for", "Why it dates", "Don't confuse"],
          [[h["n"], h["g"], h["f"], h["t"] if h["t"] < 2026 else "today", h["feat"], h["ex"], h["vs"]]
           for h in sorted(ho["items"], key=lambda h: (ho["regions"].index(h["g"]), h["f"]))]),
     ], [30, 22, 7, 7, 60, 50, 45])
-    cl = D["clues"]
-    add_sheet(wb, "Clues", cl["about"], [
-        ("Not before… (and gone after)", ["Clue", "Category", "From", "Until"],
-         [[x["c"], x["cat"], x["f"], x.get("t") or ""] for x in sorted(cl["items"], key=lambda x: x["f"])]),
-    ], [55, 18, 8, 8])
-    ph = D["photos"]
-    add_sheet(wb, "Photo era", ph["about"], [
-        ("The look of each decade", ["Decade", "Look"], [[f'{d["f"]}s', d["look"]] for d in ph["decades"]]),
-    ], [10, 100])
     mi = D["military"]
     add_sheet(wb, "Military", mi["about"], [
         ("Uniforms & helmets", ["Name", "Kind", "Army", "From", "To", "Tell"],
          [[x["n"], x["k"], x["army"], x["f"], x["t"] or "today", x["tell"]] for x in sorted(mi["items"], key=lambda x: (mi["kinds"].index(x["k"]), x["f"]))]),
     ], [30, 12, 30, 7, 7, 70])
-    plate_g = {x["c"]: x["g"] for x in p["items"]}
-    co = D["countries"]
-    add_sheet(wb, "Countries", co["about"], [
-        ("Country tells", ["Country", "Region", "Drives", "Currency", "Web", "Tell"],
-         [[x["c"], plate_g.get(x["c"], ""), x["d"], x["cur"], x["tld"], x["x"]] for x in co["items"]]),
-    ], [18, 18, 22, 50, 22, 60])
+    tr = D["transport"]
+    add_sheet(wb, "Public transport", tr["about"], [
+        ("Vehicles", ["Vehicle", "Kind", "Introduced", "In service until", "Where", "Tell"],
+         [[x["n"], x["k"], x["f"], x.get("t") or "today", ", ".join(c[0] for c in x["places"]), x["tell"]]
+          for x in sorted(tr["items"], key=lambda x: (tr["kinds"].index(x["k"]), x["f"]))]),
+    ], [34, 11, 10, 10, 40, 70])
     out = os.path.join(ROOT, "TimeTrainer_Cheatsheets.xlsx")
     wb.save(out)
     print("wrote", out)

@@ -397,32 +397,6 @@ textarea { margin: 8px 0; }
 .vshead { margin: 12px 0 0; font-size: .72rem; text-transform: uppercase; letter-spacing: .1em; color: var(--mute); font-weight: 600; }
 .thispic { margin: 8px 0; padding: 8px 12px; border-left: 3px solid var(--accent); background: #f0a83c10; border-radius: 0 8px 8px 0; }
 
-/* ---------------------------------------------------------------- clue scenes / timeline */
-.clueboard, .scene { width: 100%; background: radial-gradient(120% 100% at 50% 0%, #2a241e, var(--panel)); padding: 18px; display: grid; gap: 12px; }
-.clueboard .media img { max-height: 40vh; }
-.clueboard .signs { border-radius: 10px; min-height: 0; padding: 24px; }
-.cluelist { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
-.cluelist li, .sc { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; display: flex; gap: 12px; align-items: center; }
-.cluelist li span, .sc .ic { font-size: 1.4rem; }
-.scene { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
-.sc { font-size: 1.02rem; }
-.sc.pic { margin: 0; padding: 0; overflow: hidden; flex-direction: column; align-items: stretch; gap: 0; }
-.sc.pic img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; background: #000; }
-.sc.pic figcaption { padding: 8px 10px; font-size: .9rem; }
-.ogrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
-.ocard { position: relative; padding: 0; border: 2px solid var(--line); border-radius: var(--r); overflow: hidden; background: var(--panel); cursor: pointer; display: flex; flex-direction: column; color: var(--ink); font: inherit; transition: border-color .15s, transform .15s var(--ease); }
-.ocard .olab:not(:empty) { flex: 1; }
-.ocard:hover:not(:disabled) { border-color: var(--accent); transform: translateY(-2px); }
-.ocard img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; }
-.ocard.logo img { object-fit: contain; background: #f4f1ec; padding: 12px; }
-.ocard kbd { position: absolute; top: 8px; left: 8px; background: #000a; }
-.ocard .rank:not(:empty) { position: absolute; top: 8px; right: 8px; min-width: 36px; height: 36px; padding: 0 9px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font-weight: 800; font-size: 1.1rem; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 12px #0008; font-family: var(--display); }
-.ocard.picked { border-color: var(--accent); }
-.ocard.right { border-color: var(--good); } .ocard.right .rank { background: var(--good); }
-.ocard.wrong { border-color: var(--bad); } .ocard.wrong .rank { background: var(--bad); color: #fff; }
-.ocard .olab:not(:empty) { padding: 7px 9px; font-size: .82rem; text-align: left; background: var(--panel); }
-.ocard:disabled { cursor: default; }
-
 /* ---------------------------------------------------------------- lightbox */
 body.noscroll { overflow: hidden; }
 .lightbox { position: fixed; inset: 0; z-index: 50; background: #0a0807d9; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center; padding: 16px; animation: fade .2s both; }
