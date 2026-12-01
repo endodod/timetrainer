@@ -262,6 +262,13 @@ textarea { margin: 8px 0; }
 .choice.right { background: #1e3a28; border-color: var(--good); box-shadow: 0 0 0 1px var(--good) inset; }
 .choice.wrong { background: #3d1f1c; border-color: var(--bad); box-shadow: 0 0 0 1px var(--bad) inset; }
 .choice:disabled:not(.right):not(.wrong) { opacity: .5; }
+/* typed answers */
+.typeans { display: flex; gap: 10px; max-width: 620px; width: 100%; margin: 0 auto; flex-wrap: wrap; }
+.typeans input { flex: 1; min-width: 200px; font-size: 1.15rem; padding: 14px 16px; border-radius: 14px; background: var(--bg2); color: var(--ink); border: 1px solid var(--line); font: inherit; font-size: 1.15rem; }
+.typeans input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px #f0a83c33; }
+.typeans input.right { border-color: var(--good); background: #1e3a28; }
+.typeans input.close { border-color: var(--ok); background: #3a3320; }
+.typeans input.wrong { border-color: var(--bad); background: #3d1f1c; }
 /* map guessing */
 .maplay { grid-template-columns: minmax(0, 1fr); }
 .mapbox { position: relative; border-radius: var(--r); overflow: hidden; border: 1px solid var(--line); box-shadow: 0 20px 50px -30px #000; }

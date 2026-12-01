@@ -108,6 +108,51 @@
   const sampleOwners = {};
   langs.forEach(l => new Set(l.s.map(t => t.toLowerCase())).forEach(t => sampleOwners[t] = (sampleOwners[t] || 0) + 1));
   const plates = D.plates.items;
+  // One language round: the language and 3 sign texts, preferring texts no other language uses ('Аптека' is Russian AND Ukrainian AND Bulgarian).
+  function langPick(rng, s, weight, kp) {
+    const pool = s.filter && s.filter !== 'all' ? langs.filter(l => l.g.includes(s.filter)) : langs;
+    const l = weightedPick(rng, pool, x => weight(kp + x.id));
+    const uniqueS = l.s.filter(t => !sampleOwners[t.toLowerCase()] || sampleOwners[t.toLowerCase()] === 1);
+    return { l, texts: shuffle(rng, uniqueS.length >= 3 ? uniqueS : l.s).slice(0, 3) };
+  }
+  const langReveal = l => `<b>${esc(l.n)}</b> · ${esc(l.script)}<br><span class="tell">Unique: ${esc(l.uniq)}<br>Giveaways: ${esc(l.words)}<br>vs. others: ${esc(l.vs)}</span>`;
+  /* ---------- typed language answers ---------- */
+  const norm = t => String(t || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z ]+/g, ' ').replace(/\s+/g, ' ').trim();
+  const LANG_EXTRA = { 'es-ES': ['castilian', 'european spanish', 'spain spanish'], 'es-LA': ['latin american spanish', 'mexican spanish', 'latam spanish', 'south american spanish'],
+    'pt-PT': ['european portuguese', 'portugal portuguese'], 'pt-BR': ['brazilian portuguese', 'brazilian'], no: ['bokmal', 'nynorsk'], bn: ['bangla'], si: ['sinhalese'],
+    sl: ['slovene'], my: ['myanmar'], km: ['cambodian'], lo: ['laotian'], be: ['belarussian', 'byelorussian'], ms: ['malaysian', 'bahasa malaysia', 'bahasa melayu'],
+    id: ['bahasa indonesia', 'bahasa'], tl: ['pilipino'], fa: ['iranian'], kk: ['kazak'] };
+  const SCRIPT_WORDS = /^(cyrillic|latin|simplified|traditional)$/i;
+  // full: names that count as exactly right; base: the bare name shared by regional variants ('spanish'), worth 700.
+  const langNames = (() => {
+    const base = l => l.n.replace(/\s*\(.*\)$/, '');
+    const shared = b => langs.filter(x => base(x) === b).length > 1;
+    const out = {};
+    langs.forEach(l => {
+      const b = base(l), par = (/\((.+)\)$/.exec(l.n) || [])[1];
+      const full = [l.n, `${b} ${par || ''}`, par ? `${par} ${b}` : '', ...(LANG_EXTRA[l.id] || [])];
+      if (!shared(b)) { full.push(b); if (par && !SCRIPT_WORDS.test(par)) full.push(par); }
+      out[l.id] = { full: [...new Set(full.map(norm).filter(Boolean))], base: shared(b) ? norm(b) : null };
+    });
+    return out;
+  })();
+  function lev(a, b) {
+    const d = Array.from({ length: b.length + 1 }, (_, i) => i);
+    for (let i = 1; i <= a.length; i++) { let prev = d[0]; d[0] = i; for (let j = 1; j <= b.length; j++) { const t = d[j]; d[j] = Math.min(d[j] + 1, d[j - 1] + 1, prev + (a[i - 1] === b[j - 1] ? 0 : 1)); prev = t; } }
+    return d[b.length];
+  }
+  const close = (t, n) => t === n || (n.length >= 5 && lev(t, n) <= (n.length >= 8 ? 2 : 1));
+  // Score a typed answer: 1000 right, 700 right language but not the variant, 250 same family, 0 otherwise.
+  function judgeLang(typed, l) {
+    const t = norm(typed); if (!t) return { pts: 0, msg: 'No answer' };
+    const me = langNames[l.id];
+    if (me.full.some(n => close(t, n))) return { pts: 1000, msg: 'Correct!' };
+    if ((me.base && close(t, me.base)) || (l.id.startsWith('zh') && /^(mandarin|chinese)$/.test(t))) return { pts: 700, msg: `Right language, but which variant? It's <b>${esc(l.n)}</b>` };
+    const other = langs.find(x => x !== l && (langNames[x.id].full.some(n => close(t, n)) || (langNames[x.id].base && close(t, langNames[x.id].base))));
+    const said = other && (langNames[other.id].full.some(n => close(t, n)) ? other.n : other.n.replace(/\s*\(.*\)$/, ''));
+    if (other && other.g.some(g => l.g.includes(g))) return { pts: 250, msg: `Close: ${esc(said)} is in the same family` };
+    return { pts: 0, msg: other ? `Not ${esc(said)}` : `"${esc(typed)}" isn't it` };
+  }
   const brands = D.logos.brands;
   const outfitArts = D.outfits.articles;
   const plateGroups = [...new Set(plates.map(p => p.g))];
@@ -321,17 +366,22 @@
       types: [{ id: 'lang', label: 'Which language? (4 choices)' }],
       filters: [{ id: 'all', label: 'All' }].concat(Object.entries(D.languages.groups).map(([id, label]) => ({ id, label }))),
       async question(rng, s, weight) {
-        const pool = s.filter && s.filter !== 'all' ? langs.filter(l => l.g.includes(s.filter)) : langs;
-        const l = weightedPick(rng, pool, x => weight('lang:' + x.id));
+        const { l, texts } = langPick(rng, s, weight, 'lang:');
         const g = s.filter && s.filter !== 'all' ? s.filter : l.g[0];
         let others = shuffle(rng, langs.filter(x => x !== l && x.g.includes(g)));
         if (others.length < 3) others = others.concat(shuffle(rng, langs.filter(x => x !== l && !others.includes(x))));
         const opts = shuffle(rng, [l, ...others.slice(0, 3)]);
-        // Prefer samples that no other language uses (e.g. 'Аптека' is Russian AND Ukrainian AND Bulgarian).
-        const uniqueS = l.s.filter(t => !sampleOwners[t.toLowerCase()] || sampleOwners[t.toLowerCase()] === 1);
-        const texts = shuffle(rng, uniqueS.length >= 3 ? uniqueS : l.s).slice(0, 3);
-        const reveal = `<b>${esc(l.n)}</b> · ${esc(l.script)}<br><span class="tell">Unique: ${esc(l.uniq)}<br>Giveaways: ${esc(l.words)}<br>vs. others: ${esc(l.vs)}</span>`;
-        return { key: 'lang:' + l.id, label: l.n, media: signs(texts, rng), prompt: 'Which language is this?', kind: 'choice', options: opts.map(o => ({ id: o.id, label: o.n })), answer: l.id, reveal };
+        return { key: 'lang:' + l.id, label: l.n, media: signs(texts, rng), prompt: 'Which language is this?', kind: 'choice', options: opts.map(o => ({ id: o.id, label: o.n })), answer: l.id, reveal: langReveal(l) };
+      }
+    },
+    langtype: {
+      icon: '⌨️', title: 'Type the language', hue: 190, cover: 'Bilingual sign',
+      blurb: 'No choices to lean on: read the signs and type the language yourself. Right variant (Spain vs Latin America, Simplified vs Traditional) for full points, same family for a few.',
+      types: [{ id: 'type', label: 'Type the language name' }],
+      filters: [{ id: 'all', label: 'All' }].concat(Object.entries(D.languages.groups).map(([id, label]) => ({ id, label }))),
+      async question(rng, s, weight) {
+        const { l, texts } = langPick(rng, s, weight, 'langtype:');
+        return { key: 'langtype:' + l.id, label: l.n, media: signs(texts, rng), prompt: 'Which language is this? Type it', kind: 'text', lang: l, reveal: langReveal(l) };
       }
     },
     plates: {
@@ -535,6 +585,7 @@
   }
   // Cover pictures as direct Commons thumbnails, so the home page needs no API lookups; anything missing falls back to the article's lead image.
   const COVER_SRC = {
+    "Bilingual sign": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/K%C4%B1rklareli_5317.jpg/500px-K%C4%B1rklareli_5317.jpg",
     "AEC Routemaster": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/RM8_AEC_Routemaster.jpg/500px-RM8_AEC_Routemaster.jpg",
     "Winston Churchill": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/Sir_Winston_Churchill_-_19086236948_%28restored%29.jpg/500px-Sir_Winston_Churchill_-_19086236948_%28restored%29.jpg",
     "1920s in Western fashion": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/Douglas_Fairbanks_and_Mary_Pickford_02.jpg/500px-Douglas_Fairbanks_and_Mary_Pickford_02.jpg",
@@ -742,6 +793,10 @@
         ? `<div class="mapbox"><div id="map" class="map"></div><div class="maphint" id="maphint">📍 Click the map to drop your pin · scroll or pinch to zoom</div></div>
            <div class="row center"><button class="btn primary big" id="go" disabled>Lock in ⏎</button></div>`
         : `<p class="sub center">The map could not load (is unpkg/cdnjs or the map tile server blocked?). Pick another question type for this mode.</p>`;
+    } else if (q.kind === 'text') {
+      answerUi = `<form class="typeans" id="tform" autocomplete="off"><input id="ta" type="text" list="langlist" placeholder="e.g. Norwegian, Ukrainian, Thai…" aria-label="language name" autocapitalize="off" spellcheck="false">
+        <datalist id="langlist">${[...new Set(langs.map(l => l.n).concat(['Spanish', 'Portuguese', 'Chinese']))].sort().map(n => `<option value="${esc(n)}">`).join('')}</datalist>
+        <button class="btn primary big" id="go" type="submit">Guess ⏎</button></form>`;
     } else answerUi = `<div class="choices">${q.options.map((o, i) => `<button class="btn choice" data-id="${esc(o.id)}"><kbd>${i + 1}</kbd><span>${esc(o.label)}</span></button>`).join('')}</div>`;
     $('.play').innerHTML = `${hud(g, q)}<div class="board${q.kind === 'map' ? ' maplay' : ''}">${stage}
       <div class="console"><h2 class="prompt">${q.prompt}</h2>
@@ -768,6 +823,9 @@
       });
       setTimeout(() => map.invalidateSize(), 60);
       $('#go').onclick = () => { if (g.pin) answer(g.pin); };
+    } else if (q.kind === 'text') {
+      $('#tform').onsubmit = e => { e.preventDefault(); answer($('#ta').value); };
+      $('#ta').focus({ preventScroll: true });
     } else {
       $$('.choice').forEach(b => b.onclick = () => answer(b.dataset.id));
     }
@@ -785,6 +843,7 @@
       const q = g.q;
       if (q.kind === 'year') answer(+$('#yr').value, true);
       else if (q.kind === 'map') answer(g.pin || null, true);
+      else if (q.kind === 'text') answer($('#ta').value, true);
       else answer(null, true);
     }, 1000);
   }
@@ -826,6 +885,9 @@
         } else map.flyTo([near.lat, tl], 6, { duration: 0.8 });
       }
       const go = $('#go'); if (go) go.closest('.row').remove();
+    } else if (q.kind === 'text') {
+      const r = judgeLang(val, q.lang); pts = r.pts; verdict = r.msg;
+      const inp = $('#ta'); inp.disabled = true; inp.classList.add(pts >= 900 ? 'right' : pts ? 'close' : 'wrong'); $('#go').disabled = true;
     } else {
       pts = val === q.answer ? 1000 : 0;
       verdict = pts ? 'Correct!' : timedOut && val == null ? 'No answer' : 'Not quite';
@@ -1066,7 +1128,7 @@
   const SHEET_TABS = [['eras', '🕰️ By era'], ['languages', '🔤 Languages']];
   const SHEET_DATA = { uniforms: 'military' };
   // Which cheat sheet a mode links to.
-  const sheetFor = id => id === 'languages' ? 'languages' : 'eras';
+  const sheetFor = id => id === 'languages' || id === 'langtype' ? 'languages' : 'eras';
   function viewSheets(id) {
     setNav('sheets');
     if (id !== 'languages') id = 'eras';

@@ -9,6 +9,7 @@ Picture-based training for **TimeGuessr** (1900–today), made for practising 2v
 | 🚗 Cars | Photo of a car model (155 models, 1901–2024, incl. Eastern Bloc, Latin America, India) | Launch year (slider) or model name (4 choices) |
 | 👗 Outfits | Thousands of pictures from the Commons *Fashion in 1900 … Fashion in 2025* categories (exact year), or the classic Wikipedia *fashion by decade* set; optional single-decade focus | Year (slider; narrowed to the decade when focusing) |
 | 🔤 Languages | Street signs in 54 languages: Spain vs Latin America, Portugal vs Brazil, Nordic, Baltic, Cyrillic, Central/Eastern Europe, East/South/Southeast Asia, Middle East | Language (4 choices from the same family) |
+| ⌨️ Type the language | Same street signs, no choices | Type the language name (suggestions while typing, small typos forgiven): right variant 1000, right language but wrong variant (e.g. Spain vs Latin America) 700, same family 250 |
 | 🚘 Plates | Current and historic plates for 59 countries | Country (4 choices from the same region) |
 | 🥤 Logos | Historic logo files (Coca-Cola, Pepsi, Shell, BP, VW, Apple, Nokia, …) | Years the design was in use (slider) |
 | 🏙️ Landmarks | 67 towers, bridges and buildings 1902–2019 (Twin Towers, Burj Khalifa, Shard, Pudong, …) | **Where is it?** Drop a pin on a world map (scored by distance), or year completed (slider) |
