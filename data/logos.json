@@ -76,10 +76,6 @@
       [1924, "Globe 'International Business Machines'"],
       [1956, "Solid IBM letters (Paul Rand)"],
       [1972, "8-stripe IBM (still used)"]]},
-    {"b": "Nike", "cats": ["Nike logos", "Logos of Nike, Inc."], "timeline": [
-      [1971, "Swoosh introduced, with script 'nike'"],
-      [1978, "Bold NIKE in block letters over swoosh"],
-      [1995, "Swoosh alone"]]},
     {"b": "Adidas", "cats": ["Adidas logos", "Logos of Adidas"], "timeline": [
       [1949, "Three stripes on shoes"],
       [1971, "Trefoil logo"],
@@ -102,9 +98,6 @@
       [1998, "Bold 3D chrome lion"],
       [2010, "Metallic flat-ish lion"],
       [2021, "Lion head in shield"]]},
-    {"b": "Pan Am", "cats": ["Pan Am logos", "Logos of Pan American World Airways"], "timeline": [
-      [1955, "Blue globe logo"],
-      [1991, "Airline ceases operations: a Pan Am plane/sign = before 1992"]]},
     {"b": "Lufthansa", "cats": ["Lufthansa logos", "Logos of Lufthansa"], "timeline": [
       [1918, "Crane (Kranich) symbol"],
       [1963, "Otl Aicher crane in yellow circle on blue"],

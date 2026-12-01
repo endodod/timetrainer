@@ -8,7 +8,10 @@
    "f": 1901,
    "t": 1907,
    "r": "US",
-   "tell": "Horseless-carriage look, tiller steering, no roof"
+   "tell": "Horseless-carriage look, tiller steering, no roof",
+   "cats": [
+    "Oldsmobile Curved Dash"
+   ]
   },
   {
    "n": "Ford Model T",
@@ -16,7 +19,10 @@
    "f": 1908,
    "t": 1927,
    "r": "US",
-   "tell": "Tall, upright, black, spoked wheels, brass radiator before 1917"
+   "tell": "Tall, upright, black, spoked wheels, brass radiator before 1917",
+   "cats": [
+    "Ford Model T"
+   ]
   },
   {
    "n": "Rolls-Royce Silver Ghost",
@@ -24,7 +30,10 @@
    "f": 1906,
    "t": 1926,
    "r": "UK",
-   "tell": "Long bonnet, open tourer, Rolls radiator"
+   "tell": "Long bonnet, open tourer, Rolls radiator",
+   "cats": [
+    "Rolls-Royce Silver Ghost"
+   ]
   },
   {
    "n": "Bébé Peugeot",
@@ -40,7 +49,10 @@
    "f": 1919,
    "t": 1921,
    "r": "FR",
-   "tell": "First Citroën, early 1920s tourer"
+   "tell": "First Citroën, early 1920s tourer",
+   "cats": [
+    "Citroën Type A"
+   ]
   },
   {
    "n": "Austin 7",
@@ -48,7 +60,10 @@
    "f": 1922,
    "t": 1939,
    "r": "UK",
-   "tell": "Very small upright 1920s/30s British car"
+   "tell": "Very small upright 1920s/30s British car",
+   "cats": [
+    "Austin 7"
+   ]
   },
   {
    "n": "Fiat 501",
@@ -56,7 +71,10 @@
    "f": 1919,
    "t": 1926,
    "r": "IT",
-   "tell": "1920s Italian tourer"
+   "tell": "1920s Italian tourer",
+   "cats": [
+    "Fiat 501"
+   ]
   },
   {
    "n": "Opel Laubfrosch",
@@ -64,7 +82,10 @@
    "f": 1924,
    "t": 1931,
    "r": "DE",
-   "tell": "Small green 1920s German car"
+   "tell": "Small green 1920s German car",
+   "cats": [
+    "Opel 4 PS"
+   ]
   },
   {
    "n": "Ford Model A",
@@ -88,7 +109,10 @@
    "f": 1934,
    "t": 1937,
    "r": "US",
-   "tell": "First streamlined US car, waterfall grille"
+   "tell": "First streamlined US car, waterfall grille",
+   "cats": [
+    "Chrysler Airflow"
+   ]
   },
   {
    "n": "Citroën Traction Avant",
@@ -96,7 +120,10 @@
    "f": 1934,
    "t": 1957,
    "r": "FR",
-   "tell": "Low black French saloon, gangster-film look; WW2 France"
+   "tell": "Low black French saloon, gangster-film look; WW2 France",
+   "cats": [
+    "Citroën Traction Avant"
+   ]
   },
   {
    "n": "Tatra 77",
@@ -104,7 +131,10 @@
    "f": 1934,
    "t": 1938,
    "r": "CZ",
-   "tell": "Aerodynamic with tail fin"
+   "tell": "Aerodynamic with tail fin",
+   "cats": [
+    "Tatra 77"
+   ]
   },
   {
    "n": "Lincoln-Zephyr",
@@ -120,7 +150,10 @@
    "f": 1936,
    "t": 1937,
    "r": "US",
-   "tell": "Coffin nose, hidden headlights"
+   "tell": "Coffin nose, hidden headlights",
+   "cats": [
+    "Cord 810/812"
+   ]
   },
   {
    "n": "GAZ-M1",
@@ -128,7 +161,10 @@
    "f": 1936,
    "t": 1943,
    "r": "SU",
-   "tell": "Soviet 1930s saloon, Ford-derived"
+   "tell": "Soviet 1930s saloon, Ford-derived",
+   "cats": [
+    "GAZ-M1"
+   ]
   },
   {
    "n": "Fiat 500 Topolino",
@@ -136,7 +172,10 @@
    "f": 1936,
    "t": 1955,
    "r": "IT",
-   "tell": "Tiny, headlights on the fenders"
+   "tell": "Tiny, headlights on the fenders",
+   "cats": [
+    "Fiat 500 \"Topolino\""
+   ]
   },
   {
    "n": "Mercedes-Benz 170 V (W136)",
@@ -144,7 +183,10 @@
    "f": 1936,
    "t": 1955,
    "r": "DE",
-   "tell": "Separate fenders, upright grille; still common in post-war Germany"
+   "tell": "Separate fenders, upright grille; still common in post-war Germany",
+   "cats": [
+    "Mercedes-Benz W136"
+   ]
   },
   {
    "n": "Opel Olympia",
@@ -152,7 +194,10 @@
    "f": 1935,
    "t": 1953,
    "r": "DE",
-   "tell": "Rounded late-30s German saloon"
+   "tell": "Rounded late-30s German saloon",
+   "cats": [
+    "Opel Olympia"
+   ]
   },
   {
    "n": "Peugeot 402",
@@ -160,7 +205,10 @@
    "f": 1935,
    "t": 1942,
    "r": "FR",
-   "tell": "Headlights behind the grille"
+   "tell": "Headlights behind the grille",
+   "cats": [
+    "Peugeot 402"
+   ]
   },
   {
    "n": "Volkswagen Beetle",
@@ -168,7 +216,10 @@
    "f": 1938,
    "t": 2003,
    "r": "DE",
-   "tell": "Everywhere 1950s–70s Europe; split rear window until 1953, small oval until 1957; Mexico taxis until 2000s"
+   "tell": "Everywhere 1950s–70s Europe; split rear window until 1953, small oval until 1957; Mexico taxis until 2000s",
+   "cats": [
+    "Volkswagen Beetle"
+   ]
   },
   {
    "n": "Willys MB Jeep",
@@ -184,7 +235,10 @@
    "f": 1946,
    "t": 1958,
    "r": "SU",
-   "tell": "Fastback Soviet saloon, no separate fenders"
+   "tell": "Fastback Soviet saloon, no separate fenders",
+   "cats": [
+    "GAZ-M20 Pobeda"
+   ]
   },
   {
    "n": "Tucker 48",
@@ -192,7 +246,10 @@
    "f": 1947,
    "t": 1948,
    "r": "US",
-   "tell": "Centre 'cyclops' headlight"
+   "tell": "Centre 'cyclops' headlight",
+   "cats": [
+    "Tucker 48"
+   ]
   },
   {
    "n": "Renault 4CV",
@@ -200,7 +257,10 @@
    "f": 1947,
    "t": 1961,
    "r": "FR",
-   "tell": "Small rounded rear-engine; Paris 1950s"
+   "tell": "Small rounded rear-engine; Paris 1950s",
+   "cats": [
+    "Renault 4CV"
+   ]
   },
   {
    "n": "Volvo PV444",
@@ -208,7 +268,10 @@
    "f": 1947,
    "t": 1958,
    "r": "SE",
-   "tell": "Hump-backed Swedish saloon"
+   "tell": "Hump-backed Swedish saloon",
+   "cats": [
+    "Volvo PV444"
+   ]
   },
   {
    "n": "Citroën 2CV",
@@ -216,7 +279,10 @@
    "f": 1948,
    "t": 1990,
    "r": "FR",
-   "tell": "Corrugated bonnet, canvas roof; rural France for 40 years"
+   "tell": "Corrugated bonnet, canvas roof; rural France for 40 years",
+   "cats": [
+    "Citroën 2CV"
+   ]
   },
   {
    "n": "Land Rover Series I",
@@ -224,7 +290,10 @@
    "f": 1948,
    "t": 1958,
    "r": "UK",
-   "tell": "Flat-panel 4x4, headlights behind mesh grille"
+   "tell": "Flat-panel 4x4, headlights behind mesh grille",
+   "cats": [
+    "Land Rover Series I"
+   ]
   },
   {
    "n": "Morris Minor",
@@ -232,7 +301,10 @@
    "f": 1948,
    "t": 1971,
    "r": "UK",
-   "tell": "Rounded British small car, split windscreen until 1956"
+   "tell": "Rounded British small car, split windscreen until 1956",
+   "cats": [
+    "Morris Minor"
+   ]
   },
   {
    "n": "Jaguar XK120",
@@ -240,7 +312,10 @@
    "f": 1948,
    "t": 1954,
    "r": "UK",
-   "tell": "Flowing post-war sports car"
+   "tell": "Flowing post-war sports car",
+   "cats": [
+    "Jaguar XK120"
+   ]
   },
   {
    "n": "Ford F-Series (1st gen)",
@@ -256,7 +331,10 @@
    "f": 1948,
    "t": 1960,
    "r": "FR",
-   "tell": "Fastback rounded 1950s French"
+   "tell": "Fastback rounded 1950s French",
+   "cats": [
+    "Peugeot 203"
+   ]
   },
   {
    "n": "Saab 92",
@@ -264,7 +342,10 @@
    "f": 1949,
    "t": 1956,
    "r": "SE",
-   "tell": "Teardrop-shaped Swedish"
+   "tell": "Teardrop-shaped Swedish",
+   "cats": [
+    "Saab 92"
+   ]
   },
   {
    "n": "Chevrolet Corvette (C1)",
@@ -280,7 +361,10 @@
    "f": 1953,
    "t": 1962,
    "r": "DE",
-   "tell": "Pontoon body: fenders merged into the sides"
+   "tell": "Pontoon body: fenders merged into the sides",
+   "cats": [
+    "Mercedes-Benz W120"
+   ]
   },
   {
    "n": "Mercedes-Benz 300 SL",
@@ -288,7 +372,10 @@
    "f": 1954,
    "t": 1963,
    "r": "DE",
-   "tell": "Gullwing doors"
+   "tell": "Gullwing doors",
+   "cats": [
+    "Mercedes-Benz 300 SL"
+   ]
   },
   {
    "n": "Ford Thunderbird (1st gen)",
@@ -296,7 +383,10 @@
    "f": 1955,
    "t": 1957,
    "r": "US",
-   "tell": "Two-seat, porthole hardtop"
+   "tell": "Two-seat, porthole hardtop",
+   "cats": [
+    "Ford Thunderbird (first generation)"
+   ]
   },
   {
    "n": "Citroën DS",
@@ -304,7 +394,10 @@
    "f": 1955,
    "t": 1975,
    "r": "FR",
-   "tell": "Spaceship nose; swivelling double headlights from 1967"
+   "tell": "Spaceship nose; swivelling double headlights from 1967",
+   "cats": [
+    "Citroën DS"
+   ]
   },
   {
    "n": "BMW Isetta",
@@ -312,7 +405,10 @@
    "f": 1955,
    "t": 1962,
    "r": "DE",
-   "tell": "Bubble car with front door"
+   "tell": "Bubble car with front door",
+   "cats": [
+    "BMW Isetta"
+   ]
   },
   {
    "n": "Fiat 600",
@@ -320,7 +416,10 @@
    "f": 1955,
    "t": 1969,
    "r": "IT",
-   "tell": "Small rounded rear-engine; Spain (SEAT 600) everywhere in the 60s"
+   "tell": "Small rounded rear-engine; Spain (SEAT 600) everywhere in the 60s",
+   "cats": [
+    "Fiat 600"
+   ]
   },
   {
    "n": "Volvo Amazon",
@@ -328,7 +427,10 @@
    "f": 1956,
    "t": 1970,
    "r": "SE",
-   "tell": "Rounded Swedish saloon with grille 'mouth'"
+   "tell": "Rounded Swedish saloon with grille 'mouth'",
+   "cats": [
+    "Volvo Amazon"
+   ]
   },
   {
    "n": "Renault Dauphine",
@@ -336,7 +438,10 @@
    "f": 1956,
    "t": 1967,
    "r": "FR",
-   "tell": "Small rounded rear-engine French"
+   "tell": "Small rounded rear-engine French",
+   "cats": [
+    "Renault Dauphine"
+   ]
   },
   {
    "n": "GAZ-21 Volga",
@@ -352,7 +457,10 @@
    "f": 1956,
    "t": 2005,
    "r": "UK",
-   "tell": "Red open-back London double-decker (built 1956–68, in service until 2005)"
+   "tell": "Red open-back London double-decker (built 1956–68, in service until 2005)",
+   "cats": [
+    "AEC Routemaster"
+   ]
   },
   {
    "n": "Fiat 500 (1957)",
@@ -360,7 +468,10 @@
    "f": 1957,
    "t": 1975,
    "r": "IT",
-   "tell": "Tiny rounded Italian car with suicide doors (until 1965)"
+   "tell": "Tiny rounded Italian car with suicide doors (until 1965)",
+   "cats": [
+    "Fiat 500"
+   ]
   },
   {
    "n": "Hindustan Ambassador",
@@ -368,7 +479,10 @@
    "f": 1958,
    "t": 2014,
    "r": "IN",
-   "tell": "1950s-shaped Indian taxi (Kolkata yellow) until 2014"
+   "tell": "1950s-shaped Indian taxi (Kolkata yellow) until 2014",
+   "cats": [
+    "Hindustan Ambassador"
+   ]
   },
   {
    "n": "Austin FX4 (London taxi)",
@@ -376,7 +490,10 @@
    "f": 1958,
    "t": 1997,
    "r": "UK",
-   "tell": "The classic black London cab"
+   "tell": "The classic black London cab",
+   "cats": [
+    "Austin FX4"
+   ]
   },
   {
    "n": "Mini",
@@ -384,7 +501,10 @@
    "f": 1959,
    "t": 2000,
    "r": "UK",
-   "tell": "Tiny box on 10-inch wheels"
+   "tell": "Tiny box on 10-inch wheels",
+   "cats": [
+    "Mini"
+   ]
   },
   {
    "n": "Ford Anglia 105E",
@@ -392,7 +512,10 @@
    "f": 1959,
    "t": 1968,
    "r": "UK",
-   "tell": "Reverse-raked rear window"
+   "tell": "Reverse-raked rear window",
+   "cats": [
+    "Ford Anglia"
+   ]
   },
   {
    "n": "Toyota Land Cruiser (J40)",
@@ -400,7 +523,10 @@
    "f": 1960,
    "t": 1984,
    "r": "JP",
-   "tell": "Boxy 4x4, Africa/Middle East/Latin America"
+   "tell": "Boxy 4x4, Africa/Middle East/Latin America",
+   "cats": [
+    "Toyota Land Cruiser (J40)"
+   ]
   },
   {
    "n": "Renault 4",
@@ -408,7 +534,10 @@
    "f": 1961,
    "t": 1994,
    "r": "FR",
-   "tell": "Tall boxy hatch, very common in France, Spain, Colombia"
+   "tell": "Tall boxy hatch, very common in France, Spain, Colombia",
+   "cats": [
+    "Renault 4"
+   ]
   },
   {
    "n": "Jaguar E-Type",
@@ -416,7 +545,10 @@
    "f": 1961,
    "t": 1975,
    "r": "UK",
-   "tell": "Long bonnet sports car"
+   "tell": "Long bonnet sports car",
+   "cats": [
+    "Jaguar E-Type"
+   ]
   },
   {
    "n": "Mercedes-Benz Fintail (W111)",
@@ -424,7 +556,10 @@
    "f": 1959,
    "t": 1971,
    "r": "DE",
-   "tell": "Small tail fins, vertical stacked headlights"
+   "tell": "Small tail fins, vertical stacked headlights",
+   "cats": [
+    "Mercedes-Benz W111"
+   ]
   },
   {
    "n": "Checker Marathon",
@@ -432,7 +567,10 @@
    "f": 1961,
    "t": 1982,
    "r": "US",
-   "tell": "Classic boxy yellow NYC cab"
+   "tell": "Classic boxy yellow NYC cab",
+   "cats": [
+    "Checker Marathon"
+   ]
   },
   {
    "n": "Ford Falcon (Argentina)",
@@ -440,7 +578,10 @@
    "f": 1962,
    "t": 1991,
    "r": "AR",
-   "tell": "Argentina staple for 30 years"
+   "tell": "Argentina staple for 30 years",
+   "cats": [
+    "Ford Falcon (Argentina)"
+   ]
   },
   {
    "n": "BMW New Class",
@@ -448,7 +589,10 @@
    "f": 1962,
    "t": 1977,
    "r": "DE",
-   "tell": "Hofmeister kink, slim 60s BMW"
+   "tell": "Hofmeister kink, slim 60s BMW",
+   "cats": [
+    "BMW New Class"
+   ]
   },
   {
    "n": "Porsche 911 (classic)",
@@ -472,7 +616,10 @@
    "f": 1964,
    "t": 1990,
    "r": "DDR",
-   "tell": "Boxy East German two-stroke; Berlin Wall fall 1989"
+   "tell": "Boxy East German two-stroke; Berlin Wall fall 1989",
+   "cats": [
+    "Trabant 601"
+   ]
   },
   {
    "n": "Opel Kadett B",
@@ -480,7 +627,10 @@
    "f": 1965,
    "t": 1973,
    "r": "DE",
-   "tell": "Simple boxy 60s German saloon"
+   "tell": "Simple boxy 60s German saloon",
+   "cats": [
+    "Opel Kadett B"
+   ]
   },
   {
    "n": "Toyota Corolla (E10)",
@@ -488,7 +638,10 @@
    "f": 1966,
    "t": 1970,
    "r": "JP",
-   "tell": "First Corolla"
+   "tell": "First Corolla",
+   "cats": [
+    "Toyota Corolla (E10)"
+   ]
   },
   {
    "n": "Volvo 140",
@@ -504,7 +657,10 @@
    "f": 1966,
    "t": 1974,
    "r": "IT",
-   "tell": "Basis for the Lada 2101 (Soviet bloc until 2012)"
+   "tell": "Basis for the Lada 2101 (Soviet bloc until 2012)",
+   "cats": [
+    "Fiat 124"
+   ]
   },
   {
    "n": "Moskvitch 412",
@@ -520,7 +676,10 @@
    "f": 1968,
    "t": 1976,
    "r": "DE",
-   "tell": "'Strich-Acht', Morocco/Africa taxis for decades"
+   "tell": "'Strich-Acht', Morocco/Africa taxis for decades",
+   "cats": [
+    "Mercedes-Benz W114"
+   ]
   },
   {
    "n": "Peugeot 504",
@@ -528,7 +687,10 @@
    "f": 1968,
    "t": 1983,
    "r": "FR",
-   "tell": "Africa workhorse (built in Nigeria/Kenya into the 2000s)"
+   "tell": "Africa workhorse (built in Nigeria/Kenya into the 2000s)",
+   "cats": [
+    "Peugeot 504"
+   ]
   },
   {
    "n": "Dacia 1300",
@@ -536,7 +698,10 @@
    "f": 1969,
    "t": 2004,
    "r": "RO",
-   "tell": "Romanian Renault 12, the Romanian car of the 70s–90s"
+   "tell": "Romanian Renault 12, the Romanian car of the 70s–90s",
+   "cats": [
+    "Dacia 1300"
+   ]
   },
   {
    "n": "Chevrolet Opala",
@@ -544,7 +709,10 @@
    "f": 1969,
    "t": 1992,
    "r": "BR",
-   "tell": "Brazilian classic"
+   "tell": "Brazilian classic",
+   "cats": [
+    "Chevrolet Opala"
+   ]
   },
   {
    "n": "Nissan Fairlady Z / Datsun 240Z",
@@ -560,7 +728,10 @@
    "f": 1970,
    "t": 1988,
    "r": "SU",
-   "tell": "Boxy Soviet Fiat 124; Lada 2105/2107 continue the look until 2012"
+   "tell": "Boxy Soviet Fiat 124; Lada 2105/2107 continue the look until 2012",
+   "cats": [
+    "VAZ-2101"
+   ]
   },
   {
    "n": "GAZ-24 Volga",
@@ -576,7 +747,10 @@
    "f": 1970,
    "t": 1996,
    "r": "UK",
-   "tell": "Clamshell bonnet, two-door at first"
+   "tell": "Clamshell bonnet, two-door at first",
+   "cats": [
+    "Range Rover Classic"
+   ]
   },
   {
    "n": "AMC Gremlin",
@@ -584,7 +758,10 @@
    "f": 1970,
    "t": 1978,
    "r": "US",
-   "tell": "Chopped-off tail American subcompact"
+   "tell": "Chopped-off tail American subcompact",
+   "cats": [
+    "AMC Gremlin"
+   ]
   },
   {
    "n": "Ford Pinto",
@@ -592,7 +769,10 @@
    "f": 1971,
    "t": 1980,
    "r": "US",
-   "tell": "70s US small car"
+   "tell": "70s US small car",
+   "cats": [
+    "Ford Pinto"
+   ]
   },
   {
    "n": "Fiat 126 (Maluch)",
@@ -600,7 +780,10 @@
    "f": 1972,
    "t": 2000,
    "r": "PL",
-   "tell": "Poland's tiny car, everywhere 1975–2000"
+   "tell": "Poland's tiny car, everywhere 1975–2000",
+   "cats": [
+    "Fiat 126"
+   ]
   },
   {
    "n": "Honda Civic (1st gen)",
@@ -616,7 +799,10 @@
    "f": 1972,
    "t": 1996,
    "r": "FR",
-   "tell": "Plastic bumpers, slanted hatch; Super 5 (1984–96) looks almost the same"
+   "tell": "Plastic bumpers, slanted hatch; Super 5 (1984–96) looks almost the same",
+   "cats": [
+    "Renault 5"
+   ]
   },
   {
    "n": "Volkswagen Passat (B1)",
@@ -648,7 +834,10 @@
    "f": 1974,
    "t": 1993,
    "r": "SE",
-   "tell": "The brick; Scandinavia until 2000s"
+   "tell": "The brick; Scandinavia until 2000s",
+   "cats": [
+    "Volvo 240"
+   ]
   },
   {
    "n": "Citroën CX",
@@ -656,7 +845,10 @@
    "f": 1974,
    "t": 1991,
    "r": "FR",
-   "tell": "Concave rear window, long nose"
+   "tell": "Concave rear window, long nose",
+   "cats": [
+    "Citroën CX"
+   ]
   },
   {
    "n": "BMW 3 Series (E21)",
@@ -672,7 +864,10 @@
    "f": 1975,
    "t": 1990,
    "r": "KR",
-   "tell": "First Korean mass car"
+   "tell": "First Korean mass car",
+   "cats": [
+    "Hyundai Pony"
+   ]
   },
   {
    "n": "Mercedes-Benz W123",
@@ -680,7 +875,10 @@
    "f": 1976,
    "t": 1986,
    "r": "DE",
-   "tell": "Wide grille, Middle East/Africa taxi icon"
+   "tell": "Wide grille, Middle East/Africa taxi icon",
+   "cats": [
+    "Mercedes-Benz W123"
+   ]
   },
   {
    "n": "Fiat 147",
@@ -688,7 +886,10 @@
    "f": 1976,
    "t": 1986,
    "r": "BR",
-   "tell": "Brazilian/Argentine Fiat 127"
+   "tell": "Brazilian/Argentine Fiat 127",
+   "cats": [
+    "Fiat 147"
+   ]
   },
   {
    "n": "Škoda 105/120",
@@ -704,7 +905,10 @@
    "f": 1977,
    "t": null,
    "r": "SU",
-   "tell": "Small boxy 4x4, still built"
+   "tell": "Small boxy 4x4, still built",
+   "cats": [
+    "Lada Niva"
+   ]
   },
   {
    "n": "FSO Polonez",
@@ -712,7 +916,10 @@
    "f": 1978,
    "t": 2002,
    "r": "PL",
-   "tell": "Polish fastback"
+   "tell": "Polish fastback",
+   "cats": [
+    "FSO Polonez"
+   ]
   },
   {
    "n": "Volkswagen Gol (late generations)",
@@ -720,7 +927,10 @@
    "f": 2008,
    "t": 2023,
    "r": "BR",
-   "tell": "Brazil's best-seller for 27 years; the Gol nameplate dates from 1980"
+   "tell": "Brazil's best-seller for 27 years; the Gol nameplate dates from 1980",
+   "cats": [
+    "Volkswagen Gol"
+   ]
   },
   {
    "n": "Zastava Koral (Yugo)",
@@ -728,7 +938,10 @@
    "f": 1980,
    "t": 2008,
    "r": "YU",
-   "tell": "Yugoslav small hatch"
+   "tell": "Yugoslav small hatch",
+   "cats": [
+    "Zastava Koral"
+   ]
   },
   {
    "n": "Lada Riva / 2105–2107",
@@ -736,7 +949,10 @@
    "f": 1980,
    "t": 2012,
    "r": "SU",
-   "tell": "Square-light Lada, Russia/ex-USSR until 2010s"
+   "tell": "Square-light Lada, Russia/ex-USSR until 2010s",
+   "cats": [
+    "Lada Riva"
+   ]
   },
   {
    "n": "DeLorean DMC-12",
@@ -744,7 +960,10 @@
    "f": 1981,
    "t": 1983,
    "r": "US",
-   "tell": "Stainless steel gullwing"
+   "tell": "Stainless steel gullwing",
+   "cats": [
+    "DeLorean DMC-12"
+   ]
   },
   {
    "n": "Mercedes-Benz 190 (W201)",
@@ -752,7 +971,10 @@
    "f": 1982,
    "t": 1993,
    "r": "DE",
-   "tell": "Compact 80s Mercedes"
+   "tell": "Compact 80s Mercedes",
+   "cats": [
+    "Mercedes-Benz W201"
+   ]
   },
   {
    "n": "BMW 3 Series (E30)",
@@ -768,7 +990,10 @@
    "f": 1982,
    "t": 1993,
    "r": "UK",
-   "tell": "Aero 'jelly mould', no grille on early ones"
+   "tell": "Aero 'jelly mould', no grille on early ones",
+   "cats": [
+    "Ford Sierra"
+   ]
   },
   {
    "n": "Citroën BX",
@@ -776,7 +1001,10 @@
    "f": 1982,
    "t": 1994,
    "r": "FR",
-   "tell": "Wedge hatch, single-spoke wheel"
+   "tell": "Wedge hatch, single-spoke wheel",
+   "cats": [
+    "Citroën BX"
+   ]
   },
   {
    "n": "Volkswagen Golf Mk2",
@@ -792,7 +1020,10 @@
    "f": 1983,
    "t": 1998,
    "r": "FR",
-   "tell": "Small crisp 80s French hatch"
+   "tell": "Small crisp 80s French hatch",
+   "cats": [
+    "Peugeot 205"
+   ]
   },
   {
    "n": "Mercedes-Benz W124",
@@ -800,7 +1031,10 @@
    "f": 1984,
    "t": 1997,
    "r": "DE",
-   "tell": "80s/90s E-class, everywhere as taxi"
+   "tell": "80s/90s E-class, everywhere as taxi",
+   "cats": [
+    "Mercedes-Benz W124"
+   ]
   },
   {
    "n": "Jeep Cherokee (XJ)",
@@ -808,7 +1042,10 @@
    "f": 1984,
    "t": 2001,
    "r": "US",
-   "tell": "Boxy compact SUV"
+   "tell": "Boxy compact SUV",
+   "cats": [
+    "Jeep Cherokee (XJ)"
+   ]
   },
   {
    "n": "Opel Kadett E",
@@ -816,7 +1053,10 @@
    "f": 1984,
    "t": 1991,
    "r": "DE",
-   "tell": "Aero 80s Opel (Daewoo Nexia/Cielo until 2016)"
+   "tell": "Aero 80s Opel (Daewoo Nexia/Cielo until 2016)",
+   "cats": [
+    "Opel Kadett E"
+   ]
   },
   {
    "n": "Lada Samara",
@@ -824,7 +1064,10 @@
    "f": 1984,
    "t": 2013,
    "r": "SU",
-   "tell": "Wedge Lada"
+   "tell": "Wedge Lada",
+   "cats": [
+    "Lada Samara"
+   ]
   },
   {
    "n": "Ford Taurus (1st gen)",
@@ -832,7 +1075,10 @@
    "f": 1986,
    "t": 1991,
    "r": "US",
-   "tell": "Aero US saloon, flush lights"
+   "tell": "Aero US saloon, flush lights",
+   "cats": [
+    "Ford Taurus (first generation)"
+   ]
   },
   {
    "n": "Volkswagen Golf Mk3",
@@ -856,7 +1102,10 @@
    "f": 1991,
    "t": 1998,
    "r": "DE",
-   "tell": "Early 90s Opel"
+   "tell": "Early 90s Opel",
+   "cats": [
+    "Opel Astra F"
+   ]
   },
   {
    "n": "Ford Crown Victoria",
@@ -864,7 +1113,10 @@
    "f": 1992,
    "t": 2011,
    "r": "US",
-   "tell": "NYC cab/police car until ~2012"
+   "tell": "NYC cab/police car until ~2012",
+   "cats": [
+    "Ford Crown Victoria"
+   ]
   },
   {
    "n": "Renault Twingo (3rd gen)",
@@ -872,7 +1124,10 @@
    "f": 2014,
    "t": 2024,
    "r": "FR",
-   "tell": "Rear-engined small hatch, round lights"
+   "tell": "Rear-engined small hatch, round lights",
+   "cats": [
+    "Renault Twingo"
+   ]
   },
   {
    "n": "Ford Mondeo (1st gen)",
@@ -888,7 +1143,10 @@
    "f": 1993,
    "t": 2002,
    "r": "FR",
-   "tell": "Mid-90s rounded French"
+   "tell": "Mid-90s rounded French",
+   "cats": [
+    "Peugeot 306"
+   ]
   },
   {
    "n": "Mercedes-Benz E-Class (W210)",
@@ -904,7 +1162,10 @@
    "f": 1997,
    "t": 2003,
    "r": "JP",
-   "tell": "Small hybrid saloon"
+   "tell": "Small hybrid saloon",
+   "cats": [
+    "Toyota Prius (XW10)"
+   ]
   },
   {
    "n": "Volkswagen Golf Mk4",
@@ -920,7 +1181,10 @@
    "f": 1997,
    "t": 2011,
    "r": "DE",
-   "tell": "Retro bubble"
+   "tell": "Retro bubble",
+   "cats": [
+    "Volkswagen New Beetle"
+   ]
   },
   {
    "n": "Peugeot 206",
@@ -928,7 +1192,10 @@
    "f": 1998,
    "t": 2012,
    "r": "FR",
-   "tell": "Cat-eye headlights; Iran/South America later"
+   "tell": "Cat-eye headlights; Iran/South America later",
+   "cats": [
+    "Peugeot 206"
+   ]
   },
   {
    "n": "Ford Focus (1st gen)",
@@ -944,7 +1211,10 @@
    "f": 2014,
    "t": 2024,
    "r": "DE",
-   "tell": "Two-seat city car, wider than the 1998 original"
+   "tell": "Two-seat city car, wider than the 1998 original",
+   "cats": [
+    "Smart Fortwo"
+   ]
   },
   {
    "n": "Chrysler PT Cruiser",
@@ -952,7 +1222,10 @@
    "f": 2000,
    "t": 2010,
    "r": "US",
-   "tell": "Retro 30s-style hatch"
+   "tell": "Retro 30s-style hatch",
+   "cats": [
+    "Chrysler PT Cruiser"
+   ]
   },
   {
    "n": "Mini Cooper (J01)",
@@ -960,7 +1233,10 @@
    "f": 2024,
    "t": null,
    "r": "UK",
-   "tell": "Latest retro Mini; the BMW Mini started in 2001"
+   "tell": "Latest retro Mini; the BMW Mini started in 2001",
+   "cats": [
+    "Mini Hatch"
+   ]
   },
   {
    "n": "Peugeot 307",
@@ -968,7 +1244,10 @@
    "f": 2001,
    "t": 2008,
    "r": "FR",
-   "tell": "Tall rounded hatch"
+   "tell": "Tall rounded hatch",
+   "cats": [
+    "Peugeot 307"
+   ]
   },
   {
    "n": "Hummer H2",
@@ -976,7 +1255,10 @@
    "f": 2002,
    "t": 2009,
    "r": "US",
-   "tell": "Huge boxy 2000s SUV"
+   "tell": "Huge boxy 2000s SUV",
+   "cats": [
+    "Hummer H2"
+   ]
   },
   {
    "n": "Toyota Prius (2nd gen)",
@@ -984,7 +1266,10 @@
    "f": 2003,
    "t": 2009,
    "r": "JP",
-   "tell": "Wedge hybrid hatch, Uber/taxi"
+   "tell": "Wedge hybrid hatch, Uber/taxi",
+   "cats": [
+    "Toyota Prius (XW20)"
+   ]
   },
   {
    "n": "Volkswagen Golf Mk5",
@@ -1000,7 +1285,10 @@
    "f": 2020,
    "t": null,
    "r": "RO",
-   "tell": "Budget saloon with Y-shaped LED lights; the boxy 2004 Logan was everywhere in Eastern Europe"
+   "tell": "Budget saloon with Y-shaped LED lights; the boxy 2004 Logan was everywhere in Eastern Europe",
+   "cats": [
+    "Dacia Logan"
+   ]
   },
   {
    "n": "Ford Focus (4th gen)",
@@ -1016,7 +1304,10 @@
    "f": 2021,
    "t": null,
    "r": "DE",
-   "tell": "Black 'Vizor' front, 2020s Opel"
+   "tell": "Black 'Vizor' front, 2020s Opel",
+   "cats": [
+    "Opel Astra H"
+   ]
   },
   {
    "n": "Peugeot 207",
@@ -1024,7 +1315,10 @@
    "f": 2006,
    "t": 2012,
    "r": "FR",
-   "tell": "Big 'mouth' grille"
+   "tell": "Big 'mouth' grille",
+   "cats": [
+    "Peugeot 207"
+   ]
   },
   {
    "n": "Fiat 500 (2007)",
@@ -1040,7 +1334,10 @@
    "f": 2008,
    "t": 2018,
    "r": "IN",
-   "tell": "Tiny Indian car"
+   "tell": "Tiny Indian car",
+   "cats": [
+    "Tata Nano"
+   ]
   },
   {
    "n": "Volkswagen Golf Mk6",
@@ -1064,7 +1361,10 @@
    "f": 2009,
    "t": 2015,
    "r": "JP",
-   "tell": "Most common hybrid taxi of the 2010s"
+   "tell": "Most common hybrid taxi of the 2010s",
+   "cats": [
+    "Toyota Prius (XW30)"
+   ]
   },
   {
    "n": "Nissan Leaf (2nd gen)",
@@ -1072,7 +1372,10 @@
    "f": 2017,
    "t": 2025,
    "r": "JP",
-   "tell": "Common EV in Norway/Japan"
+   "tell": "Common EV in Norway/Japan",
+   "cats": [
+    "Nissan Leaf"
+   ]
   },
   {
    "n": "Dacia Duster (3rd gen)",
@@ -1080,7 +1383,10 @@
    "f": 2024,
    "t": null,
    "r": "RO",
-   "tell": "Boxy budget SUV; earlier Dusters (2010+) everywhere in Eastern Europe"
+   "tell": "Boxy budget SUV; earlier Dusters (2010+) everywhere in Eastern Europe",
+   "cats": [
+    "Dacia Duster"
+   ]
   },
   {
    "n": "Nissan Juke (2nd gen)",
@@ -1088,7 +1394,10 @@
    "f": 2019,
    "t": null,
    "r": "JP",
-   "tell": "Round headlights low, slim lights on top"
+   "tell": "Round headlights low, slim lights on top",
+   "cats": [
+    "Nissan Juke"
+   ]
   },
   {
    "n": "Range Rover Evoque (2nd gen)",
@@ -1096,7 +1405,10 @@
    "f": 2019,
    "t": null,
    "r": "UK",
-   "tell": "Coupe-like SUV, flush door handles"
+   "tell": "Coupe-like SUV, flush door handles",
+   "cats": [
+    "Range Rover Evoque"
+   ]
   },
   {
    "n": "Tesla Model S",
@@ -1104,7 +1416,10 @@
    "f": 2012,
    "t": null,
    "r": "US",
-   "tell": "Smooth nose; grille-less after 2016"
+   "tell": "Smooth nose; grille-less after 2016",
+   "cats": [
+    "Tesla Model S"
+   ]
   },
   {
    "n": "Volkswagen Golf Mk7",
@@ -1120,7 +1435,10 @@
    "f": 2012,
    "t": 2024,
    "r": "FR",
-   "tell": "Small French EV"
+   "tell": "Small French EV",
+   "cats": [
+    "Renault Zoe"
+   ]
   },
   {
    "n": "Jeep Renegade",
@@ -1128,7 +1446,10 @@
    "f": 2014,
    "t": null,
    "r": "US",
-   "tell": "Boxy small Jeep"
+   "tell": "Boxy small Jeep",
+   "cats": [
+    "Jeep Renegade"
+   ]
   },
   {
    "n": "Toyota C-HR",
@@ -1136,7 +1457,10 @@
    "f": 2016,
    "t": null,
    "r": "JP",
-   "tell": "Angular coupe crossover"
+   "tell": "Angular coupe crossover",
+   "cats": [
+    "Toyota C-HR"
+   ]
   },
   {
    "n": "Tesla Model 3",
@@ -1144,7 +1468,10 @@
    "f": 2017,
    "t": null,
    "r": "US",
-   "tell": "Everywhere from ~2019"
+   "tell": "Everywhere from ~2019",
+   "cats": [
+    "Tesla Model 3"
+   ]
   },
   {
    "n": "Volkswagen ID.3",
@@ -1152,7 +1479,10 @@
    "f": 2019,
    "t": null,
    "r": "DE",
-   "tell": "VW EV hatch, no grille"
+   "tell": "VW EV hatch, no grille",
+   "cats": [
+    "Volkswagen ID.3"
+   ]
   },
   {
    "n": "Volkswagen Golf Mk8",
@@ -1168,7 +1498,10 @@
    "f": 2019,
    "t": null,
    "r": "FR",
-   "tell": "Fang LED daytime lights"
+   "tell": "Fang LED daytime lights",
+   "cats": [
+    "Peugeot 208"
+   ]
   },
   {
    "n": "Tesla Model Y",
@@ -1176,7 +1509,10 @@
    "f": 2020,
    "t": null,
    "r": "US",
-   "tell": "Best-selling car in the world 2023"
+   "tell": "Best-selling car in the world 2023",
+   "cats": [
+    "Tesla Model Y"
+   ]
   },
   {
    "n": "Ford Mustang Mach-E",
@@ -1184,7 +1520,10 @@
    "f": 2020,
    "t": null,
    "r": "US",
-   "tell": "EV crossover with Mustang lights"
+   "tell": "EV crossover with Mustang lights",
+   "cats": [
+    "Ford Mustang Mach-E"
+   ]
   },
   {
    "n": "Polestar 2",
@@ -1192,7 +1531,10 @@
    "f": 2020,
    "t": null,
    "r": "SE",
-   "tell": "Frameless EV fastback"
+   "tell": "Frameless EV fastback",
+   "cats": [
+    "Polestar 2"
+   ]
   },
   {
    "n": "Hyundai Ioniq 5",
@@ -1200,7 +1542,10 @@
    "f": 2021,
    "t": null,
    "r": "KR",
-   "tell": "Pixel lights, retro hatch"
+   "tell": "Pixel lights, retro hatch",
+   "cats": [
+    "Hyundai Ioniq 5"
+   ]
   },
   {
    "n": "Kia EV6",
@@ -1208,7 +1553,10 @@
    "f": 2021,
    "t": null,
    "r": "KR",
-   "tell": "Low EV crossover"
+   "tell": "Low EV crossover",
+   "cats": [
+    "Kia EV6"
+   ]
   },
   {
    "n": "Dacia Spring",
@@ -1216,7 +1564,10 @@
    "f": 2021,
    "t": null,
    "r": "RO",
-   "tell": "Budget tiny EV"
+   "tell": "Budget tiny EV",
+   "cats": [
+    "Dacia Spring"
+   ]
   },
   {
    "n": "BYD Atto 3",
@@ -1224,7 +1575,10 @@
    "f": 2022,
    "t": null,
    "r": "CN",
-   "tell": "Chinese EV, Europe/Asia from 2022"
+   "tell": "Chinese EV, Europe/Asia from 2022",
+   "cats": [
+    "BYD Atto 3"
+   ]
   },
   {
    "n": "MG4",
@@ -1232,7 +1586,10 @@
    "f": 2022,
    "t": null,
    "r": "CN",
-   "tell": "Chinese-built EV hatch"
+   "tell": "Chinese-built EV hatch",
+   "cats": [
+    "MG4 EV"
+   ]
   },
   {
    "n": "Tesla Cybertruck",
@@ -1240,7 +1597,10 @@
    "f": 2023,
    "t": null,
    "r": "US",
-   "tell": "Stainless steel wedge"
+   "tell": "Stainless steel wedge",
+   "cats": [
+    "Tesla Cybertruck"
+   ]
   }
  ],
  "sheet": [

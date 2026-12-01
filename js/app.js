@@ -279,7 +279,7 @@
         const lim = { all: [0, 9999], pre45: [0, 1945], '45-80': [1945, 1980], '80-00': [1980, 2000], post00: [2000, 9999] }[s.filter || 'all'];
         const pool = cars.filter(c => c.f >= lim[0] && c.f < lim[1]);
         const c = weightedPick(rng, pool, x => weight('cars:' + x.w));
-        const img = await Wiki.lead(c.w);
+        const img = await itemPic(rng, c, 0.35);
         if (!img) return null;
         const row = carRow(c.f);
         const reveal = `<b>${esc(c.n)}</b> · built ${range(c.f, c.t)} · ${esc(c.r)}<br><span class="tell">${esc(c.tell)}</span>
@@ -317,7 +317,7 @@
       }
     },
     languages: {
-      icon: '🔤', title: 'Languages', hue: 205, signs: ['Farmacia', 'Ausgang', 'Улица', 'Rua'], blurb: 'Read the signs and name the language: Spain vs Latin America, Portugal vs Brazil, Nordic, Cyrillic, Eastern Europe, Asia…',
+      icon: '🔤', title: 'Languages', hue: 205, cover: 'Street name sign', blurb: 'Read the signs and name the language: Spain vs Latin America, Portugal vs Brazil, Nordic, Cyrillic, Eastern Europe, Asia…',
       types: [{ id: 'lang', label: 'Which language? (4 choices)' }],
       filters: [{ id: 'all', label: 'All' }].concat(Object.entries(D.languages.groups).map(([id, label]) => ({ id, label }))),
       async question(rng, s, weight) {
@@ -335,7 +335,7 @@
       }
     },
     plates: {
-      icon: '🚘', title: 'License plates', hue: 48, plate: 'TT · 1900', blurb: 'Which country is this plate from? Current and historic plates from Wikipedia.',
+      icon: '🚘', title: 'License plates', hue: 48, cover: 'Vehicle registration plate', blurb: 'Which country is this plate from? Current and historic plates from Wikipedia.',
       types: [{ id: 'country', label: 'Which country? (4 choices)' }],
       filters: [{ id: 'all', label: 'All' }].concat(plateGroups.map(g => ({ id: g, label: g }))),
       async question(rng, s, weight) {
@@ -351,7 +351,7 @@
       }
     },
     logos: {
-      icon: '🥤', title: 'Logos & brands', hue: 356, blurb: 'When was this version of the logo in use? Coca-Cola, Pepsi, Shell, BP, VW, Apple…',
+      icon: '🥤', title: 'Logos & brands', hue: 356, cover: 'Ghost sign', blurb: 'When was this version of the logo in use? Coca-Cola, Pepsi, Shell, BP, VW, Apple…',
       types: [{ id: 'year', label: 'When was it in use? (slider)' }],
       async question(rng, s, weight) {
         const b = pick(rng, brands);
@@ -373,7 +373,7 @@
         const pool = (s.filter && s.filter !== 'all' ? marks.filter(l => l.g === s.filter) : marks).filter(l => !where || l.lat != null);
         const kp = where ? 'landmarks:map:' : 'landmarks:';
         const l = weightedPick(rng, pool, x => weight(kp + x.w));
-        const img = await Wiki.lead(l.w);
+        const img = await itemPic(rng, l, 0.4);
         if (!img) return null;
         if (where) {
           const reveal = `<b>${esc(l.n)}</b> · ${esc(l.city)} <small>(${esc(l.g)})</small><br><span class="tell">${esc(l.tell)}</span>
@@ -529,20 +529,25 @@
   /* ------------------------------------------------------------ views */
   function setNav(id) { $$('header nav a').forEach(a => a.classList.toggle('on', a.dataset.nav === id)); }
 
-  /* Cover art for a mode: a Wikipedia lead picture, or a drawn sign / plate, over the mode's colour. */
+  /* Cover art for a mode: a Wikimedia photo over the mode's colour (the colour shows while it loads). */
   function cover(m) {
-    const art = m.signs ? `<div class="cv-signs">${m.signs.map((t, i) => `<span class="sign ${SIGN_STYLES[i % SIGN_STYLES.length]}">${esc(t)}</span>`).join('')}</div>`
-      : m.plate ? `<div class="cv-plate"><span class="eu">EU</span>${esc(m.plate)}</div>` : '';
-    return `<div class="cover"${m.cover ? ` data-cover="${esc(m.cover)}"` : ''}>${art}<span class="cv-icon">${m.icon}</span></div>`;
+    return `<div class="cover"${m.cover ? ` data-cover="${esc(m.cover)}"` : ''}><span class="cv-icon">${m.icon}</span></div>`;
   }
   // Cover pictures as direct Commons thumbnails, so the home page needs no API lookups; anything missing falls back to the article's lead image.
   const COVER_SRC = {
+    "AEC Routemaster": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/RM8_AEC_Routemaster.jpg/500px-RM8_AEC_Routemaster.jpg",
+    "Winston Churchill": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/Sir_Winston_Churchill_-_19086236948_%28restored%29.jpg/500px-Sir_Winston_Churchill_-_19086236948_%28restored%29.jpg",
+    "1920s in Western fashion": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/Douglas_Fairbanks_and_Mary_Pickford_02.jpg/500px-Douglas_Fairbanks_and_Mary_Pickford_02.jpg",
+    "Street name sign": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/%E4%B8%9C%E9%95%BF%E5%AE%89%E8%A1%97_%E8%A1%97%E7%89%8C.jpg/500px-%E4%B8%9C%E9%95%BF%E5%AE%89%E8%A1%97_%E8%A1%97%E7%89%8C.jpg",
+    "Vehicle registration plate": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/Two_Fiat_500s_Voltio.png/500px-Two_Fiat_500s_Voltio.png",
+    "Ghost sign": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/Biles_Beans_sign_York_2012.jpg/500px-Biles_Beans_sign_York_2012.jpg",
+    "Neon sign": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/StateTheaterAuburnCA.jpg/500px-StateTheaterAuburnCA.jpg",
+    "Rosetta Stone": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Rosetta_Stone.JPG/500px-Rosetta_Stone.JPG",
     "Fagus Factory": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Fagus_Gropius_Hauptgebaeude_200705_wiki_front.jpg/500px-Fagus_Gropius_Hauptgebaeude_200705_wiki_front.jpg",
     "Ford Model T": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/1925_Ford_Model_T_touring.jpg/500px-1925_Ford_Model_T_touring.jpg",
     "Golden Gate Bridge": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0c/GoldenGateBridge-001.jpg/500px-GoldenGateBridge-001.jpg",
     "Migrant Mother": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/Lange-MigrantMother02.jpg/500px-Lange-MigrantMother02.jpg",
     "Ranch-style house": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/HouseII2007.jpg/500px-HouseII2007.jpg",
-    "Shibuya Crossing": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/88/Shibuya_Crossing%2C_Aerial.jpg/500px-Shibuya_Crossing%2C_Aerial.jpg",
     "Stahlhelm": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Duitse_militaire_Stahlhelm_M.35%2C_grijsgroen_met_rijkswapen%2C_leren_binnenhelm_en_kinriem_met_gesp_050551.JPG/500px-Duitse_militaire_Stahlhelm_M.35%2C_grijsgroen_met_rijkswapen%2C_leren_binnenhelm_en_kinriem_met_gesp_050551.JPG",
     "Times Square": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/New_york_times_square-terabass.jpg/500px-New_york_times_square-terabass.jpg"
   };
@@ -593,8 +598,8 @@
       <div class="ribbon" aria-hidden="true">${decs.map(d => `<span>${d}</span>`).join('')}</div>
       ${rounds ? `<div class="statline"><div><b>${rounds}</b><span>rounds played</span></div><div><b>${avg}</b><span>average points</span></div><div><b>${perfect}</b><span>spot on</span></div><div><b>${st.games.length}</b><span>games finished</span></div><a class="btn sm ghost" href="#/stats">Progress →</a></div>` : ''}
       <section class="modegroup"><div class="grid modes">${Object.keys(MODES).map(card).join('')}
-        <a class="card mode" href="#/sheets/eras" style="--h:20">${cover({ icon: '🕰️' })}<div class="body"><h3>Era cheat sheet</h3><p>Decade by decade: the most common photo look, cars, clothes, buildings and transport.</p><div class="meta"><span>Cheat sheet</span></div></div></a>
-        <a class="card mode" href="#/sheets/languages" style="--h:205">${cover({ icon: '📖' })}<div class="body"><h3>Language cheat sheet</h3><p>How to tell similar languages apart: Nordic, Cyrillic, Eastern Europe, Asian scripts…</p><div class="meta"><span>Cheat sheet</span></div></div></a>
+        <a class="card mode" href="#/sheets/eras" style="--h:20">${cover({ icon: '🕰️', cover: 'Neon sign' })}<div class="body"><h3>Era cheat sheet</h3><p>Decade by decade: the most common photo look, cars, clothes, buildings and transport.</p><div class="meta"><span>Cheat sheet</span></div></div></a>
+        <a class="card mode" href="#/sheets/languages" style="--h:205">${cover({ icon: '📖', cover: 'Rosetta Stone' })}<div class="body"><h3>Language cheat sheet</h3><p>How to tell similar languages apart: Nordic, Cyrillic, Eastern Europe, Asian scripts…</p><div class="meta"><span>Cheat sheet</span></div></div></a>
       </div></section>`;
     loadCovers();
   }
