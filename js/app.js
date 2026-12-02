@@ -207,7 +207,12 @@
   function why(f, t, fields, o = {}) {
     const hi = t == null ? NOW : t, e = eraOf(Math.round((f + hi) / 2));
     const rows = fields.filter(k => e[k]).map(k => `<li><b>${EX[k]}:</b> ${esc(e[k])}</li>`).join('');
-    const vs = [e.vsPrev && `<li><b>⬅ ${e.d - 10}s instead?</b> ${esc(e.vsPrev.replace(/^\d{4}s:\s*/, ''))}</li>`, e.vsNext && `<li><b>➡ ${e.d + 10}s instead?</b> ${esc(e.vsNext.replace(/^\d{4}s:\s*/, ''))}</li>`].filter(Boolean).join('');
+    // Neighbouring decades, compared on the round's own topic: car shapes for cars, buildings for buildings…
+    // Only clothes and photo rounds use the general clothes-and-photo notes (vsPrev / vsNext).
+    const main = fields[0], general = main === 'people' || main === 'photo';
+    const nb = (d, note) => general ? (note || '').replace(/^\d{4}s:\s*/, '') : ((eras.find(x => x.d === d) || {})[main] || '');
+    const prev = nb(e.d - 10, e.vsPrev), next = e.d + 10 <= decade(NOW) ? nb(e.d + 10, e.vsNext) : '';
+    const vs = [prev && `<li><b>⬅ ${e.d - 10}s instead?</b> ${esc(prev)}</li>`, next && `<li><b>➡ ${e.d + 10}s instead?</b> ${esc(next)}</li>`].filter(Boolean).join('');
     return `<details class="why"${o.closed ? '' : ' open'}><summary>💡 ${o.sum ? esc(o.sum) + ' ' : `Why ${f === hi ? f : `${f}–${t == null ? 'today' : hi}`}? `}Learn the ${e.d}s</summary>
       ${o.pic ? `<p class="thispic"><b>This picture:</b> ${esc(o.pic)}</p>` : ''}${o.lead || ''}
       ${rows ? `<ul class="whylist">${rows}</ul>` : ''}${vs ? `<p class="vshead">Telling it apart from the neighbours</p><ul class="whylist vs">${vs}</ul>` : ''}</details>`;
