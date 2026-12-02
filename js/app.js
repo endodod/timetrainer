@@ -319,6 +319,28 @@
     return [l.from, next ? next.from - 1 : null];
   }
 
+  // Time periods and tech & gadgets
+  const PD = D.periods, periods = PD.items, TE = D.tech, techs = TE.items;
+  const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+  const periodHi = x => x.t == null ? NOW : Math.min(x.t, NOW);
+  const periodRange = x => x.t == null ? `since ${x.f}` : x.f === x.t ? `${x.f}` : `${x.f}–${x.t}`;
+  // An article's lead image, unless it is a logo, wordmark or flag (it would give the answer away): then a photo from the article.
+  const NOT_PHOTO = /\.svg|logo|wordmark|flag[ _]of|coat[ _]of[ _]arms|emblem|icon|map[ _]|diagram/i;
+  async function photoOf(x) {
+    const lead = await Wiki.lead(x.w);
+    if (lead && !NOT_PHOTO.test(lead.file + ' ' + lead.src)) return lead;
+    const pics = (await Wiki.gallery(x.w)).filter(i => /\.(jpe?g|png)$/i.test(i.file) && !NOT_PHOTO.test(i.file));
+    return pics[0] || lead;
+  }
+  const PERIOD_START = { State: n => `When was ${n} founded?`, Regime: n => `When did ${n} begin?`, War: n => `When did ${n} start?`, Era: n => `When did ${n} begin?`, Name: n => `Since when was ${n} in use?`, Thing: n => `Since when did ${n} exist?` };
+  const PERIOD_END = { State: n => `Until when did ${n} exist?`, Regime: n => `When did ${n} end?`, War: n => `When did ${n} end?`, Era: n => `When did ${n} end?`, Name: n => `Until when was ${n} in use?`, Thing: n => `Until when did ${n} exist?` };
+  function periodReveal(x, year) {
+    const len = x.t == null ? '' : x.f === x.t ? ' (one year)' : ` (${x.t - x.f} years)`;
+    const lo = Math.max(x.f, MIN_YEAR), hi = periodHi(x), y = year == null ? Math.round((lo + hi) / 2) : year;
+    return `<b>${esc(cap(x.n))}</b> · ${periodRange(x)}${len}<br><span class="tell">${esc(x.tell)}</span>
+      <p class="sub">In a photo: a clear sign of it means ${x.t == null ? `${x.f} or later` : x.f < MIN_YEAR ? `${x.t} or earlier` : `${x.f}–${x.t}`}.</p>
+      ${why(y, y, ['events', 'photo'], { closed: true, sum: `The world in ${y}:` })}`;
+  }
   const MODES = {
     cars: {
       icon: '🚗', title: 'Cars', hue: 14, cover: 'Ford Model T', blurb: 'Date the car or name the model. In street scenes the newest car sets the earliest possible year.',
@@ -572,6 +594,67 @@
         return Object.assign(base, { prompt: 'Who is this?', kind: 'choice', options: opts.map(o => ({ id: o.w, label: o.n })), answer: x.w });
       }
     },
+    periods: {
+      icon: '⏳', title: 'Time periods', hue: 230, cover: 'Berlin Wall',
+      blurb: 'Until when was the USSR, the DDR, the Cold War, the Vietnam War? Countries, regimes, wars, eras and old names that put a hard limit on a photo\'s date.',
+      types: [{ id: 'mix', label: 'Mixed: start, end & which one' }, { id: 'end', label: 'Until when? (when did it end, slider)' }, { id: 'start', label: 'Since when? (when did it begin, slider)' }, { id: 'which', label: 'Which was around in that year? (4 choices)' }],
+      filters: [{ id: 'all', label: 'Everything' }].concat(PD.kinds.map(k => ({ id: 'k:' + k, label: PD.kindLabels[k] }))),
+      async question(rng, s, weight) {
+        const f = s.filter || 'all';
+        const pool = f.startsWith('k:') ? periods.filter(x => x.k === f.slice(2)) : periods;
+        const type = !s.type || s.type === 'mix' ? pick(rng, ['end', 'end', 'start', 'which']) : s.type;
+        const kp = 'periods:' + type + ':';
+        if (type === 'which') {
+          const x = weightedPick(rng, pool.filter(x => periodHi(x) >= MIN_YEAR), y => weight(kp + y.n));
+          const lo = Math.max(x.f, MIN_YEAR), hi = periodHi(x);
+          const year = lo + Math.floor(rng() * (hi - lo + 1));
+          const notThen = periods.filter(o => o !== x && (o.f > year || periodHi(o) < year));
+          const near = notThen.filter(o => o.k === x.k && Math.min(Math.abs(o.f - year), Math.abs(periodHi(o) - year)) <= 30);
+          const others = shuffle(rng, near.length >= 3 ? near : notThen).slice(0, 3);
+          const opts = shuffle(rng, [x, ...others]);
+          return {
+            key: kp + x.n, label: `${cap(x.n)} (in ${year})`, prompt: `Which of these was around in <em>${year}</em>?`, kind: 'choice',
+            media: `<div class="media yearcard"><span>The year is</span><b>${year}</b></div>`,
+            options: opts.map(o => ({ id: o.n, label: cap(o.n) })), answer: x.n,
+            reveal: `${periodReveal(x)}<ul class="timeline">${opts.map(o => `<li class="${o === x ? 'hit' : ''}"><b>${esc(cap(o.n))}</b>: ${periodRange(o)}</li>`).join('')}</ul>`
+          };
+        }
+        const ok = type === 'end' ? (x => x.t != null && x.t >= MIN_YEAR && x.t <= NOW) : (x => x.f >= MIN_YEAR);
+        let cand = pool.filter(ok); if (!cand.length) cand = periods.filter(ok);
+        const x = weightedPick(rng, cand, y => weight(kp + y.n));
+        const img = x.w ? await photoOf(x) : null;
+        const year = type === 'end' ? x.t : x.f;
+        const prompt = type === 'end' ? (x.qe || PERIOD_END[x.k](`<em>${esc(x.n)}</em>`)) : (x.qs || PERIOD_START[x.k](`<em>${esc(x.n)}</em>`));
+        return {
+          key: kp + x.n, label: cap(x.n) + (type === 'end' ? ' (end)' : ' (start)'), img, prompt, kind: 'year', f: year, t: year,
+          media: img ? figure(img, x.n) : `<div class="media yearcard"><b class="name">${esc(cap(x.n))}</b></div>`,
+          reveal: periodReveal(x, year)
+        };
+      }
+    },
+    tech: {
+      icon: '📱', title: 'Tech & gadgets', hue: 172, cover: 'LaserDisc',
+      blurb: 'Phones, cameras, TVs, computers and street tech: a gadget in a photo sets a hard "not before" date. When did it come out, and what is it?',
+      types: [{ id: 'mix', label: 'Mixed: year & name' }, { id: 'year', label: 'When did it come out? (slider)' }, { id: 'name', label: 'What is it? (4 choices)' }],
+      filters: [{ id: 'all', label: 'All gadgets' }].concat(TE.kinds.map(k => ({ id: 'k:' + k, label: k }))),
+      async question(rng, s, weight) {
+        const f = s.filter || 'all';
+        const pool = f.startsWith('k:') ? techs.filter(x => x.k === f.slice(2)) : techs;
+        const type = !s.type || s.type === 'mix' ? pick(rng, ['year', 'year', 'name']) : s.type;
+        const kp = 'tech:' + type + ':';
+        const x = weightedPick(rng, pool, y => weight(kp + y.n));
+        const img = await photoOf(x);
+        if (!img) return null;
+        const reveal = `<b>${esc(x.n)}</b> · first on sale ${x.f} · ${esc(x.k)}<br><span class="tell">${esc(x.tell)}</span>
+          ${why(x.f, x.f, ['tech', 'street'], { closed: true, sum: 'Its time:' })}`;
+        const base = { key: kp + x.n, label: x.n + (type === 'year' ? ' (year)' : ''), media: figure(img, 'a gadget'), img, reveal };
+        if (type === 'year') return Object.assign(base, { prompt: 'When did this first come out?', kind: 'year', f: x.f, t: x.f });
+        let others = techs.filter(y => y !== x && y.k === x.k);
+        if (others.length < 3) others = techs.filter(y => y !== x);
+        const opts = shuffle(rng, [x, ...shuffle(rng, others).slice(0, 3)]);
+        return Object.assign(base, { prompt: 'What is this?', kind: 'choice', options: opts.map(o => ({ id: o.n, label: o.n })), answer: x.n });
+      }
+    },
   };
 
   /* ------------------------------------------------------------ views */
@@ -597,6 +680,7 @@
     "Migrant Mother": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/Lange-MigrantMother02.jpg/500px-Lange-MigrantMother02.jpg",
     "Ranch-style house": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/HouseII2007.jpg/500px-HouseII2007.jpg",
     "Stahlhelm": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Duitse_militaire_Stahlhelm_M.35%2C_grijsgroen_met_rijkswapen%2C_leren_binnenhelm_en_kinriem_met_gesp_050551.JPG/500px-Duitse_militaire_Stahlhelm_M.35%2C_grijsgroen_met_rijkswapen%2C_leren_binnenhelm_en_kinriem_met_gesp_050551.JPG",
+    "LaserDisc": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/LaserDisc.jpg/500px-LaserDisc.jpg",
     "Times Square": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/New_york_times_square-terabass.jpg/500px-New_york_times_square-terabass.jpg"
   };
   function loadCovers(root = app) {
@@ -646,8 +730,6 @@
       <div class="ribbon" aria-hidden="true">${decs.map(d => `<span>${d}</span>`).join('')}</div>
       ${rounds ? `<div class="statline"><div><b>${rounds}</b><span>rounds played</span></div><div><b>${avg}</b><span>average points</span></div><div><b>${perfect}</b><span>spot on</span></div><div><b>${st.games.length}</b><span>games finished</span></div><a class="btn sm ghost" href="#/stats">Progress →</a></div>` : ''}
       <section class="modegroup"><div class="grid modes">${Object.keys(MODES).map(card).join('')}
-        <a class="card mode" href="#/sheets/eras" style="--h:20">${cover({ icon: '🕰️', cover: 'Neon sign' })}<div class="body"><h3>Era cheat sheet</h3><p>Decade by decade: the most common photo look, cars, clothes, buildings and transport.</p><div class="meta"><span>Cheat sheet</span></div></div></a>
-        <a class="card mode" href="#/sheets/languages" style="--h:205">${cover({ icon: '📖', cover: 'Rosetta Stone' })}<div class="body"><h3>Language cheat sheet</h3><p>How to tell similar languages apart: Nordic, Cyrillic, Eastern Europe, Asian scripts…</p><div class="meta"><span>Cheat sheet</span></div></div></a>
       </div></section>`;
     loadCovers();
   }
@@ -1106,6 +1188,26 @@
         <div class="chips">${PE.regions.map((g, i) => `<a class="chip" href="#pg${i}" data-jump="pg${i}">${esc(g)}</a>`).join('')}</div>
         ${PE.regions.map((g, i) => `<h2 id="pg${i}" class="dechead">${esc(g)}</h2><div class="grid gallery">${people.filter(x => x.g === g).sort((a, b) => a.f - b.f).map(x => leadCard(x.w, `<div class="cap"><b>${esc(x.n)}</b><span>${range(x.f, x.t >= NOW ? null : x.t)} · ${esc(x.place[0])}</span><em>${esc(x.tell)}</em></div>`,
           () => ({ title: `${esc(x.n)} <small>${range(x.f, x.t >= NOW ? null : x.t)}</small>`, body: `<p class="tell">${esc(x.tell)}</p><p class="sub">${esc(x.k)} · ${esc(x.place[0])}</p>${why(x.f, Math.min(x.t, NOW), ['people', 'events'], { sum: 'Their time:' })}` }))).join('')}</div>`).join('')}</section>`;
+      $$('[data-jump]').forEach(a => a.onclick = ev => { ev.preventDefault(); document.getElementById(a.dataset.jump).scrollIntoView({ behavior: 'smooth' }); });
+      loadLeads();
+    } else if (id === 'periods') {
+      // A timeline chart per kind: every bar runs from start to end on a 1900–today axis.
+      const pos = y => ((Math.max(MIN_YEAR, Math.min(NOW, y)) - MIN_YEAR) / (NOW - MIN_YEAR) * 100);
+      const axis = `<div class="grow gaxis"><div class="gname"></div><div class="gtrack">${[1900, 1925, 1950, 1975, 2000].map(y => `<span style="left:${pos(y)}%">${y}</span>`).join('')}<span style="left:100%">${NOW}</span></div></div>`;
+      app.innerHTML = `<section>${head('Time periods', `<p class="sub">${esc(PD.about)}</p>`)}
+        <div class="chips">${PD.kinds.map((k, i) => `<a class="chip" href="#pk${i}" data-jump="pk${i}">${esc(PD.kindLabels[k])}</a>`).join('')}</div>
+        ${PD.kinds.map((k, i) => `<h2 id="pk${i}" class="dechead">${esc(PD.kindLabels[k])}</h2><div class="gantt">${axis}${periods.filter(x => x.k === k).sort((a, b) => Math.max(a.f, MIN_YEAR) - Math.max(b.f, MIN_YEAR) || periodHi(a) - periodHi(b)).map(x => {
+          const a = pos(x.f), b = pos(periodHi(x));
+          return `<div class="grow"><div class="gname"><b>${esc(cap(x.n))}</b><small>${periodRange(x)}</small></div>
+            <div class="gtrack"><i class="${x.f < MIN_YEAR ? 'open-l' : ''}${x.t == null ? ' open-r' : ''}" style="left:${a.toFixed(2)}%;width:calc(${(b - a).toFixed(2)}% + 4px)"></i></div>
+            <p class="gtell">${esc(x.tell)}</p></div>`;
+        }).join('')}</div>`).join('')}</section>`;
+      $$('[data-jump]').forEach(a => a.onclick = ev => { ev.preventDefault(); document.getElementById(a.dataset.jump).scrollIntoView({ behavior: 'smooth' }); });
+    } else if (id === 'tech') {
+      app.innerHTML = `<section>${head('Tech & gadgets', `<p class="sub">${esc(TE.about)} Click any picture for the explanation.</p>`)}
+        <div class="chips">${TE.kinds.map((k, i) => `<a class="chip" href="#tg${i}" data-jump="tg${i}">${esc(k)}</a>`).join('')}</div>
+        ${TE.kinds.map((k, i) => `<h2 id="tg${i}" class="dechead">${esc(k)}</h2><div class="grid gallery">${techs.filter(x => x.k === k).sort((a, b) => a.f - b.f).map(x => leadCard(x.w, `<div class="cap"><b>${esc(x.n)}</b><span>${x.f}</span><em>${esc(x.tell)}</em></div>`,
+          () => ({ title: `${esc(x.n)} <small>${x.f}</small>`, body: `<p class="tell">${esc(x.tell)}</p>${why(x.f, x.f, ['tech', 'street'], { sum: 'Its time:' })}` }))).join('')}</div>`).join('')}</section>`;
       $$('[data-jump]').forEach(a => a.onclick = ev => { ev.preventDefault(); document.getElementById(a.dataset.jump).scrollIntoView({ behavior: 'smooth' }); });
       loadLeads();
     } else if (id === 'uniforms') {
