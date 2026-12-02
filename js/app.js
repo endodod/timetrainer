@@ -5,6 +5,10 @@
   const app = document.getElementById('app');
   const NOW = new Date().getFullYear();
   const MIN_YEAR = 1900;
+  // The play screen is sized to the window minus the sticky header, so it needs the header's real height.
+  const topEl = document.querySelector('.top');
+  const setTopH = () => document.documentElement.style.setProperty('--toph', topEl.offsetHeight + 'px');
+  setTopH(); if (window.ResizeObserver) new ResizeObserver(setTopH).observe(topEl); else addEventListener('resize', setTopH);
 
   /* ------------------------------------------------------------ utils */
   const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -751,7 +755,7 @@
     clearInterval(g.timerId); dropMap(g);
     if (g.n && g.round >= g.n) return endGame();
     g.round++;
-    app.innerHTML = `<section class="play">${hud(g, null, false)}<div class="loading"><span class="spinner"></span>Developing the next picture…</div></section>`;
+    app.innerHTML = `<section class="play"><div class="fit">${hud(g, null, false)}<div class="loading"><span class="spinner"></span>Developing the next picture…</div></div></section>`;
     const qn = await (g.next || prepare(g)); g.next = null;
     if (tok !== game.token) return;
     if (!qn) {
@@ -765,49 +769,115 @@
     // Prepare the following round in the background (question + downloaded picture), so "Next" is instant.
     if (!g.n || g.round < g.n) g.next = prepare(g);
   }
+  // The year picker: a time-scale tape you drag (or flick) under a fixed needle. Tap a spot to jump there;
+  // arrow keys, Page Up/Down and the mouse wheel also move it.
+  function tapeHtml(lo, hi) {
+    const px = hi - lo > 45 ? 14 : 24, w = (hi - lo) * px;
+    const decs = []; for (let d = Math.floor(lo / 10) * 10; d <= hi; d += 10) decs.push(d);
+    const fives = []; for (let y = Math.ceil(lo / 5) * 5; y <= hi; y += 5) if (y % 10) fives.push(y);
+    return `<div class="tape" id="tape" tabindex="0" role="slider" aria-label="Year: drag the time scale" aria-valuemin="${lo}" aria-valuemax="${hi}" style="--px:${px}px">
+      <div class="tape-win"><div class="tape-strip" id="strip" style="width:${w + 1}px">
+        ${decs.map(d => { const a = Math.max(d, lo), b = Math.min(d + 10, hi); return b <= a ? '' : `<span class="dec${(d / 10) % 2 ? ' alt' : ''}" style="left:${(a - lo) * px}px;width:${(b - a) * px}px"></span>`; }).join('')}
+        ${decs.filter(d => d >= lo).map(d => `<span class="tk ten" style="left:${(d - lo) * px}px"><b>${d}</b></span>`).join('')}
+        ${fives.map(y => `<span class="tk five" style="left:${(y - lo) * px}px">${px > 20 ? `<b>${y}</b>` : ''}</span>`).join('')}
+      </div></div><i class="needle"></i></div>`;
+  }
+  function tapeInit(el, lo, hi, start, onChange) {
+    const strip = $('.tape-strip', el), px = parseFloat(el.style.getPropertyValue('--px'));
+    let cur = start, shown = null, raf = 0, drag = null;
+    const clamp = v => Math.max(lo, Math.min(hi, v));
+    const draw = () => {
+      strip.style.transform = `translateX(${(el.clientWidth / 2 - (cur - lo) * px).toFixed(1)}px)`;
+      const y = Math.round(cur); if (y !== shown) { shown = y; el.setAttribute('aria-valuenow', y); onChange(y); }
+    };
+    const stop = () => { cancelAnimationFrame(raf); raf = 0; };
+    const glide = (to, ms = 220) => {
+      stop(); const from = cur, t0 = performance.now();
+      const f = t => { const k = Math.min(1, (t - t0) / ms); cur = from + (to - from) * (1 - Math.pow(1 - k, 3)); draw(); raf = k < 1 ? requestAnimationFrame(f) : 0; };
+      raf = requestAnimationFrame(f);
+    };
+    const snap = () => glide(clamp(Math.round(cur)), 160);
+    const coast = v => { // a flick keeps the tape gliding, slowing down, then it snaps to a year
+      stop(); let last = performance.now();
+      const f = t => {
+        const dt = Math.min(40, t - last); last = t; cur += v * dt; v *= Math.pow(.993, dt);
+        if (cur <= lo || cur >= hi) { cur = clamp(cur); v = 0; }
+        draw(); if (Math.abs(v) > .002) raf = requestAnimationFrame(f); else { raf = 0; snap(); }
+      };
+      raf = requestAnimationFrame(f);
+    };
+    el.addEventListener('pointerdown', e => {
+      if (e.button) return; stop(); el.setPointerCapture(e.pointerId); el.classList.add('grab');
+      drag = { x: e.clientX, v0: cur, moved: false, pts: [[performance.now(), e.clientX]] };
+    });
+    el.addEventListener('pointermove', e => {
+      if (!drag) return; const dx = e.clientX - drag.x;
+      if (Math.abs(dx) > 4) drag.moved = true;
+      cur = clamp(drag.v0 - dx / px); draw();
+      drag.pts.push([performance.now(), e.clientX]); if (drag.pts.length > 6) drag.pts.shift();
+    });
+    const up = e => {
+      if (!drag) return; el.classList.remove('grab');
+      const d = drag; drag = null;
+      if (!d.moved) { const r = el.getBoundingClientRect(); return glide(clamp(Math.round(cur + (e.clientX - r.left - r.width / 2) / px))); }
+      const a = d.pts[0], b = d.pts[d.pts.length - 1], dt = b[0] - a[0];
+      const v = dt > 0 && performance.now() - b[0] < 80 ? -(b[1] - a[1]) / dt / px : 0; // years per ms
+      Math.abs(v) > .01 ? coast(Math.max(-.6, Math.min(.6, v))) : snap();
+    };
+    el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
+    let wheelT;
+    el.addEventListener('wheel', e => {
+      e.preventDefault(); stop();
+      cur = clamp(cur + (Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY) / px); draw();
+      clearTimeout(wheelT); wheelT = setTimeout(snap, 120);
+    }, { passive: false });
+    el.addEventListener('keydown', e => {
+      const k = { ArrowLeft: -1, ArrowDown: -1, ArrowRight: 1, ArrowUp: 1, PageDown: -10, PageUp: 10 }[e.key];
+      if (k) { e.preventDefault(); glide(clamp(Math.round(cur) + k * (e.shiftKey ? 10 : 1)), 120); }
+      else if (e.key === 'Home' || e.key === 'End') { e.preventDefault(); glide(e.key === 'Home' ? lo : hi); }
+    });
+    if (window.ResizeObserver) new ResizeObserver(draw).observe(el);
+    draw();
+    return { get value() { return Math.round(clamp(cur)); } };
+  }
+  const canHover = () => matchMedia('(hover: hover)').matches;
   function renderQuestion() {
     const g = game, q = g.q;
-    let answerUi = '', stage = `<div class="stage">${q.media}</div>`;
+    let answerUi = '', bar = '';
     const lo = q.min || MIN_YEAR, hi = q.max || NOW;
     const start = Math.max(lo, Math.min(hi, g.lastGuess || Math.round((lo + hi) / 2)));
-    const pct = y => ((y - lo) / (hi - lo) * 100).toFixed(2) + '%';
     if (q.kind === 'year') {
-      const step = hi - lo > 60 ? 25 : hi - lo > 30 ? 10 : 5;
-      const ticks = []; for (let y = Math.ceil(lo / step) * step; y <= hi; y += step) ticks.push(y);
-      answerUi = `<div class="yearpick">
-          <div class="yeardisplay"><button class="step" data-d="-1" aria-label="one year earlier">‹</button><div class="yearval" id="yv">${start}</div><button class="step" data-d="1" aria-label="one year later">›</button></div>
-          <div class="range"><input type="range" id="yr" min="${lo}" max="${hi}" value="${start}" style="--p:${pct(start)}" aria-label="year"><div class="ticks">${ticks.map(y => `<span style="left:${pct(y)}">${y}</span>`).join('')}</div></div>
-          <div class="decades">${hi - lo <= 40
-            ? Array.from({ length: hi - lo + 1 }, (_, i) => lo + i).filter(y => y % 2 === 0 || hi - lo <= 20).map(y => `<button class="chip" data-y="${y}">${y}</button>`).join('')
-            : Array.from({ length: Math.floor((NOW - MIN_YEAR) / 10) + 1 }, (_, i) => MIN_YEAR + i * 10).map(d => `<button class="chip" data-y="${d + 5}">${d}s</button>`).join('')}</div>
-          <div class="row center"><button class="btn sm ghost" data-d="-10">−10</button><button class="btn primary big" id="go">Lock in ⏎</button><button class="btn sm ghost" data-d="10">+10</button></div></div>`;
+      answerUi = tapeHtml(lo, hi);
+      bar = `<div class="barval"><span class="yearval" id="yv">${start}</span><small>drag the scale</small></div><button class="btn primary big" id="go">Lock in</button>`;
     } else if (q.kind === 'map') {
       answerUi = hasMap()
-        ? `<div class="mapbox"><div id="map" class="map"></div><div class="maphint" id="maphint">📍 Click the map to drop your pin · scroll or pinch to zoom</div></div>
-           <div class="row center"><button class="btn primary big" id="go" disabled>Lock in ⏎</button></div>`
-        : `<p class="sub center">The map could not load (is unpkg/cdnjs or the map tile server blocked?). Pick another question type for this mode.</p>`;
+        ? `<div class="mapbox"><div id="map" class="map"></div><div class="maphint" id="maphint">📍 Tap the map to drop your pin</div></div>`
+        : `<p class="sub center">The map could not load (is cdnjs or the map tile server blocked?). Pick another question type for this mode.</p>`;
+      bar = `<div class="barval"><span class="barhint" id="pinstate">No pin yet</span></div><button class="btn primary big" id="go" disabled>Lock in</button>`;
     } else if (q.kind === 'text') {
-      answerUi = `<form class="typeans" id="tform" autocomplete="off"><input id="ta" type="text" list="langlist" placeholder="e.g. Norwegian, Ukrainian, Thai…" aria-label="language name" autocapitalize="off" spellcheck="false">
+      bar = `<form class="typeans" id="tform" autocomplete="off"><input id="ta" type="text" list="langlist" placeholder="e.g. Norwegian, Thai…" aria-label="language name" autocapitalize="off" spellcheck="false" enterkeyhint="go">
         <datalist id="langlist">${[...new Set(langs.map(l => l.n).concat(['Spanish', 'Portuguese', 'Chinese']))].sort().map(n => `<option value="${esc(n)}">`).join('')}</datalist>
-        <button class="btn primary big" id="go" type="submit">Guess ⏎</button></form>`;
-    } else answerUi = `<div class="choices">${q.options.map((o, i) => `<button class="btn choice" data-id="${esc(o.id)}"><kbd>${i + 1}</kbd><span>${esc(o.label)}</span></button>`).join('')}</div>`;
-    $('.play').innerHTML = `${hud(g, q)}<div class="board${q.kind === 'map' ? ' maplay' : ''}">${stage}
+        <button class="btn primary big" id="go" type="submit">Guess</button></form>`;
+    } else {
+      answerUi = `<div class="choices">${q.options.map((o, i) => `<button class="btn choice" data-id="${esc(o.id)}"><kbd>${i + 1}</kbd><span>${esc(o.label)}</span></button>`).join('')}</div>`;
+      bar = `<div class="barval"><span class="barhint">Tap an answer<span class="kbdhint"> · or press <kbd>1</kbd>–<kbd>4</kbd></span></span></div>`;
+    }
+    $('.play').innerHTML = `<div class="fit">${hud(g, q)}<div class="board k-${q.kind}${q.kind === 'map' ? ' maplay' : ''}"><div class="stage">${q.media}</div>
       <div class="console"><h2 class="prompt">${q.prompt}</h2>
-      <div id="answer">${answerUi}</div></div></div>
+      <div id="answer">${answerUi}</div></div></div></div>
+      <div class="actbar" id="actbar">${bar}</div>
       <div id="reveal"></div>`;
+    window.scrollTo(0, 0);
     if (q.kind === 'year') {
-      const yr = $('#yr'), yv = $('#yv');
-      const set = v => { v = Math.max(lo, Math.min(hi, v)); yr.value = v; yv.textContent = v; yr.style.setProperty('--p', pct(v)); };
-      yr.oninput = () => set(+yr.value);
-      $$('[data-d]').forEach(b => b.onclick = () => set(+yr.value + +b.dataset.d));
-      $$('[data-y]').forEach(b => b.onclick = () => set(+b.dataset.y));
-      $('#go').onclick = () => answer(+yr.value);
-      yr.focus({ preventScroll: true });
+      const yv = $('#yv');
+      const tape = g.tape = tapeInit($('#tape'), lo, hi, start, y => { yv.textContent = y; });
+      $('#go').onclick = () => answer(tape.value);
+      if (canHover()) $('#tape').focus({ preventScroll: true });
     } else if (q.kind === 'map') {
       if (!hasMap()) return;
       const map = g.map = newMap($('#map'));
       g.pin = null; g.pinM = null;
-      const setPin = ll => { const w = ll.wrap(); g.pin = { lat: w.lat, lon: w.lng }; $('#go').disabled = false; $('#maphint').hidden = true; };
+      const setPin = ll => { const w = ll.wrap(); g.pin = { lat: w.lat, lon: w.lng }; $('#go').disabled = false; $('#maphint').hidden = true; $('#pinstate').textContent = '📍 Pin dropped · drag it to adjust'; };
       map.on('click', e => {
         if (g.answered === g.round) return;
         if (g.pinM) g.pinM.setLatLng(e.latlng);
@@ -818,7 +888,7 @@
       $('#go').onclick = () => { if (g.pin) answer(g.pin); };
     } else if (q.kind === 'text') {
       $('#tform').onsubmit = e => { e.preventDefault(); answer($('#ta').value); };
-      $('#ta').focus({ preventScroll: true });
+      if (canHover()) $('#ta').focus({ preventScroll: true });
     } else {
       $$('.choice').forEach(b => b.onclick = () => answer(b.dataset.id));
     }
@@ -834,7 +904,7 @@
       if (left > 0) return;
       clearInterval(g.timerId);
       const q = g.q;
-      if (q.kind === 'year') answer(+$('#yr').value, true);
+      if (q.kind === 'year') answer(g.tape.value, true);
       else if (q.kind === 'map') answer(g.pin || null, true);
       else if (q.kind === 'text') answer($('#ta').value, true);
       else answer(null, true);
@@ -877,7 +947,6 @@
           map.flyToBounds(L.latLngBounds([g.pinM.getLatLng(), [near.lat, tl]]).pad(0.35), { maxZoom: 11, duration: 0.8 });
         } else map.flyTo([near.lat, tl], 6, { duration: 0.8 });
       }
-      const go = $('#go'); if (go) go.closest('.row').remove();
     } else if (q.kind === 'text') {
       const r = judgeLang(val, q.lang); pts = r.pts; verdict = r.msg;
       const inp = $('#ta'); inp.disabled = true; inp.classList.add(pts >= 900 ? 'right' : pts ? 'close' : 'wrong'); $('#go').disabled = true;
@@ -893,15 +962,21 @@
     $('#score').innerHTML = `<span class="rd">Round ${g.round}${g.n ? ' / ' + g.n : ''}</span><b>${g.total.toLocaleString('en')}</b><small>pts</small>`;
     const pp = $('.pips'); if (pp) pp.outerHTML = pips(g);
     const credits = `<div class="credits">${roundImgs(q).map(credit).join('')}</div>`;
+    // Score and "Next" take the place of "Lock in" in the bar pinned to the bottom of the screen, so they never
+    // need a scroll; the explanation sits underneath it.
+    const bar = $('#actbar');
+    bar.className = `actbar done ${cls(pts)}`;
+    bar.innerHTML = `<div class="barres"><div class="ptsbox"><span class="pts" id="pts">+0</span><small>/ 1000</small></div><div class="vwrap"><div class="verdict">${verdict}</div><button class="whylink" id="why" type="button">Why? See the answer ↓</button></div></div>
+      <button class="btn primary big" id="next">${g.n && g.round >= g.n ? 'Results' : 'Next'} <span aria-hidden="true">→</span></button>
+      <div class="scorebar"><i style="width:${pts / 10}%"></i></div>`;
     $('#reveal').innerHTML = `<div class="reveal ${cls(pts)}">
-        <div class="rhead"><div class="verdict">${verdict}</div><div class="ptsbox"><span class="pts" id="pts">+0</span><small>/ 1000</small></div></div>
-        <div class="scorebar"><i style="width:${pts / 10}%"></i></div>
+        <p class="eyebrow">The answer</p>
         <div class="explain">${q.reveal}</div>${credits}
-        <div class="row"><button class="btn primary" id="next">${g.n && g.round >= g.n ? 'See results' : 'Next round'} ⏎</button><a class="btn ghost" href="#/mode/${g.id}">Quit</a></div></div>`;
+        <div class="row"><a class="btn ghost sm" href="#/mode/${g.id}">Quit game</a></div></div>`;
     countUp($('#pts'), pts);
     $('#next').onclick = nextRound;
+    $('#why').onclick = () => $('#reveal .reveal').scrollIntoView({ behavior: 'smooth', block: 'start' });
     $('#next').focus({ preventScroll: true });
-    if (q.kind !== 'map' || window.innerWidth < 900) setTimeout(() => { const r = $('#reveal .reveal'); if (r && r.getBoundingClientRect().top > window.innerHeight * .75) r.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }, 80);
   }
   function yearLine(guess, f, t) {
     const pos = y => ((y - MIN_YEAR) / (NOW - MIN_YEAR) * 100).toFixed(2) + '%';
