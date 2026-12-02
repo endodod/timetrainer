@@ -20,6 +20,7 @@ Picture-based training for **TimeGuessr** (1900–today), made for practising 2v
 | 📱 Tech & gadgets | 56 phones, cameras, sound & video, computers & consoles and street tech (Model 500 phone, Brownie, Walkman, VHS, Commodore 64, iPhone, ATM, QR code, e-scooters…) | When it first came out (time scale) or what it is (4 choices) |
 | 🌐 Domain endings | Web addresses on shop signs, vans, posters and banners for 95 countries, incl. second-level endings (.co.uk, .com.br, .co.jp, .com.au…) and traps (.co, .me, .tv) | Which country (4 choices), where it is (map pin), or the ending of a given country (4 choices). No network needed: the signs are drawn in the page |
 | 🏳️ Flags | Today's flags of 95 countries plus 32 old flags that date a photo (Soviet Union, DDR, Yugoslavia, 48-star USA, Canada's Red Ensign, Franco's Spain, Zaire, Rhodesia, the Shah's Iran, British Hong Kong…) | Whose flag (4 choices), where it is flown (map pin), and for old flags when it was in use (time scale) or whose it was |
+| 🎞️ Era mix | Everyday photos from one year, from the Library of Congress (thousands of dated photos per year, no key needed) and Wikimedia Commons (*Fashion in YEAR* and *YEAR in COUNTRY* categories) | The year (time scale), from one picture or from four pictures of the same year at once |
 
 * **💡 Why this date?** After every round an explanation box shows what dates this exact picture: its Commons description,
   the decade's tells (photo look, clothes, street, cars, tech, buildings, history) and how the decades before and after look different.

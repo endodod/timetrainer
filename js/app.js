@@ -98,6 +98,7 @@
   const fmtKm = d => d < 1 ? 'under 1 km' : `${Math.round(d).toLocaleString('en')} km`;
   function dropMap(g) { if (g && g.map) { try { g.map.remove(); } catch (e) { } g.map = null; g.pinM = null; } }
   function credit(img) {
+    if (img && !img.file && img.link) return `<a class="credit" href="${esc(img.link)}" target="_blank" rel="noopener">${esc(img.desc || 'Photo')} · ${esc(img.source || 'source')}</a>`;
     if (!img || !img.file) return '';
     return `<a class="credit" href="${esc(Wiki.fileUrl(img.file))}" target="_blank" rel="noopener">${esc(img.file.replace(/^File:/, ''))} · Wikimedia Commons</a>`;
   }
@@ -210,11 +211,11 @@
   function why(f, t, fields, o = {}) {
     const hi = t == null ? NOW : t, e = eraOf(Math.round((f + hi) / 2));
     const rows = fields.filter(k => e[k]).map(k => `<li><b>${EX[k]}:</b> ${esc(e[k])}</li>`).join('');
-    // Neighbouring decades, compared on the round's own topic: car shapes for cars, buildings for buildings…
-    // Only clothes and photo rounds use the general clothes-and-photo notes (vsPrev / vsNext).
-    const main = fields[0], general = main === 'people' || main === 'photo';
-    const nb = (d, note) => general ? (note || '').replace(/^\d{4}s:\s*/, '') : ((eras.find(x => x.d === d) || {})[main] || '');
-    const prev = nb(e.d - 10, e.vsPrev), next = e.d + 10 <= decade(NOW) ? nb(e.d + 10, e.vsNext) : '';
+    // Neighbouring decades, compared on the round's own topic (its first field): clothes for outfits,
+    // car shapes for cars, buildings for architecture, photo look for photo rounds…
+    const main = fields[0];
+    const nb = d => (eras.find(x => x.d === d) || {})[main] || '';
+    const prev = nb(e.d - 10), next = e.d + 10 <= decade(NOW) ? nb(e.d + 10) : '';
     const vs = [prev && `<li><b>⬅ ${e.d - 10}s instead?</b> ${esc(prev)}</li>`, next && `<li><b>➡ ${e.d + 10}s instead?</b> ${esc(next)}</li>`].filter(Boolean).join('');
     return `<details class="why"${o.closed ? '' : ' open'}><summary>💡 ${o.sum ? esc(o.sum) + ' ' : `Why ${f === hi ? f : `${f}–${t == null ? 'today' : hi}`}? `}Learn the ${e.d}s</summary>
       ${o.pic ? `<p class="thispic"><b>This picture:</b> ${esc(o.pic)}</p>` : ''}${o.lead || ''}
@@ -239,7 +240,7 @@
     for (let i = 0; i < 4; i++) {
       const y = pick(rng, ys);
       for (const cat of shuffle(rng, YEAR_CATS[mode](y))) {
-        const list = await Wiki.category(cat, { pages: 2 });
+        const list = await Wiki.category(cat, { pages: 2, sub: 3 });
         if (list.length >= 3) return { img: weightedPick(rng, list, x => weight(mode + ':' + x.file)), y, cat };
       }
     }
@@ -374,6 +375,33 @@
     if (others.length < 3) others = countries.filter(o => o !== x && ok(o));
     return shuffle(rng, others).slice(0, 3);
   }
+  // Era mix: everyday photos of one year from several free archives (Library of Congress, Commons fashion
+  // and "<year> in <country>" categories).
+  const ERA_COUNTRIES = ['Germany', 'France', 'the United Kingdom', 'Italy', 'Japan', 'the Netherlands', 'Spain', 'Sweden', 'Poland', 'Brazil', 'India', 'Australia', 'Canada', 'Mexico', 'Turkey', 'China', 'Egypt', 'Argentina', 'the United States', 'the Soviet Union'];
+  const ERA_BAD = /\bmap\b|maps|coat.of.arms|flag|logo|diagram|chart|stamp|coin|banknote|document|letter|newspaper|poster|painting|drawing|scan|signature|seal|sketch|\bplan\b|cover|\bpage\b|certificate|ticket|postcard|\.svg|\.tif/i;
+  const eraOk = y => im => /\.(jpe?g|png)$/i.test(im.file) && !ERA_BAD.test(im.file + ' ' + (im.desc || '')) && (!im.year || im.year === y);
+  async function eraPics(rng, y, n) {
+    const out = [], seen = new Set();
+    const take = (list, k) => {
+      for (const im of shuffle(rng, list)) {
+        if (out.length >= n || k <= 0) return;
+        const id = im.link || im.file; if (seen.has(id)) continue;
+        seen.add(id); out.push(im); k--;
+      }
+    };
+    const per = n === 1 ? 1 : 2; // a set of four mixes at least two archives
+    for (const src of shuffle(rng, ['loc', 'loc', 'fashion', 'country', 'country', 'country'])) {
+      if (out.length >= n) break;
+      if (src === 'loc') {
+        const page = 1 + Math.floor(rng() * 8);
+        let r = await Sources.locYear(y, page);
+        if (!r.list.length && page > 1) r = await Sources.locYear(y, 1);
+        take(r.list, per);
+      } else if (src === 'fashion') take((await Wiki.category(`Fashion in ${y}`, { pages: 2 })).filter(eraOk(y)), per);
+      else take((await Wiki.category(`${y} in ${pick(rng, ERA_COUNTRIES)}`, { pages: 1, sub: 3 })).filter(eraOk(y)), per);
+    }
+    return out;
+  }
   const MODES = {
     cars: {
       icon: '🚗', title: 'Cars', hue: 14, cover: 'Ford Model T', blurb: 'Date the car or name the model. In street scenes the newest car sets the earliest possible year.',
@@ -416,7 +444,7 @@
         }
         const row = outfitRow(Math.round((it.f + it.t) / 2));
         const reveal = `<b>${it.f === it.t ? it.f : range(it.f, it.t)}</b> <small>(${esc(source)})</small>
-          ${why(it.f, it.t, ['photo'], { pic: picDesc(it.img), lead: row.length ? `<ul class="whylist"><li><b>👗 Women:</b> ${esc(row[1])}</li><li><b>🎩 Men:</b> ${esc(row[2])}</li><li><b>⚡ Quick tell:</b> ${esc(row[3])}</li></ul>` : '' })}`;
+          ${why(it.f, it.t, ['people', 'photo'], { pic: picDesc(it.img), lead: row.length ? `<ul class="whylist"><li><b>👗 Women:</b> ${esc(row[1])}</li><li><b>🎩 Men:</b> ${esc(row[2])}</li><li><b>⚡ Quick tell:</b> ${esc(row[3])}</li></ul>` : '' })}`;
         return Object.assign({ key: 'outfits:' + it.img.file, label: it.img.file.replace(/^File:/, ''), media: figure(it.img, 'historic fashion'), img: it.img, prompt: 'Which year is this outfit from?', kind: 'year', f: it.f, t: it.t, reveal }, sliderFor(s.filter));
       }
     },
@@ -738,6 +766,24 @@
         return Object.assign(base, { prompt: 'Whose flag is this?', kind: 'choice', options: opts.map(o => ({ id: o.c, label: o.c })), answer: x.c });
       }
     },
+    era: {
+      icon: '🎞️', title: 'Era mix', hue: 40, cover: 'Migrant Mother', noLearn: true,
+      blurb: 'Everyday photos from one year, from the Library of Congress and Wikimedia Commons: streets, people, fashion, events. Guess the year from one picture, or from four at once.',
+      types: [{ id: 'mix', label: 'Mixed: 1 or 4 pictures' }, { id: 'one', label: 'One picture (time scale)' }, { id: 'four', label: 'Four pictures from the same year (time scale)' }],
+      filters: DEC_FILTERS,
+      async question(rng, s, weight) {
+        const n = s.type === 'one' ? 1 : s.type === 'four' ? 4 : rng() < 0.5 ? 1 : 4;
+        const ys = yearSpan(s.filter);
+        const y = weightedPick(rng, ys, yy => weight('era:' + yy));
+        const imgs = await eraPics(rng, y, n);
+        if (imgs.length < n) return null;
+        const media = n === 1 ? figure(imgs[0], 'a photo')
+          : `<div class="media quad">${imgs.map((im, i) => `<button class="qcell" type="button" data-q="${i}" style="--img:url(&quot;${esc(im.src)}&quot;)" aria-label="Open picture ${i + 1}"><img src="${esc(im.src)}" alt="" decoding="async"></button>`).join('')}</div>`;
+        const list = imgs.map(im => `<li>${esc(picDesc(im) || im.desc || 'Untitled photo')}${im.place ? ` <small>(${esc(im.place)})</small>` : ''} <small>· ${esc(im.source || 'Wikimedia Commons')}</small></li>`).join('');
+        const reveal = `<b>${y}</b>${n > 1 ? ' · all four pictures' : ''}<ul class="timeline">${list}</ul>${why(y, y, ['photo', 'people', 'street', 'cars', 'tech'])}`;
+        return Object.assign({ key: 'era:' + y, label: `${y}`, media, img: imgs[0], imgs, prompt: n === 1 ? 'Which year is this photo from?' : 'All four photos are from the same year. Which year?', kind: 'year', f: y, t: y, reveal }, sliderFor(s.filter));
+      }
+    },
   };
 
   /* ------------------------------------------------------------ views */
@@ -899,8 +945,8 @@
       <span class="hud-r">${g.limit && clock ? `<span class="clock" id="clock">⏱ ${g.limit}s</span>` : ''}<span id="score"><span class="rd">Round ${g.round}${g.n ? ' / ' + g.n : ''}</span><b>${g.total.toLocaleString('en')}</b><small>pts</small></span></span>
     </div>${pips(g)}${g.limit && clock ? `<div class="timebar"><i style="animation-duration:${g.limit}s"></i></div>` : ''}`;
   }
-  const roundImgs = q => [q.img].filter(Boolean);
-  const seenIds = q => [q.key, 'label:' + String(q.label || '').replace(/\s*\([^)]*\)$/, '').toLowerCase()].concat(roundImgs(q).map(im => 'img:' + normFile(im.file)));
+  const roundImgs = q => (q.imgs || [q.img]).filter(Boolean);
+  const seenIds = q => [q.key, 'label:' + String(q.label || '').replace(/\s*\([^)]*\)$/, '').toLowerCase()].concat(roundImgs(q).map(im => 'img:' + (im.file ? normFile(im.file) : im.src)));
   const preload = src => new Promise(res => { const im = new Image(); im.onload = () => res(true); im.onerror = () => res(false); im.src = src; setTimeout(() => res(true), 6000); });
   // Make one round: pick a question and make sure its picture actually downloads. Rounds are made strictly
   // one after another, so a challenge link produces the same rounds for both players.
@@ -1067,6 +1113,7 @@
     } else {
       $$('.choice').forEach(b => b.onclick = () => answer(b.dataset.id));
     }
+    $$('.qcell').forEach(c => c.onclick = () => { const im = q.imgs[+c.dataset.q]; openLB({ src: im.src, title: `Picture ${+c.dataset.q + 1} of ${q.imgs.length}`, body: '<p class="sub">Tap outside the picture to go back.</p>' }); });
     if (g.limit) startClock(g);
   }
   function startClock(g) {
@@ -1322,7 +1369,7 @@
           () => ({ title: `${esc(x.n)} <small>${range(x.f, x.t)}</small>`, body: `<p class="tell">${esc(x.tell)}</p><p class="sub">${esc(x.army)}</p>${why(x.f, x.t == null ? NOW : Math.min(x.t, x.f + 9), ['events', 'photo'], { sum: 'When it was introduced:' })}` }), (x.cats || [])[0])).join('')}</div>`).join('')}</section>`;
       loadLeads();
     } else if (id === 'outfits') {
-      yearLearn('outfits', 'Fashion year by year', D.outfits.about, e => { const row = outfitRow(e.d); return row.length ? `<p class="tell"><b>👗 Women:</b> ${esc(row[1])}<br><b>🎩 Men:</b> ${esc(row[2])}<br><b>⚡ Quick tell:</b> ${esc(row[3])}</p>` : `<p class="tell">${esc(e.people)}</p>`; }, ['photo']);
+      yearLearn('outfits', 'Fashion year by year', D.outfits.about, e => { const row = outfitRow(e.d); return row.length ? `<p class="tell"><b>👗 Women:</b> ${esc(row[1])}<br><b>🎩 Men:</b> ${esc(row[2])}<br><b>⚡ Quick tell:</b> ${esc(row[3])}</p>` : `<p class="tell">${esc(e.people)}</p>`; }, ['people', 'photo']);
     } else if (id === 'houses') {
       app.innerHTML = `<section>${learnHead('architecture', 'Everyday buildings', `${archTabs('houses')}<p class="sub">${esc(H.about)} Click any picture for the explanation.</p>`)}
         <div class="chips">${H.regions.map((g, i) => `<a class="chip" href="#hr${i}" data-jump="hr${i}">${esc(g)}</a>`).join('')}</div>
