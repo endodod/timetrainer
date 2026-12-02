@@ -1,63 +1,650 @@
 {
  "title": "Tech & gadgets",
  "about": "A phone in someone's hand, a TV in a shop window, a camera round a tourist's neck or a QR code on a poster sets a hard 'not before' date for a photo. The year is when the device first went on sale (or first appeared in the street); most stay in use for a decade or more after that.",
- "kinds": ["Phones", "Cameras", "Sound & video", "Computers & games", "Street & everyday"],
+ "kinds": [
+  "Phones",
+  "Cameras",
+  "Sound & video",
+  "Computers & games",
+  "Street & everyday"
+ ],
  "items": [
-  {"n": "Model 302 desk telephone", "w": "Model 302 telephone", "k": "Phones", "f": 1937, "tell": "Black bakelite with the handset in a cradle on top and a rotary dial; the 'film noir' phone."},
-  {"n": "Model 500 telephone", "w": "Model 500 telephone", "k": "Phones", "f": 1949, "tell": "Rounded rotary desk phone, later in colours; in every 1950s–70s office and home."},
-  {"n": "Red telephone box (K6)", "w": "Red telephone box", "k": "Phones", "f": 1936, "tell": "British red kiosk with a crown; most were removed from the 1980s on but many survive."},
-  {"n": "Motorola DynaTAC 8000X", "w": "Motorola DynaTAC", "k": "Phones", "f": 1983, "tell": "The 'brick' mobile phone with a long antenna: yuppies in the late 1980s."},
-  {"n": "Motorola StarTAC", "w": "Motorola StarTAC", "k": "Phones", "f": 1996, "tell": "First small clamshell flip phone; late 1990s."},
-  {"n": "Nokia 3310", "w": "Nokia 3310", "k": "Phones", "f": 2000, "tell": "Chunky candy-bar phone with a tiny monochrome screen; early 2000s."},
-  {"n": "Nokia 1100", "w": "Nokia 1100", "k": "Phones", "f": 2003, "tell": "Cheap candy-bar phone; the best-selling phone ever, everywhere in the developing world in the 2000s."},
-  {"n": "Motorola Razr V3", "w": "Motorola Razr V3", "k": "Phones", "f": 2004, "tell": "Ultra-thin metal flip phone; mid-2000s fashion item."},
-  {"n": "iPhone (first)", "w": "iPhone (1st generation)", "k": "Phones", "f": 2007, "tell": "Touchscreen slab with one round home button. People staring at slab phones in the street means 2010s or later."},
-  {"n": "Samsung Galaxy S", "w": "Samsung Galaxy S", "k": "Phones", "f": 2010, "tell": "Big-screen Android slab; smartphones go mass-market."},
-  {"n": "iPhone X (the notch)", "w": "iPhone X", "k": "Phones", "f": 2017, "tell": "Edge-to-edge screen with a notch, no home button; multiple big camera lenses follow."},
-  {"n": "Kodak Brownie", "w": "Brownie (camera)", "k": "Cameras", "f": 1900, "tell": "One-dollar box camera that made snapshots popular; square or small prints with soft focus."},
-  {"n": "Leica I", "w": "Leica I", "k": "Cameras", "f": 1925, "tell": "First successful 35 mm camera: candid street photography begins."},
-  {"n": "Kodak Instamatic", "w": "Kodak Instamatic", "k": "Cameras", "f": 1963, "tell": "Cartridge snapshot camera with flashcubes; square colour prints of the 1960s–70s."},
-  {"n": "Polaroid SX-70", "w": "Polaroid SX-70", "k": "Cameras", "f": 1972, "tell": "Folding instant camera; square prints with a thick white bottom border."},
-  {"n": "Canon AE-1", "w": "Canon AE-1", "k": "Cameras", "f": 1976, "tell": "Black-and-chrome SLR around every tourist's neck in the late 70s and 80s."},
-  {"n": "Disposable camera (QuickSnap)", "w": "Disposable camera", "k": "Cameras", "f": 1986, "tell": "Cardboard-wrapped single-use cameras at weddings and holidays, 1990s; harsh flash, date stamp."},
-  {"n": "Canon PowerShot / compact digital", "w": "Canon PowerShot", "k": "Cameras", "f": 1996, "tell": "Silver compact digital cameras held at arm's length: 2000s tourists."},
-  {"n": "GoPro", "w": "GoPro", "k": "Cameras", "f": 2004, "tell": "Tiny action camera on helmets and selfie sticks; fisheye look, 2010s."},
-  {"n": "Regency TR-1 transistor radio", "w": "Regency TR-1", "k": "Sound & video", "f": 1954, "tell": "First pocket transistor radio: teenagers with radios at the beach, late 1950s–60s."},
-  {"n": "RCA CT-100 colour TV", "w": "RCA CT-100", "k": "Sound & video", "f": 1954, "tell": "First mass colour TV; a round-cornered screen in a wooden cabinet."},
-  {"n": "Compact Cassette", "w": "Cassette tape", "k": "Sound & video", "f": 1963, "tell": "Tapes and mixtapes, car stereos with cassette slots: 1970s–90s."},
-  {"n": "8-track cartridge", "w": "8-track cartridge", "k": "Sound & video", "f": 1964, "tell": "Bulky tape cartridges in American cars, late 1960s–70s."},
-  {"n": "VHS", "w": "VHS", "k": "Sound & video", "f": 1976, "tell": "Video rental shops, camcorders, the VCR under the TV: late 1970s–early 2000s."},
-  {"n": "LaserDisc", "w": "LaserDisc", "k": "Sound & video", "f": 1978, "tell": "LP-sized shiny video discs; rare outside Japan."},
-  {"n": "Sony Walkman", "w": "Walkman", "k": "Sound & video", "f": 1979, "tell": "Cassette player with foam headphones: joggers and teenagers in the 80s."},
-  {"n": "Compact disc", "w": "Compact disc", "k": "Sound & video", "f": 1982, "tell": "CDs replace LPs in shops by about 1990."},
-  {"n": "Sony Discman", "w": "Discman", "k": "Sound & video", "f": 1984, "tell": "Portable CD player, 1990s."},
-  {"n": "DVD", "w": "DVD", "k": "Sound & video", "f": 1996, "tell": "DVD racks replace VHS by the early 2000s."},
-  {"n": "iPod", "w": "IPod Classic", "k": "Sound & video", "f": 2001, "tell": "White earbuds and a scroll wheel: 2000s."},
-  {"n": "Flat-screen TV (plasma / LCD)", "w": "Plasma display", "k": "Sound & video", "f": 1997, "tell": "Thin wall-mounted TVs; bulky CRT sets vanish from homes and bars during the 2000s."},
-  {"n": "Amazon Echo smart speaker", "w": "Amazon Echo", "k": "Sound & video", "f": 2014, "tell": "Cylinder speaker with a light ring on kitchen counters, late 2010s."},
-  {"n": "ENIAC", "w": "ENIAC", "k": "Computers & games", "f": 1945, "tell": "Room-sized computer of panels, cables and valves."},
-  {"n": "IBM System/360", "w": "IBM System/360", "k": "Computers & games", "f": 1964, "tell": "Mainframe with tape drives and blinking consoles; 1960s–70s offices."},
-  {"n": "IBM Selectric typewriter", "w": "IBM Selectric typewriter", "k": "Computers & games", "f": 1961, "tell": "Electric typewriter with a 'golf ball'; on every office desk until the 1980s."},
-  {"n": "Pong arcade machine", "w": "Pong", "k": "Computers & games", "f": 1972, "tell": "First hit arcade game; arcades boom in the late 70s and early 80s."},
-  {"n": "Atari 2600", "w": "Atari 2600", "k": "Computers & games", "f": 1977, "tell": "Woodgrain console with joystick; late 70s–early 80s living rooms."},
-  {"n": "Apple II", "w": "Apple II", "k": "Computers & games", "f": 1977, "tell": "Beige home computer with built-in keyboard and green-text monitor."},
-  {"n": "IBM Personal Computer", "w": "IBM Personal Computer", "k": "Computers & games", "f": 1981, "tell": "Beige box, separate keyboard, green or amber screen: 1980s offices."},
-  {"n": "Commodore 64", "w": "Commodore 64", "k": "Computers & games", "f": 1982, "tell": "Brown 'breadbin' home computer plugged into the TV."},
-  {"n": "Nintendo Famicom / NES", "w": "Nintendo Entertainment System", "k": "Computers & games", "f": 1983, "tell": "Famicom in Japan 1983, NES in the US 1985; grey-and-red controllers."},
-  {"n": "Apple Macintosh", "w": "Macintosh 128K", "k": "Computers & games", "f": 1984, "tell": "All-in-one beige box with a small black-and-white screen and a mouse."},
-  {"n": "Game Boy", "w": "Game Boy", "k": "Computers & games", "f": 1989, "tell": "Grey handheld with a green screen; kids on car trips in the 1990s."},
-  {"n": "PlayStation", "w": "PlayStation (console)", "k": "Computers & games", "f": 1994, "tell": "Grey disc console; late 1990s."},
-  {"n": "PalmPilot", "w": "PalmPilot", "k": "Computers & games", "f": 1996, "tell": "Pocket organiser with a stylus; late 90s business people."},
-  {"n": "Tamagotchi", "w": "Tamagotchi", "k": "Computers & games", "f": 1996, "tell": "Egg-shaped virtual pet on keyrings; the 1997 craze."},
-  {"n": "iMac G3", "w": "iMac G3", "k": "Computers & games", "f": 1998, "tell": "Translucent coloured all-in-one: late 90s offices and schools."},
-  {"n": "iPad", "w": "IPad (1st generation)", "k": "Computers & games", "f": 2010, "tell": "Tablets held up to take photos at events: 2010s."},
-  {"n": "Apple Watch", "w": "Apple Watch", "k": "Computers & games", "f": 2015, "tell": "Square smartwatches on wrists, late 2010s."},
-  {"n": "Neon sign", "w": "Neon sign", "k": "Street & everyday", "f": 1910, "tell": "Shown first in Paris 1910; neon peaks on 1930s–60s shopfronts and Las Vegas."},
-  {"n": "Parking meter", "w": "Parking meter", "k": "Street & everyday", "f": 1935, "tell": "First in Oklahoma City 1935; rows of meters on kerbs from the 1950s."},
-  {"n": "ATM (cash machine)", "w": "Automated teller machine", "k": "Street & everyday", "f": 1967, "tell": "First in London 1967; cash machines in walls become common in the 1980s."},
-  {"n": "Barcode (UPC)", "w": "Universal Product Code", "k": "Street & everyday", "f": 1974, "tell": "First scanned in 1974; barcodes on every product from the 1980s."},
-  {"n": "QR code", "w": "QR code", "k": "Street & everyday", "f": 1994, "tell": "Invented in Japan 1994, but QR codes on posters, menus and shop doors mean the 2010s, everywhere after 2020."},
-  {"n": "Segway", "w": "Segway", "k": "Street & everyday", "f": 2001, "tell": "Two-wheeled self-balancing scooter; tourist tours and police in the 2000s–2010s."},
-  {"n": "Rental e-scooters", "w": "Electric kick scooter", "k": "Street & everyday", "f": 2017, "tell": "Shared e-scooters (Lime, Bird) dumped on pavements: late 2010s and 2020s."}
+  {
+   "n": "Model 302 desk telephone",
+   "w": "Model 302 telephone",
+   "k": "Phones",
+   "f": 1937,
+   "tell": "Black bakelite with the handset in a cradle on top and a rotary dial; the 'film noir' phone."
+  },
+  {
+   "n": "Model 500 telephone",
+   "w": "Model 500 telephone",
+   "k": "Phones",
+   "f": 1949,
+   "tell": "Rounded rotary desk phone, later in colours; in every 1950s–70s office and home."
+  },
+  {
+   "n": "Red telephone box (K6)",
+   "w": "Red telephone box",
+   "k": "Phones",
+   "f": 1936,
+   "tell": "British red kiosk with a crown; most were removed from the 1980s on but many survive."
+  },
+  {
+   "n": "Motorola DynaTAC 8000X",
+   "w": "Motorola DynaTAC",
+   "k": "Phones",
+   "f": 1983,
+   "tell": "The 'brick' mobile phone with a long antenna: yuppies in the late 1980s."
+  },
+  {
+   "n": "Motorola StarTAC",
+   "w": "Motorola StarTAC",
+   "k": "Phones",
+   "f": 1996,
+   "tell": "First small clamshell flip phone; late 1990s."
+  },
+  {
+   "n": "Nokia 3310",
+   "w": "Nokia 3310",
+   "k": "Phones",
+   "f": 2000,
+   "tell": "Chunky candy-bar phone with a tiny monochrome screen; early 2000s."
+  },
+  {
+   "n": "Nokia 1100",
+   "w": "Nokia 1100",
+   "k": "Phones",
+   "f": 2003,
+   "tell": "Cheap candy-bar phone; the best-selling phone ever, everywhere in the developing world in the 2000s."
+  },
+  {
+   "n": "Motorola Razr V3",
+   "w": "Motorola Razr V3",
+   "k": "Phones",
+   "f": 2004,
+   "tell": "Ultra-thin metal flip phone; mid-2000s fashion item."
+  },
+  {
+   "n": "iPhone (first)",
+   "w": "iPhone (1st generation)",
+   "k": "Phones",
+   "f": 2007,
+   "tell": "Touchscreen slab with one round home button. People staring at slab phones in the street means 2010s or later."
+  },
+  {
+   "n": "Samsung Galaxy S",
+   "w": "Samsung Galaxy S",
+   "k": "Phones",
+   "f": 2010,
+   "tell": "Big-screen Android slab; smartphones go mass-market."
+  },
+  {
+   "n": "iPhone X (the notch)",
+   "w": "iPhone X",
+   "k": "Phones",
+   "f": 2017,
+   "tell": "Edge-to-edge screen with a notch, no home button; multiple big camera lenses follow."
+  },
+  {
+   "n": "Kodak Brownie",
+   "w": "Brownie (camera)",
+   "k": "Cameras",
+   "f": 1900,
+   "tell": "One-dollar box camera that made snapshots popular; square or small prints with soft focus."
+  },
+  {
+   "n": "Leica I",
+   "w": "Leica I",
+   "k": "Cameras",
+   "f": 1925,
+   "tell": "First successful 35 mm camera: candid street photography begins."
+  },
+  {
+   "n": "Kodak Instamatic",
+   "w": "Kodak Instamatic",
+   "k": "Cameras",
+   "f": 1963,
+   "tell": "Cartridge snapshot camera with flashcubes; square colour prints of the 1960s–70s."
+  },
+  {
+   "n": "Polaroid SX-70",
+   "w": "Polaroid SX-70",
+   "k": "Cameras",
+   "f": 1972,
+   "tell": "Folding instant camera; square prints with a thick white bottom border."
+  },
+  {
+   "n": "Canon AE-1",
+   "w": "Canon AE-1",
+   "k": "Cameras",
+   "f": 1976,
+   "tell": "Black-and-chrome SLR around every tourist's neck in the late 70s and 80s."
+  },
+  {
+   "n": "Disposable camera (QuickSnap)",
+   "w": "Disposable camera",
+   "k": "Cameras",
+   "f": 1986,
+   "tell": "Cardboard-wrapped single-use cameras at weddings and holidays, 1990s; harsh flash, date stamp."
+  },
+  {
+   "n": "Canon PowerShot / compact digital",
+   "w": "Canon PowerShot",
+   "k": "Cameras",
+   "f": 1996,
+   "tell": "Silver compact digital cameras held at arm's length: 2000s tourists."
+  },
+  {
+   "n": "GoPro",
+   "w": "GoPro",
+   "k": "Cameras",
+   "f": 2004,
+   "tell": "Tiny action camera on helmets and selfie sticks; fisheye look, 2010s."
+  },
+  {
+   "n": "Regency TR-1 transistor radio",
+   "w": "Regency TR-1",
+   "k": "Sound & video",
+   "f": 1954,
+   "tell": "First pocket transistor radio: teenagers with radios at the beach, late 1950s–60s."
+  },
+  {
+   "n": "RCA CT-100 colour TV",
+   "w": "RCA CT-100",
+   "k": "Sound & video",
+   "f": 1954,
+   "tell": "First mass colour TV; a round-cornered screen in a wooden cabinet."
+  },
+  {
+   "n": "Compact Cassette",
+   "w": "Cassette tape",
+   "k": "Sound & video",
+   "f": 1963,
+   "tell": "Tapes and mixtapes, car stereos with cassette slots: 1970s–90s."
+  },
+  {
+   "n": "8-track cartridge",
+   "w": "8-track cartridge",
+   "k": "Sound & video",
+   "f": 1964,
+   "tell": "Bulky tape cartridges in American cars, late 1960s–70s."
+  },
+  {
+   "n": "VHS",
+   "w": "VHS",
+   "k": "Sound & video",
+   "f": 1976,
+   "tell": "Video rental shops, camcorders, the VCR under the TV: late 1970s–early 2000s."
+  },
+  {
+   "n": "LaserDisc",
+   "w": "LaserDisc",
+   "k": "Sound & video",
+   "f": 1978,
+   "tell": "LP-sized shiny video discs; rare outside Japan."
+  },
+  {
+   "n": "Sony Walkman",
+   "w": "Walkman",
+   "k": "Sound & video",
+   "f": 1979,
+   "tell": "Cassette player with foam headphones: joggers and teenagers in the 80s."
+  },
+  {
+   "n": "Compact disc",
+   "w": "Compact disc",
+   "k": "Sound & video",
+   "f": 1982,
+   "tell": "CDs replace LPs in shops by about 1990."
+  },
+  {
+   "n": "Sony Discman",
+   "w": "Discman",
+   "k": "Sound & video",
+   "f": 1984,
+   "tell": "Portable CD player, 1990s."
+  },
+  {
+   "n": "DVD",
+   "w": "DVD",
+   "k": "Sound & video",
+   "f": 1996,
+   "tell": "DVD racks replace VHS by the early 2000s."
+  },
+  {
+   "n": "iPod",
+   "w": "IPod Classic",
+   "k": "Sound & video",
+   "f": 2001,
+   "tell": "White earbuds and a scroll wheel: 2000s."
+  },
+  {
+   "n": "Flat-screen TV (plasma / LCD)",
+   "w": "Plasma display",
+   "k": "Sound & video",
+   "f": 1997,
+   "tell": "Thin wall-mounted TVs; bulky CRT sets vanish from homes and bars during the 2000s."
+  },
+  {
+   "n": "Amazon Echo smart speaker",
+   "w": "Amazon Echo",
+   "k": "Sound & video",
+   "f": 2014,
+   "tell": "Cylinder speaker with a light ring on kitchen counters, late 2010s."
+  },
+  {
+   "n": "ENIAC",
+   "w": "ENIAC",
+   "k": "Computers & games",
+   "f": 1945,
+   "tell": "Room-sized computer of panels, cables and valves."
+  },
+  {
+   "n": "IBM System/360",
+   "w": "IBM System/360",
+   "k": "Computers & games",
+   "f": 1964,
+   "tell": "Mainframe with tape drives and blinking consoles; 1960s–70s offices."
+  },
+  {
+   "n": "IBM Selectric typewriter",
+   "w": "IBM Selectric typewriter",
+   "k": "Computers & games",
+   "f": 1961,
+   "tell": "Electric typewriter with a 'golf ball'; on every office desk until the 1980s."
+  },
+  {
+   "n": "Pong arcade machine",
+   "w": "Pong",
+   "k": "Computers & games",
+   "f": 1972,
+   "tell": "First hit arcade game; arcades boom in the late 70s and early 80s."
+  },
+  {
+   "n": "Atari 2600",
+   "w": "Atari 2600",
+   "k": "Computers & games",
+   "f": 1977,
+   "tell": "Woodgrain console with joystick; late 70s–early 80s living rooms."
+  },
+  {
+   "n": "Apple II",
+   "w": "Apple II",
+   "k": "Computers & games",
+   "f": 1977,
+   "tell": "Beige home computer with built-in keyboard and green-text monitor."
+  },
+  {
+   "n": "IBM Personal Computer",
+   "w": "IBM Personal Computer",
+   "k": "Computers & games",
+   "f": 1981,
+   "tell": "Beige box, separate keyboard, green or amber screen: 1980s offices."
+  },
+  {
+   "n": "Commodore 64",
+   "w": "Commodore 64",
+   "k": "Computers & games",
+   "f": 1982,
+   "tell": "Brown 'breadbin' home computer plugged into the TV."
+  },
+  {
+   "n": "Nintendo Famicom / NES",
+   "w": "Nintendo Entertainment System",
+   "k": "Computers & games",
+   "f": 1983,
+   "tell": "Famicom in Japan 1983, NES in the US 1985; grey-and-red controllers."
+  },
+  {
+   "n": "Apple Macintosh",
+   "w": "Macintosh 128K",
+   "k": "Computers & games",
+   "f": 1984,
+   "tell": "All-in-one beige box with a small black-and-white screen and a mouse."
+  },
+  {
+   "n": "Game Boy",
+   "w": "Game Boy",
+   "k": "Computers & games",
+   "f": 1989,
+   "tell": "Grey handheld with a green screen; kids on car trips in the 1990s."
+  },
+  {
+   "n": "PlayStation",
+   "w": "PlayStation (console)",
+   "k": "Computers & games",
+   "f": 1994,
+   "tell": "Grey disc console; late 1990s."
+  },
+  {
+   "n": "PalmPilot",
+   "w": "PalmPilot",
+   "k": "Computers & games",
+   "f": 1996,
+   "tell": "Pocket organiser with a stylus; late 90s business people."
+  },
+  {
+   "n": "Tamagotchi",
+   "w": "Tamagotchi",
+   "k": "Computers & games",
+   "f": 1996,
+   "tell": "Egg-shaped virtual pet on keyrings; the 1997 craze."
+  },
+  {
+   "n": "iMac G3",
+   "w": "iMac G3",
+   "k": "Computers & games",
+   "f": 1998,
+   "tell": "Translucent coloured all-in-one: late 90s offices and schools."
+  },
+  {
+   "n": "iPad",
+   "w": "IPad (1st generation)",
+   "k": "Computers & games",
+   "f": 2010,
+   "tell": "Tablets held up to take photos at events: 2010s."
+  },
+  {
+   "n": "Apple Watch",
+   "w": "Apple Watch",
+   "k": "Computers & games",
+   "f": 2015,
+   "tell": "Square smartwatches on wrists, late 2010s."
+  },
+  {
+   "n": "Neon sign",
+   "w": "Neon sign",
+   "k": "Street & everyday",
+   "f": 1910,
+   "tell": "Shown first in Paris 1910; neon peaks on 1930s–60s shopfronts and Las Vegas."
+  },
+  {
+   "n": "Parking meter",
+   "w": "Parking meter",
+   "k": "Street & everyday",
+   "f": 1935,
+   "tell": "First in Oklahoma City 1935; rows of meters on kerbs from the 1950s."
+  },
+  {
+   "n": "ATM (cash machine)",
+   "w": "Automated teller machine",
+   "k": "Street & everyday",
+   "f": 1967,
+   "tell": "First in London 1967; cash machines in walls become common in the 1980s."
+  },
+  {
+   "n": "Barcode (UPC)",
+   "w": "Universal Product Code",
+   "k": "Street & everyday",
+   "f": 1974,
+   "tell": "First scanned in 1974; barcodes on every product from the 1980s."
+  },
+  {
+   "n": "QR code",
+   "w": "QR code",
+   "k": "Street & everyday",
+   "f": 1994,
+   "tell": "Invented in Japan 1994, but QR codes on posters, menus and shop doors mean the 2010s, everywhere after 2020."
+  },
+  {
+   "n": "Segway",
+   "w": "Segway",
+   "k": "Street & everyday",
+   "f": 2001,
+   "tell": "Two-wheeled self-balancing scooter; tourist tours and police in the 2000s–2010s."
+  },
+  {
+   "n": "Rental e-scooters",
+   "w": "Electric kick scooter",
+   "k": "Street & everyday",
+   "f": 2017,
+   "tell": "Shared e-scooters (Lime, Bird) dumped on pavements: late 2010s and 2020s."
+  },
+  {
+   "n": "Ericofon",
+   "w": "Ericofon",
+   "k": "Phones",
+   "f": 1956,
+   "tell": "One-piece 'cobra' phone with the dial underneath; Scandinavian 1950s–70s design."
+  },
+  {
+   "n": "Push-button telephone (Touch-Tone)",
+   "w": "Push-button telephone",
+   "k": "Phones",
+   "f": 1963,
+   "tell": "Keypad desk phones replace rotary dials through the 1970s–80s."
+  },
+  {
+   "n": "Mobira Cityman 900",
+   "w": "Mobira Cityman",
+   "k": "Phones",
+   "f": 1987,
+   "tell": "Nokia's brick phone with a long antenna; Gorbachev was photographed with one in 1987."
+  },
+  {
+   "n": "Motorola MicroTAC",
+   "w": "Motorola MicroTAC",
+   "k": "Phones",
+   "f": 1989,
+   "tell": "First flip phone: the flap covers the keypad; early 1990s executives."
+  },
+  {
+   "n": "Nokia 2110",
+   "w": "Nokia 2110",
+   "k": "Phones",
+   "f": 1994,
+   "tell": "Grey candy-bar phone with a stubby antenna; the classic Nokia ringtone era begins."
+  },
+  {
+   "n": "Nokia 8110 ('banana phone')",
+   "w": "Nokia 8110",
+   "k": "Phones",
+   "f": 1996,
+   "tell": "Curved slider phone from The Matrix; late 1990s."
+  },
+  {
+   "n": "Nokia 5110",
+   "w": "Nokia 5110",
+   "k": "Phones",
+   "f": 1998,
+   "tell": "Chunky phone with swappable coloured covers and Snake; late 1990s teenagers."
+  },
+  {
+   "n": "Nokia 3210",
+   "w": "Nokia 3210",
+   "k": "Phones",
+   "f": 1999,
+   "tell": "Internal antenna, colourful covers; one of the best-selling phones around 2000."
+  },
+  {
+   "n": "Sony Ericsson T610",
+   "w": "Sony Ericsson T610",
+   "k": "Phones",
+   "f": 2003,
+   "tell": "Silver-and-black candy bar with a colour screen and a tiny camera."
+  },
+  {
+   "n": "Nokia 6600",
+   "w": "Nokia 6600",
+   "k": "Phones",
+   "f": 2003,
+   "tell": "Rounded 'soap bar' smartphone with a camera; mid-2000s."
+  },
+  {
+   "n": "BlackBerry Curve",
+   "w": "BlackBerry Curve",
+   "k": "Phones",
+   "f": 2007,
+   "tell": "Full QWERTY keyboard under a small screen; business people of the late 2000s."
+  },
+  {
+   "n": "Nokia N95",
+   "w": "Nokia N95",
+   "k": "Phones",
+   "f": 2007,
+   "tell": "Two-way slider with a 5 MP camera; the top phone just before smartphones took over."
+  },
+  {
+   "n": "HTC Dream (first Android)",
+   "w": "HTC Dream",
+   "k": "Phones",
+   "f": 2008,
+   "tell": "Slide-out keyboard under a touchscreen; Android begins."
+  },
+  {
+   "n": "iPhone 4",
+   "w": "iPhone 4",
+   "k": "Phones",
+   "f": 2010,
+   "tell": "Flat glass back and steel band; huge 2010–2012 status phone."
+  },
+  {
+   "n": "Samsung Galaxy Note",
+   "w": "Samsung Galaxy Note (original)",
+   "k": "Phones",
+   "f": 2011,
+   "tell": "Very large 'phablet' with a stylus; big phones start here."
+  },
+  {
+   "n": "iPhone 6",
+   "w": "iPhone 6",
+   "k": "Phones",
+   "f": 2014,
+   "tell": "Thin rounded aluminium slab with bigger screens; the 2014–2016 look."
+  },
+  {
+   "n": "iPhone 11 Pro (triple camera)",
+   "w": "iPhone 11 Pro",
+   "k": "Phones",
+   "f": 2019,
+   "tell": "Square bump with three lenses on the back: late 2010s–2020s."
+  },
+  {
+   "n": "Samsung Galaxy Fold",
+   "w": "Samsung Galaxy Fold",
+   "k": "Phones",
+   "f": 2019,
+   "tell": "Phone that opens like a book into a small tablet."
+  },
+  {
+   "n": "Speed Graphic press camera",
+   "w": "Speed Graphic",
+   "k": "Cameras",
+   "f": 1912,
+   "tell": "Big folding press camera with flash gun; newspaper photographers until the 1950s."
+  },
+  {
+   "n": "Vest Pocket Kodak",
+   "w": "Vest Pocket Kodak",
+   "k": "Cameras",
+   "f": 1912,
+   "tell": "Small folding bellows camera, 'the soldier's camera' of World War I."
+  },
+  {
+   "n": "Rolleiflex",
+   "w": "Rolleiflex",
+   "k": "Cameras",
+   "f": 1929,
+   "tell": "Twin-lens box held at waist height, looked down into; square negatives, 1930s–60s."
+  },
+  {
+   "n": "Contax I",
+   "w": "Contax",
+   "k": "Cameras",
+   "f": 1932,
+   "tell": "Black-and-chrome 35 mm rangefinder rival to Leica."
+  },
+  {
+   "n": "Kodak Retina",
+   "w": "Kodak Retina",
+   "k": "Cameras",
+   "f": 1934,
+   "tell": "Folding 35 mm camera that made colour slides (Kodachrome) popular."
+  },
+  {
+   "n": "Argus C3 ('the brick')",
+   "w": "Argus C3",
+   "k": "Cameras",
+   "f": 1939,
+   "tell": "Boxy American 35 mm camera; best-selling camera of the 1940s–50s."
+  },
+  {
+   "n": "Polaroid Land Camera Model 95",
+   "w": "Land Camera",
+   "k": "Cameras",
+   "f": 1948,
+   "tell": "First instant camera: folding bellows, sepia then black-and-white prints in a minute."
+  },
+  {
+   "n": "Kodak Brownie Hawkeye",
+   "w": "Brownie Hawkeye",
+   "k": "Cameras",
+   "f": 1949,
+   "tell": "Bakelite box camera with a flash attachment; post-war family snapshots."
+  },
+  {
+   "n": "Leica M3",
+   "w": "Leica M3",
+   "k": "Cameras",
+   "f": 1954,
+   "tell": "Classic rangefinder of 1950s–60s photojournalism."
+  },
+  {
+   "n": "Nikon F",
+   "w": "Nikon F",
+   "k": "Cameras",
+   "f": 1959,
+   "tell": "The SLR that took over professional photography, Vietnam War photographers."
+  },
+  {
+   "n": "Olympus Pen",
+   "w": "Olympus Pen",
+   "k": "Cameras",
+   "f": 1959,
+   "tell": "Tiny half-frame camera: 72 pictures per film."
+  },
+  {
+   "n": "Super 8 film camera",
+   "w": "Super 8 film",
+   "k": "Cameras",
+   "f": 1965,
+   "tell": "Home movies with saturated colour and jumpy frames, late 60s–70s."
+  },
+  {
+   "n": "Zenit-E",
+   "w": "Zenit E",
+   "k": "Cameras",
+   "f": 1965,
+   "tell": "Heavy Soviet SLR, the most common camera in the Eastern Bloc."
+  },
+  {
+   "n": "Olympus Trip 35",
+   "w": "Olympus Trip 35",
+   "k": "Cameras",
+   "f": 1967,
+   "tell": "Small automatic holiday camera with a ring of selenium cells round the lens."
+  },
+  {
+   "n": "Kodak Disc camera",
+   "w": "Disc film",
+   "k": "Cameras",
+   "f": 1982,
+   "tell": "Flat camera taking small grainy pictures on a film disc; early 1980s."
+  },
+  {
+   "n": "LOMO LC-A",
+   "w": "LOMO LC-A",
+   "k": "Cameras",
+   "f": 1984,
+   "tell": "Soviet compact; dark vignettes and saturated colours (later 'Lomography')."
+  },
+  {
+   "n": "Nikon D1",
+   "w": "Nikon D1",
+   "k": "Cameras",
+   "f": 1999,
+   "tell": "First practical pro digital SLR; press photography goes digital in the early 2000s."
+  }
  ]
 }

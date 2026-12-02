@@ -179,15 +179,18 @@
   }
   // Pictures of one item: its Wikipedia lead photo first, then its Commons categories (and up to 3 subcategories each).
   const ITEM_BAD = /statue|monument|memorial|grave|tomb|signature|stamp|coin|banknote|medal|plaque|bust\b|mural|graffiti|painting|drawing|caricature|cartoon|poster|map\b|diagram|logo|flag|coat.of.arms|interior|museum/i;
+  // Commons categories to draw extra pictures from: the item's own list, else the category named like its article
+  // (Commons mostly uses the same names: "Ford Model T", "Berlin Wall", "Commodore 64"…).
+  const catsOf = x => x.cats && x.cats.length ? x.cats : x.w ? [x.w] : [];
   async function itemPics(x, bad = HOUSE_BAD) {
-    const [lead, ...cats] = await Promise.all([x.w ? Wiki.lead(x.w) : null, ...(x.cats || []).map(c => Wiki.category(c, { pages: 1, sub: 3 }))]);
+    const [lead, ...cats] = await Promise.all([x.w ? Wiki.lead(x.w) : null, ...catsOf(x).map(c => Wiki.category(c, { pages: 1, sub: 3 }))]);
     const seen = new Set(); const list = [].concat(...cats).filter(i => /\.(jpe?g|png)$/i.test(i.file) && !bad.test(i.file + ' ' + (i.desc || '')) && !seen.has(normFile(i.file)) && seen.add(normFile(i.file)));
     if (lead && !seen.has(normFile(lead.file))) list.unshift(lead);
     return list;
   }
   async function itemPic(rng, x, share, bad = HOUSE_BAD) {
     const other = rng() < share; // decided before any network call, so challenge links stay identical
-    if (!other && x.w) { const lead = await Wiki.lead(x.w); if (lead) { (x.cats || []).forEach(c => Wiki.category(c, { pages: 1, sub: 3 })); return lead; } }
+    if (!other && x.w) { const lead = await Wiki.lead(x.w); if (lead && !bad.test(lead.file)) { catsOf(x).forEach(c => Wiki.category(c, { pages: 1, sub: 3 })); return lead; } }
     const pics = await itemPics(x, bad);
     return pics.length ? (other && pics.length > 1 ? pick(rng, pics.slice(1)) : pics[0]) : null;
   }
@@ -330,12 +333,13 @@
   const periodHi = x => x.t == null ? NOW : Math.min(x.t, NOW);
   const periodRange = x => x.t == null ? `since ${x.f}` : x.f === x.t ? `${x.f}` : `${x.f}–${x.t}`;
   // An article's lead image, unless it is a logo, wordmark or flag (it would give the answer away): then a photo from the article.
-  const NOT_PHOTO = /\.svg|logo|wordmark|flag[ _]of|coat[ _]of[ _]arms|emblem|icon|map[ _]|diagram/i;
-  async function photoOf(x) {
-    const lead = await Wiki.lead(x.w);
-    if (lead && !NOT_PHOTO.test(lead.file + ' ' + lead.src)) return lead;
+  const NOT_PHOTO = /\.svg|logo|wordmark|flag[ _]of|coat[ _]of[ _]arms|emblem|icon|map[ _]|diagram|manual|advert|screenshot|schematic|circuit|patent|drawing/i;
+  const BUILD_BAD = /interior|plan\b|floor.?plan|drawing|sketch|diagram|elevation|section|model|detail|plaque|sign\b|map\b/i;
+  async function photoOf(rng, x, share) {
+    const img = await itemPic(rng, x, share, NOT_PHOTO);
+    if (img && !NOT_PHOTO.test(img.file + ' ' + img.src)) return img;
     const pics = (await Wiki.gallery(x.w)).filter(i => /\.(jpe?g|png)$/i.test(i.file) && !NOT_PHOTO.test(i.file));
-    return pics[0] || lead;
+    return pics.length ? pick(rng, pics) : img;
   }
   const PERIOD_START = { State: n => `When was ${n} founded?`, Regime: n => `When did ${n} begin?`, War: n => `When did ${n} start?`, Era: n => `When did ${n} begin?`, Name: n => `Since when was ${n} in use?`, Thing: n => `Since when did ${n} exist?` };
   const PERIOD_END = { State: n => `Until when did ${n} exist?`, Regime: n => `When did ${n} end?`, War: n => `When did ${n} end?`, Era: n => `When did ${n} end?`, Name: n => `Until when was ${n} in use?`, Thing: n => `Until when did ${n} exist?` };
@@ -355,7 +359,7 @@
         const lim = { all: [0, 9999], pre45: [0, 1945], '45-80': [1945, 1980], '80-00': [1980, 2000], post00: [2000, 9999] }[s.filter || 'all'];
         const pool = cars.filter(c => c.f >= lim[0] && c.f < lim[1]);
         const c = weightedPick(rng, pool, x => weight('cars:' + x.w));
-        const img = await itemPic(rng, c, 0.35);
+        const img = await itemPic(rng, c, 0.7);
         if (!img) return null;
         const row = carRow(c.f);
         const reveal = `<b>${esc(c.n)}</b> · built ${range(c.f, c.t)} · ${esc(c.r)}<br><span class="tell">${esc(c.tell)}</span>
@@ -448,7 +452,7 @@
         const pool = (s.filter && s.filter !== 'all' ? marks.filter(l => l.g === s.filter) : marks).filter(l => !where || l.lat != null);
         const kp = where ? 'landmarks:map:' : 'landmarks:';
         const l = weightedPick(rng, pool, x => weight(kp + x.w));
-        const img = await itemPic(rng, l, 0.4);
+        const img = await itemPic(rng, l, 0.7);
         if (!img) return null;
         if (where) {
           const reveal = `<b>${esc(l.n)}</b> · ${esc(l.city)} <small>(${esc(l.g)})</small><br><span class="tell">${esc(l.tell)}</span>
@@ -479,13 +483,13 @@
         const pool = builds.filter(b => sts.some(st => st.id === b.s));
         if (type === 'where') {
           const b = weightedPick(rng, pool.filter(x => x.lat != null), x => weight('architecture:map:' + x.w));
-          const img = b && await Wiki.lead(b.w);
+          const img = b && await itemPic(rng, b, 0.6, BUILD_BAD);
           if (!img) return null;
           return { key: 'architecture:map:' + b.w, label: `${b.n} (where)`, media: figure(img, 'a building'), img, prompt: 'Where is this building?', kind: 'map', lat: b.lat, lon: b.lon, place: `${b.n}, ${b.city}`, reveal: buildExplain(b) };
         }
         if (type === 'year') {
           const b = weightedPick(rng, pool, x => weight('architecture:' + x.w));
-          const img = await Wiki.lead(b.w);
+          const img = await itemPic(rng, b, 0.6, BUILD_BAD);
           if (!img) return null;
           return { key: 'architecture:' + b.w, label: b.n, media: figure(img, 'a building'), img, prompt: 'When was this built?', kind: 'year', f: b.y, t: b.yt || b.y, reveal: buildExplain(b) };
         }
@@ -538,7 +542,7 @@
         const type = !s.type || s.type === 'mix' ? (rng() < 0.5 ? 'where' : 'year') : s.type;
         const kp = type === 'where' ? 'transport:map:' : 'transport:';
         const x = weightedPick(rng, transFor(s.filter), y => weight(kp + y.w));
-        const img = await itemPic(rng, x, 0.4);
+        const img = await itemPic(rng, x, 0.7);
         if (!img) return null;
         const base = { key: kp + x.w, label: type === 'where' ? `${x.n} (where)` : x.n, media: figure(img, 'a ' + x.k.toLowerCase()), img, reveal: transExplain(x, img) };
         if (type === 'where') return Object.assign(base, { prompt: `Where does this ${x.k.toLowerCase()} run?`, kind: 'map', places: x.places, r: x.r });
@@ -561,7 +565,7 @@
         const pool = s.filter && s.filter !== 'all' ? mil.filter(x => x.k === s.filter) : mil;
         const kp = type === 'where' ? 'uniforms:map:' : 'uniforms:';
         const it = weightedPick(rng, pool, x => weight(kp + (x.w || x.n)));
-        const img = await itemPic(rng, it, 0.5);
+        const img = await itemPic(rng, it, 0.65);
         if (!img) return null;
         const reveal = `<b>${esc(it.n)}</b> · ${esc(it.army)} · ${range(it.f, it.t)}<br><span class="tell">${esc(it.tell)}</span>${picDesc(img) ? `<p class="thispic"><b>This picture:</b> ${esc(picDesc(img))}</p>` : ''}${why(it.f, it.t == null ? NOW : Math.min(it.t, it.f + 9), ['events', 'photo'], { closed: true, sum: 'When it was introduced:' })}`;
         const base = { key: kp + (it.w || it.n), label: type === 'where' ? `${it.n} (where)` : it.n, media: figure(img, it.k.toLowerCase()), img, reveal };
@@ -584,7 +588,7 @@
         const pool = f.startsWith('k:') ? people.filter(x => x.k === f.slice(2)) : f.startsWith('g:') ? people.filter(x => x.g === f.slice(2)) : people;
         const kp = 'people:' + type + ':';
         const x = weightedPick(rng, pool, y => weight(kp + y.w));
-        const img = await itemPic(rng, x, 0.35, ITEM_BAD);
+        const img = await itemPic(rng, x, 0.55, ITEM_BAD);
         if (!img) return null;
         const reveal = `<b>${esc(x.n)}</b> · ${esc(x.place[0])} · ${esc(x.k)}, ${range(x.f, x.t >= NOW ? null : x.t)}<br><span class="tell">${esc(x.tell)}</span>
           ${picDesc(img) ? `<p class="thispic"><b>This picture:</b> ${esc(picDesc(img))}</p>` : ''}
@@ -627,7 +631,7 @@
         const ok = type === 'end' ? (x => x.t != null && x.t >= MIN_YEAR && x.t <= NOW) : (x => x.f >= MIN_YEAR);
         let cand = pool.filter(ok); if (!cand.length) cand = periods.filter(ok);
         const x = weightedPick(rng, cand, y => weight(kp + y.n));
-        const img = x.w ? await photoOf(x) : null;
+        const img = x.w ? await photoOf(rng, x, 0.5) : null;
         const year = type === 'end' ? x.t : x.f;
         const prompt = type === 'end' ? (x.qe || PERIOD_END[x.k](`<em>${esc(x.n)}</em>`)) : (x.qs || PERIOD_START[x.k](`<em>${esc(x.n)}</em>`));
         return {
@@ -648,7 +652,7 @@
         const type = !s.type || s.type === 'mix' ? pick(rng, ['year', 'year', 'name']) : s.type;
         const kp = 'tech:' + type + ':';
         const x = weightedPick(rng, pool, y => weight(kp + y.n));
-        const img = await photoOf(x);
+        const img = await photoOf(rng, x, 0.7);
         if (!img) return null;
         const reveal = `<b>${esc(x.n)}</b> · first on sale ${x.f} · ${esc(x.k)}<br><span class="tell">${esc(x.tell)}</span>
           ${why(x.f, x.f, ['tech', 'street'], { closed: true, sum: 'Its time:' })}`;
@@ -802,7 +806,10 @@
     const n = +(q.get('n') || 10);
     const seed = q.get('seed');
     game = { id, m, n, seed, limit: +(q.get('t') || 0), rng: rngFrom(seed || Math.random()), s: { type: q.get('type') || m.types[0].id, filter: q.get('filter') || 'all' }, round: 0, total: 0, log: [], token: Symbol() };
-    game.weight = seed ? NO_WEIGHT : missWeight(id);
+    const baseWeight = seed ? NO_WEIGHT : missWeight(id);
+    // Items already shown in this game are very unlikely to be picked again.
+    const seen = game.seen = new Set();
+    game.weight = k => seen.has(k) ? 0.01 : baseWeight(k);
     nextRound();
   }
   const cls = pts => pts >= 900 ? 'good' : pts >= 400 ? 'ok' : 'bad';
@@ -818,6 +825,7 @@
     </div>${pips(g)}${g.limit && clock ? `<div class="timebar"><i style="animation-duration:${g.limit}s"></i></div>` : ''}`;
   }
   const roundImgs = q => [q.img].filter(Boolean);
+  const seenIds = q => [q.key, 'label:' + String(q.label || '').replace(/\s*\([^)]*\)$/, '').toLowerCase()].concat(roundImgs(q).map(im => 'img:' + normFile(im.file)));
   const preload = src => new Promise(res => { const im = new Image(); im.onload = () => res(true); im.onerror = () => res(false); im.src = src; setTimeout(() => res(true), 6000); });
   // Make one round: pick a question and make sure its picture actually downloads. Rounds are made strictly
   // one after another, so a challenge link produces the same rounds for both players.
@@ -825,12 +833,17 @@
     const prev = g.making || Promise.resolve();
     const job = prev.then(async () => {
       Wiki.health.fails = 0;
-      for (let i = 0; i < 10 && Wiki.health.fails < 2; i++) {
+      for (let i = 0; i < 16 && Wiki.health.fails < 2; i++) {
         if (game !== g) return null;
         let qn = null;
         try { qn = await g.m.question.call(g.m, g.rng, g.s, g.weight); } catch (e) { console.warn(e); }
+        if (!qn) continue;
+        // No item or picture twice in one game: the same thing asked another way ("Churchill" and "Churchill (when)")
+        // counts as a repeat. Once the pool runs dry, start over.
+        const ids = seenIds(qn);
+        if (ids.some(k => g.seen.has(k))) { if (i < 12) continue; g.seen.clear(); }
         // A picture that fails to download (deleted file, blocked host) would leave an empty frame: pick another round.
-        if (qn && (await Promise.all(roundImgs(qn).map(im => preload(im.src)))).every(Boolean)) return qn;
+        if ((await Promise.all(roundImgs(qn).map(im => preload(im.src)))).every(Boolean)) { ids.forEach(k => g.seen.add(k)); return qn; }
       }
       return null;
     });
