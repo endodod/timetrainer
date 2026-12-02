@@ -1,0 +1,422 @@
+{
+ "title": "Historic flags",
+ "about": "Old flags on buildings, cars, stamps and uniforms date a photo: the Soviet red flag means before 1992, the DDR flag 1959–1990, the 48-star US flag 1912–1959, Canada's Red Ensign before 1965.",
+ "items": [
+  {
+   "n": "Soviet Union",
+   "file": "Flag of the Soviet Union.svg",
+   "f": 1922,
+   "t": 1991,
+   "place": [
+    "Moscow",
+    55.76,
+    37.62
+   ],
+   "r": 1500,
+   "tell": "Red with a gold hammer and sickle and star; lowered on 25 December 1991."
+  },
+  {
+   "n": "Ukrainian SSR",
+   "file": "Flag of the Ukrainian Soviet Socialist Republic.svg",
+   "f": 1949,
+   "t": 1991,
+   "place": [
+    "Kyiv",
+    50.45,
+    30.52
+   ],
+   "r": 600,
+   "tell": "Soviet red with a light blue band along the bottom."
+  },
+  {
+   "n": "Estonian SSR",
+   "file": "Flag of the Estonian Soviet Socialist Republic.svg",
+   "f": 1953,
+   "t": 1990,
+   "place": [
+    "Tallinn",
+    59.44,
+    24.75
+   ],
+   "r": 150,
+   "tell": "Soviet red with blue and white wavy lines (the sea) at the bottom."
+  },
+  {
+   "n": "East Germany (DDR)",
+   "file": "Flag of East Germany.svg",
+   "f": 1959,
+   "t": 1990,
+   "place": [
+    "East Berlin",
+    52.52,
+    13.405
+   ],
+   "r": 250,
+   "tell": "Black-red-gold with the hammer, compass and wreath; 1949–1959 the DDR flew the plain tricolour."
+  },
+  {
+   "n": "German Empire",
+   "file": "Flag of the German Empire.svg",
+   "f": 1871,
+   "t": 1918,
+   "place": [
+    "Berlin",
+    52.52,
+    13.405
+   ],
+   "r": 350,
+   "tell": "Black-white-red horizontal; the imperial colours until 1918."
+  },
+  {
+   "n": "Yugoslavia",
+   "file": "Flag of Yugoslavia (1946–1992).svg",
+   "f": 1946,
+   "t": 1992,
+   "place": [
+    "Belgrade",
+    44.79,
+    20.45
+   ],
+   "r": 400,
+   "tell": "Blue-white-red with a red star outlined in gold."
+  },
+  {
+   "n": "Serbia and Montenegro (FR Yugoslavia)",
+   "file": "Flag of Serbia and Montenegro.svg",
+   "f": 1992,
+   "t": 2006,
+   "place": [
+    "Belgrade",
+    44.79,
+    20.45
+   ],
+   "r": 300,
+   "tell": "Plain blue-white-red tricolour after the star was dropped; until Montenegro left in 2006."
+  },
+  {
+   "n": "Socialist Romania",
+   "file": "Flag of Romania (1965–1989).svg",
+   "f": 1965,
+   "t": 1989,
+   "place": [
+    "Bucharest",
+    44.43,
+    26.1
+   ],
+   "r": 300,
+   "tell": "Romanian tricolour with the communist emblem; revolutionaries cut the emblem out in December 1989."
+  },
+  {
+   "n": "People's Republic of Bulgaria",
+   "file": "Flag of Bulgaria (1971–1990).svg",
+   "f": 1971,
+   "t": 1990,
+   "place": [
+    "Sofia",
+    42.7,
+    23.32
+   ],
+   "r": 200,
+   "tell": "White-green-red with a lion emblem and red star in the corner."
+  },
+  {
+   "n": "Communist Albania",
+   "file": "Flag of Albania (1946–1992).svg",
+   "f": 1946,
+   "t": 1992,
+   "place": [
+    "Tirana",
+    41.33,
+    19.82
+   ],
+   "r": 120,
+   "tell": "Black eagle on red with a gold-edged red star above it."
+  },
+  {
+   "n": "Belarus (first independence flag)",
+   "file": "Flag of Belarus (1918, 1991–1995).svg",
+   "f": 1991,
+   "t": 1995,
+   "place": [
+    "Minsk",
+    53.9,
+    27.57
+   ],
+   "r": 300,
+   "tell": "White-red-white horizontal; replaced in 1995, now used by the opposition."
+  },
+  {
+   "n": "Georgia (1990–2004)",
+   "file": "Flag of Georgia (1990–2004).svg",
+   "f": 1990,
+   "t": 2004,
+   "place": [
+    "Tbilisi",
+    41.72,
+    44.79
+   ],
+   "r": 200,
+   "tell": "Dark red with a black-and-white canton; replaced by the five-cross flag after the Rose Revolution."
+  },
+  {
+   "n": "Francoist Spain",
+   "file": "Flag of Spain (1945–1977).svg",
+   "f": 1945,
+   "t": 1977,
+   "place": [
+    "Madrid",
+    40.42,
+    -3.7
+   ],
+   "r": 450,
+   "tell": "Red-yellow-red with the black Eagle of St John holding the shield."
+  },
+  {
+   "n": "Kingdom of Portugal",
+   "file": "Flag of Portugal (1830–1910).svg",
+   "f": 1830,
+   "t": 1910,
+   "place": [
+    "Lisbon",
+    38.72,
+    -9.14
+   ],
+   "r": 250,
+   "tell": "Blue and white with the crowned royal arms; replaced when the republic came in 1910."
+  },
+  {
+   "n": "Canada (Red Ensign)",
+   "file": "Canadian Red Ensign (1957–1965).svg",
+   "f": 1957,
+   "t": 1965,
+   "place": [
+    "Ottawa",
+    45.42,
+    -75.7
+   ],
+   "r": 1500,
+   "tell": "Red ensign with the Union Jack and the Canadian shield; the maple leaf flag arrived in February 1965."
+  },
+  {
+   "n": "United States (48 stars)",
+   "file": "Flag of the United States (1912–1959).svg",
+   "f": 1912,
+   "t": 1959,
+   "place": [
+    "Washington, D.C.",
+    38.9,
+    -77.04
+   ],
+   "r": 1500,
+   "tell": "48 stars in six even rows of eight; Alaska (1959) and Hawaii (1960) brought 49, then 50."
+  },
+  {
+   "n": "Venezuela (seven stars)",
+   "file": "Flag of Venezuela (1930–2006).svg",
+   "f": 1930,
+   "t": 2006,
+   "place": [
+    "Caracas",
+    10.48,
+    -66.9
+   ],
+   "r": 500,
+   "tell": "Yellow-blue-red with seven stars in an arc; Chávez added the eighth in 2006."
+  },
+  {
+   "n": "Ottoman Empire",
+   "file": "Flag of the Ottoman Empire (1844–1922).svg",
+   "f": 1844,
+   "t": 1922,
+   "place": [
+    "Constantinople",
+    41.01,
+    28.98
+   ],
+   "r": 700,
+   "tell": "Red with a white crescent and star, very close to today's Turkish flag."
+  },
+  {
+   "n": "Kingdom of Egypt",
+   "file": "Flag of Egypt (1922–1958).svg",
+   "f": 1922,
+   "t": 1958,
+   "place": [
+    "Cairo",
+    30.04,
+    31.24
+   ],
+   "r": 600,
+   "tell": "Green with a white crescent and three stars."
+  },
+  {
+   "n": "Libya under Gaddafi",
+   "file": "Flag of Libya (1977–2011).svg",
+   "f": 1977,
+   "t": 2011,
+   "place": [
+    "Tripoli",
+    32.89,
+    13.19
+   ],
+   "r": 700,
+   "tell": "Plain green, no symbol at all; replaced in 2011."
+  },
+  {
+   "n": "Zaire",
+   "file": "Flag of Zaire.svg",
+   "f": 1971,
+   "t": 1997,
+   "place": [
+    "Kinshasa",
+    -4.32,
+    15.31
+   ],
+   "r": 900,
+   "tell": "Green with a yellow disc holding a hand and a flaming torch."
+  },
+  {
+   "n": "Rhodesia",
+   "file": "Flag of Rhodesia.svg",
+   "f": 1968,
+   "t": 1979,
+   "place": [
+    "Salisbury (Harare)",
+    -17.83,
+    31.05
+   ],
+   "r": 400,
+   "tell": "Green-white-green vertical with the coat of arms."
+  },
+  {
+   "n": "Upper Volta",
+   "file": "Flag of Upper Volta.svg",
+   "f": 1959,
+   "t": 1984,
+   "place": [
+    "Ouagadougou",
+    12.37,
+    -1.52
+   ],
+   "r": 400,
+   "tell": "Black-white-red horizontal, for the three Volta rivers; Burkina Faso from 1984."
+  },
+  {
+   "n": "Rwanda (1962–2001)",
+   "file": "Flag of Rwanda (1962–2001).svg",
+   "f": 1962,
+   "t": 2001,
+   "place": [
+    "Kigali",
+    -1.94,
+    30.06
+   ],
+   "r": 80,
+   "tell": "Red-yellow-green vertical with a black R; replaced in 2001."
+  },
+  {
+   "n": "Imperial State of Iran",
+   "file": "State flag of Iran (1964–1980).svg",
+   "f": 1964,
+   "t": 1980,
+   "place": [
+    "Tehran",
+    35.69,
+    51.39
+   ],
+   "r": 900,
+   "tell": "Green-white-red with the lion and sun; replaced after the 1979 revolution."
+  },
+  {
+   "n": "Iraq under Saddam (1991–2004)",
+   "file": "Flag of Iraq (1991–2004).svg",
+   "f": 1991,
+   "t": 2004,
+   "place": [
+    "Baghdad",
+    33.31,
+    44.36
+   ],
+   "r": 450,
+   "tell": "Red-white-black with three green stars and Saddam's handwritten 'Allahu akbar'."
+  },
+  {
+   "n": "Afghanistan (Islamic Republic)",
+   "file": "Flag of Afghanistan (2004–2021).svg",
+   "f": 2004,
+   "t": 2021,
+   "place": [
+    "Kabul",
+    34.53,
+    69.17
+   ],
+   "r": 500,
+   "tell": "Black-red-green vertical with the white mosque emblem; replaced by the Taliban's white flag in 2021."
+  },
+  {
+   "n": "Burma (socialist era)",
+   "file": "Flag of Myanmar (1974–2010).svg",
+   "f": 1974,
+   "t": 2010,
+   "place": [
+    "Yangon",
+    16.87,
+    96.2
+   ],
+   "r": 600,
+   "tell": "Red with a blue canton holding a cogwheel, rice stalk and 14 stars; today's yellow-green-red flag came in 2010."
+  },
+  {
+   "n": "British Hong Kong",
+   "file": "Flag of Hong Kong (1959–1997).svg",
+   "f": 1959,
+   "t": 1997,
+   "place": [
+    "Hong Kong",
+    22.32,
+    114.17
+   ],
+   "r": 30,
+   "tell": "Blue ensign with the Union Jack and the colony's badge; lowered on 30 June 1997."
+  },
+  {
+   "n": "South Vietnam",
+   "file": "Flag of South Vietnam.svg",
+   "f": 1955,
+   "t": 1975,
+   "place": [
+    "Saigon",
+    10.78,
+    106.7
+   ],
+   "r": 400,
+   "tell": "Yellow with three red horizontal stripes."
+  },
+  {
+   "n": "Manchukuo",
+   "file": "Flag of Manchukuo.svg",
+   "f": 1932,
+   "t": 1945,
+   "place": [
+    "Changchun (Hsinking)",
+    43.82,
+    125.32
+   ],
+   "r": 700,
+   "tell": "Yellow with red, blue, white and black stripes in the corner; Japan's puppet state."
+  },
+  {
+   "n": "Kingdom of Laos",
+   "file": "Flag of Laos (1952–1975).svg",
+   "f": 1952,
+   "t": 1975,
+   "place": [
+    "Vientiane",
+    17.97,
+    102.63
+   ],
+   "r": 400,
+   "tell": "Red with a white three-headed elephant under a parasol."
+  }
+ ]
+}

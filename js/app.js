@@ -350,6 +350,30 @@
       <p class="sub">In a photo: a clear sign of it means ${x.t == null ? `${x.f} or later` : x.f < MIN_YEAR ? `${x.t} or earlier` : `${x.f}–${x.t}`}.</p>
       ${why(y, y, ['events', 'photo'], { closed: true, sum: `The world in ${y}:` })}`;
   }
+  // Domain endings & flags (data/countries.json, data/flags.json)
+  const CO = D.countries, countries = CO.items, oldFlags = D.flags.items;
+  // Flags load as PNG renders of the Commons SVG files: no API call needed.
+  const flagImg = (file, w = 640) => ({ src: `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(file.replace(/ /g, '_'))}?width=${w}`, file: 'File:' + file });
+  const flagMedia = img => `<figure class="media flagmedia"><img src="${esc(img.src)}" alt="a flag" loading="eager" decoding="async"></figure>`;
+  const BUSINESSES = ['Hotel Central', 'Pizzeria Roma', 'Studio Nova', 'Auto Service', 'City Dental', 'Bike Rental', 'Sushi Bar', 'Garden Café', 'Fit Gym', 'Photo Lab', 'Pet Shop', 'Tattoo Studio', 'Music Store', 'Book Corner', 'Kebab House', 'Flower Shop', 'Bakery 24', 'Taxi Express', 'Sun Travel', 'Smile Clinic', 'Green Market', 'Blue Hostel', 'Golden Wok', 'Moto Parts'];
+  const SIGN_KINDS = ['shop', 'van', 'poster', 'banner'];
+  const slug = s => s.toLowerCase().replace(/é/g, 'e').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  function domainSign(rng, tld) {
+    const name = pick(rng, BUSINESSES), kind = pick(rng, SIGN_KINDS);
+    const host = (rng() < 0.6 ? 'www.' : '') + (rng() < 0.5 ? slug(name) : slug(name).replace(/-/g, '')) + tld;
+    return `<div class="media domcard dom-${kind}"><div class="dsign"><b>${esc(name)}</b><span class="url">${esc(host)}</span></div></div>`;
+  }
+  const tldList = x => x.tld.map(t => `<code>${esc(t)}</code>`).join(' ');
+  const countryReveal = x => `<b>${esc(x.c)}</b> · ${tldList(x)}<br>${x.dtell ? `<span class="tell">${esc(x.dtell)}</span><br>` : ''}<span class="sub">Flag: ${esc(x.ftell || '')}</span>`;
+  const flagReveal = x => `<b>${esc(x.c)}</b><br><span class="tell">${esc(x.ftell || '')}</span><p class="sub">Domain ending: ${tldList(x)}</p>`;
+  const oldFlagReveal = x => `<b>${esc(x.n)}</b> · flag in use ${x.f}–${x.t}<br><span class="tell">${esc(x.tell)}</span>
+    <p class="sub">In a photo this flag means ${x.f < MIN_YEAR ? `${x.t} or earlier` : `${x.f}–${x.t}`}.</p>${why(Math.max(x.f, MIN_YEAR), x.t, ['events', 'photo'], { closed: true, sum: 'Its time:' })}`;
+  // Three other countries for a 4-choice question: same region first, never one that shares the shown ending.
+  function otherCountries(rng, x, ok = () => true) {
+    let others = countries.filter(o => o !== x && o.g === x.g && ok(o));
+    if (others.length < 3) others = countries.filter(o => o !== x && ok(o));
+    return shuffle(rng, others).slice(0, 3);
+  }
   const MODES = {
     cars: {
       icon: '🚗', title: 'Cars', hue: 14, cover: 'Ford Model T', blurb: 'Date the car or name the model. In street scenes the newest car sets the earliest possible year.',
@@ -664,6 +688,56 @@
         return Object.assign(base, { prompt: 'What is this?', kind: 'choice', options: opts.map(o => ({ id: o.n, label: o.n })), answer: x.n });
       }
     },
+    domains: {
+      icon: '🌐', title: 'Domain endings', hue: 200,
+      blurb: 'A web address on a shop sign, van or poster gives the country away: .de, .ch, .co.uk, .com.br, .co.jp… Which country, where is it, and what is its ending?',
+      types: [{ id: 'mix', label: 'Mixed: country, map & ending' }, { id: 'which', label: 'Which country? (4 choices)' }, { id: 'where', label: 'Where is it? (pin the country on the map)' }, { id: 'tld', label: 'What is the ending? (country → 4 endings)' }],
+      filters: [{ id: 'all', label: 'Whole world' }].concat(CO.regions.map(g => ({ id: g, label: g }))),
+      async question(rng, s, weight) {
+        const pool = s.filter && s.filter !== 'all' ? countries.filter(x => x.g === s.filter) : countries;
+        const type = !s.type || s.type === 'mix' ? pick(rng, ['which', 'which', 'where', 'tld']) : s.type;
+        const kp = 'domains:' + type + ':';
+        const x = weightedPick(rng, pool, y => weight(kp + y.c));
+        const reveal = countryReveal(x);
+        if (type === 'tld') {
+          const opts = shuffle(rng, [x, ...otherCountries(rng, x)]);
+          return { key: kp + x.c, label: `${x.c} (ending)`, media: `<div class="media yearcard"><span>Website ending for</span><b class="name">${esc(x.c)}</b></div>`,
+            prompt: `What is the domain ending of <em>${esc(x.c)}</em>?`, kind: 'choice', options: opts.map(o => ({ id: o.c, label: o.tld[0] })), answer: x.c, reveal };
+        }
+        const tld = rng() < 0.6 || x.tld.length === 1 ? x.tld[0] : pick(rng, x.tld.slice(1));
+        const base = { key: kp + x.c, label: x.c + (type === 'where' ? ' (where)' : ''), media: domainSign(rng, tld), reveal };
+        if (type === 'where') return Object.assign(base, { prompt: 'Which country is this website from? Pin it on the map', kind: 'map', place: x.c, lat: x.cap[1], lon: x.cap[2], r: x.r });
+        const opts = shuffle(rng, [x, ...otherCountries(rng, x, o => !o.tld.includes(tld))]);
+        return Object.assign(base, { prompt: 'Which country does this web address point to?', kind: 'choice', options: opts.map(o => ({ id: o.c, label: o.c })), answer: x.c });
+      }
+    },
+    flags: {
+      icon: '🏳️', title: 'Flags', hue: 340, cover: 'Flag of Brazil',
+      blurb: 'Flags on buildings, cars and uniforms: whose is it, where is it, and for old flags (Soviet, DDR, 48-star USA, Franco\'s Spain, Zaire…) when was it flown?',
+      types: [{ id: 'mix', label: 'Mixed: today\'s & old flags' }, { id: 'which', label: 'Whose flag is this? (4 choices)' }, { id: 'where', label: 'Where is it flown? (pin it on the map)' }, { id: 'old', label: 'Old flags: when was it in use? (time scale)' }, { id: 'oldwhich', label: 'Old flags: whose was it? (4 choices)' }],
+      filters: [{ id: 'all', label: 'Whole world' }].concat(CO.regions.map(g => ({ id: g, label: `${g} (today's flags)` }))),
+      async question(rng, s, weight) {
+        const region = s.filter && s.filter !== 'all' ? s.filter : null;
+        let type = !s.type || s.type === 'mix' ? pick(rng, ['which', 'which', 'where', 'old', 'oldwhich']) : s.type;
+        if (region && (type === 'old' || type === 'oldwhich')) type = 'which';
+        const kp = 'flags:' + type + ':';
+        if (type === 'old' || type === 'oldwhich') {
+          const x = weightedPick(rng, oldFlags, y => weight(kp + y.n));
+          const img = flagImg(x.file);
+          const base = { key: kp + x.n, label: `${x.n} flag` + (type === 'old' ? ' (when)' : ''), media: flagMedia(img), img, reveal: oldFlagReveal(x) };
+          if (type === 'old') return Object.assign(base, { prompt: 'When was this flag in use?', kind: 'year', f: Math.max(x.f, MIN_YEAR), t: x.t });
+          const opts = shuffle(rng, [x, ...shuffle(rng, oldFlags.filter(o => o !== x)).slice(0, 3)]);
+          return Object.assign(base, { prompt: 'Whose flag was this?', kind: 'choice', options: opts.map(o => ({ id: o.n, label: o.n })), answer: x.n });
+        }
+        const pool = region ? countries.filter(x => x.g === region) : countries;
+        const x = weightedPick(rng, pool, y => weight(kp + y.c));
+        const img = flagImg(x.flag);
+        const base = { key: kp + x.c, label: `${x.c} flag` + (type === 'where' ? ' (where)' : ''), media: flagMedia(img), img, reveal: flagReveal(x) };
+        if (type === 'where') return Object.assign(base, { prompt: 'Where is this flag flown? Pin the country', kind: 'map', place: x.c, lat: x.cap[1], lon: x.cap[2], r: x.r });
+        const opts = shuffle(rng, [x, ...otherCountries(rng, x)]);
+        return Object.assign(base, { prompt: 'Whose flag is this?', kind: 'choice', options: opts.map(o => ({ id: o.c, label: o.c })), answer: x.c });
+      }
+    },
   };
 
   /* ------------------------------------------------------------ views */
@@ -689,6 +763,7 @@
     "Migrant Mother": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/Lange-MigrantMother02.jpg/500px-Lange-MigrantMother02.jpg",
     "Ranch-style house": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/HouseII2007.jpg/500px-HouseII2007.jpg",
     "Stahlhelm": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Duitse_militaire_Stahlhelm_M.35%2C_grijsgroen_met_rijkswapen%2C_leren_binnenhelm_en_kinriem_met_gesp_050551.JPG/500px-Duitse_militaire_Stahlhelm_M.35%2C_grijsgroen_met_rijkswapen%2C_leren_binnenhelm_en_kinriem_met_gesp_050551.JPG",
+    "Flag of Brazil": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Brazil.svg?width=500",
     "LaserDisc": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/LaserDisc.jpg/500px-LaserDisc.jpg",
     "Times Square": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/New_york_times_square-terabass.jpg/500px-New_york_times_square-terabass.jpg"
   };
@@ -1228,6 +1303,19 @@
           () => ({ title: `${esc(x.n)} <small>${x.f}</small>`, body: `<p class="tell">${esc(x.tell)}</p>${why(x.f, x.f, ['tech', 'street'], { sum: 'Its time:' })}` }))).join('')}</div>`).join('')}</section>`;
       $$('[data-jump]').forEach(a => a.onclick = ev => { ev.preventDefault(); document.getElementById(a.dataset.jump).scrollIntoView({ behavior: 'smooth' }); });
       loadLeads();
+    } else if (id === 'domains') {
+      app.innerHTML = `<section>${head('Domain endings', `<p class="sub">${esc(CO.about)}</p>`)}
+        <div class="chips">${CO.regions.map((g, i) => `<a class="chip" href="#dg${i}" data-jump="dg${i}">${esc(g)}</a>`).join('')}</div>
+        ${CO.regions.map((g, i) => `<h2 id="dg${i}" class="dechead">${esc(g)}</h2><div class="grid tldgrid">${countries.filter(x => x.g === g).sort((a, b) => a.tld[0].localeCompare(b.tld[0])).map(x =>
+          `<div class="card tldcard"><b class="tld">${esc(x.tld[0])}</b><div><h3>${esc(x.c)}</h3>${x.tld.length > 1 ? `<p class="sub small">also ${x.tld.slice(1).map(esc).join(' · ')}</p>` : ''}${x.dtell ? `<p class="small">${esc(x.dtell)}</p>` : ''}</div></div>`).join('')}</div>`).join('')}</section>`;
+      $$('[data-jump]').forEach(a => a.onclick = ev => { ev.preventDefault(); document.getElementById(a.dataset.jump).scrollIntoView({ behavior: 'smooth' }); });
+    } else if (id === 'flags') {
+      const card = (img, title, sub, tell) => `<div class="card pic flagcard"><img src="${esc(img.src)}" alt="" loading="lazy" decoding="async"><div class="cap"><b>${esc(title)}</b>${sub ? `<span>${esc(sub)}</span>` : ''}<em>${esc(tell || '')}</em></div></div>`;
+      app.innerHTML = `<section>${head('Flags', `<p class="sub">${esc(D.flags.about)}</p>`)}
+        <div class="chips"><a class="chip" href="#fgold" data-jump="fgold">Old flags</a>${CO.regions.map((g, i) => `<a class="chip" href="#fg${i}" data-jump="fg${i}">${esc(g)}</a>`).join('')}</div>
+        <h2 id="fgold" class="dechead">Old flags that date a photo</h2><div class="grid gallery">${oldFlags.slice().sort((a, b) => a.t - b.t).map(x => card(flagImg(x.file, 330), x.n, `${x.f}–${x.t}`, x.tell)).join('')}</div>
+        ${CO.regions.map((g, i) => `<h2 id="fg${i}" class="dechead">${esc(g)}</h2><div class="grid gallery">${countries.filter(x => x.g === g).map(x => card(flagImg(x.flag, 330), x.c, x.tld[0], x.ftell)).join('')}</div>`).join('')}</section>`;
+      $$('[data-jump]').forEach(a => a.onclick = ev => { ev.preventDefault(); document.getElementById(a.dataset.jump).scrollIntoView({ behavior: 'smooth' }); });
     } else if (id === 'uniforms') {
       app.innerHTML = `<section>${head('Uniforms & helmets', `<p class="sub">${esc(D.military.about)}</p>`)}
         ${D.military.kinds.map(k => `<h2 class="dechead">${esc(k)}</h2><div class="grid gallery">${mil.filter(x => x.k === k).sort((a, b) => a.f - b.f).map(x => leadCard(x.w, `<div class="cap"><b>${esc(x.n)}</b><span>${range(x.f, x.t)} · ${esc(x.army)}</span><em>${esc(x.tell)}</em></div>`,
@@ -1314,7 +1402,7 @@
     return `<li class="fact">${f.tag != null ? `<span class="tag">${esc(f.tag)}</span>` : ''}${f.h ? `<b>${esc(f.h)}</b>${f.sub ? ` <small>${esc(f.sub)}</small>` : ''}${f.body || f.kv ? '<br>' : ''}` : ''}${f.body ? `<span>${esc(f.body)}</span>` : ''}${(f.kv || []).map(([k, v]) => `<div class="kv"><span>${esc(k)}</span>${esc(v)}</div>`).join('')}${f.note ? `<div class="note">${esc(f.note)}</div>` : ''}</li>`;
   }
   const SHEET_TABS = [['eras', '🕰️ By era'], ['languages', '🔤 Languages']];
-  const SHEET_DATA = { uniforms: 'military' };
+  const SHEET_DATA = { uniforms: 'military', domains: 'countries' };
   // Which cheat sheet a mode links to.
   const sheetFor = id => id === 'languages' ? 'languages' : 'eras';
   function viewSheets(id) {
