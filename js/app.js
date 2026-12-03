@@ -338,8 +338,30 @@
   }
   const outfitRow = y => D.outfits.sheet.find(r => r[0] === decade(y) + 's') || [];
 
-  // Time periods and tech & gadgets
-  const PD = D.periods, periods = PD.items, TE = D.tech, techs = TE.items;
+  // Events (data/events.json): famous, much-photographed moments. Only pictures whose own date falls in the
+  // event's years (or the year after, for aftermath photos) are used, so memorials, anniversaries and
+  // museum shots never teach the wrong year. The article's lead picture is usually a photo from the day.
+  const EV = D.events, events = EV.items;
+  const evSpan = x => x.f === x.t ? `${x.f}` : `${x.f}–${x.t}`;
+  const evWhere = x => (x.places || [x.place]).map(pl => pl[0]).join(' or ');
+  const EVENT_BAD = /statue|monument|memorial|denkmal|gedenk|grave|tomb|cemetery|signature|stamp|coin|banknote|medal|plaque|mural|graffiti\b(?!.*wall)|painting|drawing|caricature|cartoon|map\b|diagram|logo|coat.of.arms|museum|exhibition|anniversary|reenact|re-enact|commemorat|replica|model\b/i;
+  async function eventPics(x) {
+    const [lead, ...lists] = await Promise.all([Wiki.lead(x.w), ...x.cats.map(c => Wiki.category(c, { pages: 2, sub: 4 }))]);
+    const seen = new Set();
+    const list = [].concat(...lists).filter(i => /\.(jpe?g|png)$/i.test(i.file) && !EVENT_BAD.test(i.file + ' ' + (i.desc || '')) &&
+      i.year != null && i.year >= x.f && i.year <= x.t + 1 && !seen.has(normFile(i.file)) && seen.add(normFile(i.file)));
+    if (lead && /\.(jpe?g|png)$/i.test(lead.file) && !EVENT_BAD.test(lead.file) && !seen.has(normFile(lead.file))) list.unshift(Object.assign({ year: null }, lead));
+    return list;
+  }
+  function eventReveal(x, img) {
+    const y = img && img.year ? img.year : x.f;
+    return `<b>${esc(x.n)}</b> · ${evSpan(x)} · ${esc(evWhere(x))} · ${esc(x.k)}<br><span class="tell">${esc(x.tell)}</span>
+      ${img && (picDesc(img) || img.year) ? `<p class="thispic"><b>This picture${img.year ? ` (${img.year})` : ''}:</b> ${esc(picDesc(img) || '')}</p>` : ''}
+      <p class="sub">Recognise the event and you have the year and the city in one go. Crowds, uniforms, cars and banners around it confirm the date.</p>
+      ${why(y, y, ['events', 'photo'], { closed: true, sum: `The world in ${y}:` })}`;
+  }
+  // Tech & gadgets
+  const TE = D.tech, techs = TE.items;
   // Haircuts: many Commons photos of retro styles (victory rolls, pompadours, beehives) are recent shots of
   // vintage fans, which would teach the wrong decade. So only photos whose own date falls in (or near) the
   // style's era count, plus checked period photos: lead pictures of the style's article or of famous wearers (x.leads).
@@ -354,9 +376,6 @@
     leads.forEach((l, i) => { if (l && !seen.has(normFile(l.file))) { seen.add(normFile(l.file)); list.unshift(Object.assign({}, l, { year: x.leads[i][1] || null })); } });
     return list;
   }
-  const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
-  const periodHi = x => x.t == null ? NOW : Math.min(x.t, NOW);
-  const periodRange = x => x.t == null ? `since ${x.f}` : x.f === x.t ? `${x.f}` : `${x.f}–${x.t}`;
   // An article's lead image, unless it is a logo, wordmark or flag (it would give the answer away): then a photo from the article.
   const NOT_PHOTO = /\.svg|logo|wordmark|flag[ _]of|coat[ _]of[ _]arms|emblem|icon|map[ _]|diagram|manual|advert|screenshot|schematic|circuit|patent|drawing/i;
   const BUILD_BAD = /interior|plan\b|floor.?plan|drawing|sketch|diagram|elevation|section|model|detail|plaque|sign\b|map\b/i;
@@ -365,15 +384,6 @@
     if (img && !NOT_PHOTO.test(img.file + ' ' + img.src)) return img;
     const pics = (await Wiki.gallery(x.w)).filter(i => /\.(jpe?g|png)$/i.test(i.file) && !NOT_PHOTO.test(i.file));
     return pics.length ? pick(rng, pics) : img;
-  }
-  const PERIOD_START = { State: n => `When was ${n} founded?`, Regime: n => `When did ${n} begin?`, War: n => `When did ${n} start?`, Era: n => `When did ${n} begin?`, Name: n => `Since when was ${n} in use?`, Thing: n => `Since when did ${n} exist?` };
-  const PERIOD_END = { State: n => `Until when did ${n} exist?`, Regime: n => `When did ${n} end?`, War: n => `When did ${n} end?`, Era: n => `When did ${n} end?`, Name: n => `Until when was ${n} in use?`, Thing: n => `Until when did ${n} exist?` };
-  function periodReveal(x, year) {
-    const len = x.t == null ? '' : x.f === x.t ? ' (one year)' : ` (${x.t - x.f} years)`;
-    const lo = Math.max(x.f, MIN_YEAR), hi = periodHi(x), y = year == null ? Math.round((lo + hi) / 2) : year;
-    return `<b>${esc(cap(x.n))}</b> · ${periodRange(x)}${len}<br><span class="tell">${esc(x.tell)}</span>
-      <p class="sub">In a photo: a clear sign of it means ${x.t == null ? `${x.f} or later` : x.f < MIN_YEAR ? `${x.t} or earlier` : `${x.f}–${x.t}`}.</p>
-      ${why(y, y, ['events', 'photo'], { closed: true, sum: `The world in ${y}:` })}`;
   }
   // Domain endings & flags (data/countries.json, data/flags.json)
   const CO = D.countries, countries = CO.items, oldFlags = D.flags.items;
@@ -756,42 +766,28 @@
         return Object.assign(base, { prompt: 'Who is this?', kind: 'choice', options: opts.map(o => ({ id: o.w, label: o.n })), answer: x.w });
       }
     },
-    periods: {
-      icon: '⏳', title: 'Time periods', hue: 230, cover: 'Berlin Wall',
-      blurb: 'Until when was the USSR, the DDR, the Cold War, the Vietnam War? Countries, regimes, wars, eras and old names that put a hard limit on a photo\'s date.',
-      types: [{ id: 'mix', label: 'Mixed: start, end & which one' }, { id: 'end', label: 'Until when? (when did it end, slider)' }, { id: 'start', label: 'Since when? (when did it begin, slider)' }, { id: 'which', label: 'Which was around in that year? (4 choices)' }],
-      filters: [{ id: 'all', label: 'Everything' }].concat(PD.kinds.map(k => ({ id: 'k:' + k, label: PD.kindLabels[k] }))),
+    events: {
+      icon: '📰', title: 'Events', hue: 230, cover: 'Hindenburg disaster',
+      blurb: 'The Hindenburg, the fall of the Berlin Wall, Woodstock, Olympic Games, earthquakes, revolutions: photos taken on the day are common rounds. Recognise the event and you have the year and the place at once.',
+      types: [{ id: 'mix', label: 'Mixed: when, where & which' }, { id: 'year', label: 'When was it? (slider)' }, { id: 'where', label: 'Where was it? (pin it on the map)' }, { id: 'which', label: 'Which event is this? (4 choices)' }],
+      filters: [{ id: 'all', label: 'All events' }].concat(EV.kinds.map(k => ({ id: 'k:' + k, label: k }))).concat(EV.regions.map(g => ({ id: 'g:' + g, label: g }))),
       async question(rng, s, weight) {
         const f = s.filter || 'all';
-        const pool = f.startsWith('k:') ? periods.filter(x => x.k === f.slice(2)) : periods;
-        const type = !s.type || s.type === 'mix' ? pick(rng, ['end', 'end', 'start', 'which']) : s.type;
-        const kp = 'periods:' + type + ':';
-        if (type === 'which') {
-          const x = weightedPick(rng, pool.filter(x => periodHi(x) >= MIN_YEAR), y => weight(kp + y.n));
-          const lo = Math.max(x.f, MIN_YEAR), hi = periodHi(x);
-          const year = lo + Math.floor(rng() * (hi - lo + 1));
-          const notThen = periods.filter(o => o !== x && (o.f > year || periodHi(o) < year));
-          const near = notThen.filter(o => o.k === x.k && Math.min(Math.abs(o.f - year), Math.abs(periodHi(o) - year)) <= 30);
-          const others = shuffle(rng, near.length >= 3 ? near : notThen).slice(0, 3);
-          const opts = shuffle(rng, [x, ...others]);
-          return {
-            key: kp + x.n, label: `${cap(x.n)} (in ${year})`, prompt: `Which of these was around in <em>${year}</em>?`, kind: 'choice',
-            media: `<div class="media yearcard"><span>The year is</span><b>${year}</b></div>`,
-            options: opts.map(o => ({ id: o.n, label: cap(o.n) })), answer: x.n,
-            reveal: `${periodReveal(x)}<ul class="timeline">${opts.map(o => `<li class="${o === x ? 'hit' : ''}"><b>${esc(cap(o.n))}</b>: ${periodRange(o)}</li>`).join('')}</ul>`
-          };
-        }
-        const ok = type === 'end' ? (x => x.t != null && x.t >= MIN_YEAR && x.t <= NOW) : (x => x.f >= MIN_YEAR);
-        let cand = pool.filter(ok); if (!cand.length) cand = periods.filter(ok);
-        const x = weightedPick(rng, cand, y => weight(kp + y.n));
-        const img = x.w ? await photoOf(rng, x, 0.5) : null;
-        const year = type === 'end' ? x.t : x.f;
-        const prompt = type === 'end' ? (x.qe || PERIOD_END[x.k](`<em>${esc(x.n)}</em>`)) : (x.qs || PERIOD_START[x.k](`<em>${esc(x.n)}</em>`));
-        return {
-          key: kp + x.n, label: cap(x.n) + (type === 'end' ? ' (end)' : ' (start)'), img, prompt, kind: 'year', f: year, t: year,
-          media: img ? figure(img, x.n) : `<div class="media yearcard"><b class="name">${esc(cap(x.n))}</b></div>`,
-          reveal: periodReveal(x, year)
-        };
+        const pool = f.startsWith('k:') ? events.filter(x => x.k === f.slice(2)) : f.startsWith('g:') ? events.filter(x => x.g === f.slice(2)) : events;
+        const type = !s.type || s.type === 'mix' ? pick(rng, ['year', 'year', 'where', 'which']) : s.type;
+        const kp = 'events:' + type + ':';
+        const x = weightedPick(rng, pool, y => weight(kp + y.w));
+        const which = rng(), others = shuffle(rng, events.filter(y => y !== x)); // drawn before any network call, so challenge links stay identical
+        const pics = await eventPics(x);
+        if (!pics.length) return null;
+        const img = pics[Math.floor(which * pics.length)];
+        const base = { key: kp + x.w, label: x.n + (type === 'which' ? '' : ` (${type})`), media: figure(img, 'an event'), img, reveal: eventReveal(x, img) };
+        if (type === 'where') return Object.assign(base, { prompt: 'Where did this happen? Pin it on the map', kind: 'map', place: x.place[0], lat: x.place[1], lon: x.place[2], r: x.r, places: x.places });
+        if (type === 'year') return Object.assign(base, { prompt: 'When was this?', kind: 'year', f: img.year && img.year >= x.f && img.year <= x.t ? img.year : x.f, t: img.year && img.year >= x.f && img.year <= x.t ? img.year : x.t });
+        // Wrong answers from around the same time, so the picture has to be recognised, not just dated.
+        const near = others.filter(y => Math.abs(y.f - x.f) <= 12);
+        const opts = shuffle(rng, [x, ...(near.length >= 3 ? near : others).slice(0, 3)]);
+        return Object.assign(base, { prompt: 'Which event is this?', kind: 'choice', options: opts.map(o => ({ id: o.w, label: `${o.n}` })), answer: x.w });
       }
     },
     tech: {
@@ -1492,19 +1488,14 @@
           () => ({ title: `${esc(x.n)} <small>${personSpan(x)}</small>`, body: `<p class="tell">${esc(x.tell)}</p><p class="sub">${esc(x.k)} · ${esc(x.place[0])}</p>${why(x.f, Math.min(x.t, NOW), ['people', 'events'], { sum: 'Their time:' })}` }))).join('')}</div>`).join('')}</section>`;
       $$('[data-jump]').forEach(a => a.onclick = ev => { ev.preventDefault(); document.getElementById(a.dataset.jump).scrollIntoView({ behavior: 'smooth' }); });
       loadLeads();
-    } else if (id === 'periods') {
-      // A timeline chart per kind: every bar runs from start to end on a 1900–today axis.
-      const pos = y => ((Math.max(MIN_YEAR, Math.min(NOW, y)) - MIN_YEAR) / (NOW - MIN_YEAR) * 100);
-      const axis = `<div class="grow gaxis"><div class="gname"></div><div class="gtrack">${[1900, 1925, 1950, 1975, 2000].map(y => `<span style="left:${pos(y)}%">${y}</span>`).join('')}<span style="left:100%">${NOW}</span></div></div>`;
-      app.innerHTML = `<section>${head('Time periods', `<p class="sub">${esc(PD.about)}</p>`)}
-        <div class="chips">${PD.kinds.map((k, i) => `<a class="chip" href="#pk${i}" data-jump="pk${i}">${esc(PD.kindLabels[k])}</a>`).join('')}</div>
-        ${PD.kinds.map((k, i) => `<h2 id="pk${i}" class="dechead">${esc(PD.kindLabels[k])}</h2><div class="gantt">${axis}${periods.filter(x => x.k === k).sort((a, b) => Math.max(a.f, MIN_YEAR) - Math.max(b.f, MIN_YEAR) || periodHi(a) - periodHi(b)).map(x => {
-          const a = pos(x.f), b = pos(periodHi(x));
-          return `<div class="grow"><div class="gname"><b>${esc(cap(x.n))}</b><small>${periodRange(x)}</small></div>
-            <div class="gtrack"><i class="${x.f < MIN_YEAR ? 'open-l' : ''}${x.t == null ? ' open-r' : ''}" style="left:${a.toFixed(2)}%;width:calc(${(b - a).toFixed(2)}% + 4px)"></i></div>
-            <p class="gtell">${esc(x.tell)}</p></div>`;
-        }).join('')}</div>`).join('')}</section>`;
+    } else if (id === 'events') {
+      const decs = [...new Set(events.map(x => decade(x.f)))].sort((a, b) => a - b);
+      app.innerHTML = `<section>${head('Events', `<p class="sub">${esc(EV.about)} Click any picture for the explanation.</p>`)}
+        <div class="chips">${decs.map(d => `<a class="chip" href="#ev${d}" data-jump="ev${d}">${d}s</a>`).join('')}</div>
+        ${decs.map(d => `<h2 id="ev${d}" class="dechead">${d}s</h2><div class="grid gallery">${events.filter(x => decade(x.f) === d).map(x => leadCard(x.w, `<div class="cap"><b>${esc(x.n)}</b><span>${evSpan(x)} · ${esc(evWhere(x))}</span><em>${esc(x.tell)}</em></div>`,
+          () => ({ title: `${esc(x.n)} <small>${evSpan(x)}</small>`, body: `<p class="tell">${esc(x.tell)}</p><p class="sub">${esc(x.k)} · ${esc(evWhere(x))}</p>${why(x.f, x.f, ['events', 'photo'], { sum: 'The world then:' })}` }), x.cats[0])).join('')}</div>`).join('')}</section>`;
       $$('[data-jump]').forEach(a => a.onclick = ev => { ev.preventDefault(); document.getElementById(a.dataset.jump).scrollIntoView({ behavior: 'smooth' }); });
+      loadLeads();
     } else if (id === 'tech') {
       app.innerHTML = `<section>${head('Tech & gadgets', `<p class="sub">${esc(TE.about)} Click any picture for the explanation.</p>`)}
         <div class="chips">${TE.kinds.map((k, i) => `<a class="chip" href="#tg${i}" data-jump="tg${i}">${esc(k)}</a>`).join('')}</div>

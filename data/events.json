@@ -1,0 +1,1913 @@
+{
+ "title": "Events",
+ "about": "Famous, much-photographed events from 1900 to today. Photos taken on the day are common in TimeGuessr: recognising the event gives you the exact year and the city at once. Only pictures dated to the event's own years are used, so memorials and anniversary photos don't teach the wrong year.",
+ "regions": [
+  "Europe",
+  "North America",
+  "Latin America",
+  "Asia",
+  "Middle East & Africa",
+  "Oceania"
+ ],
+ "kinds": [
+  "War",
+  "Disaster",
+  "Politics",
+  "Protest",
+  "Celebration",
+  "Sport",
+  "Space"
+ ],
+ "items": [
+  {
+   "n": "San Francisco earthquake and fire",
+   "w": "1906 San Francisco earthquake",
+   "cats": [
+    "San Francisco earthquake of 1906"
+   ],
+   "f": 1906,
+   "t": 1906,
+   "place": [
+    "San Francisco",
+    37.77,
+    -122.42
+   ],
+   "r": 30,
+   "g": "North America",
+   "k": "Disaster",
+   "tell": "Collapsed wooden houses, smoke over Market Street, tent camps in parks, horse carts among ruins."
+  },
+  {
+   "n": "Messina earthquake",
+   "w": "1908 Messina earthquake",
+   "cats": [
+    "1908 Messina earthquake"
+   ],
+   "f": 1908,
+   "t": 1908,
+   "place": [
+    "Messina, Sicily",
+    38.19,
+    15.55
+   ],
+   "r": 40,
+   "g": "Europe",
+   "k": "Disaster",
+   "tell": "Rubble-filled streets of a Sicilian port town, sailors and soldiers digging, long dresses and bowler hats."
+  },
+  {
+   "n": "Titanic sets sail",
+   "w": "Titanic",
+   "cats": [
+    "Titanic (ship, 1912)"
+   ],
+   "f": 1912,
+   "t": 1912,
+   "place": [
+    "Southampton / Belfast",
+    50.9,
+    -1.4
+   ],
+   "r": 60,
+   "g": "Europe",
+   "k": "Disaster",
+   "tell": "Four-funnelled liner at the quay or in the Belfast shipyard; crowds in boaters and long coats.",
+   "places": [
+    [
+     "Southampton / Belfast",
+     50.9,
+     -1.4
+    ],
+    [
+     "Belfast",
+     54.6,
+     -5.92
+    ]
+   ]
+  },
+  {
+   "n": "Assassination in Sarajevo",
+   "w": "Assassination of Archduke Franz Ferdinand",
+   "cats": [
+    "Sarajevo assassination",
+    "Aftermath of the Sarajevo assassination"
+   ],
+   "f": 1914,
+   "t": 1914,
+   "place": [
+    "Sarajevo",
+    43.86,
+    18.43
+   ],
+   "r": 20,
+   "g": "Europe",
+   "k": "Politics",
+   "tell": "Open touring car with plumed helmets, the Latin Bridge, Austro-Hungarian officers."
+  },
+  {
+   "n": "Trench warfare on the Western Front",
+   "w": "Western Front (World War I)",
+   "cats": [
+    "Western Front theatre of World War I",
+    "World War I trench warfare"
+   ],
+   "f": 1914,
+   "t": 1918,
+   "place": [
+    "Northern France & Flanders",
+    50.3,
+    2.8
+   ],
+   "r": 150,
+   "g": "Europe",
+   "k": "War",
+   "tell": "Mud, sandbagged trenches, Brodie and Adrian helmets (from 1915–16), shattered trees, horses hauling guns."
+  },
+  {
+   "n": "Easter Rising",
+   "w": "Easter Rising",
+   "cats": [
+    "Easter Rising"
+   ],
+   "f": 1916,
+   "t": 1916,
+   "place": [
+    "Dublin",
+    53.35,
+    -6.26
+   ],
+   "r": 20,
+   "g": "Europe",
+   "k": "War",
+   "tell": "Burnt-out shells of Sackville (O'Connell) Street, British soldiers with barricades, GPO ruins."
+  },
+  {
+   "n": "Russian Revolution",
+   "w": "Russian Revolution",
+   "cats": [
+    "Russian Revolution of 1917",
+    "February Revolution (Russia)",
+    "October Revolution"
+   ],
+   "f": 1917,
+   "t": 1917,
+   "place": [
+    "Petrograd (St Petersburg)",
+    59.94,
+    30.31
+   ],
+   "r": 30,
+   "g": "Europe",
+   "k": "Politics",
+   "tell": "Crowds with red banners on the Nevsky Prospect, soldiers in greatcoats and papakha hats, armoured cars."
+  },
+  {
+   "n": "Armistice Day celebrations",
+   "w": "Armistice of 11 November 1918",
+   "cats": [
+    "Armistice Day 1918",
+    "World War I Armistice"
+   ],
+   "f": 1918,
+   "t": 1918,
+   "place": [
+    "Paris / London / New York",
+    48.86,
+    2.35
+   ],
+   "r": 50,
+   "g": "Europe",
+   "k": "Celebration",
+   "tell": "Jubilant crowds in the street, soldiers in uniform among civilians, flags of the Allies.",
+   "places": [
+    [
+     "Paris / London / New York",
+     48.86,
+     2.35
+    ],
+    [
+     "London",
+     51.5,
+     -0.12
+    ],
+    [
+     "New York City",
+     40.73,
+     -73.99
+    ]
+   ]
+  },
+  {
+   "n": "Spanish flu pandemic",
+   "w": "Spanish flu",
+   "cats": [
+    "Spanish flu"
+   ],
+   "f": 1918,
+   "t": 1919,
+   "place": [
+    "United States",
+    39.0,
+    -95.0
+   ],
+   "r": 1500,
+   "g": "North America",
+   "k": "Disaster",
+   "tell": "Gauze masks on police, nurses and streetcar conductors; emergency hospital wards with rows of cots.",
+   "places": [
+    [
+     "United States",
+     39.0,
+     -95.0
+    ],
+    [
+     "London",
+     51.5,
+     -0.12
+    ],
+    [
+     "Paris",
+     48.86,
+     2.35
+    ]
+   ]
+  },
+  {
+   "n": "March on Rome",
+   "w": "March on Rome",
+   "cats": [
+    "March on Rome"
+   ],
+   "f": 1922,
+   "t": 1922,
+   "place": [
+    "Rome",
+    41.9,
+    12.5
+   ],
+   "r": 30,
+   "g": "Europe",
+   "k": "Politics",
+   "tell": "Blackshirts in fezzes and black shirts marching, Mussolini in a bowler or uniform."
+  },
+  {
+   "n": "Great Kantō earthquake",
+   "w": "1923 Great Kantō earthquake",
+   "cats": [
+    "1923 Great Kantō earthquake"
+   ],
+   "f": 1923,
+   "t": 1923,
+   "place": [
+    "Tokyo & Yokohama",
+    35.6,
+    139.65
+   ],
+   "r": 50,
+   "g": "Asia",
+   "k": "Disaster",
+   "tell": "Flattened wooden city with a few Western-style brick buildings standing, people in kimono among ruins."
+  },
+  {
+   "n": "Lindbergh flies the Atlantic",
+   "w": "Spirit of St. Louis",
+   "cats": [
+    "Spirit of St. Louis",
+    "Charles Lindbergh"
+   ],
+   "f": 1927,
+   "t": 1927,
+   "place": [
+    "New York / Paris",
+    40.73,
+    -73.6
+   ],
+   "r": 60,
+   "g": "North America",
+   "k": "Celebration",
+   "tell": "Single-engine silver monoplane, huge crowds at Le Bourget, ticker-tape parade in New York.",
+   "places": [
+    [
+     "New York / Paris",
+     40.73,
+     -73.6
+    ],
+    [
+     "Paris (Le Bourget)",
+     48.96,
+     2.44
+    ]
+   ]
+  },
+  {
+   "n": "Wall Street Crash",
+   "w": "Wall Street crash of 1929",
+   "cats": [
+    "Wall Street Crash of 1929"
+   ],
+   "f": 1929,
+   "t": 1929,
+   "place": [
+    "New York City",
+    40.71,
+    -74.01
+   ],
+   "r": 15,
+   "g": "North America",
+   "k": "Politics",
+   "tell": "Crowds of men in fedoras and overcoats packed outside the Stock Exchange on Wall Street."
+  },
+  {
+   "n": "Gandhi's Salt March",
+   "w": "Salt March",
+   "cats": [
+    "Salt March"
+   ],
+   "f": 1930,
+   "t": 1930,
+   "place": [
+    "Gujarat, India",
+    21.6,
+    72.8
+   ],
+   "r": 200,
+   "g": "Asia",
+   "k": "Protest",
+   "tell": "Gandhi with a staff leading men in white khadi caps and dhotis along a dusty road, salt pans at Dandi."
+  },
+  {
+   "n": "Dust Bowl",
+   "w": "Dust Bowl",
+   "cats": [
+    "Dust Bowl"
+   ],
+   "f": 1934,
+   "t": 1936,
+   "place": [
+    "Great Plains, USA",
+    36.5,
+    -101.5
+   ],
+   "r": 450,
+   "g": "North America",
+   "k": "Disaster",
+   "tell": "Black dust clouds over farmhouses, half-buried fences and tractors, farm families in overalls (FSA photos)."
+  },
+  {
+   "n": "Berlin Olympics",
+   "w": "1936 Summer Olympics",
+   "cats": [
+    "1936 Summer Olympics"
+   ],
+   "f": 1936,
+   "t": 1936,
+   "place": [
+    "Berlin",
+    52.51,
+    13.24
+   ],
+   "r": 20,
+   "g": "Europe",
+   "k": "Sport",
+   "tell": "Huge stone Olympiastadion, swastika flags beside Olympic rings, athletes in wool vests, Jesse Owens."
+  },
+  {
+   "n": "Spanish Civil War",
+   "w": "Spanish Civil War",
+   "cats": [
+    "Spanish Civil War"
+   ],
+   "f": 1936,
+   "t": 1939,
+   "place": [
+    "Spain",
+    40.3,
+    -3.7
+   ],
+   "r": 400,
+   "g": "Europe",
+   "k": "War",
+   "tell": "Militias in overalls with rifles, barricades of paving stones, bombed Madrid and Guernica, refugees with carts."
+  },
+  {
+   "n": "Hindenburg disaster",
+   "w": "Hindenburg disaster",
+   "cats": [
+    "Hindenburg disaster"
+   ],
+   "f": 1937,
+   "t": 1937,
+   "place": [
+    "Lakehurst, New Jersey",
+    40.03,
+    -74.32
+   ],
+   "r": 20,
+   "g": "North America",
+   "k": "Disaster",
+   "tell": "The huge zeppelin bursting into flames at its mooring mast; burnt skeleton frame on the airfield."
+  },
+  {
+   "n": "Kristallnacht",
+   "w": "Kristallnacht",
+   "cats": [
+    "Kristallnacht"
+   ],
+   "f": 1938,
+   "t": 1938,
+   "place": [
+    "Germany & Austria",
+    51.0,
+    10.5
+   ],
+   "r": 400,
+   "g": "Europe",
+   "k": "Politics",
+   "tell": "Smashed Jewish shop windows, burning synagogues, onlookers in hats and long coats."
+  },
+  {
+   "n": "New York World's Fair",
+   "w": "1939 New York World's Fair",
+   "cats": [
+    "1939 New York World's Fair"
+   ],
+   "f": 1939,
+   "t": 1940,
+   "place": [
+    "New York City (Queens)",
+    40.75,
+    -73.84
+   ],
+   "r": 15,
+   "g": "North America",
+   "k": "Celebration",
+   "tell": "White Trylon spire and Perisphere ball, streamlined pavilions, visitors in suits and hats."
+  },
+  {
+   "n": "Dunkirk evacuation",
+   "w": "Dunkirk evacuation",
+   "cats": [
+    "Operation Dynamo",
+    "Battle of Dunkirk"
+   ],
+   "f": 1940,
+   "t": 1940,
+   "place": [
+    "Dunkirk",
+    51.04,
+    2.37
+   ],
+   "r": 30,
+   "g": "Europe",
+   "k": "War",
+   "tell": "Long lines of British soldiers on the beach and mole, small boats, burning port in the background."
+  },
+  {
+   "n": "The Blitz",
+   "w": "The Blitz",
+   "cats": [
+    "The Blitz"
+   ],
+   "f": 1940,
+   "t": 1941,
+   "place": [
+    "London",
+    51.51,
+    -0.12
+   ],
+   "r": 30,
+   "g": "Europe",
+   "k": "War",
+   "tell": "Bombed terraced streets, St Paul's dome in smoke, people sheltering on Underground platforms, ARP helmets."
+  },
+  {
+   "n": "Attack on Pearl Harbor",
+   "w": "Attack on Pearl Harbor",
+   "cats": [
+    "Pearl Harbor attack"
+   ],
+   "f": 1941,
+   "t": 1941,
+   "place": [
+    "Pearl Harbor, Hawaii",
+    21.36,
+    -157.95
+   ],
+   "r": 20,
+   "g": "North America",
+   "k": "War",
+   "tell": "Burning battleships in a harbour, black smoke columns, sailors in white uniforms."
+  },
+  {
+   "n": "D-Day landings",
+   "w": "Normandy landings",
+   "cats": [
+    "Omaha Beach, 1944-06-06",
+    "D-Day",
+    "Photographs taken on 1944-06-06"
+   ],
+   "f": 1944,
+   "t": 1944,
+   "place": [
+    "Normandy",
+    49.35,
+    -0.75
+   ],
+   "r": 60,
+   "g": "Europe",
+   "k": "War",
+   "tell": "Landing craft, GIs in M1 helmets wading ashore, beach obstacles, barrage balloons over Omaha beach."
+  },
+  {
+   "n": "Bombing of Dresden",
+   "w": "Bombing of Dresden in World War II",
+   "cats": [
+    "Bombing of Dresden in World War II",
+    "Ruin of the Frauenkirche, Dresden"
+   ],
+   "f": 1945,
+   "t": 1945,
+   "place": [
+    "Dresden",
+    51.05,
+    13.74
+   ],
+   "r": 20,
+   "g": "Europe",
+   "k": "War",
+   "tell": "A burnt-out baroque city of empty facades, rubble women clearing bricks, statues looking over ruins."
+  },
+  {
+   "n": "Hiroshima and Nagasaki",
+   "w": "Atomic bombings of Hiroshima and Nagasaki",
+   "cats": [
+    "Atomic bombings of Hiroshima and Nagasaki",
+    "Atomic bombing of Hiroshima"
+   ],
+   "f": 1945,
+   "t": 1945,
+   "place": [
+    "Hiroshima",
+    34.39,
+    132.45
+   ],
+   "r": 20,
+   "g": "Asia",
+   "k": "War",
+   "tell": "Flattened city with a few concrete shells (the Genbaku Dome), mushroom cloud, burnt trees.",
+   "places": [
+    [
+     "Hiroshima",
+     34.39,
+     132.45
+    ],
+    [
+     "Nagasaki",
+     32.75,
+     129.88
+    ]
+   ]
+  },
+  {
+   "n": "Victory celebrations (V-E and V-J Day)",
+   "w": "Victory in Europe Day",
+   "cats": [
+    "VE Day",
+    "V-J Day"
+   ],
+   "f": 1945,
+   "t": 1945,
+   "place": [
+    "London / New York",
+    51.5,
+    -0.12
+   ],
+   "r": 30,
+   "g": "Europe",
+   "k": "Celebration",
+   "tell": "Packed crowds and sailors in white caps, women in 1940s dresses with victory rolls, flags everywhere.",
+   "places": [
+    [
+     "London / New York",
+     51.5,
+     -0.12
+    ],
+    [
+     "New York City",
+     40.76,
+     -73.99
+    ]
+   ]
+  },
+  {
+   "n": "Partition of India",
+   "w": "Partition of India",
+   "cats": [
+    "Partition of India"
+   ],
+   "f": 1947,
+   "t": 1947,
+   "place": [
+    "Punjab",
+    31.0,
+    74.5
+   ],
+   "r": 250,
+   "g": "Asia",
+   "k": "Politics",
+   "tell": "Overloaded refugee trains with people on the roofs, bullock carts on dusty roads, camps."
+  },
+  {
+   "n": "Berlin Airlift",
+   "w": "Berlin Blockade",
+   "cats": [
+    "Berlin Blockade",
+    "Berlin Airlift"
+   ],
+   "f": 1948,
+   "t": 1949,
+   "place": [
+    "Berlin (Tempelhof)",
+    52.47,
+    13.4
+   ],
+   "r": 20,
+   "g": "Europe",
+   "k": "Politics",
+   "tell": "C-47 and C-54 planes swooping low over bombed apartment blocks, children watching on rubble heaps."
+  },
+  {
+   "n": "London Olympics (Austerity Games)",
+   "w": "1948 Summer Olympics",
+   "cats": [
+    "1948 Summer Olympics"
+   ],
+   "f": 1948,
+   "t": 1948,
+   "place": [
+    "London (Wembley)",
+    51.56,
+    -0.28
+   ],
+   "r": 20,
+   "g": "Europe",
+   "k": "Sport",
+   "tell": "Old Wembley's twin towers, cinder track, spectators in post-war coats and trilbies, black-and-white."
+  },
+  {
+   "n": "Korean War",
+   "w": "Korean War",
+   "cats": [
+    "Korean War"
+   ],
+   "f": 1950,
+   "t": 1953,
+   "place": [
+    "Korea",
+    37.6,
+    127.0
+   ],
+   "r": 300,
+   "g": "Asia",
+   "k": "War",
+   "tell": "Snowy hills, US soldiers in pile caps and parkas, refugees with A-frame back carriers, Jeeps."
+  },
+  {
+   "n": "Coronation of Elizabeth II",
+   "w": "Coronation of Elizabeth II",
+   "cats": [
+    "Coronation of Elizabeth II"
+   ],
+   "f": 1953,
+   "t": 1953,
+   "place": [
+    "London",
+    51.5,
+    -0.13
+   ],
+   "r": 20,
+   "g": "Europe",
+   "k": "Celebration",
+   "tell": "Gold State Coach on the Mall, bunting on terraced streets, street parties, first colour newsreels."
+  },
+  {
+   "n": "East German uprising",
+   "w": "East German uprising of 1953",
+   "cats": [
+    "Uprising of 1953 in the German Democratic Republic"
+   ],
+   "f": 1953,
+   "t": 1953,
+   "place": [
+    "East Berlin",
+    52.52,
+    13.39
+   ],
+   "r": 20,
+   "g": "Europe",
+   "k": "Protest",
+   "tell": "Soviet T-34 tanks on Leipziger Straße, young men throwing stones, workers in flat caps."
+  },
+  {
+   "n": "Montgomery bus boycott",
+   "w": "Montgomery bus boycott",
+   "cats": [
+    "Montgomery Bus Boycott"
+   ],
+   "f": 1955,
+   "t": 1956,
+   "place": [
+    "Montgomery, Alabama",
+    32.38,
+    -86.3
+   ],
+   "r": 20,
+   "g": "North America",
+   "k": "Protest",
+   "tell": "Rosa Parks being fingerprinted, rounded 1950s city buses, people walking to work."
+  },
+  {
+   "n": "Hungarian Revolution",
+   "w": "Hungarian Revolution of 1956",
+   "cats": [
+    "Hungarian Revolution of 1956"
+   ],
+   "f": 1956,
+   "t": 1956,
+   "place": [
+    "Budapest",
+    47.5,
+    19.05
+   ],
+   "r": 20,
+   "g": "Europe",
+   "k": "War",
+   "tell": "Flags with the communist emblem cut out, burnt-out Soviet tanks, toppled Stalin statue, young fighters with rifles."
+  },
+  {
+   "n": "Expo 58",
+   "w": "Expo 58",
+   "cats": [
+    "Expo 1958"
+   ],
+   "f": 1958,
+   "t": 1958,
+   "place": [
+    "Brussels",
+    50.89,
+    4.34
+   ],
+   "r": 15,
+   "g": "Europe",
+   "k": "Celebration",
+   "tell": "The brand-new Atomium, futuristic pavilions, visitors in 1950s suits and full skirts."
+  },
+  {
+   "n": "Cuban Revolution",
+   "w": "Cuban Revolution",
+   "cats": [
+    "Cuban Revolution"
+   ],
+   "f": 1959,
+   "t": 1959,
+   "place": [
+    "Havana",
+    23.13,
+    -82.38
+   ],
+   "r": 30,
+   "g": "Latin America",
+   "k": "Politics",
+   "tell": "Bearded barbudos in olive fatigues, Castro and Che, crowds among big 1950s American cars."
+  },
+  {
+   "n": "Building the Berlin Wall",
+   "w": "Berlin Wall",
+   "cats": [
+    "Berlin Wall in 1961"
+   ],
+   "f": 1961,
+   "t": 1961,
+   "place": [
+    "Berlin",
+    52.51,
+    13.38
+   ],
+   "r": 15,
+   "g": "Europe",
+   "k": "Politics",
+   "tell": "Breeze-block wall and barbed wire across a street, East German soldiers, West Berliners watching from platforms."
+  },
+  {
+   "n": "Kennedy assassination",
+   "w": "Assassination of John F. Kennedy",
+   "cats": [
+    "Assassination of John F. Kennedy"
+   ],
+   "f": 1963,
+   "t": 1963,
+   "place": [
+    "Dallas",
+    32.78,
+    -96.81
+   ],
+   "r": 15,
+   "g": "North America",
+   "k": "Politics",
+   "tell": "Open blue Lincoln limousine, Jackie in a pink suit and pillbox hat, Dealey Plaza and the Book Depository."
+  },
+  {
+   "n": "March on Washington",
+   "w": "March on Washington for Jobs and Freedom",
+   "cats": [
+    "March on Washington for Jobs and Freedom"
+   ],
+   "f": 1963,
+   "t": 1963,
+   "place": [
+    "Washington, D.C.",
+    38.89,
+    -77.04
+   ],
+   "r": 15,
+   "g": "North America",
+   "k": "Protest",
+   "tell": "Huge crowd around the Reflecting Pool, placards, men in white shirts and ties, Martin Luther King."
+  },
+  {
+   "n": "Tokyo Olympics",
+   "w": "1964 Summer Olympics",
+   "cats": [
+    "1964 Summer Olympics"
+   ],
+   "f": 1964,
+   "t": 1964,
+   "place": [
+    "Tokyo",
+    35.68,
+    139.71
+   ],
+   "r": 20,
+   "g": "Asia",
+   "k": "Sport",
+   "tell": "New expressways and the Shinkansen, Kenzo Tange's swooping Yoyogi gymnasium, early colour photos."
+  },
+  {
+   "n": "Florence flood",
+   "w": "1966 flood of the Arno",
+   "cats": [
+    "1966 flood of Florence"
+   ],
+   "f": 1966,
+   "t": 1966,
+   "place": [
+    "Florence",
+    43.77,
+    11.26
+   ],
+   "r": 15,
+   "g": "Europe",
+   "k": "Disaster",
+   "tell": "Mud-filled streets, Fiat 500s piled up, 'mud angels' rescuing books, Ponte Vecchio in brown water."
+  },
+  {
+   "n": "World Cup final at Wembley",
+   "w": "1966 FIFA World Cup final",
+   "cats": [
+    "Final of the 1966 FIFA World Cup",
+    "1966 FIFA World Cup"
+   ],
+   "f": 1966,
+   "t": 1966,
+   "place": [
+    "London (Wembley)",
+    51.56,
+    -0.28
+   ],
+   "r": 20,
+   "g": "Europe",
+   "k": "Sport",
+   "tell": "Bobby Moore lifting the Jules Rimet trophy, red English shirts, men in suits and ties on the terraces."
+  },
+  {
+   "n": "Expo 67",
+   "w": "Expo 67",
+   "cats": [
+    "Expo 1967"
+   ],
+   "f": 1967,
+   "t": 1967,
+   "place": [
+    "Montreal",
+    45.51,
+    -73.53
+   ],
+   "r": 15,
+   "g": "North America",
+   "k": "Celebration",
+   "tell": "Buckminster Fuller's geodesic dome, Habitat 67 stacked boxes, monorail, mod 1960s fashion."
+  },
+  {
+   "n": "May 68 in Paris",
+   "w": "May 68",
+   "cats": [
+    "May 1968 protests in France"
+   ],
+   "f": 1968,
+   "t": 1968,
+   "place": [
+    "Paris",
+    48.85,
+    2.34
+   ],
+   "r": 15,
+   "g": "Europe",
+   "k": "Protest",
+   "tell": "Students and CRS riot police in the Latin Quarter, overturned Citroëns, cobblestone barricades, posters."
+  },
+  {
+   "n": "Mexico City Olympics",
+   "w": "1968 Summer Olympics",
+   "cats": [
+    "1968 Summer Olympics"
+   ],
+   "f": 1968,
+   "t": 1968,
+   "place": [
+    "Mexico City",
+    19.43,
+    -99.13
+   ],
+   "r": 20,
+   "g": "Latin America",
+   "k": "Sport",
+   "tell": "Op-art 'Mexico 68' graphics, the Black Power salute on the podium, Bob Beamon's long jump."
+  },
+  {
+   "n": "Warsaw Pact invasion of Czechoslovakia",
+   "w": "Warsaw Pact invasion of Czechoslovakia",
+   "cats": [
+    "Warsaw Pact invasion of Czechoslovakia"
+   ],
+   "f": 1968,
+   "t": 1968,
+   "place": [
+    "Prague",
+    50.08,
+    14.43
+   ],
+   "r": 20,
+   "g": "Europe",
+   "k": "Politics",
+   "tell": "Soviet tanks on Wenceslas Square surrounded by young Czechs arguing with soldiers, Škoda cars, flags."
+  },
+  {
+   "n": "Apollo 11",
+   "w": "Apollo 11",
+   "cats": [
+    "Apollo 11"
+   ],
+   "f": 1969,
+   "t": 1969,
+   "place": [
+    "Kennedy Space Center, Florida",
+    28.57,
+    -80.65
+   ],
+   "r": 40,
+   "g": "North America",
+   "k": "Space",
+   "tell": "Saturn V launch, crowds with binoculars on Florida beaches, families gathered round TV sets, astronauts on the Moon."
+  },
+  {
+   "n": "Woodstock",
+   "w": "Woodstock",
+   "cats": [
+    "Woodstock Music Festival"
+   ],
+   "f": 1969,
+   "t": 1969,
+   "place": [
+    "Bethel, New York",
+    41.7,
+    -74.88
+   ],
+   "r": 30,
+   "g": "North America",
+   "k": "Celebration",
+   "tell": "Sea of long-haired hippies in a muddy field, VW buses, fringed jackets, tie-dye and headbands."
+  },
+  {
+   "n": "Munich Olympics",
+   "w": "1972 Summer Olympics",
+   "cats": [
+    "1972 Summer Olympics"
+   ],
+   "f": 1972,
+   "t": 1972,
+   "place": [
+    "Munich",
+    48.17,
+    11.55
+   ],
+   "r": 15,
+   "g": "Europe",
+   "k": "Sport",
+   "tell": "Tent-like transparent roof of the Olympiastadion, pastel 'Otl Aicher' signs, the hostage-crisis balcony."
+  },
+  {
+   "n": "Car-free Sundays (oil crisis)",
+   "w": "1973 oil crisis",
+   "cats": [
+    "Car-Free Sundays in the Netherlands in 1973",
+    "1973 oil crisis"
+   ],
+   "f": 1973,
+   "t": 1973,
+   "place": [
+    "Netherlands / West Germany",
+    52.1,
+    5.1
+   ],
+   "r": 300,
+   "g": "Europe",
+   "k": "Politics",
+   "tell": "Empty motorways with cyclists, pedestrians and horses on the Autobahn, queues at petrol stations."
+  },
+  {
+   "n": "Carnation Revolution",
+   "w": "Carnation Revolution",
+   "cats": [
+    "Revolução dos Cravos"
+   ],
+   "f": 1974,
+   "t": 1974,
+   "place": [
+    "Lisbon",
+    38.72,
+    -9.14
+   ],
+   "r": 15,
+   "g": "Europe",
+   "k": "Politics",
+   "tell": "Soldiers with red carnations in rifle barrels, crowds on tanks, Lisbon trams and old Fiat/VW cars."
+  },
+  {
+   "n": "Fall of Saigon",
+   "w": "Fall of Saigon",
+   "cats": [
+    "Fall of Saigon"
+   ],
+   "f": 1975,
+   "t": 1975,
+   "place": [
+    "Saigon (Ho Chi Minh City)",
+    10.78,
+    106.7
+   ],
+   "r": 20,
+   "g": "Asia",
+   "k": "War",
+   "tell": "Helicopters on rooftops, a tank crashing the Independence Palace gates, crowds at the US embassy."
+  },
+  {
+   "n": "Montreal Olympics",
+   "w": "1976 Summer Olympics",
+   "cats": [
+    "1976 Summer Olympics"
+   ],
+   "f": 1976,
+   "t": 1976,
+   "place": [
+    "Montreal",
+    45.56,
+    -73.55
+   ],
+   "r": 15,
+   "g": "North America",
+   "k": "Sport",
+   "tell": "Unfinished concrete stadium with a stump of a tower, Nadia Comăneci, 1970s colour film tones."
+  },
+  {
+   "n": "Iranian Revolution",
+   "w": "Iranian Revolution",
+   "cats": [
+    "Iranian Revolution"
+   ],
+   "f": 1978,
+   "t": 1979,
+   "place": [
+    "Tehran",
+    35.69,
+    51.39
+   ],
+   "r": 30,
+   "g": "Middle East & Africa",
+   "k": "Politics",
+   "tell": "Huge marches with Khomeini portraits, women in black chadors, men with sideburns and flared trousers."
+  },
+  {
+   "n": "Mount St. Helens eruption",
+   "w": "1980 eruption of Mount St. Helens",
+   "cats": [
+    "1980 eruption of Mount St. Helens"
+   ],
+   "f": 1980,
+   "t": 1980,
+   "place": [
+    "Washington State",
+    46.19,
+    -122.19
+   ],
+   "r": 40,
+   "g": "North America",
+   "k": "Disaster",
+   "tell": "Ash column over a decapitated volcano, flattened forests, ash-covered cars and towns."
+  },
+  {
+   "n": "Solidarity strikes in Gdańsk",
+   "w": "Solidarity (Polish trade union)",
+   "cats": [
+    "Gdańsk Shipyard Strike of 1980",
+    "August 1980 strikes in Poland"
+   ],
+   "f": 1980,
+   "t": 1980,
+   "place": [
+    "Gdańsk",
+    54.37,
+    18.65
+   ],
+   "r": 15,
+   "g": "Europe",
+   "k": "Protest",
+   "tell": "Shipyard gate with flowers and pictures of the Pope, Lech Wałęsa with a moustache, Fiat 126p cars."
+  },
+  {
+   "n": "Wedding of Charles and Diana",
+   "w": "Wedding of Prince Charles and Lady Diana Spencer",
+   "cats": [
+    "Wedding of Charles, Prince of Wales, and Lady Diana Spencer"
+   ],
+   "f": 1981,
+   "t": 1981,
+   "place": [
+    "London",
+    51.51,
+    -0.1
+   ],
+   "r": 15,
+   "g": "Europe",
+   "k": "Celebration",
+   "tell": "Huge puffy wedding dress, St Paul's Cathedral, Union Jacks, crowds with 1980s perms."
+  },
+  {
+   "n": "Los Angeles Olympics",
+   "w": "1984 Summer Olympics",
+   "cats": [
+    "1984 Summer Olympics"
+   ],
+   "f": 1984,
+   "t": 1984,
+   "place": [
+    "Los Angeles",
+    34.01,
+    -118.29
+   ],
+   "r": 30,
+   "g": "North America",
+   "k": "Sport",
+   "tell": "Pastel 'stars in motion' graphics, Coliseum with the Olympic torch, jetpack at the opening ceremony."
+  },
+  {
+   "n": "Chernobyl disaster",
+   "w": "Chernobyl disaster",
+   "cats": [
+    "Chernobyl disaster"
+   ],
+   "f": 1986,
+   "t": 1986,
+   "place": [
+    "Pripyat, Ukraine",
+    51.39,
+    30.1
+   ],
+   "r": 30,
+   "g": "Europe",
+   "k": "Disaster",
+   "tell": "Wrecked reactor building, abandoned Soviet panel blocks and a Ferris wheel, workers in protective suits."
+  },
+  {
+   "n": "Seoul Olympics",
+   "w": "1988 Summer Olympics",
+   "cats": [
+    "1988 Summer Olympics"
+   ],
+   "f": 1988,
+   "t": 1988,
+   "place": [
+    "Seoul",
+    37.51,
+    127.07
+   ],
+   "r": 20,
+   "g": "Asia",
+   "k": "Sport",
+   "tell": "Hodori tiger mascot, a brand-new Seoul of high-rise apartment blocks, Ben Johnson's 100 m."
+  },
+  {
+   "n": "Fall of the Berlin Wall",
+   "w": "Fall of the Berlin Wall",
+   "cats": [
+    "Fall and demolition of the Berlin Wall"
+   ],
+   "f": 1989,
+   "t": 1989,
+   "place": [
+    "Berlin",
+    52.52,
+    13.38
+   ],
+   "r": 15,
+   "g": "Europe",
+   "k": "Celebration",
+   "tell": "People dancing on a graffiti-covered wall at the Brandenburg Gate, hammers and chisels, Trabants crossing."
+  },
+  {
+   "n": "Tiananmen Square protests",
+   "w": "1989 Tiananmen Square protests and massacre",
+   "cats": [
+    "Tiananmen Square protests of 1989"
+   ],
+   "f": 1989,
+   "t": 1989,
+   "place": [
+    "Beijing",
+    39.9,
+    116.39
+   ],
+   "r": 15,
+   "g": "Asia",
+   "k": "Protest",
+   "tell": "Students with headbands and bicycles, the 'Goddess of Democracy', a man in front of a column of tanks."
+  },
+  {
+   "n": "Velvet Revolution",
+   "w": "Velvet Revolution",
+   "cats": [
+    "Velvet Revolution"
+   ],
+   "f": 1989,
+   "t": 1989,
+   "place": [
+    "Prague",
+    50.08,
+    14.43
+   ],
+   "r": 20,
+   "g": "Europe",
+   "k": "Protest",
+   "tell": "Wenceslas Square packed in winter coats, jangling keys, Havel on a balcony, Škoda and Lada cars."
+  },
+  {
+   "n": "German reunification",
+   "w": "German reunification",
+   "cats": [
+    "German reunification"
+   ],
+   "f": 1990,
+   "t": 1990,
+   "place": [
+    "Berlin",
+    52.52,
+    13.38
+   ],
+   "r": 15,
+   "g": "Europe",
+   "k": "Celebration",
+   "tell": "Black-red-gold flags at the Reichstag and Brandenburg Gate, fireworks, Trabants and Golfs together."
+  },
+  {
+   "n": "Kuwaiti oil fires",
+   "w": "Kuwaiti oil fires",
+   "cats": [
+    "Kuwaiti oil fires",
+    "Gulf War"
+   ],
+   "f": 1991,
+   "t": 1991,
+   "place": [
+    "Kuwait",
+    29.3,
+    47.7
+   ],
+   "r": 150,
+   "g": "Middle East & Africa",
+   "k": "War",
+   "tell": "Black smoke columns over the desert, burnt-out vehicles on the Highway of Death, desert camo uniforms."
+  },
+  {
+   "n": "Soviet coup attempt",
+   "w": "1991 Soviet coup attempt",
+   "cats": [
+    "1991 coup d'état attempt in the Soviet Union"
+   ],
+   "f": 1991,
+   "t": 1991,
+   "place": [
+    "Moscow",
+    55.75,
+    37.62
+   ],
+   "r": 20,
+   "g": "Europe",
+   "k": "Politics",
+   "tell": "Tanks outside the White House parliament, Yeltsin on a tank, barricades of trolleybuses, Russian tricolours."
+  },
+  {
+   "n": "Barcelona Olympics",
+   "w": "1992 Summer Olympics",
+   "cats": [
+    "1992 Summer Olympics"
+   ],
+   "f": 1992,
+   "t": 1992,
+   "place": [
+    "Barcelona",
+    41.36,
+    2.15
+   ],
+   "r": 15,
+   "g": "Europe",
+   "k": "Sport",
+   "tell": "Montjuïc diving platform over the city, Cobi mascot, the US 'Dream Team', early-90s neon sportswear."
+  },
+  {
+   "n": "Los Angeles riots",
+   "w": "1992 Los Angeles riots",
+   "cats": [
+    "1992 Los Angeles riots"
+   ],
+   "f": 1992,
+   "t": 1992,
+   "place": [
+    "Los Angeles",
+    34.0,
+    -118.3
+   ],
+   "r": 30,
+   "g": "North America",
+   "k": "Protest",
+   "tell": "Burning strip malls, National Guard Humvees, boxy 1980s American cars, baggy clothes."
+  },
+  {
+   "n": "Siege of Sarajevo",
+   "w": "Siege of Sarajevo",
+   "cats": [
+    "Siege of Sarajevo"
+   ],
+   "f": 1992,
+   "t": 1995,
+   "place": [
+    "Sarajevo",
+    43.86,
+    18.41
+   ],
+   "r": 15,
+   "g": "Europe",
+   "k": "War",
+   "tell": "Shell-pocked tower blocks, 'Sniper Alley', UN white armoured vehicles, people carrying water canisters."
+  },
+  {
+   "n": "Kobe earthquake",
+   "w": "Great Hanshin earthquake",
+   "cats": [
+    "1995 Great Hanshin-Awaji earthquake"
+   ],
+   "f": 1995,
+   "t": 1995,
+   "place": [
+    "Kobe",
+    34.69,
+    135.19
+   ],
+   "r": 20,
+   "g": "Asia",
+   "k": "Disaster",
+   "tell": "Toppled elevated Hanshin Expressway, collapsed tiled-roof houses, fires in a dense Japanese city."
+  },
+  {
+   "n": "Hong Kong handover",
+   "w": "Transfer of sovereignty over Hong Kong",
+   "cats": [
+    "Transfer of sovereignty over Hong Kong"
+   ],
+   "f": 1997,
+   "t": 1997,
+   "place": [
+    "Hong Kong",
+    22.28,
+    114.17
+   ],
+   "r": 15,
+   "g": "Asia",
+   "k": "Politics",
+   "tell": "Rainy harbourfront ceremony, Union Jack lowered, PLA trucks crossing the border, fireworks over Victoria Harbour."
+  },
+  {
+   "n": "Sydney Olympics",
+   "w": "2000 Summer Olympics",
+   "cats": [
+    "2000 Summer Olympics"
+   ],
+   "f": 2000,
+   "t": 2000,
+   "place": [
+    "Sydney",
+    -33.85,
+    151.07
+   ],
+   "r": 25,
+   "g": "Oceania",
+   "k": "Sport",
+   "tell": "Fireworks on the Harbour Bridge, Olympic rings, Cathy Freeman's hooded bodysuit."
+  },
+  {
+   "n": "September 11 attacks",
+   "w": "September 11 attacks",
+   "cats": [
+    "September 11 attacks"
+   ],
+   "f": 2001,
+   "t": 2001,
+   "place": [
+    "New York City",
+    40.71,
+    -74.01
+   ],
+   "r": 15,
+   "g": "North America",
+   "k": "Disaster",
+   "tell": "Smoke from the Twin Towers, dust-covered people in Lower Manhattan, firefighters at Ground Zero."
+  },
+  {
+   "n": "Iraq War: fall of Baghdad",
+   "w": "Fall of Baghdad (2003)",
+   "cats": [
+    "Firdos Square statue destruction",
+    "Iraq War"
+   ],
+   "f": 2003,
+   "t": 2003,
+   "place": [
+    "Baghdad",
+    33.31,
+    44.42
+   ],
+   "r": 20,
+   "g": "Middle East & Africa",
+   "k": "War",
+   "tell": "Toppling the Saddam statue on Firdos Square, US Humvees and desert-tan uniforms, early digital photos."
+  },
+  {
+   "n": "Indian Ocean tsunami",
+   "w": "2004 Indian Ocean earthquake and tsunami",
+   "cats": [
+    "Rescue and recovery effort after the 2004 Indian Ocean tsunami",
+    "2004 Indian Ocean tsunami"
+   ],
+   "f": 2004,
+   "t": 2004,
+   "place": [
+    "Banda Aceh / Thai coast",
+    5.55,
+    95.32
+   ],
+   "r": 60,
+   "g": "Asia",
+   "k": "Disaster",
+   "tell": "Debris fields of palm trunks and boats inland, tourists and locals in shorts, flattened coastal towns.",
+   "places": [
+    [
+     "Banda Aceh / Thai coast",
+     5.55,
+     95.32
+    ],
+    [
+     "Khao Lak, Thailand",
+     8.64,
+     98.25
+    ],
+    [
+     "Sri Lanka coast",
+     7.0,
+     81.8
+    ]
+   ]
+  },
+  {
+   "n": "Hurricane Katrina",
+   "w": "Hurricane Katrina",
+   "cats": [
+    "Hurricane Katrina"
+   ],
+   "f": 2005,
+   "t": 2005,
+   "place": [
+    "New Orleans",
+    29.95,
+    -90.07
+   ],
+   "r": 30,
+   "g": "North America",
+   "k": "Disaster",
+   "tell": "Flooded streets up to the roofs, people on rooftops, the Superdome, National Guard boats."
+  },
+  {
+   "n": "World Cup in Germany",
+   "w": "2006 FIFA World Cup",
+   "cats": [
+    "2006 FIFA World Cup"
+   ],
+   "f": 2006,
+   "t": 2006,
+   "place": [
+    "Berlin / Germany",
+    52.52,
+    13.37
+   ],
+   "r": 300,
+   "g": "Europe",
+   "k": "Sport",
+   "tell": "Fan miles in front of big screens, face paint and flags everywhere, 2000s football shirts, compact cameras."
+  },
+  {
+   "n": "Beijing Olympics",
+   "w": "2008 Summer Olympics",
+   "cats": [
+    "2008 Summer Olympics"
+   ],
+   "f": 2008,
+   "t": 2008,
+   "place": [
+    "Beijing",
+    40.0,
+    116.39
+   ],
+   "r": 20,
+   "g": "Asia",
+   "k": "Sport",
+   "tell": "Bird's Nest stadium and Water Cube, Fuwa mascots, smoggy skies, Usain Bolt."
+  },
+  {
+   "n": "Obama's inauguration",
+   "w": "First inauguration of Barack Obama",
+   "cats": [
+    "Barack Obama 2009 presidential inauguration"
+   ],
+   "f": 2009,
+   "t": 2009,
+   "place": [
+    "Washington, D.C.",
+    38.89,
+    -77.02
+   ],
+   "r": 15,
+   "g": "North America",
+   "k": "Politics",
+   "tell": "Huge winter crowd on the National Mall waving flags, people photographing with point-and-shoots and flip phones."
+  },
+  {
+   "n": "Eyjafjallajökull eruption",
+   "w": "2010 eruptions of Eyjafjallajökull",
+   "cats": [
+    "2010 eruption series in the Eyjafjallajökull volcanic system",
+    "Air travel disruption after the Eyjafjöll 2010 eruption"
+   ],
+   "f": 2010,
+   "t": 2010,
+   "place": [
+    "Southern Iceland",
+    63.63,
+    -19.62
+   ],
+   "r": 50,
+   "g": "Europe",
+   "k": "Disaster",
+   "tell": "Ash plume over a glacier, ash-covered farms; elsewhere stranded passengers sleeping in airports."
+  },
+  {
+   "n": "Haiti earthquake",
+   "w": "2010 Haiti earthquake",
+   "cats": [
+    "2010 Haiti earthquake"
+   ],
+   "f": 2010,
+   "t": 2010,
+   "place": [
+    "Port-au-Prince",
+    18.54,
+    -72.34
+   ],
+   "r": 20,
+   "g": "Latin America",
+   "k": "Disaster",
+   "tell": "Collapsed concrete buildings and the National Palace, tent camps, UN blue helmets."
+  },
+  {
+   "n": "Arab Spring in Tahrir Square",
+   "w": "2011 Egyptian revolution",
+   "cats": [
+    "Demonstrations and protests relating to the Egyptian Revolution of 2011 in Tahrir Square",
+    "Egyptian Revolution of 2011"
+   ],
+   "f": 2011,
+   "t": 2011,
+   "place": [
+    "Cairo",
+    30.04,
+    31.24
+   ],
+   "r": 15,
+   "g": "Middle East & Africa",
+   "k": "Protest",
+   "tell": "Packed Tahrir Square with Egyptian flags, people filming with smartphones, army tanks with protesters on them."
+  },
+  {
+   "n": "Tōhoku tsunami",
+   "w": "2011 Tōhoku earthquake and tsunami",
+   "cats": [
+    "2011 Tōhoku earthquake damage",
+    "2011 Tōhoku earthquake relief by the JSDF"
+   ],
+   "f": 2011,
+   "t": 2011,
+   "place": [
+    "Northeast Japan",
+    38.3,
+    141.1
+   ],
+   "r": 150,
+   "g": "Asia",
+   "k": "Disaster",
+   "tell": "Ships washed into towns, kei cars piled in debris, flattened coastal neighbourhoods, workers in hazmat suits."
+  },
+  {
+   "n": "London Olympics",
+   "w": "2012 Summer Olympics",
+   "cats": [
+    "2012 Summer Olympics"
+   ],
+   "f": 2012,
+   "t": 2012,
+   "place": [
+    "London",
+    51.54,
+    -0.01
+   ],
+   "r": 20,
+   "g": "Europe",
+   "k": "Sport",
+   "tell": "Magenta 2012 logo and wayfinding, the red ArcelorMittal Orbit tower, Usain Bolt, smartphones in the stands."
+  },
+  {
+   "n": "Euromaidan",
+   "w": "Euromaidan",
+   "cats": [
+    "Euromaidan"
+   ],
+   "f": 2013,
+   "t": 2014,
+   "place": [
+    "Kyiv",
+    50.45,
+    30.52
+   ],
+   "r": 15,
+   "g": "Europe",
+   "k": "Protest",
+   "tell": "Barricades of tyres and snow, smoke and tents on Independence Square, protesters in helmets and EU/Ukraine flags."
+  },
+  {
+   "n": "World Cup in Brazil",
+   "w": "2014 FIFA World Cup",
+   "cats": [
+    "2014 FIFA World Cup"
+   ],
+   "f": 2014,
+   "t": 2014,
+   "place": [
+    "Brazil",
+    -22.91,
+    -43.23
+   ],
+   "r": 800,
+   "g": "Latin America",
+   "k": "Sport",
+   "tell": "Yellow shirts, fan fests on Copacabana beach, new stadiums like the Maracanã revamp, selfie sticks."
+  },
+  {
+   "n": "Rio Olympics",
+   "w": "2016 Summer Olympics",
+   "cats": [
+    "2016 Summer Olympics"
+   ],
+   "f": 2016,
+   "t": 2016,
+   "place": [
+    "Rio de Janeiro",
+    -22.97,
+    -43.4
+   ],
+   "r": 25,
+   "g": "Latin America",
+   "k": "Sport",
+   "tell": "Green-yellow Rio 2016 branding, Copacabana beach volleyball, smartphones everywhere."
+  },
+  {
+   "n": "Hong Kong protests",
+   "w": "2019–2020 Hong Kong protests",
+   "cats": [
+    "Demonstrations against extradition bill in Hong Kong, 2019"
+   ],
+   "f": 2019,
+   "t": 2020,
+   "place": [
+    "Hong Kong",
+    22.3,
+    114.17
+   ],
+   "r": 15,
+   "g": "Asia",
+   "k": "Protest",
+   "tell": "Black-clad protesters with yellow helmets, umbrellas and gas masks, Lennon walls of sticky notes."
+  },
+  {
+   "n": "Notre-Dame fire",
+   "w": "Notre-Dame de Paris fire",
+   "cats": [
+    "2019 Notre-Dame de Paris fire"
+   ],
+   "f": 2019,
+   "t": 2019,
+   "place": [
+    "Paris",
+    48.85,
+    2.35
+   ],
+   "r": 10,
+   "g": "Europe",
+   "k": "Disaster",
+   "tell": "The spire burning and falling, crowds on the Seine quays filming on phones, scaffolding afterwards."
+  },
+  {
+   "n": "COVID-19 lockdowns",
+   "w": "COVID-19 lockdowns",
+   "cats": [
+    "COVID-19 pandemic"
+   ],
+   "f": 2020,
+   "t": 2021,
+   "place": [
+    "Worldwide (Wuhan, Italy, New York…)",
+    30.59,
+    114.3
+   ],
+   "r": 50,
+   "g": "Asia",
+   "k": "Disaster",
+   "tell": "Face masks on everyone, empty city streets, floor stickers for distancing, plexiglass screens, testing tents.",
+   "places": [
+    [
+     "Worldwide (Wuhan, Italy, New York…)",
+     30.59,
+     114.3
+    ],
+    [
+     "Lombardy",
+     45.47,
+     9.19
+    ],
+    [
+     "New York City",
+     40.73,
+     -73.99
+    ],
+    [
+     "London",
+     51.5,
+     -0.12
+    ]
+   ]
+  },
+  {
+   "n": "George Floyd protests",
+   "w": "George Floyd protests",
+   "cats": [
+    "George Floyd protests"
+   ],
+   "f": 2020,
+   "t": 2020,
+   "place": [
+    "Minneapolis",
+    44.95,
+    -93.26
+   ],
+   "r": 20,
+   "g": "North America",
+   "k": "Protest",
+   "tell": "Black Lives Matter signs, masked crowds (COVID), burnt police precinct, murals of George Floyd.",
+   "places": [
+    [
+     "Minneapolis",
+     44.95,
+     -93.26
+    ],
+    [
+     "Washington, D.C.",
+     38.9,
+     -77.03
+    ],
+    [
+     "New York City",
+     40.73,
+     -73.99
+    ]
+   ]
+  },
+  {
+   "n": "Capitol attack",
+   "w": "January 6 United States Capitol attack",
+   "cats": [
+    "2021 storming of the United States Capitol"
+   ],
+   "f": 2021,
+   "t": 2021,
+   "place": [
+    "Washington, D.C.",
+    38.89,
+    -77.01
+   ],
+   "r": 10,
+   "g": "North America",
+   "k": "Politics",
+   "tell": "Crowds with Trump flags and red MAGA caps on the Capitol steps, winter jackets, phones filming everything."
+  },
+  {
+   "n": "Funeral of Elizabeth II",
+   "w": "Death and state funeral of Elizabeth II",
+   "cats": [
+    "Funeral of Elizabeth II",
+    "Death of Elizabeth II"
+   ],
+   "f": 2022,
+   "t": 2022,
+   "place": [
+    "London",
+    51.5,
+    -0.13
+   ],
+   "r": 15,
+   "g": "Europe",
+   "k": "Politics",
+   "tell": "Gun carriage and the Mall lined with crowds, the miles-long queue along the Thames, black clothes, flowers."
+  },
+  {
+   "n": "Russian invasion of Ukraine",
+   "w": "Russian invasion of Ukraine",
+   "cats": [
+    "2022 Russian invasion of Ukraine"
+   ],
+   "f": 2022,
+   "t": 2022,
+   "place": [
+    "Kyiv / Ukraine",
+    50.45,
+    30.52
+   ],
+   "r": 400,
+   "g": "Europe",
+   "k": "War",
+   "tell": "Destroyed tanks and apartment blocks, refugees with trolley cases at train stations, blue-and-yellow flags."
+  },
+  {
+   "n": "Turkey–Syria earthquake",
+   "w": "2023 Turkey–Syria earthquakes",
+   "cats": [
+    "2023 Kahramanmaraş earthquakes",
+    "Damage of the 2023 Kahramanmaraş earthquakes"
+   ],
+   "f": 2023,
+   "t": 2023,
+   "place": [
+    "Southern Turkey",
+    37.0,
+    37.0
+   ],
+   "r": 200,
+   "g": "Middle East & Africa",
+   "k": "Disaster",
+   "tell": "Pancaked concrete apartment blocks, rescuers in orange and hard hats, snow and tents."
+  }
+ ]
+}

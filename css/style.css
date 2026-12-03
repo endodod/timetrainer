@@ -556,7 +556,7 @@ td.num .bar { display: inline-block; width: 80px; vertical-align: middle; margin
   .facts { font-size: 9pt; }
 }
 
-/* ---------------------------------------------------------------- time periods */
+/* ---------------------------------------------------------------- year cards */
 .prompt em { font-style: normal; color: var(--accent2); }
 .media.yearcard { flex-direction: column; gap: 6px; text-align: center; padding: 20px;
   background: radial-gradient(90% 70% at 50% 40%, #3a2c1c, #14110e 75%); }
@@ -564,20 +564,6 @@ td.num .bar { display: inline-block; width: 80px; vertical-align: middle; margin
 .yearcard span { color: var(--mute); font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; font-weight: 600; }
 .yearcard b { font-family: var(--display); font-weight: 800; font-size: clamp(4rem, 16vw, 8rem); line-height: 1; color: var(--accent2); text-shadow: 0 0 40px #f0a83c66; font-variant-numeric: tabular-nums; }
 .yearcard b.name { font-size: clamp(1.8rem, 6vw, 3rem); line-height: 1.15; max-width: 16ch; }
-.gantt { display: grid; gap: 2px; }
-.grow { display: grid; grid-template-columns: minmax(170px, 260px) minmax(0, 1fr); column-gap: 16px; align-items: center; padding: 8px 6px; border-top: 1px solid var(--line2); }
-.grow.gaxis { border-top: 0; padding-bottom: 0; position: sticky; top: var(--toph, 62px); z-index: 4; background: var(--bg); }
-.gname { display: grid; line-height: 1.25; }
-.gname b { font-weight: 600; font-size: .92rem; }
-.gname small { color: var(--accent2); font-variant-numeric: tabular-nums; font-size: .8rem; }
-.gtrack { position: relative; height: 14px; border-radius: 7px; background: repeating-linear-gradient(90deg, #ffffff0a 0 1px, transparent 1px 7.9%), var(--card); }
-.gtrack i { position: absolute; top: 0; bottom: 0; border-radius: 7px; background: linear-gradient(90deg, var(--accent), var(--accent2)); box-shadow: 0 0 10px #f0a83c55; }
-.gtrack i.open-l { border-top-left-radius: 0; border-bottom-left-radius: 0; background: linear-gradient(90deg, #f0a83c00, var(--accent) 30px, var(--accent2)); }
-.gtrack i.open-r { border-top-right-radius: 0; border-bottom-right-radius: 0; }
-.gaxis .gtrack { background: none; height: 18px; }
-.gaxis .gtrack span { position: absolute; transform: translateX(-50%); font-size: .72rem; color: var(--dim); font-variant-numeric: tabular-nums; }
-.gaxis .gtrack span:last-child { transform: translateX(-100%); }
-.gtell { grid-column: 1 / -1; margin: 4px 0 0; font-size: .82rem; color: var(--mute); }
 @media (max-width: 600px) {
   .grow { grid-template-columns: 1fr; row-gap: 6px; }
   .grow.gaxis .gname { display: none; }

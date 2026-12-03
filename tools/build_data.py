@@ -16,7 +16,7 @@ UA = "TimeTrainer/1.0 (personal study tool; python urllib)"
 WP = "https://en.wikipedia.org/w/api.php"
 COMMONS = "https://commons.wikimedia.org/w/api.php"
 
-MODES = ["cars", "outfits", "languages", "plates", "landmarks", "military", "general", "architecture", "eras", "houses", "transport", "cheatsheet", "people", "periods", "tech", "countries", "flags", "hair"]
+MODES = ["cars", "outfits", "languages", "plates", "landmarks", "military", "general", "architecture", "eras", "houses", "transport", "cheatsheet", "people", "events", "tech", "countries", "flags", "hair"]
 
 
 def load(name):
@@ -151,8 +151,8 @@ def fetch_images(data):
     imgs["lead"].update(lead_images([x["w"] for x in data["transport"]["items"]]))
     print("people: lead images", file=sys.stderr)
     imgs["lead"].update(lead_images([x["w"] for x in data["people"]["items"]]))
-    print("periods & tech: lead images", file=sys.stderr)
-    imgs["lead"].update(lead_images([x["w"] for x in data["periods"]["items"] + data["tech"]["items"]]))
+    print("events & tech: lead images", file=sys.stderr)
+    imgs["lead"].update(lead_images([x["w"] for x in data["events"]["items"] + data["tech"]["items"]]))
     print("hair: lead images", file=sys.stderr)
     imgs["lead"].update(lead_images([w for x in data["hair"]["items"] for w, _ in x.get("leads", [])]))
     print("military: lead images", file=sys.stderr)
