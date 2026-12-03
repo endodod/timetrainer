@@ -75,8 +75,17 @@
   function figure(img, alt) {
     if (!img) return `<div class="media empty">Image could not be loaded</div>`;
     // --img feeds the blurred backdrop that fills the letterbox around the picture.
-    return `<figure class="media" style="--img:url(&quot;${esc(img.src)}&quot;)"><img src="${esc(img.src)}" alt="${esc(alt || 'quiz image')}" loading="eager" decoding="async" fetchpriority="high"></figure>`;
+    return `<figure class="media" style="--img:url(&quot;${esc(img.src)}&quot;)"><img src="${esc(img.src)}"${img.hi ? ` data-hi="${esc(img.hi)}"` : ''} alt="${esc(alt || 'quiz image')}" loading="eager" decoding="async" fetchpriority="high"></figure>`;
   }
+  // Archive photos show their small, fast thumbnail at once and swap to the sharper version (data-hi) once that has downloaded.
+  document.addEventListener('load', e => {
+    const im = e.target;
+    if (!im || im.tagName !== 'IMG' || !im.dataset.hi) return;
+    const hi = im.dataset.hi; im.removeAttribute('data-hi');
+    const pre = new Image();
+    pre.onload = () => { if (im.isConnected && pre.naturalWidth > im.naturalWidth) im.src = hi; };
+    pre.src = hi;
+  }, true);
 
   /* ------------------------------------------------------------ map guessing (Leaflet) */
   const hasMap = () => !!window.L;
@@ -397,8 +406,8 @@
     if (others.length < 3) others = countries.filter(o => o !== x && ok(o));
     return shuffle(rng, others).slice(0, 3);
   }
-  // Era mix: everyday photos of one year from several free archives (Library of Congress, Commons fashion
-  // and "<year> in <country>" categories).
+  // Era mix: everyday photos of one year from several free archives (Library of Congress, Europeana photo
+  // archives, Commons fashion and "<year> in <country>" categories).
   const ERA_COUNTRIES = ['Germany', 'France', 'the United Kingdom', 'Italy', 'Japan', 'the Netherlands', 'Spain', 'Sweden', 'Poland', 'Brazil', 'India', 'Australia', 'Canada', 'Mexico', 'Turkey', 'China', 'Egypt', 'Argentina', 'the United States', 'the Soviet Union'];
   const ERA_BAD = /\bmap\b|maps|coat.of.arms|flag|logo|diagram|chart|stamp|coin|banknote|document|letter|newspaper|poster|painting|drawing|scan|signature|seal|sketch|\bplan\b|cover|\bpage\b|certificate|ticket|postcard|\.svg|\.tif/i;
   const eraOk = y => im => /\.(jpe?g|png)$/i.test(im.file) && !ERA_BAD.test(im.file + ' ' + (im.desc || '')) && (!im.year || im.year === y);
@@ -414,6 +423,7 @@
     ['Denmark', 'Denmark', 55.9, 10.0, 120, 'Europe', 1], ['Norway', 'Norway', 60.5, 9.5, 350, 'Europe', 1], ['Sweden', 'Sweden', 59.5, 15.5, 400, 'Europe', 1],
     ['Finland', 'Finland', 61.5, 25.0, 300, 'Europe', 1], ['Poland', 'Poland', 52.0, 19.4, 280, 'Europe', 1],
     ['Czechoslovakia', 'Czechoslovakia', 49.4, 17.0, 320, 'Europe', 1, 1918, 1992], ['Czechia', 'Czechia', 49.8, 15.5, 180, 'Europe', 1, 1993],
+    ['Estonia', 'Estonia', 58.7, 25.5, 130, 'Europe', 1], ['Latvia', 'Latvia', 56.9, 24.6, 150, 'Europe', 1], ['Lithuania', 'Lithuania', 55.3, 23.9, 150, 'Europe', 1],
     ['Hungary', 'Hungary', 47.2, 19.4, 170, 'Europe', 1], ['Romania', 'Romania', 45.9, 25.0, 300, 'Europe', 1], ['Bulgaria', 'Bulgaria', 42.7, 25.3, 220, 'Europe', 1],
     ['Yugoslavia', 'Yugoslavia', 44.0, 19.0, 400, 'Europe', 1, 1918, 1991], ['Greece', 'Greece', 38.8, 22.6, 300, 'Europe', 1],
     ['the Russian Empire', 'Russian Empire', 55.0, 37.0, 1000, 'Europe', 1, 1900, 1916], ['the Soviet Union', 'Soviet Union', 55.0, 40.0, 1300, 'Europe', 1, 1922, 1991],
@@ -434,18 +444,72 @@
     ['Australia', 'Australia', -31.0, 147.0, 1500, 'Oceania', 1], ['New Zealand', 'New Zealand', -40.0, 174.5, 500, 'Oceania', 1],
   ].map(([cat, n, lat, lon, r, g, w, from = MIN_YEAR, to = 9999]) => ({ cat, n, lat, lon, r, g, w, from, to }));
   const ROUND_REGIONS = [...new Set(ROUND_PLACES.map(x => x.g))];
-  // One photo of year y in a random country (several tries: small countries have empty years on Commons).
+  /* US photos from the Library of Congress carry their state and city: the pin is scored against the city
+   * (big cities) or the state, not "anywhere in the United States". [lat, lon, km radius] */
+  const US_CITIES = {
+    'new york|new york (state)': [40.73, -73.99, 25], 'washington (d.c.)|district of columbia': [38.9, -77.03, 15], 'chicago|illinois': [41.85, -87.68, 25],
+    'los angeles|california': [34.05, -118.25, 40], 'san francisco|california': [37.77, -122.42, 15], 'oakland|california': [37.8, -122.27, 15],
+    'philadelphia|pennsylvania': [39.95, -75.16, 20], 'pittsburgh|pennsylvania': [40.44, -80.0, 20], 'boston|massachusetts': [42.36, -71.06, 20],
+    'detroit|michigan': [42.33, -83.05, 25], 'baltimore|maryland': [39.29, -76.61, 15], 'new orleans|louisiana': [29.95, -90.07, 20],
+    'cleveland|ohio': [41.5, -81.69, 20], 'cincinnati|ohio': [39.1, -84.51, 20], 'st. louis|missouri': [38.63, -90.2, 20], 'saint louis|missouri': [38.63, -90.2, 20],
+    'seattle|washington (state)': [47.61, -122.33, 20], 'miami|florida': [25.77, -80.19, 25], 'atlanta|georgia': [33.75, -84.39, 25],
+    'houston|texas': [29.76, -95.37, 30], 'dallas|texas': [32.78, -96.8, 30], 'honolulu|hawaii': [21.31, -157.86, 15], 'buffalo|new york (state)': [42.89, -78.88, 15],
+    'minneapolis|minnesota': [44.98, -93.27, 20], 'milwaukee|wisconsin': [43.04, -87.91, 20], 'denver|colorado': [39.74, -104.99, 20],
+    'kansas city|missouri': [39.1, -94.58, 20], 'richmond|virginia': [37.54, -77.44, 15], 'newark|new jersey': [40.74, -74.17, 12], 'savannah|georgia': [32.08, -81.09, 12],
+  };
+  const US_STATES = {
+    alabama: [32.8, -86.8, 200], alaska: [61.4, -150.0, 700], arizona: [33.9, -111.9, 280], arkansas: [34.9, -92.4, 200], california: [36.4, -119.6, 420],
+    colorado: [39.2, -105.4, 250], connecticut: [41.6, -72.7, 60], delaware: [39.2, -75.5, 50], 'district of columbia': [38.9, -77.03, 15], florida: [28.2, -81.9, 300],
+    georgia: [33.0, -83.6, 220], hawaii: [21.1, -157.5, 250], idaho: [44.0, -115.5, 280], illinois: [41.0, -88.8, 230], indiana: [39.9, -86.3, 170],
+    iowa: [42.0, -93.4, 200], kansas: [38.5, -97.5, 240], kentucky: [37.8, -85.3, 200], louisiana: [30.6, -91.6, 200], maine: [44.6, -69.6, 170],
+    maryland: [39.2, -76.8, 100], massachusetts: [42.3, -71.5, 90], michigan: [43.0, -84.6, 280], minnesota: [45.6, -93.9, 280], mississippi: [32.6, -89.7, 190],
+    missouri: [38.5, -92.3, 230], montana: [46.9, -110.4, 350], nebraska: [41.2, -97.8, 250], nevada: [38.5, -117.4, 300], 'new hampshire': [43.4, -71.5, 90],
+    'new jersey': [40.4, -74.5, 90], 'new mexico': [34.8, -106.4, 280], 'new york (state)': [41.9, -74.9, 230], 'north carolina': [35.6, -79.4, 230], 'north dakota': [47.4, -99.8, 220],
+    ohio: [40.3, -82.8, 180], oklahoma: [35.6, -97.3, 230], oregon: [44.5, -122.2, 270], pennsylvania: [40.6, -76.9, 200], 'rhode island': [41.7, -71.5, 30],
+    'south carolina': [33.9, -80.9, 160], 'south dakota': [44.2, -99.7, 230], tennessee: [35.9, -86.4, 200], texas: [31.0, -97.5, 450], utah: [40.2, -111.8, 250],
+    vermont: [44.2, -72.7, 90], virginia: [37.8, -77.9, 200], 'washington (state)': [47.4, -121.6, 250], 'west virginia': [38.6, -80.6, 140], wisconsin: [43.9, -89.4, 220], wyoming: [42.9, -107.5, 270],
+  };
+  const titleCase = s => String(s || '').replace(/\s*\((state|d\.c\.)\)$/i, m => /d\.c/i.test(m) ? ', D.C.' : '').replace(/\b\w/g, c => c.toUpperCase());
+  function usPlace(img, pl) {
+    const c = US_CITIES[img.city + '|' + img.state], st = US_STATES[img.state];
+    if (c) return Object.assign({}, pl, { n: `${titleCase(img.city)}, ${pl.n}`, lat: c[0], lon: c[1], r: c[2] });
+    if (st) return Object.assign({}, pl, { n: `${titleCase(img.state)}, ${pl.n}`, lat: st[0], lon: st[1], r: st[2] });
+    return pl;
+  }
+  // Which archives cover a place, in the order to try them: the photo archives first, Commons as the fallback.
+  const wikiDown = () => Wiki.health.fails >= 2;
+  const hasArchive = pl => pl.n === 'United States' || Sources.euCountries.includes(pl.n);
+  function roundSources(pl, r) {
+    const order = pl.n === 'United States' ? (r < 0.75 ? ['loc', 'commons'] : ['commons', 'loc'])
+      : Sources.euCountries.includes(pl.n) ? (r < 0.65 ? ['eu', 'commons'] : ['commons', 'eu']) : ['commons'];
+    return wikiDown() ? order.filter(x => x !== 'commons') : order; // Commons busy or rate-limited: the archives carry on alone
+  }
+  /* One photo of year y in a random country (several tries: small countries have empty years). US photos come
+   * mostly from the Library of Congress, European ones mostly from Europeana's photo archives, the rest of the
+   * world from the Commons "<year> in <country>" categories. */
   async function roundPic(rng, y, region) {
-    let pool = ROUND_PLACES.filter(x => y >= x.from && y <= x.to && (!region || x.g === region));
+    let pool = ROUND_PLACES.filter(x => y >= x.from && y <= x.to && (!region || x.g === region) && (!wikiDown() || hasArchive(x)));
     for (let i = 0; i < 3 && pool.length; i++) {
       const pl = weightedPick(rng, pool, x => x.w); pool = pool.filter(x => x !== pl);
-      const geoOk = rng(), which = rng(); // drawn before any network call, so challenge links stay identical
-      const list = (await Wiki.category(`${y} in ${pl.cat}`, { pages: 1, sub: 3 })).filter(eraOk(y));
-      if (!list.length) continue;
-      // Prefer geotagged photos (exact spot known); ignore coordinates far outside the country (wrong tags).
-      const geo = list.filter(im => im.lat != null && km(im, pl) <= pl.r * 2.5 + 600);
-      const from = geo.length && geoOk < 0.75 ? geo : list;
-      return { img: from[Math.floor(which * from.length)], pl };
+      // Drawn before any network call, so challenge links stay identical.
+      const geoOk = rng(), which = rng(), order = roundSources(pl, rng()), rr = [rng(), rng(), rng(), rng()];
+      for (const src of order) {
+        if (src === 'loc') {
+          let res = await Sources.locYear(y, 1 + Math.floor(rr[0] * 6), { us: true });
+          if (!res.list.length) res = await Sources.locYear(y, 1, { us: true });
+          if (res.list.length) { const img = res.list[Math.floor(which * res.list.length)]; return { img, pl: usPlace(img, pl) }; }
+        } else if (src === 'eu') {
+          const img = await Sources.euPick(rr, y, pl.n);
+          if (img) return { img: img.lat != null && km(img, pl) > pl.r * 2.5 + 600 ? Object.assign({}, img, { lat: null, lon: null }) : img, pl };
+        } else {
+          const list = (await Wiki.category(`${y} in ${pl.cat}`, { pages: 1, sub: 3 })).filter(eraOk(y));
+          if (!list.length) continue;
+          // Prefer geotagged photos (exact spot known); ignore coordinates far outside the country (wrong tags).
+          const geo = list.filter(im => im.lat != null && km(im, pl) <= pl.r * 2.5 + 600);
+          const from = geo.length && geoOk < 0.75 ? geo : list;
+          return { img: from[Math.floor(which * from.length)], pl };
+        }
+      }
     }
     return null;
   }
@@ -459,22 +523,27 @@
       }
     };
     const per = n === 1 ? 1 : 2; // a set of four mixes at least two archives
-    for (const src of shuffle(rng, ['loc', 'loc', 'fashion', 'country', 'country', 'country'])) {
+    for (const src of shuffle(rng, ['loc', 'loc', 'eu', 'eu', 'eu', 'fashion', 'country'])) {
       if (out.length >= n) break;
-      if (src === 'loc') {
+      const rr = [rng(), rng(), rng(), rng()];
+      if (src === 'eu') {
+        const im = await Sources.euPick(rr, y);
+        if (im) take([im], 1);
+        if (per > 1) { const im2 = await Sources.euPick([rr[3], rr[2], rr[1], rr[0]], y); if (im2) take([im2], 1); }
+      } else if (src === 'loc') {
         const page = 1 + Math.floor(rng() * 8);
         let r = await Sources.locYear(y, page);
         if (!r.list.length && page > 1) r = await Sources.locYear(y, 1);
         take(r.list, per);
-      } else if (src === 'fashion') take((await Wiki.category(`Fashion in ${y}`, { pages: 2 })).filter(eraOk(y)), per);
-      else take((await Wiki.category(`${y} in ${pick(rng, ERA_COUNTRIES)}`, { pages: 1, sub: 3 })).filter(eraOk(y)), per);
+      } else if (src === 'fashion') { if (!wikiDown()) take((await Wiki.category(`Fashion in ${y}`, { pages: 2 })).filter(eraOk(y)), per); }
+      else if (!wikiDown()) take((await Wiki.category(`${y} in ${pick(rng, ERA_COUNTRIES)}`, { pages: 1, sub: 3 })).filter(eraOk(y)), per);
     }
     return out;
   }
   const MODES = {
     round: {
-      icon: '🌍', title: 'Full round', hue: 200, cover: 'Times Square', noLearn: true, max: 10000, rounds: '5',
-      blurb: 'The real thing: one everyday photo from anywhere in the world, 1900 to today. Guess the year AND drop a pin, scored like TimeGuessr (up to 5,000 + 5,000 per round).',
+      icon: '🌍', title: 'Full round', hue: 200, cover: 'Times Square', noLearn: true, max: 10000, rounds: '5', archives: true,
+      blurb: 'The real thing: one everyday photo from anywhere in the world, 1900 to today, from real photo archives (Library of Congress, European national and local archives via Europeana, Wikimedia Commons). Guess the year AND drop a pin, scored like TimeGuessr (up to 5,000 + 5,000 per round).',
       types: [{ id: 'full', label: 'Year + place (TimeGuessr scoring)' }],
       filters: DEC_FILTERS.concat(ROUND_REGIONS.map(g => ({ id: 'g:' + g, label: `Whole century: ${g} only` }))),
       async question(rng, s, weight) {
@@ -885,8 +954,8 @@
       }
     },
     era: {
-      icon: '🎞️', title: 'Era mix', hue: 40, cover: 'Migrant Mother', noLearn: true,
-      blurb: 'Everyday photos from one year, from the Library of Congress and Wikimedia Commons: streets, people, fashion, events. Guess the year from one picture, or from four at once.',
+      icon: '🎞️', title: 'Era mix', hue: 40, cover: 'Migrant Mother', noLearn: true, archives: true,
+      blurb: 'Everyday photos from one year, from the Library of Congress, European photo archives (Fortepan, Dutch National Archives, Nordic, Baltic, Greek… via Europeana) and Wikimedia Commons: streets, people, fashion, events. Guess the year from one picture, or from four at once.',
       types: [{ id: 'mix', label: 'Mixed: 1 or 4 pictures' }, { id: 'one', label: 'One picture (time scale)' }, { id: 'four', label: 'Four pictures from the same year (time scale)' }],
       filters: DEC_FILTERS,
       async question(rng, s, weight) {
@@ -1071,8 +1140,9 @@
   function prepare(g) {
     const prev = g.making || Promise.resolve();
     const job = prev.then(async () => {
-      Wiki.health.fails = 0;
-      for (let i = 0; i < 16 && Wiki.health.fails < 2; i++) {
+      Wiki.health.fails = 0; Sources.health.fails = 0;
+      const down = () => g.m.archives ? Wiki.health.fails >= 2 && Sources.health.fails >= 3 : Wiki.health.fails >= 2;
+      for (let i = 0; i < 16 && !down(); i++) {
         if (game !== g) return null;
         let qn = null;
         try { qn = await g.m.question.call(g.m, g.rng, g.s, g.weight); } catch (e) { console.warn(e); }
@@ -1082,7 +1152,10 @@
         const ids = seenIds(qn);
         if (ids.some(k => g.seen.has(k))) { if (i < 12) continue; g.seen.clear(); }
         // A picture that fails to download (deleted file, blocked host) would leave an empty frame: pick another round.
-        if ((await Promise.all(roundImgs(qn).map(im => preload(im.src)))).every(Boolean)) { ids.forEach(k => g.seen.add(k)); return qn; }
+        if ((await Promise.all(roundImgs(qn).map(im => preload(im.src)))).every(Boolean)) {
+          roundImgs(qn).forEach(im => { if (im.hi) new Image().src = im.hi; }); // sharper version: background download, swapped in when ready
+          ids.forEach(k => g.seen.add(k)); return qn;
+        }
       }
       return null;
     });
@@ -1098,7 +1171,7 @@
     const qn = await (g.next || prepare(g)); g.next = null;
     if (tok !== game.token) return;
     if (!qn) {
-      app.innerHTML = `<section class="panel narrow"><h2>Couldn't load pictures</h2><p>${Wiki.health.fails ? 'Wikipedia / Wikimedia Commons is not answering right now (busy or rate-limited). Wait a minute and try again.' : 'No usable picture was found for these settings.'} If it keeps happening, check your connection or whether an ad/privacy blocker blocks wikipedia.org and wikimedia.org.</p>
+      app.innerHTML = `<section class="panel narrow"><h2>Couldn't load pictures</h2><p>${Wiki.health.fails || Sources.health.fails ? 'The picture archives (Wikimedia Commons, Library of Congress, Europeana) are not answering right now (busy or rate-limited). Wait a minute and try again.' : 'No usable picture was found for these settings.'} If it keeps happening, check your connection or whether an ad/privacy blocker blocks wikimedia.org, loc.gov or europeana.eu.</p>
         <div class="row"><button class="btn primary" id="retry">Try again</button><a class="btn" href="#/mode/${g.id}">Back</a></div></section>`;
       g.round--; g.next = null; $('#retry').onclick = () => { app.innerHTML = '<section class="play"></section>'; nextRound(); };
       return;
@@ -1232,7 +1305,7 @@
     } else {
       $$('.choice').forEach(b => b.onclick = () => answer(b.dataset.id));
     }
-    $$('.qcell').forEach(c => c.onclick = () => { const im = q.imgs[+c.dataset.q]; openLB({ src: im.src, title: `Picture ${+c.dataset.q + 1} of ${q.imgs.length}`, body: '<p class="sub">Tap outside the picture to go back.</p>' }); });
+    $$('.qcell').forEach(c => c.onclick = () => { const im = q.imgs[+c.dataset.q]; openLB({ src: im.hi || im.src, title: `Picture ${+c.dataset.q + 1} of ${q.imgs.length}`, body: '<p class="sub">Tap outside the picture to go back.</p>' }); });
     if (g.limit) startClock(g);
   }
   // The pin map of a map / full round: tap to drop the pin, drag it to adjust; "Lock in" unlocks once a pin is down.
@@ -1665,7 +1738,7 @@
       <div class="row"><button class="btn ghost" id="reset">Reset progress</button><button class="btn ghost" id="cache">Clear image cache (${Wiki.cacheSize()})</button></div>
     </section>`;
     $('#reset').onclick = () => { if (confirm('Reset all progress?')) { store.set(STATS, { modes: {}, games: [] }); viewStats(); } };
-    $('#cache').onclick = () => { Wiki.clearCache(); toast('Image cache cleared'); viewStats(); };
+    $('#cache').onclick = () => { Wiki.clearCache(); Sources.clearCache(); toast('Image cache cleared'); viewStats(); };
   }
 
   /* ------------------------------------------------------------ router */

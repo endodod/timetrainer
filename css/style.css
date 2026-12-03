@@ -223,6 +223,7 @@ main:has(> .play) { padding-top: 10px; }
 .media { margin: 0; display: flex; justify-content: center; align-items: center; isolation: isolate; overflow: hidden; }
 .media::before { content: ""; position: absolute; inset: -40px; z-index: -1; background: var(--img) center/cover; filter: blur(34px) brightness(.45) saturate(1.2); }
 .media img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; animation: develop .7s var(--ease) both; }
+.media:not(.logo) > img { width: 100%; height: 100%; } /* small archive thumbnails fill the frame too (a sharper copy replaces them when available) */
 @keyframes develop { from { opacity: 0; filter: brightness(1.8) sepia(.6) blur(4px); } to { opacity: 1; filter: none; } }
 .media.logo { background: #f4f1ec; padding: 20px; }
 .media.logo::before { display: none; }

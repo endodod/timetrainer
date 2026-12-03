@@ -6,7 +6,7 @@ Picture-based training for **TimeGuessr** (1900–today), made for practising 2v
 
 | Mode | What you see | What you answer |
 |---|---|---|
-| 🌍 Full round | One everyday photo from "*year* in *country*" on Wikimedia Commons: 56 countries and former states (Soviet Union, Yugoslavia, Czechoslovakia, Russian Empire…), 1900 to last year | **Year and place**, like a real TimeGuessr round: drag the time scale and drop a pin. Scored like TimeGuessr, up to 5,000 + 5,000 per round (5 rounds = 50,000). Geotagged photos are scored to the exact spot; otherwise anywhere in the country counts as the right place |
+| 🌍 Full round | One everyday photo taken in a given year, from real photo archives (see [Photo sources](#photo-sources)): US photos mostly from the Library of Congress, European ones mostly from Europeana's photo archives, the rest of the world from Wikimedia Commons "*year* in *country*" categories. 59 countries and former states (Soviet Union, Yugoslavia, Czechoslovakia, Russian Empire…), 1900 to last year | **Year and place**, like a real TimeGuessr round: drag the time scale and drop a pin. Scored like TimeGuessr, up to 5,000 + 5,000 per round (5 rounds = 50,000). Geotagged photos are scored to the exact spot; US photos to their city (big cities) or state; otherwise anywhere in the country counts as the right place |
 | 🚗 Cars | Photo of a car model (155 models, 1901–2024, incl. Eastern Bloc, Latin America, India) | Launch year (slider) or model name (4 choices) |
 | 👗 Outfits | Thousands of pictures from the Commons *Fashion in 1900 … Fashion in 2025* categories (exact year), or the classic Wikipedia *fashion by decade* set; optional single-decade focus | Year (slider; narrowed to the decade when focusing) |
 | 🔤 Languages | Street signs in 54 languages: Spain vs Latin America, Portugal vs Brazil, Nordic, Baltic, Cyrillic, Central/Eastern Europe, East/South/Southeast Asia, Middle East | Language (4 choices from the same family), or **type the language name**: right variant 1000, right language but wrong variant (e.g. Spain vs Latin America) 700, same family 250; aliases and small typos accepted |
@@ -22,7 +22,7 @@ Picture-based training for **TimeGuessr** (1900–today), made for practising 2v
 | 💇 Haircuts | 32 hairstyles, moustaches and beards (Gibson Girl updo, flapper bob, finger waves, victory rolls, beehive, Beatles mop-top, afro, Farrah flick, punk mohawk, Jheri curl, mullet, frosted tips, man bun, handlebar and pencil moustaches…). Only photos dated to the style's own era are used, because most Commons photos of retro styles are modern shots of vintage fans | When it was in fashion (time scale; styles that came back, like the undercut, score in both eras) or its name (4 choices) |
 | 🌐 Domain endings | Web addresses on shop signs, vans, posters and banners for 95 countries, incl. second-level endings (.co.uk, .com.br, .co.jp, .com.au…) and traps (.co, .me, .tv) | Which country (4 choices), where it is (map pin), or the ending of a given country (4 choices). No network needed: the signs are drawn in the page |
 | 🏳️ Flags | Today's flags of 95 countries plus 32 old flags that date a photo (Soviet Union, DDR, Yugoslavia, 48-star USA, Canada's Red Ensign, Franco's Spain, Zaire, Rhodesia, the Shah's Iran, British Hong Kong…) | Whose flag (4 choices), where it is flown (map pin), and for old flags when it was in use (time scale) or whose it was |
-| 🎞️ Era mix | Everyday photos from one year, from the Library of Congress (thousands of dated photos per year, no key needed) and Wikimedia Commons (*Fashion in YEAR* and *YEAR in COUNTRY* categories) | The year (time scale), from one picture or from four pictures of the same year at once |
+| 🎞️ Era mix | Everyday photos from one year, from the Library of Congress, about 70 European photo archives via Europeana, and Wikimedia Commons (*Fashion in YEAR* and *YEAR in COUNTRY* categories) | The year (time scale), from one picture or from four pictures of the same year at once |
 
 * **TimeGuessr scoring (Full round):** TimeGuessr doesn't publish its formulas. The site uses the curves a fan project fitted to in-game results
   for the rules since October 2026 ([sjlarimer/TimeGuessr](https://github.com/sjlarimer/TimeGuessr)): year `5000 / (1 + (yearsOff / 12)²)`
@@ -54,8 +54,28 @@ cd timetrainer && python3 -m http.server 8000
 
 then open <http://localhost:8000>. It also works on GitHub Pages.
 
-Images are loaded live from Wikipedia / Wikimedia Commons the first time you open a mode, then cached in
-your browser. If nothing loads, check that an ad/privacy blocker isn't blocking `wikipedia.org`.
+Images are loaded live from Wikipedia / Wikimedia Commons, the Library of Congress and Europeana the first time you open a mode, then cached in
+your browser. If nothing loads, check that an ad/privacy blocker isn't blocking `wikipedia.org`, `loc.gov` or `europeana.eu`.
+
+## Photo sources
+
+The year-and-place modes (🌍 Full round, 🎞️ Era mix) use photos that were taken in that year, from free archives that
+need no sign-up and allow requests from the browser:
+
+| Source | What it has | How it's used |
+|---|---|---|
+| [Library of Congress](https://www.loc.gov/photos/) (`loc.gov` JSON API) | Thousands of dated photos per year, mostly American: Detroit Publishing, Bain News, Harris & Ewing, FSA/OWI, NY World-Telegram, U.S. News & World Report, Carol Highsmith (1980s–2020s)… Each photo carries its state and city | Only photographs dated to the exact year, at least 600 px (drawings, posters, documents and rights-restricted items are skipped). The 1,024 px version is shown |
+| [Europeana](https://www.europeana.eu/) (Search API) | Millions of photos from European archives and museums | Only about 70 hand-picked photo archives (Fortepan, the Dutch National Archives, Finnish Heritage Agency, Swedish, Norwegian, Danish, Estonian, Greek, Hungarian, Polish, Spanish, Austrian local collections…), only records typed as photographs, only records dated to one exact year, and titles that point to postcards, drawings, aerial views, film stills or museum objects are skipped. Strongest for 1900–1990 |
+| [Wikimedia Commons](https://commons.wikimedia.org/) | *YEAR in COUNTRY* and *Fashion in YEAR* categories | Fills in the rest of the world, recent years, and takes over when an archive has nothing for a year. When Commons is busy or rate-limited, the two archives above carry on alone |
+
+Speed: Europeana pictures come from Europeana's own thumbnail server (fast, always https, 400 px) and are swapped for a
+sharper 1,200–1,600 px copy in the background where the archive serves one reliably (Norwegian DigitaltMuseum,
+Vorarlberg, Fortepan). The next round, picture included, is prepared while you play the current one, and the
+per-year archive counts are cached in your browser for 30 days.
+
+The Europeana Search API uses its public demo key (`api2demo`) out of the box. If the site gets a lot of use, get a free
+personal key at <https://pro.europeana.eu/page/get-api> and set it in `js/sources.js` (or, for one browser,
+`localStorage.setItem('tt_eu_key', 'YOUR_KEY')`). Archives are listed in `EU_ARCHIVES` in `js/sources.js`.
 
 ## Editing content
 
@@ -83,4 +103,4 @@ python3 tools/add_coords.py
 Optional: `python3 tools/build_data.py --fetch` pre-resolves all image URLs into `data/images.json`
 so the site doesn't have to look them up in the browser. Wikimedia rate-limits shared cloud IPs, so run it from your own machine.
 
-Unofficial fan project, not affiliated with TimeGuessr. Images belong to their Wikimedia Commons authors; every quiz answer links to the file page with its licence.
+Unofficial fan project, not affiliated with TimeGuessr. Images belong to their authors and archives (Wikimedia Commons, Library of Congress, the archives behind Europeana); every quiz answer links to the picture's catalogue page with its licence.
