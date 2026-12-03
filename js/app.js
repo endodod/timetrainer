@@ -338,6 +338,20 @@
 
   // Time periods and tech & gadgets
   const PD = D.periods, periods = PD.items, TE = D.tech, techs = TE.items;
+  // Haircuts: many Commons photos of retro styles (victory rolls, pompadours, beehives) are recent shots of
+  // vintage fans, which would teach the wrong decade. So only photos whose own date falls in (or near) the
+  // style's era count, plus checked period photos: lead pictures of the style's article or of famous wearers (x.leads).
+  const HA = D.hair, hairs = HA.items;
+  const hairSpan = x => range(x.f, x.t) + (x.also ? ` and again ${range(x.also[0], x.also[1])}` : '');
+  const inEra = (x, y) => y != null && ((y >= x.f - 3 && y <= (x.t == null ? NOW : x.t) + 3) || (!!x.also && y >= x.also[0] - 3 && y <= (x.also[1] == null ? NOW : x.also[1]) + 3));
+  async function hairPics(x) {
+    const lists = await Promise.all((x.cats || []).map(c => Wiki.category(c, { pages: 2, sub: 4 })));
+    const seen = new Set();
+    const list = [].concat(...lists).filter(i => /\.(jpe?g|png)$/i.test(i.file) && !ITEM_BAD.test(i.file + ' ' + (i.desc || '')) && inEra(x, i.year) && !seen.has(normFile(i.file)) && seen.add(normFile(i.file)));
+    const leads = await Promise.all((x.leads || []).map(([w]) => Wiki.lead(w)));
+    leads.forEach((l, i) => { if (l && !seen.has(normFile(l.file))) { seen.add(normFile(l.file)); list.unshift(Object.assign({}, l, { year: x.leads[i][1] || null })); } });
+    return list;
+  }
   const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
   const periodHi = x => x.t == null ? NOW : Math.min(x.t, NOW);
   const periodRange = x => x.t == null ? `since ${x.f}` : x.f === x.t ? `${x.f}` : `${x.f}–${x.t}`;
@@ -791,6 +805,33 @@
         if (others.length < 3) others = techs.filter(y => y !== x);
         const opts = shuffle(rng, [x, ...shuffle(rng, others).slice(0, 3)]);
         return Object.assign(base, { prompt: 'What is this?', kind: 'choice', options: opts.map(o => ({ id: o.n, label: o.n })), answer: x.n });
+      }
+    },
+    hair: {
+      icon: '💇', title: 'Haircuts', hue: 330, cover: 'Beehive (hairstyle)',
+      blurb: 'Bobs, victory rolls, beehives, mullets, frosted tips: hair dates people in a photo to within a few years. When was this haircut in fashion, and what is it called? Moustaches and beards too.',
+      types: [{ id: 'mix', label: 'Mixed: year & name' }, { id: 'year', label: 'When was it in fashion? (slider)' }, { id: 'name', label: 'Name the haircut (4 choices)' }],
+      filters: [{ id: 'all', label: 'All styles' }].concat(HA.kinds.map(k => ({ id: 'k:' + k, label: k }))),
+      async question(rng, s, weight) {
+        const f = s.filter || 'all';
+        const pool = f.startsWith('k:') ? hairs.filter(x => x.k === f.slice(2)) : hairs;
+        const type = !s.type || s.type === 'mix' ? pick(rng, ['year', 'year', 'name']) : s.type;
+        const kp = 'hair:' + type + ':';
+        const x = weightedPick(rng, pool, y => weight(kp + y.n));
+        const which = rng(); // drawn before any network call, so challenge links stay identical
+        const pics = await hairPics(x);
+        if (!pics.length) return null;
+        const img = pics[Math.floor(which * pics.length)];
+        const reveal = `<b>${esc(x.n)}</b> · in fashion ${hairSpan(x)} · ${esc(x.k)}<br><span class="tell">${esc(x.tell)}</span>
+          ${picDesc(img) || img.year ? `<p class="thispic"><b>This picture${img.year ? ` (${img.year})` : ''}:</b> ${esc(picDesc(img) || '')}</p>` : ''}
+          <p class="sub">People keep a haircut for years after it peaks, and older people keep the styles of their youth: date a photo by the newest hairstyle in it, on the youngest people.</p>
+          ${why(x.f, x.t == null ? NOW : x.t, ['people', 'photo'], { closed: true, sum: 'Its time:' })}`;
+        const base = { key: kp + x.n, label: x.n + (type === 'year' ? ' (year)' : ''), media: figure(img, 'a hairstyle'), img, reveal };
+        if (type === 'year') return Object.assign(base, { prompt: 'When was this haircut in fashion?', kind: 'year', f: x.f, t: x.t == null ? NOW : x.t, also: x.also });
+        let others = hairs.filter(y => y !== x && y.k === x.k);
+        if (others.length < 3) others = hairs.filter(y => y !== x);
+        const opts = shuffle(rng, [x, ...shuffle(rng, others).slice(0, 3)]);
+        return Object.assign(base, { prompt: 'What is this haircut called?', kind: 'choice', options: opts.map(o => ({ id: o.n, label: o.n })), answer: x.n });
       }
     },
     domains: {
@@ -1471,6 +1512,17 @@
         <h2 id="fgold" class="dechead">Old flags that date a photo</h2><div class="grid gallery">${oldFlags.slice().sort((a, b) => a.t - b.t).map(x => card(flagImg(x.file, 330), x.n, `${x.f}–${x.t}`, x.tell)).join('')}</div>
         ${CO.regions.map((g, i) => `<h2 id="fg${i}" class="dechead">${esc(g)}</h2><div class="grid gallery">${countries.filter(x => x.g === g).map(x => card(flagImg(x.flag, 330), x.c, x.tld[0], x.ftell)).join('')}</div>`).join('')}</section>`;
       $$('[data-jump]').forEach(a => a.onclick = ev => { ev.preventDefault(); document.getElementById(a.dataset.jump).scrollIntoView({ behavior: 'smooth' }); });
+    } else if (id === 'hair') {
+      const card = (x, i) => `<div class="card pic" data-hair="${i}" data-lb="${lb(() => ({ title: `${esc(x.n)} <small>${hairSpan(x)}</small>`, body: `<p class="tell">${esc(x.tell)}</p>${why(x.f, x.t == null ? NOW : x.t, ['people', 'photo'], { sum: 'Its time:' })}` }))}" tabindex="0"><div class="ph"></div>
+        <div class="cap"><b>${esc(x.n)}</b><span>${hairSpan(x)}</span><em>${esc(x.tell)}</em></div></div>`;
+      app.innerHTML = `<section>${head('Haircuts', `<p class="sub">${esc(HA.about)} Click any picture for the explanation.</p>`)}
+        <div class="chips">${HA.kinds.map((k, i) => `<a class="chip" href="#hk${i}" data-jump="hk${i}">${esc(k)}</a>`).join('')}</div>
+        ${HA.kinds.map((k, i) => `<h2 id="hk${i}" class="dechead">${esc(k)}</h2><div class="grid gallery">${hairs.map((x, j) => [x, j]).filter(([x]) => x.k === k).sort((a, b) => a[0].f - b[0].f).map(([x, j]) => card(x, j)).join('')}</div>`).join('')}</section>`;
+      $$('[data-jump]').forEach(a => a.onclick = ev => { ev.preventDefault(); document.getElementById(a.dataset.jump).scrollIntoView({ behavior: 'smooth' }); });
+      $$('[data-hair]').forEach(el => lazy(el, async () => {
+        const img = (await hairPics(hairs[+el.dataset.hair]))[0];
+        el.querySelector('.ph').outerHTML = img ? `<img src="${esc(thumb(img.src, 330))}" data-full="${esc(img.src)}" alt="" loading="lazy" decoding="async">` : '<div class="ph none">no image</div>';
+      }));
     } else if (id === 'uniforms') {
       app.innerHTML = `<section>${head('Uniforms & helmets', `<p class="sub">${esc(D.military.about)}</p>`)}
         ${D.military.kinds.map(k => `<h2 class="dechead">${esc(k)}</h2><div class="grid gallery">${mil.filter(x => x.k === k).sort((a, b) => a.f - b.f).map(x => leadCard(x.w, `<div class="cap"><b>${esc(x.n)}</b><span>${range(x.f, x.t)} · ${esc(x.army)}</span><em>${esc(x.tell)}</em></div>`,
