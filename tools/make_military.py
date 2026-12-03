@@ -38,7 +38,6 @@ m("M1 helmet", "M1 helmet", H, 1941, 1985, "United States, NATO allies", US, 150
 m("Mk III helmet", "Mk III helmet", H, 1944, 1985, "United Kingdom, Commonwealth", ["United Kingdom", "Canada", "Australia"], 500,
   "'Turtle' helmet that covers the sides of the head, from D-Day 1944", ["Mk III Helmet"])
 m("SSh-68", "SSh-68", H, 1968, 2010, "Soviet Union, Russia", SOVIET, 800, "Soviet helmet with a steeper, flared rim; Afghanistan 1979–89 and Chechnya", ["SSh-68"])
-m("OR-201 (Israel)", "OR-201", H, 1976, 2010, "Israel", ["Israel"], 150, "Rounded Israeli helmet, usually with a 'mitznefet' cloth cover like a chef's hat", ["OR-201"])
 m("PASGT helmet", "Personnel Armor System for Ground Troops", H, 1983, 2005, "United States", US, 1500,
   "Kevlar 'Fritz' with a lip over the ears and neck: Grenada to early Iraq", ["Personnel Armor System for Ground Troops (US military)"])
 m("Advanced Combat Helmet", "Advanced Combat Helmet", H, 2003, None, "United States", US, 1500,
@@ -63,8 +62,6 @@ m("Six-colour 'chocolate chip' desert", "Desert Battle Dress Uniform", X, 1982, 
 m("Three-colour desert (DCU)", "Desert Camouflage Uniform", X, 1992, 2008, "United States", US, 1500,
   "Plain sand, tan and brown: Somalia, Afghanistan 2001, Iraq 2003", ["Desert Camouflage Uniform"])
 m("Flecktarn", "Flecktarn", X, 1990, None, "Germany, Denmark", ["Germany", "Denmark"], 400, "Dense small dots of green, brown and black", ["Flecktarn"])
-m("M90 (Sweden)", "M90 (camouflage)", X, 1990, None, "Sweden", ["Sweden"], 500, "Angular green, black and light-green 'splinters' on a pale background", ["M90 camouflage"])
-m("Wz. 93 Pantera (Poland)", "Wz. 93 Pantera", X, 1993, None, "Poland", ["Poland"], 350, "Polish woodland with brown, green and black blotches and thin twigs", ["Wz. 93 Pantera"])
 m("CADPAT (Canada)", "CADPAT", X, 2002, None, "Canada", ["Canada", "Toronto", "Calgary"], 1000, "The first digital pixel camouflage, green and black", ["CADPAT"])
 m("MARPAT", "MARPAT", X, 2002, None, "US Marines", US, 1500, "Pixelated digital woodland or desert with a small eagle-globe-anchor", ["MARPAT"])
 m("MultiCam", "MultiCam", X, 2010, None, "US Army (as OCP from 2015), UK (MTP), Australia", ["United States", "United Kingdom", "Australia"], 1000,

@@ -209,12 +209,6 @@ v("EMD F7", "EMD F7", "Train", 1949, None, NA, 800, ["Chicago", "Los Angeles", "
   "Rounded 'bulldog nose' American streamliner diesel, 1949–1953 build")
 v("PRR GG1", "PRR GG1", "Train", 1934, 1983, NA, 80, ["New York", "Philadelphia", "Washington"],
   "Streamlined electric with pinstripes on a Tuscan-red or green body, Pennsylvania Railroad 1934–1983")
-v("Union Pacific Big Boy", "Union Pacific Big Boy", "Train", 1941, 1959, NA, 200, ["Cheyenne", "Ogden"],
-  "Giant articulated steam locomotive, 1941–1959")
-v("LNER Class A4", "LNER Class A4", "Train", 1935, 1966, UK, 150, ["London", "York", "Newcastle", "Edinburgh"],
-  "Streamlined wedge-nosed steam locomotive (Mallard), 1935–1966")
-v("Settebello (ETR 300)", "ETR 300", "Train", 1953, None, WE, 100, ["Milan", "Rome", "Florence"],
-  "Italian luxury train with a panoramic observation lounge in the nose, 1953–1990s")
 v("Frecciarossa 1000", "Frecciarossa 1000", "Train", 2015, None, WE, 100, ["Milan", "Rome", "Naples", "Turin", "Bologna"],
   "Red Italian high-speed train, 2015+")
 v("AVE Class 103", "RENFE Class 103", "Train", 2007, None, WE, 100, ["Madrid", "Barcelona", "Malaga", "Zaragoza"],
@@ -237,10 +231,6 @@ v("SBB Re 460", "SBB Re 460", "Train", 1992, None, WE, 80, ["Zurich", "Bern", "G
   "Swiss electric locomotive with a rounded nose, red or advertising liveries; 1992+")
 v("Sydney Tangara", "Tangara (train)", "Train", 1988, None, OC, 60, ["Sydney"],
   "Stainless double-deck Sydney suburban train with an orange front, 1988+")
-v("VIA Rail LRC", "LRC (train)", "Train", 1981, None, NA, 120, ["Montreal", "Toronto", "Ottawa", "Quebec City"],
-  "Low, light Canadian intercity train in VIA blue-and-yellow, 1981+")
-v("Al Boraq", "Al Boraq", "Train", 2018, None, ME, 120, ["Tangier", "Casablanca", "Rabat"],
-  "Moroccan TGV Duplex in grey and red, Africa's first high-speed line; 2018+")
 v("Gautrain", "Gautrain", "Train", 2010, None, ME, 60, ["Johannesburg", "Pretoria"],
   "Gold-and-blue South African rapid rail between Johannesburg, Pretoria and the airport; 2010+")
 # ---------------------------------------------------------------- taxis

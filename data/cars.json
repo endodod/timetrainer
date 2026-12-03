@@ -25,25 +25,6 @@
    ]
   },
   {
-   "n": "Rolls-Royce Silver Ghost",
-   "w": "Rolls-Royce Silver Ghost",
-   "f": 1906,
-   "t": 1926,
-   "r": "UK",
-   "tell": "Long bonnet, open tourer, Rolls radiator",
-   "cats": [
-    "Rolls-Royce Silver Ghost"
-   ]
-  },
-  {
-   "n": "Bébé Peugeot",
-   "w": "Peugeot Bébé",
-   "f": 1913,
-   "t": 1916,
-   "r": "FR",
-   "tell": "Tiny pre-WW1 two-seater"
-  },
-  {
    "n": "Citroën Type A",
    "w": "Citroën Type A",
    "f": 1919,
@@ -96,14 +77,6 @@
    "tell": "Successor of the T: lower, rounder, still separate fenders"
   },
   {
-   "n": "Duesenberg Model J",
-   "w": "Duesenberg Model J",
-   "f": 1928,
-   "t": 1937,
-   "r": "US",
-   "tell": "Huge luxury car, exposed exhaust pipes"
-  },
-  {
    "n": "Chrysler Airflow",
    "w": "Chrysler Airflow",
    "f": 1934,
@@ -126,34 +99,12 @@
    ]
   },
   {
-   "n": "Tatra 77",
-   "w": "Tatra 77",
-   "f": 1934,
-   "t": 1938,
-   "r": "CZ",
-   "tell": "Aerodynamic with tail fin",
-   "cats": [
-    "Tatra 77"
-   ]
-  },
-  {
    "n": "Lincoln-Zephyr",
    "w": "Lincoln-Zephyr",
    "f": 1936,
    "t": 1942,
    "r": "US",
    "tell": "Streamlined late-30s American"
-  },
-  {
-   "n": "Cord 810",
-   "w": "Cord 810/812",
-   "f": 1936,
-   "t": 1937,
-   "r": "US",
-   "tell": "Coffin nose, hidden headlights",
-   "cats": [
-    "Cord 810/812"
-   ]
   },
   {
    "n": "GAZ-M1",
@@ -241,17 +192,6 @@
    ]
   },
   {
-   "n": "Tucker 48",
-   "w": "Tucker 48",
-   "f": 1947,
-   "t": 1948,
-   "r": "US",
-   "tell": "Centre 'cyclops' headlight",
-   "cats": [
-    "Tucker 48"
-   ]
-  },
-  {
    "n": "Renault 4CV",
    "w": "Renault 4CV",
    "f": 1947,
@@ -307,17 +247,6 @@
    ]
   },
   {
-   "n": "Jaguar XK120",
-   "w": "Jaguar XK120",
-   "f": 1948,
-   "t": 1954,
-   "r": "UK",
-   "tell": "Flowing post-war sports car",
-   "cats": [
-    "Jaguar XK120"
-   ]
-  },
-  {
    "n": "Ford F-Series (1st gen)",
    "w": "Ford F-Series (first generation)",
    "f": 1948,
@@ -348,14 +277,6 @@
    ]
   },
   {
-   "n": "Chevrolet Corvette (C1)",
-   "w": "Chevrolet Corvette (C1)",
-   "f": 1953,
-   "t": 1962,
-   "r": "US",
-   "tell": "Chrome-toothed grille roadster"
-  },
-  {
    "n": "Mercedes-Benz Ponton (W120)",
    "w": "Mercedes-Benz W120",
    "f": 1953,
@@ -364,28 +285,6 @@
    "tell": "Pontoon body: fenders merged into the sides",
    "cats": [
     "Mercedes-Benz W120"
-   ]
-  },
-  {
-   "n": "Mercedes-Benz 300 SL",
-   "w": "Mercedes-Benz 300 SL",
-   "f": 1954,
-   "t": 1963,
-   "r": "DE",
-   "tell": "Gullwing doors",
-   "cats": [
-    "Mercedes-Benz 300 SL"
-   ]
-  },
-  {
-   "n": "Ford Thunderbird (1st gen)",
-   "w": "Ford Thunderbird (first generation)",
-   "f": 1955,
-   "t": 1957,
-   "r": "US",
-   "tell": "Two-seat, porthole hardtop",
-   "cats": [
-    "Ford Thunderbird (first generation)"
    ]
   },
   {
@@ -537,17 +436,6 @@
    "tell": "Tall boxy hatch, very common in France, Spain, Colombia",
    "cats": [
     "Renault 4"
-   ]
-  },
-  {
-   "n": "Jaguar E-Type",
-   "w": "Jaguar E-Type",
-   "f": 1961,
-   "t": 1975,
-   "r": "UK",
-   "tell": "Long bonnet sports car",
-   "cats": [
-    "Jaguar E-Type"
    ]
   },
   {
@@ -955,17 +843,6 @@
    "tell": "Square-light Lada, Russia/ex-USSR until 2010s",
    "cats": [
     "Lada Riva"
-   ]
-  },
-  {
-   "n": "DeLorean DMC-12",
-   "w": "DeLorean DMC-12",
-   "f": 1981,
-   "t": 1983,
-   "r": "US",
-   "tell": "Stainless steel gullwing",
-   "cats": [
-    "DeLorean DMC-12"
    ]
   },
   {

@@ -164,25 +164,11 @@
    "tell": "Tapes and mixtapes, car stereos with cassette slots: 1970s–90s."
   },
   {
-   "n": "8-track cartridge",
-   "w": "8-track cartridge",
-   "k": "Sound & video",
-   "f": 1964,
-   "tell": "Bulky tape cartridges in American cars, late 1960s–70s."
-  },
-  {
    "n": "VHS",
    "w": "VHS",
    "k": "Sound & video",
    "f": 1976,
    "tell": "Video rental shops, camcorders, the VCR under the TV: late 1970s–early 2000s."
-  },
-  {
-   "n": "LaserDisc",
-   "w": "LaserDisc",
-   "k": "Sound & video",
-   "f": 1978,
-   "tell": "LP-sized shiny video discs; rare outside Japan."
   },
   {
    "n": "Sony Walkman",
@@ -225,20 +211,6 @@
    "k": "Sound & video",
    "f": 1997,
    "tell": "Thin wall-mounted TVs; bulky CRT sets vanish from homes and bars during the 2000s."
-  },
-  {
-   "n": "Amazon Echo smart speaker",
-   "w": "Amazon Echo",
-   "k": "Sound & video",
-   "f": 2014,
-   "tell": "Cylinder speaker with a light ring on kitchen counters, late 2010s."
-  },
-  {
-   "n": "ENIAC",
-   "w": "ENIAC",
-   "k": "Computers & games",
-   "f": 1945,
-   "tell": "Room-sized computer of panels, cables and valves."
   },
   {
    "n": "IBM System/360",
@@ -318,20 +290,6 @@
    "tell": "Grey disc console; late 1990s."
   },
   {
-   "n": "PalmPilot",
-   "w": "PalmPilot",
-   "k": "Computers & games",
-   "f": 1996,
-   "tell": "Pocket organiser with a stylus; late 90s business people."
-  },
-  {
-   "n": "Tamagotchi",
-   "w": "Tamagotchi",
-   "k": "Computers & games",
-   "f": 1996,
-   "tell": "Egg-shaped virtual pet on keyrings; the 1997 craze."
-  },
-  {
    "n": "iMac G3",
    "w": "iMac G3",
    "k": "Computers & games",
@@ -344,13 +302,6 @@
    "k": "Computers & games",
    "f": 2010,
    "tell": "Tablets held up to take photos at events: 2010s."
-  },
-  {
-   "n": "Apple Watch",
-   "w": "Apple Watch",
-   "k": "Computers & games",
-   "f": 2015,
-   "tell": "Square smartwatches on wrists, late 2010s."
   },
   {
    "n": "Neon sign",
@@ -374,13 +325,6 @@
    "tell": "First in London 1967; cash machines in walls become common in the 1980s."
   },
   {
-   "n": "Barcode (UPC)",
-   "w": "Universal Product Code",
-   "k": "Street & everyday",
-   "f": 1974,
-   "tell": "First scanned in 1974; barcodes on every product from the 1980s."
-  },
-  {
    "n": "QR code",
    "w": "QR code",
    "k": "Street & everyday",
@@ -402,25 +346,11 @@
    "tell": "Shared e-scooters (Lime, Bird) dumped on pavements: late 2010s and 2020s."
   },
   {
-   "n": "Ericofon",
-   "w": "Ericofon",
-   "k": "Phones",
-   "f": 1956,
-   "tell": "One-piece 'cobra' phone with the dial underneath; Scandinavian 1950s–70s design."
-  },
-  {
    "n": "Push-button telephone (Touch-Tone)",
    "w": "Push-button telephone",
    "k": "Phones",
    "f": 1963,
    "tell": "Keypad desk phones replace rotary dials through the 1970s–80s."
-  },
-  {
-   "n": "Mobira Cityman 900",
-   "w": "Mobira Cityman",
-   "k": "Phones",
-   "f": 1987,
-   "tell": "Nokia's brick phone with a long antenna; Gorbachev was photographed with one in 1987."
   },
   {
    "n": "Motorola MicroTAC",
@@ -549,27 +479,6 @@
    "tell": "Twin-lens box held at waist height, looked down into; square negatives, 1930s–60s."
   },
   {
-   "n": "Contax I",
-   "w": "Contax",
-   "k": "Cameras",
-   "f": 1932,
-   "tell": "Black-and-chrome 35 mm rangefinder rival to Leica."
-  },
-  {
-   "n": "Kodak Retina",
-   "w": "Kodak Retina",
-   "k": "Cameras",
-   "f": 1934,
-   "tell": "Folding 35 mm camera that made colour slides (Kodachrome) popular."
-  },
-  {
-   "n": "Argus C3 ('the brick')",
-   "w": "Argus C3",
-   "k": "Cameras",
-   "f": 1939,
-   "tell": "Boxy American 35 mm camera; best-selling camera of the 1940s–50s."
-  },
-  {
    "n": "Polaroid Land Camera Model 95",
    "w": "Land Camera",
    "k": "Cameras",
@@ -598,53 +507,11 @@
    "tell": "The SLR that took over professional photography, Vietnam War photographers."
   },
   {
-   "n": "Olympus Pen",
-   "w": "Olympus Pen",
-   "k": "Cameras",
-   "f": 1959,
-   "tell": "Tiny half-frame camera: 72 pictures per film."
-  },
-  {
    "n": "Super 8 film camera",
    "w": "Super 8 film",
    "k": "Cameras",
    "f": 1965,
    "tell": "Home movies with saturated colour and jumpy frames, late 60s–70s."
-  },
-  {
-   "n": "Zenit-E",
-   "w": "Zenit E",
-   "k": "Cameras",
-   "f": 1965,
-   "tell": "Heavy Soviet SLR, the most common camera in the Eastern Bloc."
-  },
-  {
-   "n": "Olympus Trip 35",
-   "w": "Olympus Trip 35",
-   "k": "Cameras",
-   "f": 1967,
-   "tell": "Small automatic holiday camera with a ring of selenium cells round the lens."
-  },
-  {
-   "n": "Kodak Disc camera",
-   "w": "Disc film",
-   "k": "Cameras",
-   "f": 1982,
-   "tell": "Flat camera taking small grainy pictures on a film disc; early 1980s."
-  },
-  {
-   "n": "LOMO LC-A",
-   "w": "LOMO LC-A",
-   "k": "Cameras",
-   "f": 1984,
-   "tell": "Soviet compact; dark vignettes and saturated colours (later 'Lomography')."
-  },
-  {
-   "n": "Nikon D1",
-   "w": "Nikon D1",
-   "k": "Cameras",
-   "f": 1999,
-   "tell": "First practical pro digital SLR; press photography goes digital in the early 2000s."
   }
  ]
 }
