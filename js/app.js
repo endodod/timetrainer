@@ -173,7 +173,6 @@
     if (other && other.g.some(g => l.g.includes(g))) return { pts: 250, msg: `Close: ${esc(said)} is in the same family` };
     return { pts: 0, msg: other ? `Not ${esc(said)}` : `"${esc(typed)}" isn't it` };
   }
-  const brands = D.logos.brands;
   const outfitArts = D.outfits.articles;
   const plateGroups = [...new Set(plates.map(p => p.g))];
   const marks = D.landmarks.items;
@@ -338,12 +337,6 @@
     return pool;
   }
   const outfitRow = y => D.outfits.sheet.find(r => r[0] === decade(y) + 's') || [];
-  function logoRange(list, i) {
-    const l = list[i];
-    if (l.to) return [l.from, l.to];
-    const next = list.slice(i + 1).find(x => x.from > l.from);
-    return [l.from, next ? next.from - 1 : null];
-  }
 
   // Time periods and tech & gadgets
   const PD = D.periods, periods = PD.items, TE = D.tech, techs = TE.items;
@@ -384,6 +377,9 @@
   }
   // Domain endings & flags (data/countries.json, data/flags.json)
   const CO = D.countries, countries = CO.items, oldFlags = D.flags.items;
+  // A plate's country on the map (capital and "anywhere in the country" radius from data/countries.json).
+  const PLATE_ALIAS = { 'Czech Republic': 'Czechia' };
+  const plateCountry = p => countries.find(x => x.c === (PLATE_ALIAS[p.c] || p.c)) || null;
   // Flags load as PNG renders of the Commons SVG files: no API call needed.
   const flagImg = (file, w = 640) => ({ src: `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(file.replace(/ /g, '_'))}?width=${w}`, file: 'File:' + file });
   const flagMedia = img => `<figure class="media flagmedia"><img src="${esc(img.src)}" alt="a flag" loading="eager" decoding="async"></figure>`;
@@ -562,8 +558,8 @@
       }
     },
     cars: {
-      icon: '🚗', title: 'Cars', hue: 14, cover: 'Ford Model T', blurb: 'Date the car or name the model. In street scenes the newest car sets the earliest possible year.',
-      types: [{ id: 'year', label: 'Launch year (slider)' }, { id: 'model', label: 'Name the model (4 choices)' }],
+      icon: '🚗', title: 'Cars', hue: 14, cover: 'Ford Model T', blurb: 'When did this model come out? In street scenes the newest car sets the earliest possible year.',
+      types: [{ id: 'year', label: 'Launch year (slider)' }],
       filters: [{ id: 'all', label: 'All eras' }, { id: 'pre45', label: '1900–1945' }, { id: '45-80', label: '1945–1980' }, { id: '80-00', label: '1980–2000' }, { id: 'post00', label: '2000–today' }],
       async question(rng, s, weight) {
         const lim = { all: [0, 9999], pre45: [0, 1945], '45-80': [1945, 1980], '80-00': [1980, 2000], post00: [2000, 9999] }[s.filter || 'all'];
@@ -573,23 +569,19 @@
         if (!img) return null;
         const row = carRow(c.f);
         const reveal = `<b>${esc(c.n)}</b> · built ${range(c.f, c.t)} · ${esc(c.r)}<br><span class="tell">${esc(c.tell)}</span>
-          ${why(c.f, c.f, ['cars', 'street'], { lead: row ? `<p class="thispic"><b>${esc(row[0])} car shapes:</b> ${esc(row[1])} <small>(e.g. ${esc(row[2])})</small></p>` : '', closed: s.type === 'model' })}
+          ${why(c.f, c.f, ['cars', 'street'], { lead: row ? `<p class="thispic"><b>${esc(row[0])} car shapes:</b> ${esc(row[1])} <small>(e.g. ${esc(row[2])})</small></p>` : '' })}
           <p class="sub">In a street photo this car means the picture is from ${c.f} or later; cars stay on the road for decades.</p>`;
-        if (s.type === 'model') {
-          const near = cars.filter(x => x !== c && Math.abs(x.f - c.f) <= 12);
-          const opts = shuffle(rng, [c, ...shuffle(rng, near.length >= 3 ? near : cars.filter(x => x !== c)).slice(0, 3)]);
-          return { key: 'cars:' + c.w, label: c.n, media: figure(img, 'a car'), img, prompt: 'Which model is this?', kind: 'choice', options: opts.map(o => ({ id: o.w, label: o.n })), answer: c.w, reveal };
-        }
         return { key: 'cars:' + c.w, label: c.n, media: figure(img, 'a car'), img, prompt: 'When was this model launched?', kind: 'year', f: c.f, t: c.f, reveal };
       }
     },
     outfits: {
       icon: '👗', title: 'Outfits', hue: 330, cover: '1920s in Western fashion', blurb: 'Guess the year from clothes, hair and photo style. Fashion images by decade.',
-      types: [{ id: 'year', label: 'Exact year (thousands of dated Commons pictures)' }, { id: 'articles', label: 'Classic set (Wikipedia fashion articles)' }],
+      types: [{ id: 'mix', label: 'Mixed: both picture sets' }, { id: 'year', label: 'Exact year (thousands of dated Commons pictures)' }, { id: 'articles', label: 'Classic set (Wikipedia fashion articles)' }],
       filters: DEC_FILTERS,
       async question(rng, s, weight) {
         let it = null, source = '';
-        if (s.type !== 'articles') {
+        const type = !s.type || s.type === 'mix' ? (rng() < 0.7 ? 'year' : 'articles') : s.type;
+        if (type !== 'articles') {
           const r = await yearPicture('outfits', rng, s.filter, weight);
           if (r) { it = { img: r.img, f: r.y, t: r.y }; source = `Commons: ${r.cat}`; }
         }
@@ -608,10 +600,11 @@
     },
     languages: {
       icon: '🔤', title: 'Languages', hue: 205, cover: 'Street name sign', blurb: 'Read the signs and name the language: Spain vs Latin America, Portugal vs Brazil, Nordic, Cyrillic, Eastern Europe, Asia…',
-      types: [{ id: 'lang', label: 'Which language? (4 choices)' }, { id: 'type', label: 'Type the language name (no choices)' }],
+      types: [{ id: 'mix', label: 'Mixed: choose & type' }, { id: 'lang', label: 'Which language? (4 choices)' }, { id: 'type', label: 'Type the language name (no choices)' }],
       filters: [{ id: 'all', label: 'All' }].concat(Object.entries(D.languages.groups).map(([id, label]) => ({ id, label }))),
       async question(rng, s, weight) {
-        if (s.type === 'type') {
+        const type = !s.type || s.type === 'mix' ? (rng() < 0.6 ? 'lang' : 'type') : s.type;
+        if (type === 'type') {
           const { l, texts } = langPick(rng, s, weight, 'lang:type:');
           return { key: 'lang:type:' + l.id, label: `${l.n} (typed)`, media: signs(texts, rng), prompt: 'Which language is this? Type it', kind: 'text', lang: l, reveal: langReveal(l) };
         }
@@ -624,41 +617,33 @@
       }
     },
     plates: {
-      icon: '🚘', title: 'License plates', hue: 48, cover: 'Vehicle registration plate', blurb: 'Which country is this plate from? Current and historic plates from Wikipedia.',
-      types: [{ id: 'country', label: 'Which country? (4 choices)' }],
+      icon: '🚘', title: 'License plates', hue: 48, cover: 'Vehicle registration plate', blurb: 'Which country is this plate from? Name it or pin it on the map. Current and historic plates from Wikipedia.',
+      types: [{ id: 'mix', label: 'Mixed: choices & map' }, { id: 'country', label: 'Which country? (4 choices)' }, { id: 'where', label: 'Where is it from? (pin the country on the map)' }],
       filters: [{ id: 'all', label: 'All' }].concat(plateGroups.map(g => ({ id: g, label: g }))),
       async question(rng, s, weight) {
-        const pool = s.filter && s.filter !== 'all' ? plates.filter(p => p.g === s.filter) : plates;
-        const p = weightedPick(rng, pool, x => weight('plates:' + x.c));
+        const type = !s.type || s.type === 'mix' ? (rng() < 0.5 ? 'where' : 'country') : s.type;
+        const kp = type === 'where' ? 'plates:map:' : 'plates:';
+        const pool = (s.filter && s.filter !== 'all' ? plates.filter(p => p.g === s.filter) : plates).filter(p => type !== 'where' || plateCountry(p));
+        const p = weightedPick(rng, pool, x => weight(kp + x.c));
         const gal = await Wiki.gallery(p.w, { allowSvg: true });
         if (!gal.length) return null;
         const img = pick(rng, gal);
         let others = shuffle(rng, plates.filter(x => x !== p && x.g === p.g));
         const opts = shuffle(rng, [p, ...others.slice(0, 3)]);
         const reveal = `<b>${esc(p.c)}</b>${img.year ? ` · image year ${img.year}` : ''}<br><span class="tell">Now: ${esc(p.now)}<br>${esc(p.tell)}</span>${img.desc ? `<br><span class="desc">${esc(img.desc)}</span>` : ''}`;
+        if (type === 'where') {
+          const co = plateCountry(p);
+          return { key: kp + p.c, label: `${p.c} (where)`, media: figure(img, 'license plate'), img, prompt: 'Where is this plate from? Pin the country', kind: 'map', place: p.c, lat: co.cap[1], lon: co.cap[2], r: co.r, reveal };
+        }
         return { key: 'plates:' + p.c, label: p.c, media: figure(img, 'license plate'), img, prompt: 'Which country is this plate from?', kind: 'choice', options: opts.map(o => ({ id: o.c, label: o.c })), answer: p.c, reveal };
-      }
-    },
-    logos: {
-      icon: '🥤', title: 'Logos & brands', hue: 356, cover: 'Ghost sign', blurb: 'When was this version of the logo in use? Coca-Cola, Pepsi, Shell, BP, VW, Apple…',
-      types: [{ id: 'year', label: 'When was it in use? (slider)' }],
-      async question(rng, s, weight) {
-        const b = pick(rng, brands);
-        const list = await Wiki.logos(b.b, b.cats);
-        if (!list.length) return null;
-        const i = list.indexOf(weightedPick(rng, list, x => weight('logos:' + x.file)));
-        const l = list[i]; const [f, t] = logoRange(list, i);
-        const tl = b.timeline.map(([y, txt]) => `<li${y <= (t || NOW) && y >= f - 1 ? ' class="hit"' : ''}><b>${y}</b> ${esc(txt)}</li>`).join('');
-        const reveal = `<b>${esc(b.b)}</b>: this design ${range(f, t)}<ul class="timeline">${tl}</ul>`;
-        return { key: 'logos:' + l.file, label: `${b.b} ${l.from}`, media: figure(l, b.b + ' logo').replace('class="media"', 'class="media logo"'), img: l, prompt: `When was this ${esc(b.b)} logo in use?`, kind: 'year', f, t: t == null ? NOW : t, reveal };
       }
     },
     landmarks: {
       icon: '🏙️', title: 'Landmarks', hue: 188, cover: 'Golden Gate Bridge', blurb: 'Where in the world is it? Drop a pin on the map for towers, bridges and skylines, or date them: a landmark sets the earliest possible year.',
-      types: [{ id: 'where', label: 'Where is it? (pin it on the map)' }, { id: 'year', label: 'Year completed (slider)' }],
+      types: [{ id: 'mix', label: 'Mixed: map & year' }, { id: 'where', label: 'Where is it? (pin it on the map)' }, { id: 'year', label: 'Year completed (slider)' }],
       filters: [{ id: 'all', label: 'All' }].concat(D.landmarks.regions.map(g => ({ id: g, label: g }))),
       async question(rng, s, weight) {
-        const where = s.type === 'where';
+        const where = !s.type || s.type === 'mix' ? rng() < 0.6 : s.type === 'where';
         const pool = (s.filter && s.filter !== 'all' ? marks.filter(l => l.g === s.filter) : marks).filter(l => !where || l.lat != null);
         const kp = where ? 'landmarks:map:' : 'landmarks:';
         const l = weightedPick(rng, pool, x => weight(kp + x.w));
@@ -677,18 +662,16 @@
     },
     architecture: {
       icon: '🏛️', title: 'Architecture', hue: 262, cover: 'Fagus Factory',
-      blurb: 'Date and place buildings, from famous landmarks to the ordinary streets in the background of most rounds: terraces, tenements, panel blocks, shophouses, favelas, suburbs, tower estates…',
-      types: [{ id: 'mix', label: 'Mixed: famous & everyday (slider)' }, { id: 'everyday', label: 'Everyday homes & streets: when built? (slider)' },
-        { id: 'everydaytype', label: 'Everyday: name the building type (4 choices)' }, { id: 'everydayregion', label: 'Everyday: which part of the world? (4 choices)' },
-        { id: 'year', label: 'Famous buildings: year built (slider)' }, { id: 'where', label: 'Famous buildings: where is it? (map pin)' },
-        { id: 'style', label: 'Name the style (4 choices)' }, { id: 'stylepic', label: 'Date it from its style (slider)' }],
+      blurb: 'Where in the world is it? Pin famous buildings on the map, and place the ordinary streets in the background of most rounds: terraces, tenements, panel blocks, shophouses, favelas, suburbs, tower estates…',
+      types: [{ id: 'mix', label: 'Mixed: famous & everyday' }, { id: 'where', label: 'Famous buildings: where is it? (map pin)' },
+        { id: 'everydayregion', label: 'Everyday homes & streets: which part of the world? (4 choices)' }],
       filters: [{ id: 'all', label: 'Everything' }].concat(A.eras.map(e => ({ id: e.id, label: e.label })))
         .concat(H.regions.map(g => ({ id: 'r:' + g, label: `Everyday: ${g}` })))
         .concat(styles.map(st => ({ id: 's:' + st.id, label: `Style: ${st.n}` }))),
       async question(rng, s, weight) {
-        let type = s.type || 'mix';
-        if (type === 'mix') type = (s.filter || '').startsWith('s:') ? 'year' : (s.filter || '').startsWith('r:') ? 'everyday' : rng() < 0.6 ? 'everyday' : 'year';
-        if (type.startsWith('everyday')) return this.everyday(rng, type, s.filter, weight);
+        let type = s.type === 'where' || s.type === 'everydayregion' ? s.type : 'mix';
+        if (type === 'mix') type = (s.filter || '').startsWith('s:') ? 'where' : (s.filter || '').startsWith('r:') ? 'everydayregion' : rng() < 0.5 ? 'everydayregion' : 'where';
+        if (type === 'everydayregion') return this.everyday(rng, s.filter, weight);
         const sts = stylesFor((s.filter || '').startsWith('r:') ? 'all' : s.filter);
         const pool = builds.filter(b => sts.some(st => st.id === b.s));
         if (type === 'where') {
@@ -697,30 +680,10 @@
           if (!img) return null;
           return { key: 'architecture:map:' + b.w, label: `${b.n} (where)`, media: figure(img, 'a building'), img, prompt: 'Where is this building?', kind: 'map', lat: b.lat, lon: b.lon, place: `${b.n}, ${b.city}`, reveal: buildExplain(b) };
         }
-        if (type === 'year') {
-          const b = weightedPick(rng, pool, x => weight('architecture:' + x.w));
-          const img = await itemPic(rng, b, 0.6, BUILD_BAD);
-          if (!img) return null;
-          return { key: 'architecture:' + b.w, label: b.n, media: figure(img, 'a building'), img, prompt: 'When was this built?', kind: 'year', f: b.y, t: b.yt || b.y, reveal: buildExplain(b) };
-        }
-        const st = weightedPick(rng, sts, x => weight('architecture:style:' + x.id));
-        let img = null, b = null;
-        const bs = pool.filter(x => x.s === st.id);
-        if (type === 'style' && bs.length && rng() < 0.5) { b = pick(rng, bs); img = await Wiki.lead(b.w); }
-        if (!img) { const list = await styleImages(st); if (list.length) img = pick(rng, list); }
-        if (!img && bs.length) { b = pick(rng, bs); img = await Wiki.lead(b.w); }
-        if (!img) return null;
-        const about = b ? buildExplain(b) : `<b>${esc(st.n)}</b> · ${styleRange(st)}${picDesc(img) ? `<p class="thispic"><b>This picture:</b> ${esc(picDesc(img))}</p>` : ''}${styleBlock(st)}`;
-        const key = 'architecture:style:' + st.id;
-        if (type === 'style') {
-          const near = styles.filter(x => x !== st).sort((a, c) => Math.abs(a.f - st.f) - Math.abs(c.f - st.f)).slice(0, 6);
-          const opts = shuffle(rng, [st, ...shuffle(rng, near).slice(0, 3)]);
-          return { key, label: st.n, media: figure(img, 'a building'), img, prompt: 'Which architectural style is this?', kind: 'choice', options: opts.map(o => ({ id: o.id, label: o.n })), answer: st.id, reveal: about };
-        }
-        return { key, label: st.n, media: figure(img, 'a building'), img, prompt: 'When was this built? (any year in the style\'s heyday counts)', kind: 'year', f: st.f, t: Math.min(st.t, NOW), reveal: about };
+        return null;
       },
       // Everyday homes, apartment blocks and streets (data/houses.json).
-      async everyday(rng, type, filter, weight) {
+      async everyday(rng, filter, weight) {
         const pool = housesFor(filter);
         const h = weightedPick(rng, pool, x => weight('houses:' + x.id));
         const pics = await housePics(h);
@@ -728,25 +691,14 @@
         const img = pick(rng, pics);
         const noun = { House: 'houses', Apartments: 'buildings', Street: 'streets' }[h.k] || 'buildings';
         const base = { key: 'houses:' + h.id, label: h.n, media: figure(img, 'an everyday building'), img, reveal: houseExplain(h, img) };
-        if (type === 'everydayregion') {
-          const opts = shuffle(rng, [h.g, ...shuffle(rng, H.regions.filter(g => g !== h.g)).slice(0, 3)]);
-          return Object.assign(base, { key: 'houses:region:' + h.id, label: `${h.n} (where)`, prompt: `Where are ${noun} like this?`, kind: 'choice', options: opts.map(g => ({ id: g, label: g })), answer: h.g });
-        }
-        if (type === 'everydaytype') {
-          let others = houses.filter(x => x !== h && x.g === h.g);
-          if (others.length < 3) others = houses.filter(x => x !== h);
-          // Prefer look-alikes from nearby years so the choice isn't trivial.
-          others = shuffle(rng, others.sort((a, b) => Math.abs(a.f - h.f) - Math.abs(b.f - h.f)).slice(0, 6));
-          const opts = shuffle(rng, [h, ...others.slice(0, 3)]);
-          return Object.assign(base, { prompt: 'Which type of building is this?', kind: 'choice', options: opts.map(o => ({ id: o.id, label: o.n })), answer: h.id });
-        }
-        return Object.assign(base, { prompt: `When were ${noun} like this built?`, kind: 'year', f: h.f, t: Math.min(h.t, NOW) });
+        const opts = shuffle(rng, [h.g, ...shuffle(rng, H.regions.filter(g => g !== h.g)).slice(0, 3)]);
+        return Object.assign(base, { key: 'houses:region:' + h.id, label: `${h.n} (where)`, prompt: `Where are ${noun} like this?`, kind: 'choice', options: opts.map(g => ({ id: g, label: g })), answer: h.g });
       }
     },
     transport: {
       icon: '🚋', title: 'Public transport', hue: 150, cover: 'AEC Routemaster',
       blurb: 'Trams, buses, metros, trains and taxis: when was it introduced, and where in the world does it run? Liveries and models give away both the year and the city.',
-      types: [{ id: 'mix', label: 'Mixed: year & map' }, { id: 'where', label: 'Where does it run? (pin it on the map)' }, { id: 'year', label: 'When was it introduced? (slider)' }, { id: 'name', label: 'Name the vehicle (4 choices)' }],
+      types: [{ id: 'mix', label: 'Mixed: year & map' }, { id: 'where', label: 'Where does it run? (pin it on the map)' }, { id: 'year', label: 'When was it introduced? (slider)' }],
       filters: [{ id: 'all', label: 'All vehicles' }].concat(TR.kinds.map(k => ({ id: 'k:' + k, label: `${KIND_EMOJI[k]} ${plural(k)}` }))).concat(TR.regions.map(g => ({ id: 'g:' + g, label: g }))),
       async question(rng, s, weight) {
         const type = !s.type || s.type === 'mix' ? (rng() < 0.5 ? 'where' : 'year') : s.type;
@@ -756,19 +708,12 @@
         if (!img) return null;
         const base = { key: kp + x.w, label: type === 'where' ? `${x.n} (where)` : x.n, media: figure(img, 'a ' + x.k.toLowerCase()), img, reveal: transExplain(x, img) };
         if (type === 'where') return Object.assign(base, { prompt: `Where does this ${x.k.toLowerCase()} run?`, kind: 'map', places: x.places, r: x.r });
-        if (type === 'name') {
-          let others = trans.filter(y => y !== x && y.k === x.k);
-          if (others.length < 3) others = trans.filter(y => y !== x);
-          others = shuffle(rng, others.sort((a, b) => Math.abs(a.f - x.f) - Math.abs(b.f - x.f)).slice(0, 6));
-          const opts = shuffle(rng, [x, ...others.slice(0, 3)]);
-          return Object.assign(base, { prompt: `Which ${x.k.toLowerCase()} is this?`, kind: 'choice', options: opts.map(o => ({ id: o.w, label: o.n })), answer: x.w });
-        }
         return Object.assign(base, { prompt: `When was this ${x.k.toLowerCase()} introduced?`, kind: 'year', f: x.f, t: x.f });
       }
     },
     uniforms: {
       icon: '🪖', title: 'Uniforms & helmets', hue: 72, cover: 'Stahlhelm', blurb: 'Helmets, headgear and camouflage date soldiers to the war and give away the army: Pickelhaube, Brodie, Stahlhelm, SSh-40, M1, Flecktarn, CADPAT, MultiCam…',
-      types: [{ id: 'mix', label: 'Mixed: year & map' }, { id: 'year', label: 'When was it in use? (slider)' }, { id: 'where', label: 'Which army? (pin it on the map)' }, { id: 'name', label: 'Name it (4 choices)' }],
+      types: [{ id: 'mix', label: 'Mixed: year & map' }, { id: 'year', label: 'When was it in use? (slider)' }, { id: 'where', label: 'Which army? (pin it on the map)' }],
       filters: [{ id: 'all', label: 'All' }].concat(D.military.kinds.map(k => ({ id: k, label: k }))),
       async question(rng, s, weight) {
         const type = !s.type || s.type === 'mix' ? (rng() < 0.5 ? 'where' : 'year') : s.type;
@@ -780,10 +725,6 @@
         const reveal = `<b>${esc(it.n)}</b> · ${esc(it.army)} · ${range(it.f, it.t)}<br><span class="tell">${esc(it.tell)}</span>${picDesc(img) ? `<p class="thispic"><b>This picture:</b> ${esc(picDesc(img))}</p>` : ''}${why(it.f, it.t == null ? NOW : Math.min(it.t, it.f + 9), ['events', 'photo'], { closed: true, sum: 'When it was introduced:' })}`;
         const base = { key: kp + (it.w || it.n), label: type === 'where' ? `${it.n} (where)` : it.n, media: figure(img, it.k.toLowerCase()), img, reveal };
         if (type === 'where') return Object.assign(base, { prompt: `Which army used this ${it.k.toLowerCase()}?`, kind: 'map', places: it.places, r: it.r });
-        if (type === 'name') {
-          const opts = shuffle(rng, [it, ...shuffle(rng, mil.filter(x => x !== it && x.k === it.k)).slice(0, 3)]);
-          return Object.assign(base, { prompt: `Which ${it.k.toLowerCase()} is this?`, kind: 'choice', options: opts.map(o => ({ id: o.n, label: o.n })), answer: it.n });
-        }
         return Object.assign(base, { prompt: `When was this ${it.k.toLowerCase()} in use?`, kind: 'year', f: it.f, t: it.t == null ? NOW : it.t });
       }
     },
@@ -987,7 +928,6 @@
     "1920s in Western fashion": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/Douglas_Fairbanks_and_Mary_Pickford_02.jpg/500px-Douglas_Fairbanks_and_Mary_Pickford_02.jpg",
     "Street name sign": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/%E4%B8%9C%E9%95%BF%E5%AE%89%E8%A1%97_%E8%A1%97%E7%89%8C.jpg/500px-%E4%B8%9C%E9%95%BF%E5%AE%89%E8%A1%97_%E8%A1%97%E7%89%8C.jpg",
     "Vehicle registration plate": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/00/Two_Fiat_500s_Voltio.png/500px-Two_Fiat_500s_Voltio.png",
-    "Ghost sign": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/Biles_Beans_sign_York_2012.jpg/500px-Biles_Beans_sign_York_2012.jpg",
     "Neon sign": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e1/StateTheaterAuburnCA.jpg/500px-StateTheaterAuburnCA.jpg",
     "Rosetta Stone": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/23/Rosetta_Stone.JPG/500px-Rosetta_Stone.JPG",
     "Fagus Factory": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b3/Fagus_Gropius_Hauptgebaeude_200705_wiki_front.jpg/500px-Fagus_Gropius_Hauptgebaeude_200705_wiki_front.jpg",
@@ -1030,7 +970,7 @@
         <div class="hero-text">
           <p class="eyebrow">Training ground for TimeGuessr</p>
           <h1>Read any photo for <em>when</em> and <em>where</em>.</h1>
-          <p class="lede">Picture-first drills for the tells that win rounds: buildings and streets, cars, trams and buses, clothes, landmarks, signs, plates and logos.
+          <p class="lede">Picture-first drills for the tells that win rounds: buildings and streets, cars, trams and buses, clothes, landmarks, signs, plates and flags.
           Every round ends with a <b>💡 Why this date?</b> breakdown, and the pictures you miss come back more often.</p>
           <div class="row">
             <a class="btn primary big" href="#/play/round?type=full&filter=all&n=5">🌍 Full round ▶</a>
@@ -1113,7 +1053,7 @@
     setNav('home');
     const n = +(q.get('n') || 10);
     const seed = q.get('seed');
-    game = { id, m, n, seed, limit: +(q.get('t') || 0), rng: rngFrom(seed || Math.random()), s: { type: q.get('type') || m.types[0].id, filter: q.get('filter') || 'all' }, round: 0, total: 0, log: [], token: Symbol(), max: m.max || 1000 };
+    game = { id, m, n, seed, limit: +(q.get('t') || 0), rng: rngFrom(seed || Math.random()), s: { type: m.types.some(t => t.id === q.get('type')) ? q.get('type') : m.types[0].id, filter: q.get('filter') || 'all' }, round: 0, total: 0, log: [], token: Symbol(), max: m.max || 1000 };
     const baseWeight = seed ? NO_WEIGHT : missWeight(id);
     // Items already shown in this game are very unlikely to be picked again.
     const seen = game.seen = new Set();
@@ -1634,14 +1574,6 @@
       $$('.plate[data-w]').forEach(el => lazy(el, async () => {
         const list = await Wiki.gallery(el.dataset.w, { allowSvg: true });
         el.querySelector('.strip').innerHTML = list.slice(0, 8).map(img => `<a href="${esc(Wiki.fileUrl(img.file))}" target="_blank" rel="noopener" title="${esc(img.desc || img.file)}"><img src="${esc(img.src)}" alt="" loading="lazy">${img.year ? `<span>${img.year}</span>` : ''}</a>`).join('') || '<span class="sub">no images</span>';
-      }));
-    } else if (id === 'logos') {
-      app.innerHTML = `<section>${head('Logo timelines', `<p class="sub">${D.logos.about}</p>`)}
-        ${brands.map(b => `<div class="card brand" data-b="${esc(b.b)}"><h3>${esc(b.b)}</h3><div class="strip logos"><div class="loading">…</div></div><ul class="timeline">${b.timeline.map(([y, t]) => `<li><b>${y}</b> ${esc(t)}</li>`).join('')}</ul></div>`).join('')}</section>`;
-      $$('.brand[data-b]').forEach(el => lazy(el, async () => {
-        const b = brands.find(x => x.b === el.dataset.b);
-        const list = await Wiki.logos(b.b, b.cats);
-        el.querySelector('.strip').innerHTML = list.map((l, i) => { const [f, t] = logoRange(list, i); return `<a href="${esc(Wiki.fileUrl(l.file))}" target="_blank" rel="noopener" title="${esc(l.file)}"><img src="${esc(l.src)}" alt="" loading="lazy"><span>${range(f, t)}</span></a>`; }).join('') || '<span class="sub">no historic logo files found on Commons, use the timeline</span>';
       }));
     } else if (id === 'languages') {
       const rng = rngFrom('learn');

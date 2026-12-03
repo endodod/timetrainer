@@ -8,11 +8,11 @@
   const KEY = 'tt_imgcache_v2'; // v2: standard thumbnail widths (960 / 500)
   const CAT_KEY = 'tt_catcache_v3'; // v3: category files carry their coordinates (lat/lon) when Commons has them
   try { localStorage.removeItem('tt_imgcache_v1'); localStorage.removeItem('tt_catcache_v1'); localStorage.removeItem('tt_catcache_v2'); } catch (e) { /* old cache format */ } // separate key: category lists are big, so they live in their own bucket
-  const baked = (window.TT_DATA && window.TT_DATA.images) || { lead: {}, gallery: {}, logos: {} };
+  const baked = (window.TT_DATA && window.TT_DATA.images) || { lead: {}, gallery: {} };
 
   let cache;
   try { cache = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { cache = {}; }
-  cache.lead = cache.lead || {}; cache.gallery = cache.gallery || {}; cache.logos = cache.logos || {};
+  cache.lead = cache.lead || {}; cache.gallery = cache.gallery || {}; delete cache.logos;
   baked.cats = baked.cats || {};
   let catCache;
   try { catCache = JSON.parse(localStorage.getItem(CAT_KEY)) || {}; } catch (e) { catCache = {}; }
@@ -37,7 +37,6 @@
   }
 
   const YEAR = /(?<!\d)(19\d\d|20[0-2]\d)(?![\ds])/;
-  const YEARS = /(?<!\d)(19\d\d|20[0-2]\d)(?![\ds])/g;
   const SKIP = /flag|map|coat.of.arms|wappen|logo|icon|symbol|commons-|wiki|edit-|question|portal|padlock|ambox|crystal|nuvola|loudspeaker|locat|emblem|signature|disambig|text-x|stub|blank|arrow/i;
   const BAD_EXT = /\.(ogg|ogv|webm|mp3|pdf|tiff?|gif)$/i;
   const LOGO_LEAD = /\.svg$|logo|wordmark|icon|coat.of.arms|flag.of|seal.of|map/i;
@@ -166,34 +165,6 @@
     return pendingGal[title];
   }
 
-  /* ---------- historic logos from Commons categories ---------- */
-  const pendingLogo = {};
-  function logos(brand, cats) {
-    if (baked.logos[brand] && baked.logos[brand].length) return Promise.resolve(baked.logos[brand]);
-    if (cache.logos[brand]) return Promise.resolve(cache.logos[brand]);
-    if (pendingLogo[brand]) return pendingLogo[brand];
-    pendingLogo[brand] = (async () => {
-      const files = {}; let failed = false;
-      for (const c of cats) {
-        try {
-          const pages = await apiAll(COMMONS, { action: 'query', generator: 'categorymembers', gcmtitle: 'Category:' + c, gcmtype: 'file', gcmlimit: 50, prop: 'imageinfo', iiprop: 'url', iiurlwidth: 500 });
-          for (const p of pages) {
-            const ii = (p.imageinfo || [])[0] || {};
-            const ys = (p.title.match(YEARS) || []).map(Number);
-            if (ii.thumburl && ys.length && ys[0] <= new Date().getFullYear()) {
-              files[p.title] = { src: ii.thumburl, file: p.title, from: ys[0], to: ys[1] > ys[0] ? ys[1] : null };
-            }
-          }
-        } catch (e) { failed = true; }
-      }
-      const list = Object.values(files).sort((a, b) => a.from - b.from || a.file.localeCompare(b.file));
-      if (!failed) { cache.logos[brand] = list; save(); }
-      delete pendingLogo[brand];
-      return list;
-    })();
-    return pendingLogo[brand];
-  }
-
   /* ---------- files in a Commons category (per-year fashion/photo categories, style categories) ----------
    * opts.pages: how many pages of 50 files to read; opts.sub: also read files of up to N subcategories. */
   const CAT_BAD = /\.(ogg|ogv|webm|mp3|wav|flac|mid|pdf|djvu|svg|gif|stl)$/i;
@@ -252,8 +223,8 @@
     const f = file.startsWith('File:') ? file : 'File:' + file;
     return 'https://commons.wikimedia.org/wiki/' + encodeURIComponent(f.replace(/ /g, '_'));
   }
-  function clearCache() { cache = { lead: {}, gallery: {}, logos: {} }; catCache = {}; try { localStorage.removeItem(KEY); localStorage.removeItem(CAT_KEY); } catch (e) { } }
-  function cacheSize() { return Object.keys(cache.lead).length + Object.keys(cache.gallery).length + Object.keys(cache.logos).length + Object.keys(catCache).length; }
+  function clearCache() { cache = { lead: {}, gallery: {} }; catCache = {}; try { localStorage.removeItem(KEY); localStorage.removeItem(CAT_KEY); } catch (e) { } }
+  function cacheSize() { return Object.keys(cache.lead).length + Object.keys(cache.gallery).length + Object.keys(catCache).length; }
 
-  window.Wiki = { lead, gallery, logos, category, fileUrl, clearCache, cacheSize, health };
+  window.Wiki = { lead, gallery, category, fileUrl, clearCache, cacheSize, health };
 })();
