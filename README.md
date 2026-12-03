@@ -6,6 +6,7 @@ Picture-based training for **TimeGuessr** (1900–today), made for practising 2v
 
 | Mode | What you see | What you answer |
 |---|---|---|
+| 🌍 Full round | One everyday photo from "*year* in *country*" on Wikimedia Commons: 56 countries and former states (Soviet Union, Yugoslavia, Czechoslovakia, Russian Empire…), 1900 to last year | **Year and place**, like a real TimeGuessr round: drag the time scale and drop a pin. Scored like TimeGuessr, up to 5,000 + 5,000 per round (5 rounds = 50,000). Geotagged photos are scored to the exact spot; otherwise anywhere in the country counts as the right place |
 | 🚗 Cars | Photo of a car model (155 models, 1901–2024, incl. Eastern Bloc, Latin America, India) | Launch year (slider) or model name (4 choices) |
 | 👗 Outfits | Thousands of pictures from the Commons *Fashion in 1900 … Fashion in 2025* categories (exact year), or the classic Wikipedia *fashion by decade* set; optional single-decade focus | Year (slider; narrowed to the decade when focusing) |
 | 🔤 Languages | Street signs in 54 languages: Spain vs Latin America, Portugal vs Brazil, Nordic, Baltic, Cyrillic, Central/Eastern Europe, East/South/Southeast Asia, Middle East | Language (4 choices from the same family), or **type the language name**: right variant 1000, right language but wrong variant (e.g. Spain vs Latin America) 700, same family 250; aliases and small typos accepted |
@@ -22,6 +23,9 @@ Picture-based training for **TimeGuessr** (1900–today), made for practising 2v
 | 🏳️ Flags | Today's flags of 95 countries plus 32 old flags that date a photo (Soviet Union, DDR, Yugoslavia, 48-star USA, Canada's Red Ensign, Franco's Spain, Zaire, Rhodesia, the Shah's Iran, British Hong Kong…) | Whose flag (4 choices), where it is flown (map pin), and for old flags when it was in use (time scale) or whose it was |
 | 🎞️ Era mix | Everyday photos from one year, from the Library of Congress (thousands of dated photos per year, no key needed) and Wikimedia Commons (*Fashion in YEAR* and *YEAR in COUNTRY* categories) | The year (time scale), from one picture or from four pictures of the same year at once |
 
+* **TimeGuessr scoring (Full round):** TimeGuessr doesn't publish its formulas. The site uses the curves a fan project fitted to in-game results
+  for the rules since October 2026 ([sjlarimer/TimeGuessr](https://github.com/sjlarimer/TimeGuessr)): year `5000 / (1 + (yearsOff / 12)²)`
+  (4,500 at 4 years off, 2,500 at 12), place `5000 · exp(−(km/6000)^0.62 − (km/3000)^1.5)` (4,600 at 100 km, 3,000 at 1,000 km). Close, not exact.
 * **💡 Why this date?** After every round an explanation box shows what dates this exact picture: its Commons description,
   the decade's tells (photo look, clothes, street, cars, tech, buildings, history) and how the decades before and after look different.
 * **Learn galleries:** every mode has a browsable gallery with the tells. Click any picture to open it big with its explanation.

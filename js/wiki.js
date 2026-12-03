@@ -6,8 +6,8 @@
   const WP = 'https://en.wikipedia.org/w/api.php';
   const COMMONS = 'https://commons.wikimedia.org/w/api.php';
   const KEY = 'tt_imgcache_v2'; // v2: standard thumbnail widths (960 / 500)
-  const CAT_KEY = 'tt_catcache_v2';
-  try { localStorage.removeItem('tt_imgcache_v1'); localStorage.removeItem('tt_catcache_v1'); } catch (e) { /* old cache format */ } // separate key: category lists are big, so they live in their own bucket
+  const CAT_KEY = 'tt_catcache_v3'; // v3: category files carry their coordinates (lat/lon) when Commons has them
+  try { localStorage.removeItem('tt_imgcache_v1'); localStorage.removeItem('tt_catcache_v1'); localStorage.removeItem('tt_catcache_v2'); } catch (e) { /* old cache format */ } // separate key: category lists are big, so they live in their own bucket
   const baked = (window.TT_DATA && window.TT_DATA.images) || { lead: {}, gallery: {}, logos: {} };
 
   let cache;
@@ -203,7 +203,7 @@
     const out = []; let cont = {};
     for (let i = 0; i < pages; i++) {
       const d = await api(COMMONS, Object.assign({ action: 'query', generator: 'categorymembers', gcmtitle: 'Category:' + cat, gcmtype: 'file', gcmlimit: 50,
-        prop: 'imageinfo', iiprop: 'url|extmetadata', iiurlwidth: 960, iiextmetadatafilter: 'ImageDescription|DateTimeOriginal' }, cont));
+        prop: 'imageinfo|coordinates', colimit: 'max', iiprop: 'url|extmetadata', iiurlwidth: 960, iiextmetadatafilter: 'ImageDescription|DateTimeOriginal' }, cont));
       for (const p of (d.query && d.query.pages) || []) {
         const ii = (p.imageinfo || [])[0] || {};
         if (!ii.thumburl || CAT_BAD.test(p.title) || CAT_SKIP.test(p.title)) continue;
@@ -212,7 +212,8 @@
         const date = strip(em.DateTimeOriginal && em.DateTimeOriginal.value);
         let year = null;
         for (const s of [date, p.title]) { const m = YEAR.exec(s || ''); if (m) { year = +m[1]; break; } }
-        out.push({ src: ii.thumburl, file: p.title, desc, year });
+        const co = (p.coordinates || [])[0]; // where the photo was taken, for geotagged files
+        out.push(Object.assign({ src: ii.thumburl, file: p.title, desc, year }, co ? { lat: co.lat, lon: co.lon } : {}));
       }
       if (!d.continue) break;
       cont = d.continue;

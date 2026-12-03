@@ -32,9 +32,10 @@
   const decade = y => Math.floor(y / 10) * 10;
   function groupBy(arr, key) { const m = new Map(); arr.forEach(x => { const k = key(x); if (!m.has(k)) m.set(k, []); m.get(k).push(x); }); return [...m]; }
   const range = (f, t) => t == null ? `${f}–today` : (f === t ? `${f}` : `${f}–${t}`);
-  function yearScore(guess, f, t) {
-    const hi = t == null ? NOW : t;
-    const d = guess < f ? f - guess : guess > hi ? guess - hi : 0;
+  // also: an optional second [from, to] range that also scores full (a leader with two separate terms).
+  function yearScore(guess, f, t, also) {
+    const off = (a, b) => { const hi = b == null ? NOW : b; return guess < a ? a - guess : guess > hi ? guess - hi : 0; };
+    const d = also ? Math.min(off(f, t), off(also[0], also[1])) : off(f, t);
     return { pts: Math.round(1000 * Math.exp(-d / 7)), off: d };
   }
   function toast(msg) {
@@ -95,6 +96,11 @@
   }
   // Full marks within r km (25 = same city), then ~620 at 500 km further, ~140 at 2,000 km further.
   const geoScore = (d, r = 25) => d <= r ? 1000 : Math.round(1000 * Math.exp(-(d - r) / 1000));
+  /* Full rounds score like TimeGuessr: up to 5,000 for the year and 5,000 for the place. TimeGuessr doesn't
+   * publish its formulas; these are the curves a fan project fitted to in-game results (rules since Oct 2026,
+   * github.com/sjlarimer/TimeGuessr), so treat them as close, not exact. */
+  const tgYear = off => Math.round(5000 / (1 + (off / 12) ** 2));
+  const tgGeo = dkm => { const d = Math.max(dkm - 0.05, 0); return Math.round(5000 * Math.exp(-((d / 6000) ** 0.62) - (d / 3000) ** 1.5)); };
   const fmtKm = d => d < 1 ? 'under 1 km' : `${Math.round(d).toLocaleString('en')} km`;
   function dropMap(g) { if (g && g.map) { try { g.map.remove(); } catch (e) { } g.map = null; g.pinM = null; } }
   function credit(img) {
@@ -182,16 +188,18 @@
   const ITEM_BAD = /statue|monument|memorial|grave|tomb|signature|stamp|coin|banknote|medal|plaque|bust\b|mural|graffiti|painting|drawing|caricature|cartoon|poster|map\b|diagram|logo|flag|coat.of.arms|interior|museum/i;
   // Commons categories to draw extra pictures from: the item's own list, else the category named like its article
   // (Commons mostly uses the same names: "Ford Model T", "Berlin Wall", "Commodore 64"…).
+  // A person's years in power, with a second term when there was one ("2017–2021 and 2025–today").
+  const personSpan = x => range(x.f, x.t >= NOW ? null : x.t) + (x.also ? ` and ${range(x.also[0], x.also[1])}` : '');
   const catsOf = x => x.cats && x.cats.length ? x.cats : x.w ? [x.w] : [];
   async function itemPics(x, bad = HOUSE_BAD) {
-    const [lead, ...cats] = await Promise.all([x.w ? Wiki.lead(x.w) : null, ...catsOf(x).map(c => Wiki.category(c, { pages: 1, sub: 3 }))]);
+    const [lead, ...cats] = await Promise.all([x.w && !x.nolead ? Wiki.lead(x.w) : null, ...catsOf(x).map(c => Wiki.category(c, { pages: 1, sub: 3 }))]);
     const seen = new Set(); const list = [].concat(...cats).filter(i => /\.(jpe?g|png)$/i.test(i.file) && !bad.test(i.file + ' ' + (i.desc || '')) && !seen.has(normFile(i.file)) && seen.add(normFile(i.file)));
     if (lead && !seen.has(normFile(lead.file))) list.unshift(lead);
     return list;
   }
   async function itemPic(rng, x, share, bad = HOUSE_BAD) {
     const other = rng() < share; // decided before any network call, so challenge links stay identical
-    if (!other && x.w) { const lead = await Wiki.lead(x.w); if (lead && !bad.test(lead.file)) { catsOf(x).forEach(c => Wiki.category(c, { pages: 1, sub: 3 })); return lead; } }
+    if (!other && x.w && !x.nolead) { const lead = await Wiki.lead(x.w); if (lead && !bad.test(lead.file)) { catsOf(x).forEach(c => Wiki.category(c, { pages: 1, sub: 3 })); return lead; } }
     const pics = await itemPics(x, bad);
     return pics.length ? (other && pics.length > 1 ? pick(rng, pics.slice(1)) : pics[0]) : null;
   }
@@ -380,6 +388,53 @@
   const ERA_COUNTRIES = ['Germany', 'France', 'the United Kingdom', 'Italy', 'Japan', 'the Netherlands', 'Spain', 'Sweden', 'Poland', 'Brazil', 'India', 'Australia', 'Canada', 'Mexico', 'Turkey', 'China', 'Egypt', 'Argentina', 'the United States', 'the Soviet Union'];
   const ERA_BAD = /\bmap\b|maps|coat.of.arms|flag|logo|diagram|chart|stamp|coin|banknote|document|letter|newspaper|poster|painting|drawing|scan|signature|seal|sketch|\bplan\b|cover|\bpage\b|certificate|ticket|postcard|\.svg|\.tif/i;
   const eraOk = y => im => /\.(jpe?g|png)$/i.test(im.file) && !ERA_BAD.test(im.file + ' ' + (im.desc || '')) && (!im.year || im.year === y);
+  /* Full rounds: a photo from "<year> in <country>" on Commons. Each place: Commons name, label, centre where
+   * most photos are taken, km radius of "anywhere in the country" (used when the photo has no coordinates),
+   * region, weight (how often TimeGuessr-like photo pools show it), years the name applies. */
+  const ROUND_PLACES = [
+    ['the United Kingdom', 'United Kingdom', 52.8, -1.6, 300, 'Europe', 2], ['Ireland', 'Ireland', 53.2, -7.6, 150, 'Europe', 1],
+    ['France', 'France', 47.0, 2.4, 400, 'Europe', 2], ['Germany', 'Germany', 51.0, 9.8, 350, 'Europe', 2],
+    ['the Netherlands', 'Netherlands', 52.2, 5.3, 100, 'Europe', 1], ['Belgium', 'Belgium', 50.7, 4.5, 90, 'Europe', 1],
+    ['Switzerland', 'Switzerland', 46.9, 8.2, 120, 'Europe', 1], ['Austria', 'Austria', 47.6, 14.1, 180, 'Europe', 1],
+    ['Italy', 'Italy', 42.8, 12.5, 450, 'Europe', 2], ['Spain', 'Spain', 40.3, -3.7, 400, 'Europe', 1], ['Portugal', 'Portugal', 39.6, -8.2, 200, 'Europe', 1],
+    ['Denmark', 'Denmark', 55.9, 10.0, 120, 'Europe', 1], ['Norway', 'Norway', 60.5, 9.5, 350, 'Europe', 1], ['Sweden', 'Sweden', 59.5, 15.5, 400, 'Europe', 1],
+    ['Finland', 'Finland', 61.5, 25.0, 300, 'Europe', 1], ['Poland', 'Poland', 52.0, 19.4, 280, 'Europe', 1],
+    ['Czechoslovakia', 'Czechoslovakia', 49.4, 17.0, 320, 'Europe', 1, 1918, 1992], ['Czechia', 'Czechia', 49.8, 15.5, 180, 'Europe', 1, 1993],
+    ['Hungary', 'Hungary', 47.2, 19.4, 170, 'Europe', 1], ['Romania', 'Romania', 45.9, 25.0, 300, 'Europe', 1], ['Bulgaria', 'Bulgaria', 42.7, 25.3, 220, 'Europe', 1],
+    ['Yugoslavia', 'Yugoslavia', 44.0, 19.0, 400, 'Europe', 1, 1918, 1991], ['Greece', 'Greece', 38.8, 22.6, 300, 'Europe', 1],
+    ['the Russian Empire', 'Russian Empire', 55.0, 37.0, 1000, 'Europe', 1, 1900, 1916], ['the Soviet Union', 'Soviet Union', 55.0, 40.0, 1300, 'Europe', 1, 1922, 1991],
+    ['Russia', 'Russia', 56.0, 42.0, 1300, 'Europe', 1, 1992], ['Ukraine', 'Ukraine', 49.0, 31.3, 500, 'Europe', 1],
+    ['the United States', 'United States', 38.5, -92.0, 1500, 'North America', 3], ['Canada', 'Canada', 46.5, -77.0, 1000, 'North America', 1],
+    ['Mexico', 'Mexico', 21.0, -100.0, 600, 'Latin America', 1], ['Cuba', 'Cuba', 22.0, -79.5, 400, 'Latin America', 1],
+    ['Brazil', 'Brazil', -20.0, -46.0, 1000, 'Latin America', 1], ['Argentina', 'Argentina', -34.0, -62.0, 700, 'Latin America', 1],
+    ['Chile', 'Chile', -33.5, -70.7, 500, 'Latin America', 1], ['Peru', 'Peru', -10.0, -76.0, 500, 'Latin America', 1], ['Colombia', 'Colombia', 5.0, -74.5, 450, 'Latin America', 1],
+    ['Japan', 'Japan', 35.5, 137.5, 600, 'Asia', 1], ['China', 'China', 32.0, 113.0, 1100, 'Asia', 1],
+    ['Korea', 'Korea', 37.5, 127.5, 350, 'Asia', 1, 1900, 1947], ['South Korea', 'South Korea', 36.5, 127.8, 200, 'Asia', 1, 1948],
+    ['India', 'India', 22.5, 79.0, 1100, 'Asia', 1], ['Indonesia', 'Indonesia', -6.5, 110.0, 900, 'Asia', 1], ['the Philippines', 'Philippines', 13.0, 122.0, 600, 'Asia', 1],
+    ['Thailand', 'Thailand', 14.5, 101.0, 450, 'Asia', 1], ['Vietnam', 'Vietnam', 16.0, 106.5, 700, 'Asia', 1],
+    ['Turkey', 'Turkey', 39.5, 32.0, 600, 'Middle East & Africa', 1], ['Israel', 'Israel', 31.8, 34.9, 120, 'Middle East & Africa', 1, 1948],
+    ['Iran', 'Iran', 33.0, 53.0, 800, 'Middle East & Africa', 1], ['Egypt', 'Egypt', 29.5, 31.2, 500, 'Middle East & Africa', 1],
+    ['Morocco', 'Morocco', 32.5, -6.5, 450, 'Middle East & Africa', 1], ['South Africa', 'South Africa', -28.5, 26.0, 800, 'Middle East & Africa', 1],
+    ['Kenya', 'Kenya', -0.5, 37.0, 400, 'Middle East & Africa', 1], ['Nigeria', 'Nigeria', 8.5, 7.5, 500, 'Middle East & Africa', 1],
+    ['Ethiopia', 'Ethiopia', 9.0, 39.0, 500, 'Middle East & Africa', 1],
+    ['Australia', 'Australia', -31.0, 147.0, 1500, 'Oceania', 1], ['New Zealand', 'New Zealand', -40.0, 174.5, 500, 'Oceania', 1],
+  ].map(([cat, n, lat, lon, r, g, w, from = MIN_YEAR, to = 9999]) => ({ cat, n, lat, lon, r, g, w, from, to }));
+  const ROUND_REGIONS = [...new Set(ROUND_PLACES.map(x => x.g))];
+  // One photo of year y in a random country (several tries: small countries have empty years on Commons).
+  async function roundPic(rng, y, region) {
+    let pool = ROUND_PLACES.filter(x => y >= x.from && y <= x.to && (!region || x.g === region));
+    for (let i = 0; i < 3 && pool.length; i++) {
+      const pl = weightedPick(rng, pool, x => x.w); pool = pool.filter(x => x !== pl);
+      const geoOk = rng(), which = rng(); // drawn before any network call, so challenge links stay identical
+      const list = (await Wiki.category(`${y} in ${pl.cat}`, { pages: 1, sub: 3 })).filter(eraOk(y));
+      if (!list.length) continue;
+      // Prefer geotagged photos (exact spot known); ignore coordinates far outside the country (wrong tags).
+      const geo = list.filter(im => im.lat != null && km(im, pl) <= pl.r * 2.5 + 600);
+      const from = geo.length && geoOk < 0.75 ? geo : list;
+      return { img: from[Math.floor(which * from.length)], pl };
+    }
+    return null;
+  }
   async function eraPics(rng, y, n) {
     const out = [], seen = new Set();
     const take = (list, k) => {
@@ -403,6 +458,26 @@
     return out;
   }
   const MODES = {
+    round: {
+      icon: '🌍', title: 'Full round', hue: 200, cover: 'Times Square', noLearn: true, max: 10000, rounds: '5',
+      blurb: 'The real thing: one everyday photo from anywhere in the world, 1900 to today. Guess the year AND drop a pin, scored like TimeGuessr (up to 5,000 + 5,000 per round).',
+      types: [{ id: 'full', label: 'Year + place (TimeGuessr scoring)' }],
+      filters: DEC_FILTERS.concat(ROUND_REGIONS.map(g => ({ id: 'g:' + g, label: `Whole century: ${g} only` }))),
+      async question(rng, s, weight) {
+        const f = s.filter || 'all', region = f.startsWith('g:') ? f.slice(2) : null;
+        const y = weightedPick(rng, yearSpan(f), yy => weight('round:' + yy));
+        const r = await roundPic(rng, y, region);
+        if (!r) return null;
+        const { img, pl } = r, exact = img.lat != null;
+        const truth = exact ? { lat: img.lat, lon: img.lon, r: 0 } : { lat: pl.lat, lon: pl.lon, r: pl.r };
+        const reveal = `<b>${y}</b> · ${esc(pl.n)}${exact ? ' <small>(📍 where the photo was taken)</small>' : ` <small>(no exact spot on file: a pin within ${pl.r.toLocaleString('en')} km of the centre counts as spot on)</small>`}
+          ${picDesc(img) ? `<p class="thispic"><b>This picture:</b> ${esc(picDesc(img))}</p>` : ''}
+          <p class="sub">Scored like TimeGuessr: the year is worth 5,000 (about 4,500 at 4 years off, 2,500 at 12, 1,000 at 24) and the place 5,000 (about 4,600 at 100 km, 3,000 at 1,000 km, 1,750 at 2,000 km).</p>
+          ${why(y, y, ['photo', 'people', 'street', 'cars', 'tech', 'build'])}`;
+        return Object.assign({ key: 'round:' + y, label: `${y} · ${pl.n}`, media: figure(img, 'a photo'), img, prompt: 'When and where was this photo taken?', kind: 'full',
+          f: y, t: y, place: pl.n, lat: truth.lat, lon: truth.lon, r: truth.r, reveal }, sliderFor(f));
+      }
+    },
     cars: {
       icon: '🚗', title: 'Cars', hue: 14, cover: 'Ford Model T', blurb: 'Date the car or name the model. In street scenes the newest car sets the earliest possible year.',
       types: [{ id: 'year', label: 'Launch year (slider)' }, { id: 'model', label: 'Name the model (4 choices)' }],
@@ -642,13 +717,15 @@
         const x = weightedPick(rng, pool, y => weight(kp + y.w));
         const img = await itemPic(rng, x, 0.55, ITEM_BAD);
         if (!img) return null;
-        const reveal = `<b>${esc(x.n)}</b> · ${esc(x.place[0])} · ${esc(x.k)}, ${range(x.f, x.t >= NOW ? null : x.t)}<br><span class="tell">${esc(x.tell)}</span>
+        const span = personSpan(x);
+        const where = (x.places || [x.place]).map(pl => pl[0]).join(' or ');
+        const reveal = `<b>${esc(x.n)}</b> · ${esc(where)} · ${esc(x.k)}, ${span}<br><span class="tell">${esc(x.tell)}</span>
           ${picDesc(img) ? `<p class="thispic"><b>This picture:</b> ${esc(picDesc(img))}</p>` : ''}
-          <p class="sub">A photo of them in public, or their portrait on a wall, usually means ${x.f}–${x.t >= NOW ? 'today' : x.t} in ${esc(x.place[0])}.</p>
+          <p class="sub">A photo of them in public, or their portrait on a wall, usually means ${esc(span.replace('today', 'now'))} in ${esc(where)}.</p>
           ${why(x.f, Math.min(x.t, NOW), ['people', 'events'], { closed: true, sum: 'Their time:' })}`;
         const base = { key: kp + x.w, label: x.n + (type === 'who' ? '' : ` (${type})`), media: figure(img, 'a person'), img, reveal };
-        if (type === 'where') return Object.assign(base, { prompt: 'Which country did this person lead or come from?', kind: 'map', place: x.place[0], lat: x.place[1], lon: x.place[2], r: x.r });
-        if (type === 'when') return Object.assign(base, { prompt: 'When was this person in power (or at their most famous)?', kind: 'year', f: x.f, t: Math.min(x.t, NOW) });
+        if (type === 'where') return Object.assign(base, { prompt: 'Which country did this person lead or come from?', kind: 'map', place: x.place[0], lat: x.place[1], lon: x.place[2], r: x.r, places: x.places });
+        if (type === 'when') return Object.assign(base, { prompt: 'When was this person in power (or at their most famous)?', kind: 'year', f: x.f, t: Math.min(x.t, NOW), also: x.also });
         let others = people.filter(y => y !== x && Math.abs(y.f - x.f) <= 25);
         if (others.length < 3) others = people.filter(y => y !== x);
         const opts = shuffle(rng, [x, ...shuffle(rng, others).slice(0, 3)]);
@@ -846,9 +923,9 @@
           <p class="lede">Picture-first drills for the tells that win rounds: buildings and streets, cars, trams and buses, clothes, landmarks, signs, plates and logos.
           Every round ends with a <b>💡 Why this date?</b> breakdown, and the pictures you miss come back more often.</p>
           <div class="row">
-            <a class="btn primary big" href="#/play/architecture?type=mix&filter=all&n=10">Date buildings ▶</a>
+            <a class="btn primary big" href="#/play/round?type=full&filter=all&n=5">🌍 Full round ▶</a>
+            <a class="btn big" href="#/play/architecture?type=mix&filter=all&n=10">Date buildings</a>
             <a class="btn big" href="#/play/landmarks?type=where&filter=all&n=10">📍 Pin landmarks</a>
-            <a class="btn big" href="#/mode/transport">🚋 Public transport</a>
             <a class="btn ghost big" href="#/sheets">Cheat sheets</a>
           </div>
           <p class="sub small">Playing 2v2? Open a mode, press <b>Challenge link</b> and send it: you both get the same rounds.</p>
@@ -887,7 +964,7 @@
           ${seg('Question', 'type', m.types, last.type, m.types.length > 2 ? 'wide' : '')}
           ${m.filters ? `<label class="field"><span>Focus</span><select name="filter">${m.filters.map(o => `<option value="${o.id}"${o.id === last.filter ? ' selected' : ''}>${esc(o.label)}</option>`).join('')}</select></label>` : ''}
           <div class="two">
-            ${seg('Rounds', 'rounds', [{ id: '5', label: '5' }, { id: '10', label: '10' }, { id: '20', label: '20' }, { id: '0', label: '∞' }], last.rounds || '10', 'compact')}
+            ${seg('Rounds', 'rounds', [{ id: '5', label: '5' }, { id: '10', label: '10' }, { id: '20', label: '20' }, { id: '0', label: '∞' }], last.rounds || m.rounds || '10', 'compact')}
             ${seg('Timer', 'timer', [{ id: '0', label: 'Off' }, { id: '60', label: '60s' }, { id: '30', label: '30s' }, { id: '15', label: '15s' }], last.timer || '0', 'compact')}
           </div>
           <div class="row actions">
@@ -926,17 +1003,17 @@
     setNav('home');
     const n = +(q.get('n') || 10);
     const seed = q.get('seed');
-    game = { id, m, n, seed, limit: +(q.get('t') || 0), rng: rngFrom(seed || Math.random()), s: { type: q.get('type') || m.types[0].id, filter: q.get('filter') || 'all' }, round: 0, total: 0, log: [], token: Symbol() };
+    game = { id, m, n, seed, limit: +(q.get('t') || 0), rng: rngFrom(seed || Math.random()), s: { type: q.get('type') || m.types[0].id, filter: q.get('filter') || 'all' }, round: 0, total: 0, log: [], token: Symbol(), max: m.max || 1000 };
     const baseWeight = seed ? NO_WEIGHT : missWeight(id);
     // Items already shown in this game are very unlikely to be picked again.
     const seen = game.seen = new Set();
     game.weight = k => seen.has(k) ? 0.01 : baseWeight(k);
     nextRound();
   }
-  const cls = pts => pts >= 900 ? 'good' : pts >= 400 ? 'ok' : 'bad';
+  const cls = (pts, max = 1000) => pts >= max * .9 ? 'good' : pts >= max * .4 ? 'ok' : 'bad';
   function pips(g) {
     if (!g.n || g.n > 20) return '';
-    return `<div class="pips">${Array.from({ length: g.n }, (_, i) => `<i class="${g.log[i] ? cls(g.log[i].pts) : i === g.round - 1 ? 'cur' : ''}"></i>`).join('')}</div>`;
+    return `<div class="pips">${Array.from({ length: g.n }, (_, i) => `<i class="${g.log[i] ? cls(g.log[i].pts, g.max) : i === g.round - 1 ? 'cur' : ''}"></i>`).join('')}</div>`;
   }
   function hud(g, q, clock = true) {
     return `<div class="hud" style="--h:${g.m.hue}">
@@ -1070,6 +1147,11 @@
     if (q.kind === 'year') {
       answerUi = tapeHtml(lo, hi);
       bar = `<div class="barval"><span class="yearval" id="yv">${start}</span><small>drag the scale</small></div><button class="btn primary big" id="go">Lock in</button>`;
+    } else if (q.kind === 'full') {
+      answerUi = `<div id="tapebox">${tapeHtml(lo, hi)}</div>` + (hasMap()
+        ? `<div class="mapbox"><div id="map" class="map"></div><div class="maphint" id="maphint">📍 Tap the map to drop your pin</div></div>`
+        : `<p class="sub center">The map could not load (is cdnjs or the map tile server blocked?).</p>`);
+      bar = `<div class="barval"><span class="yearval" id="yv">${start}</span><small id="pinstate">drag the scale · drop a pin</small></div><button class="btn primary big" id="go" disabled>Lock in</button>`;
     } else if (q.kind === 'map') {
       answerUi = hasMap()
         ? `<div class="mapbox"><div id="map" class="map"></div><div class="maphint" id="maphint">📍 Tap the map to drop your pin</div></div>`
@@ -1083,7 +1165,7 @@
       answerUi = `<div class="choices">${q.options.map((o, i) => `<button class="btn choice" data-id="${esc(o.id)}"><kbd>${i + 1}</kbd><span>${esc(o.label)}</span></button>`).join('')}</div>`;
       bar = `<div class="barval"><span class="barhint">Tap an answer<span class="kbdhint"> · or press <kbd>1</kbd>–<kbd>4</kbd></span></span></div>`;
     }
-    $('.play').innerHTML = `<div class="fit">${hud(g, q)}<div class="board k-${q.kind}${q.kind === 'map' ? ' maplay' : ''}"><div class="stage">${q.media}</div>
+    $('.play').innerHTML = `<div class="fit">${hud(g, q)}<div class="board k-${q.kind}${q.kind === 'map' || q.kind === 'full' ? ' maplay' : ''}"><div class="stage">${q.media}</div>
       <div class="console"><h2 class="prompt">${q.prompt}</h2>
       <div id="answer">${answerUi}</div></div></div></div>
       <div class="actbar" id="actbar">${bar}</div>
@@ -1096,17 +1178,13 @@
       if (canHover()) $('#tape').focus({ preventScroll: true });
     } else if (q.kind === 'map') {
       if (!hasMap()) return;
-      const map = g.map = newMap($('#map'));
-      g.pin = null; g.pinM = null;
-      const setPin = ll => { const w = ll.wrap(); g.pin = { lat: w.lat, lon: w.lng }; $('#go').disabled = false; $('#maphint').hidden = true; $('#pinstate').textContent = '📍 Pin dropped · drag it to adjust'; };
-      map.on('click', e => {
-        if (g.answered === g.round) return;
-        if (g.pinM) g.pinM.setLatLng(e.latlng);
-        else g.pinM = L.marker(e.latlng, { icon: pinIcon('guess'), draggable: true, keyboard: false }).addTo(map).on('dragend', ev => setPin(ev.target.getLatLng()));
-        setPin(e.latlng);
-      });
-      setTimeout(() => map.invalidateSize(), 60);
+      pinMap(g);
       $('#go').onclick = () => { if (g.pin) answer(g.pin); };
+    } else if (q.kind === 'full') {
+      const yv = $('#yv');
+      const tape = g.tape = tapeInit($('#tape'), lo, hi, start, y => { yv.textContent = y; });
+      $('#go').onclick = () => { if (g.pin) answer({ year: tape.value, pin: g.pin }); };
+      if (hasMap()) pinMap(g);
     } else if (q.kind === 'text') {
       $('#tform').onsubmit = e => { e.preventDefault(); answer($('#ta').value); };
       if (canHover()) $('#ta').focus({ preventScroll: true });
@@ -1115,6 +1193,19 @@
     }
     $$('.qcell').forEach(c => c.onclick = () => { const im = q.imgs[+c.dataset.q]; openLB({ src: im.src, title: `Picture ${+c.dataset.q + 1} of ${q.imgs.length}`, body: '<p class="sub">Tap outside the picture to go back.</p>' }); });
     if (g.limit) startClock(g);
+  }
+  // The pin map of a map / full round: tap to drop the pin, drag it to adjust; "Lock in" unlocks once a pin is down.
+  function pinMap(g) {
+    const map = g.map = newMap($('#map'));
+    g.pin = null; g.pinM = null;
+    const setPin = ll => { const w = ll.wrap(); g.pin = { lat: w.lat, lon: w.lng }; $('#go').disabled = false; $('#maphint').hidden = true; $('#pinstate').textContent = '📍 Pin dropped · drag it to adjust'; };
+    map.on('click', e => {
+      if (g.answered === g.round) return;
+      if (g.pinM) g.pinM.setLatLng(e.latlng);
+      else g.pinM = L.marker(e.latlng, { icon: pinIcon('guess'), draggable: true, keyboard: false }).addTo(map).on('dragend', ev => setPin(ev.target.getLatLng()));
+      setPin(e.latlng);
+    });
+    setTimeout(() => map.invalidateSize(), 60);
   }
   function startClock(g) {
     let left = g.limit; const round = g.round;
@@ -1128,6 +1219,7 @@
       const q = g.q;
       if (q.kind === 'year') answer(g.tape.value, true);
       else if (q.kind === 'map') answer(g.pin || null, true);
+      else if (q.kind === 'full') answer({ year: g.tape.value, pin: g.pin || null }, true);
       else if (q.kind === 'text') answer($('#ta').value, true);
       else answer(null, true);
     }, 1000);
@@ -1144,9 +1236,9 @@
     let pts, verdict;
     if (q.kind === 'year') {
       g.lastGuess = val;
-      const r = yearScore(val, q.f, q.t); pts = r.pts;
+      const r = yearScore(val, q.f, q.t, q.also); pts = r.pts;
       verdict = r.off === 0 ? `Spot on: <b>${val}</b>` : `You said <b>${val}</b>, ${r.off} year${r.off === 1 ? '' : 's'} off`;
-      $('#answer').innerHTML = `<div class="yearline">${yearLine(val, q.f, q.t)}</div>`;
+      $('#answer').innerHTML = `<div class="yearline">${yearLine(val, q.f, q.t, q.also)}</div>`;
     } else if (q.kind === 'map') {
       // A question can have several right places (a tram that runs in many cities): the nearest one counts.
       const places = (q.places || [[q.place, q.lat, q.lon]]).map(([n, lat, lon]) => ({ n, lat, lon }));
@@ -1154,21 +1246,20 @@
       const d = val ? km(val, near) : null, r = q.r || 25;
       pts = val ? geoScore(d, r) : 0;
       verdict = !val ? 'No pin dropped' : d <= r ? `Spot on: <b>${fmtKm(d)}</b> from ${esc(near.n)}` : `<b>${fmtKm(d)}</b> from ${esc(near.n)}`;
-      const map = g.map;
-      if (map) {
-        if (g.pinM) g.pinM.dragging.disable();
-        // Draw the answer on the same copy of the world as the pin, so the line takes the short way round.
-        const gl = g.pinM ? g.pinM.getLatLng().lng : near.lon;
-        const wrap = lon => { while (lon - gl > 180) lon -= 360; while (gl - lon > 180) lon += 360; return lon; };
-        places.filter(x => x !== near).forEach(x => L.circleMarker([x.lat, wrap(x.lon)], { radius: 6, color: '#fff', weight: 2, fillColor: '#2f9e5b', fillOpacity: 1 }).addTo(map).bindTooltip(esc(x.n)));
-        const tl = wrap(near.lon);
-        L.marker([near.lat, tl], { icon: pinIcon('truth'), keyboard: false }).addTo(map)
-          .bindTooltip(esc(q.places ? near.n : q.place), { permanent: true, direction: 'top', offset: [0, -30], className: 'pintip' });
-        if (g.pinM) {
-          L.polyline([g.pinM.getLatLng(), [near.lat, tl]], { color: '#1d1a16', weight: 3, dashArray: '2 8', lineCap: 'round' }).addTo(map);
-          map.flyToBounds(L.latLngBounds([g.pinM.getLatLng(), [near.lat, tl]]).pad(0.35), { maxZoom: 11, duration: 0.8 });
-        } else map.flyTo([near.lat, tl], 6, { duration: 0.8 });
-      }
+      showTruth(g, q, places, near);
+    } else if (q.kind === 'full') {
+      // TimeGuessr scoring: year (out of 5,000) + place (out of 5,000). Without exact coordinates the whole
+      // country (r km around its centre) counts as the right place.
+      g.lastGuess = val.year;
+      const off = Math.abs(val.year - q.f), yp = tgYear(off);
+      const d = val.pin ? km(val.pin, q) : null, gp = val.pin ? tgGeo(Math.max(0, d - (q.r || 0))) : 0;
+      pts = yp + gp;
+      const fmt = n => n.toLocaleString('en');
+      verdict = `📅 <b>${val.year}</b>${off ? `, ${off} off` : ', spot on'} · ${fmt(yp)} &nbsp; 📍 ${val.pin ? `<b>${fmtKm(d)}</b>${q.r && d <= q.r ? ' (in the country)' : ''}` : 'no pin'} · ${fmt(gp)}`;
+      $('#tapebox').innerHTML = `<div class="yearline">${yearLine(val.year, q.f, q.t)}</div>`;
+      const pl = { n: q.place, lat: q.lat, lon: q.lon };
+      showTruth(g, q, [pl], pl);
+      if (g.map && q.r) L.circle([q.lat, q.lon], { radius: q.r * 1000, color: '#2f9e5b', weight: 1.5, fillOpacity: 0.08, interactive: false }).addTo(g.map);
     } else if (q.kind === 'text') {
       const r = judgeLang(val, q.lang); pts = r.pts; verdict = r.msg;
       const inp = $('#ta'); inp.disabled = true; inp.classList.add(pts >= 900 ? 'right' : pts ? 'close' : 'wrong'); $('#go').disabled = true;
@@ -1180,18 +1271,18 @@
     if (timedOut) verdict = `⏱ Time's up. ${verdict}`;
     g.total += pts;
     g.log.push({ label: q.label, pts, sub: q.sub });
-    recordRound(q.sub || g.id, q.key, q.label, pts);
+    recordRound(q.sub || g.id, q.key, q.label, Math.round(pts * 1000 / g.max)); // stats stay on the 1000 scale
     $('#score').innerHTML = `<span class="rd">Round ${g.round}${g.n ? ' / ' + g.n : ''}</span><b>${g.total.toLocaleString('en')}</b><small>pts</small>`;
     const pp = $('.pips'); if (pp) pp.outerHTML = pips(g);
     const credits = `<div class="credits">${roundImgs(q).map(credit).join('')}</div>`;
     // Score and "Next" take the place of "Lock in" in the bar pinned to the bottom of the screen, so they never
     // need a scroll; the explanation sits underneath it.
     const bar = $('#actbar');
-    bar.className = `actbar done ${cls(pts)}`;
-    bar.innerHTML = `<div class="barres"><div class="ptsbox"><span class="pts" id="pts">+0</span><small>/ 1000</small></div><div class="vwrap"><div class="verdict">${verdict}</div><button class="whylink" id="why" type="button">Why? See the answer ↓</button></div></div>
+    bar.className = `actbar done ${cls(pts, g.max)}`;
+    bar.innerHTML = `<div class="barres"><div class="ptsbox"><span class="pts" id="pts">+0</span><small>/ ${g.max.toLocaleString('en')}</small></div><div class="vwrap"><div class="verdict">${verdict}</div><button class="whylink" id="why" type="button">Why? See the answer ↓</button></div></div>
       <button class="btn primary big" id="next">${g.n && g.round >= g.n ? 'Results' : 'Next'} <span aria-hidden="true">→</span></button>
-      <div class="scorebar"><i style="width:${pts / 10}%"></i></div>`;
-    $('#reveal').innerHTML = `<div class="reveal ${cls(pts)}">
+      <div class="scorebar"><i style="width:${pts / g.max * 100}%"></i></div>`;
+    $('#reveal').innerHTML = `<div class="reveal ${cls(pts, g.max)}">
         <p class="eyebrow">The answer</p>
         <div class="explain">${q.reveal}</div>${credits}
         <div class="row"><a class="btn ghost sm" href="#/mode/${g.id}">Quit game</a></div></div>`;
@@ -1200,14 +1291,31 @@
     $('#why').onclick = () => $('#reveal .reveal').scrollIntoView({ behavior: 'smooth', block: 'start' });
     $('#next').focus({ preventScroll: true });
   }
-  function yearLine(guess, f, t) {
+  // After a map / full round: show the right place (and any other right places), and a line from the pin to it.
+  function showTruth(g, q, places, near) {
+    const map = g.map; if (!map) return;
+    if (g.pinM) g.pinM.dragging.disable();
+    // Draw the answer on the same copy of the world as the pin, so the line takes the short way round.
+    const gl = g.pinM ? g.pinM.getLatLng().lng : near.lon;
+    const wrap = lon => { while (lon - gl > 180) lon -= 360; while (gl - lon > 180) lon += 360; return lon; };
+    places.filter(x => x !== near).forEach(x => L.circleMarker([x.lat, wrap(x.lon)], { radius: 6, color: '#fff', weight: 2, fillColor: '#2f9e5b', fillOpacity: 1 }).addTo(map).bindTooltip(esc(x.n)));
+    const tl = wrap(near.lon);
+    L.marker([near.lat, tl], { icon: pinIcon('truth'), keyboard: false }).addTo(map)
+      .bindTooltip(esc(q.places ? near.n : q.place), { permanent: true, direction: 'top', offset: [0, -30], className: 'pintip' });
+    if (g.pinM) {
+      L.polyline([g.pinM.getLatLng(), [near.lat, tl]], { color: '#1d1a16', weight: 3, dashArray: '2 8', lineCap: 'round' }).addTo(map);
+      map.flyToBounds(L.latLngBounds([g.pinM.getLatLng(), [near.lat, tl]]).pad(0.35), { maxZoom: 11, duration: 0.8 });
+    } else map.flyTo([near.lat, tl], 6, { duration: 0.8 });
+  }
+  function yearLine(guess, f, t, also) {
     const pos = y => ((y - MIN_YEAR) / (NOW - MIN_YEAR) * 100).toFixed(2) + '%';
     const hi = t == null ? NOW : t;
-    return `<div class="track"><div class="band" style="left:${pos(f)};width:calc(${pos(hi)} - ${pos(f)} + 4px)"></div><div class="mark guess" style="left:${pos(guess)}"><span>${guess}</span></div><div class="mark truth" style="left:${pos(f)}"><span>${f === hi ? f : f + '–' + (t == null ? 'now' : hi)}</span></div></div><div class="axis">${[1900, 1925, 1950, 1975, 2000].map(y => `<span style="left:${pos(y)}">${y}</span>`).join('')}<span style="left:100%">${NOW}</span></div>`;
+    const band2 = also ? `<div class="band" style="left:${pos(also[0])};width:calc(${pos(also[1] == null ? NOW : also[1])} - ${pos(also[0])} + 4px)"></div>` : '';
+    return `<div class="track"><div class="band" style="left:${pos(f)};width:calc(${pos(hi)} - ${pos(f)} + 4px)"></div>${band2}<div class="mark guess" style="left:${pos(guess)}"><span>${guess}</span></div><div class="mark truth" style="left:${pos(f)}"><span>${f === hi ? f : f + '–' + (t == null ? 'now' : hi)}</span></div></div><div class="axis">${[1900, 1925, 1950, 1975, 2000].map(y => `<span style="left:${pos(y)}">${y}</span>`).join('')}<span style="left:100%">${NOW}</span></div>`;
   }
   function endGame() {
-    const g = game; const max = g.log.length * 1000;
-    const spot = g.log.filter(l => l.pts >= 900).length;
+    const g = game; const max = g.log.length * g.max;
+    const spot = g.log.filter(l => l.pts >= g.max * .9).length;
     const text = `TimeTrainer · ${g.m.title}${g.seed ? ' · challenge ' + g.seed : ''}: ${g.total}/${max} pts (${spot}/${g.log.length} perfect)`;
     recordGame({ mode: g.id, pts: g.total, max, seed: g.seed || null, at: Date.now() });
     const p = max ? g.total / max : 0;
@@ -1218,7 +1326,7 @@
         <p class="sub">${spot} of ${g.log.length} spot on · ${Math.round(p * 100)}% of the maximum</p>
         <div class="row"><button class="btn primary" id="again">Play again ▶</button><button class="btn" id="share">Copy result</button><a class="btn ghost" href="#/mode/${g.id}">Settings</a><a class="btn ghost" href="#/sheets/${sheetFor(g.id)}">Cheat sheet</a></div></div>
       </div>
-      <ol class="results">${g.log.map(l => `<li class="${cls(l.pts)}"><span class="lab">${l.sub ? MODES[l.sub].icon + ' ' : ''}${esc(l.label)}</span><span class="bar"><i style="width:${l.pts / 10}%"></i></span><b>${l.pts}</b></li>`).join('')}</ol></section>`;
+      <ol class="results">${g.log.map(l => `<li class="${cls(l.pts, g.max)}"><span class="lab">${l.sub ? MODES[l.sub].icon + ' ' : ''}${esc(l.label)}</span><span class="bar"><i style="width:${l.pts / g.max * 100}%"></i></span><b>${l.pts.toLocaleString('en')}</b></li>`).join('')}</ol></section>`;
     $('#share').onclick = () => copyText(text + (g.seed ? '\n' + location.href : ''));
     $('#again').onclick = () => { const q = new URLSearchParams(location.hash.split('?')[1] || ''); q.delete('seed'); location.hash = `#/play/${g.id}?${q}&r=${Date.now() % 1e5}`; };
   }
@@ -1306,8 +1414,8 @@
       const decs = [...new Set(cars.map(c => decade(c.f)))].sort((a, b) => a - b);
       app.innerHTML = `<section>${head('Car gallery', `<p class="sub">Sorted by launch year. Hover/tap a card for the tell. ${D.cars.about}</p>`)}
         <div class="chips">${decs.map(d => `<a class="chip" href="#dec${d}" onclick="document.getElementById('dec${d}').scrollIntoView({behavior:'smooth'});return false">${d}s</a>`).join('')}</div>
-        ${decs.map(d => `<h2 id="dec${d}" class="dechead">${d}s</h2><div class="grid gallery">${cars.filter(c => decade(c.f) === d).sort((a, b) => a.f - b.f).map(c => leadCard(c.w, `<div class="cap"><b>${esc(c.n)}</b><span>${range(c.f, c.t)} · ${esc(c.r)}</span><em>${esc(c.tell)}</em></div>`,
-          () => { const row = carRow(c.f); return { title: `${esc(c.n)} <small>${range(c.f, c.t)}</small>`, body: `<p class="tell">${esc(c.tell)}</p>${why(c.f, c.f, ['cars', 'street'], { lead: row ? `<p class="thispic"><b>${esc(row[0])} car shapes:</b> ${esc(row[1])}</p>` : '' })}` }; })).join('')}</div>`).join('')}</section>`;
+        ${decs.map(d => `<h2 id="dec${d}" class="dechead">${d}s</h2><div class="grid gallery">${cars.filter(c => decade(c.f) === d).sort((a, b) => a.f - b.f).map(c => leadCard(c.nolead ? '' : c.w, `<div class="cap"><b>${esc(c.n)}</b><span>${range(c.f, c.t)} · ${esc(c.r)}</span><em>${esc(c.tell)}</em></div>`,
+          () => { const row = carRow(c.f); return { title: `${esc(c.n)} <small>${range(c.f, c.t)}</small>`, body: `<p class="tell">${esc(c.tell)}</p>${why(c.f, c.f, ['cars', 'street'], { lead: row ? `<p class="thispic"><b>${esc(row[0])} car shapes:</b> ${esc(row[1])}</p>` : '' })}` }; }, c.nolead ? catsOf(c)[0] : '')).join('')}</div>`).join('')}</section>`;
       loadLeads();
     } else if (id === 'landmarks') {
       app.innerHTML = `<section>${head('Landmarks', `<p class="sub">${esc(D.landmarks.about)}</p>`)}
@@ -1326,8 +1434,8 @@
     } else if (id === 'people') {
       app.innerHTML = `<section>${head('People', `<p class="sub">${esc(PE.about)} Click any picture for the explanation.</p>`)}
         <div class="chips">${PE.regions.map((g, i) => `<a class="chip" href="#pg${i}" data-jump="pg${i}">${esc(g)}</a>`).join('')}</div>
-        ${PE.regions.map((g, i) => `<h2 id="pg${i}" class="dechead">${esc(g)}</h2><div class="grid gallery">${people.filter(x => x.g === g).sort((a, b) => a.f - b.f).map(x => leadCard(x.w, `<div class="cap"><b>${esc(x.n)}</b><span>${range(x.f, x.t >= NOW ? null : x.t)} · ${esc(x.place[0])}</span><em>${esc(x.tell)}</em></div>`,
-          () => ({ title: `${esc(x.n)} <small>${range(x.f, x.t >= NOW ? null : x.t)}</small>`, body: `<p class="tell">${esc(x.tell)}</p><p class="sub">${esc(x.k)} · ${esc(x.place[0])}</p>${why(x.f, Math.min(x.t, NOW), ['people', 'events'], { sum: 'Their time:' })}` }))).join('')}</div>`).join('')}</section>`;
+        ${PE.regions.map((g, i) => `<h2 id="pg${i}" class="dechead">${esc(g)}</h2><div class="grid gallery">${people.filter(x => x.g === g).sort((a, b) => a.f - b.f).map(x => leadCard(x.w, `<div class="cap"><b>${esc(x.n)}</b><span>${personSpan(x)} · ${esc(x.place[0])}</span><em>${esc(x.tell)}</em></div>`,
+          () => ({ title: `${esc(x.n)} <small>${personSpan(x)}</small>`, body: `<p class="tell">${esc(x.tell)}</p><p class="sub">${esc(x.k)} · ${esc(x.place[0])}</p>${why(x.f, Math.min(x.t, NOW), ['people', 'events'], { sum: 'Their time:' })}` }))).join('')}</div>`).join('')}</section>`;
       $$('[data-jump]').forEach(a => a.onclick = ev => { ev.preventDefault(); document.getElementById(a.dataset.jump).scrollIntoView({ behavior: 'smooth' }); });
       loadLeads();
     } else if (id === 'periods') {

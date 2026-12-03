@@ -300,6 +300,10 @@ main:has(> .play) { padding-top: 10px; }
 .mapbox { position: relative; flex: 1; min-height: 0; border-radius: var(--r); overflow: hidden; border: 1px solid var(--line); box-shadow: 0 20px 50px -30px #000; }
 .map { position: absolute; inset: 0; background: #aad3df; }
 .maphint { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 500; pointer-events: none; padding: 7px 14px; border-radius: 999px; background: #14110ee0; color: var(--ink); font-size: .85rem; white-space: nowrap; box-shadow: 0 6px 18px -6px #000; }
+/* full round: the time scale above the map */
+.k-full #answer { gap: 10px; }
+.k-full #tapebox { flex: none; }
+.k-full .yearline { padding: 22px 8px 0; }
 @media (min-width: 900px) {
   .maplay { flex-direction: row; gap: 16px; }
   .maplay .stage { flex: 1.05 1 0; }

@@ -37,10 +37,16 @@ CAT_NAME = {"Franklin D. Roosevelt": "Franklin Delano Roosevelt", "Dwight D. Eis
             "Pope Francis": "Franciscus"}
 
 
-def p(n, w, k, f, t, country, tell, cats=None):
+def p(n, w, k, f, t, country, tell, cats=None, also=None, more=None):
+    """also: a second [from, to] time in power (to None = still); more: other countries that also count on the map."""
     lat, lon, r = COUNTRY[country]
-    P.append({"n": n, "w": w, "k": k, "f": f, "t": t, "g": REGION.get(country, "Europe"), "place": [country, lat, lon], "r": r,
-              "tell": tell, "cats": cats if cats is not None else [CAT_NAME.get(w, w)]})
+    x = {"n": n, "w": w, "k": k, "f": f, "t": t, "g": REGION.get(country, "Europe"), "place": [country, lat, lon], "r": r,
+         "tell": tell, "cats": cats if cats is not None else [CAT_NAME.get(w, w)]}
+    if also:
+        x["also"] = also
+    if more:
+        x["places"] = [[c, *COUNTRY[c][:2]] for c in [country] + more]
+    P.append(x)
 
 
 L, R, V, I = "Leader", "Royal", "Revolutionary", "Icon"
@@ -60,7 +66,7 @@ p("George H. W. Bush", "George H. W. Bush", L, 1989, 1993, US, "Tall, thin, grey
 p("Bill Clinton", "Bill Clinton", L, 1993, 2001, US, "Grey-white hair, big nose, saxophone")
 p("George W. Bush", "George W. Bush", L, 2001, 2009, US, "Short grey hair, squint, 9/11 and Iraq War")
 p("Barack Obama", "Barack Obama", L, 2009, 2017, US, "Short hair going grey, big ears, 'Hope' posters")
-p("Donald Trump", "Donald Trump", L, 2017, 2021, US, "Blond swept hair, red tie, red MAGA caps (president again from 2025)")
+p("Donald Trump", "Donald Trump", L, 2017, 2021, US, "Blond swept hair, red tie, red MAGA caps; president 2017–2021 and again from 2025", also=[2025, None])
 p("Joe Biden", "Joe Biden", L, 2021, 2025, US, "White hair, aviator sunglasses (vice-president 2009–2017)")
 p("Martin Luther King Jr.", "Martin Luther King Jr.", V, 1955, 1968, US, "Civil-rights leader with a thin moustache, at marches and pulpits")
 p("Elvis Presley", "Elvis Presley", I, 1954, 1977, US, "Black quiff and sideburns; later white jumpsuits")
@@ -77,7 +83,7 @@ p("Harold Macmillan", "Harold Macmillan", L, 1957, 1963, UK, "Droopy moustache, 
 p("Margaret Thatcher", "Margaret Thatcher", L, 1979, 1990, UK, "Helmet of blonde hair, pearls and handbag")
 p("Tony Blair", "Tony Blair", L, 1997, 2007, UK, "Wide grin, receding hair, New Labour")
 p("The Beatles", "The Beatles", I, 1962, 1970, UK, "Mop-top haircuts and collarless suits early, beards and hippie clothes late")
-p("Charlie Chaplin", "Charlie Chaplin", I, 1914, 1952, UK, "Toothbrush moustache, bowler hat, cane (the Tramp)")
+p("Charlie Chaplin", "Charlie Chaplin", I, 1914, 1952, US, "Toothbrush moustache, bowler hat, cane (the Tramp); born in London, but his films and most photos of him are from Hollywood", more=[UK])
 # ---------------------------------------------------------------- France, Germany, Italy, Spain
 p("Charles de Gaulle", "Charles de Gaulle", L, 1958, 1969, FR, "Very tall, big nose, kepi or dark suit (Free French leader 1940–46 too)")
 p("François Mitterrand", "François Mitterrand", L, 1981, 1995, FR, "Bald crown, scarf and hat")
@@ -109,7 +115,7 @@ p("Václav Havel", "Václav Havel", L, 1989, 2003, "Czech Republic", "Playwright
 p("Volodymyr Zelenskyy", "Volodymyr Zelenskyy", L, 2019, 2026, "Ukraine", "Clean-shaven in suits until 2022, then beard and olive T-shirts")
 # ---------------------------------------------------------------- Asia
 p("Sun Yat-sen", "Sun Yat-sen", V, 1912, 1925, "China", "Moustache, Sun Yat-sen suit; founding father of the Republic of China")
-p("Chiang Kai-shek", "Chiang Kai-shek", L, 1928, 1975, "Taiwan", "Bald head, military uniform; China until 1949, then Taiwan")
+p("Chiang Kai-shek", "Chiang Kai-shek", L, 1928, 1975, "China", "Bald head, military uniform; mainland China until 1949, then Taiwan", more=["Taiwan"])
 p("Mao Zedong", "Mao Zedong", L, 1949, 1976, "China", "Round face, high forehead, grey Mao suit; portrait over Tiananmen")
 p("Deng Xiaoping", "Deng Xiaoping", L, 1978, 1992, "China", "Very short, Mao suit, opened China to the world")
 p("Xi Jinping", "Xi Jinping", L, 2012, 2026, "China", "Broad face, dark side-parted hair, dark suit")
@@ -138,7 +144,7 @@ p("Juan Perón", "Juan Perón", L, 1946, 1974, "Argentina", "Slick black hair, b
 p("Eva Perón", "Eva Perón", I, 1946, 1952, "Argentina", "Blonde hair in a bun, glamorous dresses ('Evita')")
 p("Augusto Pinochet", "Augusto Pinochet", L, 1973, 1990, "Chile", "Dark glasses, cap and cape, grey moustache")
 p("Getúlio Vargas", "Getúlio Vargas", L, 1930, 1954, "Brazil", "Short and round with a smile and cigar")
-p("Luiz Inácio Lula da Silva", "Luiz Inácio Lula da Silva", L, 2003, 2010, "Brazil", "Grey beard, missing finger; president again from 2023")
+p("Luiz Inácio Lula da Silva", "Luiz Inácio Lula da Silva", L, 2003, 2010, "Brazil", "Grey beard, missing finger; president 2003–2010 and again from 2023", also=[2023, None])
 p("Pope John Paul II", "Pope John Paul II", L, 1978, 2005, "Vatican", "White cassock, kissing the ground; 'popemobile' from 1981")
 p("Pope Francis", "Pope Francis", L, 2013, 2025, "Vatican", "Simple white cassock, glasses, warm smile")
 

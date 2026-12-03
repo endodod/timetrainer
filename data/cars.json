@@ -218,7 +218,7 @@
    "r": "DE",
    "tell": "Everywhere 1950s–70s Europe; split rear window until 1953, small oval until 1957; Mexico taxis until 2000s",
    "cats": [
-    "Volkswagen Beetle"
+    "Volkswagen Type 1"
    ]
   },
   {
@@ -925,11 +925,14 @@
    "n": "Volkswagen Gol (late generations)",
    "w": "Volkswagen Gol",
    "f": 2008,
-   "t": 2023,
+   "t": 2022,
    "r": "BR",
    "tell": "Brazil's best-seller for 27 years; the Gol nameplate dates from 1980",
    "cats": [
-    "Volkswagen Gol"
+    "Volkswagen Gol Mk5",
+    "Volkswagen Gol Mk6",
+    "Volkswagen Gol Mk7",
+    "Volkswagen Gol Mk8"
    ]
   },
   {
@@ -1126,7 +1129,7 @@
    "r": "FR",
    "tell": "Rear-engined small hatch, round lights",
    "cats": [
-    "Renault Twingo"
+    "Renault Twingo III"
    ]
   },
   {
@@ -1213,7 +1216,7 @@
    "r": "DE",
    "tell": "Two-seat city car, wider than the 1998 original",
    "cats": [
-    "Smart Fortwo"
+    "Smart Fortwo (3rd gen)"
    ]
   },
   {
@@ -1235,7 +1238,7 @@
    "r": "UK",
    "tell": "Latest retro Mini; the BMW Mini started in 2001",
    "cats": [
-    "Mini Hatch"
+    "Mini Hatch (J01)"
    ]
   },
   {
@@ -1287,26 +1290,29 @@
    "r": "RO",
    "tell": "Budget saloon with Y-shaped LED lights; the boxy 2004 Logan was everywhere in Eastern Europe",
    "cats": [
-    "Dacia Logan"
+    "Dacia Logan III"
    ]
   },
   {
    "n": "Ford Focus (4th gen)",
-   "w": "Ford Focus (second generation)",
+   "w": "Ford Focus (fourth generation)",
    "f": 2018,
    "t": 2025,
    "r": "US",
-   "tell": "Smooth late-2010s hatch"
+   "tell": "Smooth late-2010s hatch",
+   "cats": [
+    "Ford Focus Mk IV"
+   ]
   },
   {
    "n": "Opel Astra L",
-   "w": "Opel Astra H",
+   "w": "Opel Astra L",
    "f": 2021,
    "t": null,
    "r": "DE",
    "tell": "Black 'Vizor' front, 2020s Opel",
    "cats": [
-    "Opel Astra H"
+    "Opel Astra L"
    ]
   },
   {
@@ -1374,8 +1380,9 @@
    "r": "JP",
    "tell": "Common EV in Norway/Japan",
    "cats": [
-    "Nissan Leaf"
-   ]
+    "Nissan Leaf (ZE1)"
+   ],
+   "nolead": true
   },
   {
    "n": "Dacia Duster (3rd gen)",
@@ -1385,7 +1392,7 @@
    "r": "RO",
    "tell": "Boxy budget SUV; earlier Dusters (2010+) everywhere in Eastern Europe",
    "cats": [
-    "Dacia Duster"
+    "Dacia Duster III"
    ]
   },
   {
@@ -1396,7 +1403,7 @@
    "r": "JP",
    "tell": "Round headlights low, slim lights on top",
    "cats": [
-    "Nissan Juke"
+    "Nissan Juke (F16)"
    ]
   },
   {
@@ -1407,7 +1414,7 @@
    "r": "UK",
    "tell": "Coupe-like SUV, flush door handles",
    "cats": [
-    "Range Rover Evoque"
+    "Range Rover Evoque (L551)"
    ]
   },
   {
@@ -1500,7 +1507,7 @@
    "r": "FR",
    "tell": "Fang LED daytime lights",
    "cats": [
-    "Peugeot 208"
+    "Peugeot 208 B"
    ]
   },
   {

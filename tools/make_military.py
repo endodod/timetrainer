@@ -67,8 +67,8 @@ m("M90 (Sweden)", "M90 (camouflage)", X, 1990, None, "Sweden", ["Sweden"], 500, 
 m("Wz. 93 Pantera (Poland)", "Wz. 93 Pantera", X, 1993, None, "Poland", ["Poland"], 350, "Polish woodland with brown, green and black blotches and thin twigs", ["Wz. 93 Pantera"])
 m("CADPAT (Canada)", "CADPAT", X, 2002, None, "Canada", ["Canada", "Toronto", "Calgary"], 1000, "The first digital pixel camouflage, green and black", ["CADPAT"])
 m("MARPAT", "MARPAT", X, 2002, None, "US Marines", US, 1500, "Pixelated digital woodland or desert with a small eagle-globe-anchor", ["MARPAT"])
-m("MultiCam", "MultiCam", X, 2002, None, "US Army (as OCP from 2015), UK (MTP), Australia", ["United States", "United Kingdom", "Australia"], 1000,
-  "Soft blended tan, green and brown: Afghanistan 2010+", ["MultiCam"])
+m("MultiCam", "MultiCam", X, 2010, None, "US Army (as OCP from 2015), UK (MTP), Australia", ["United States", "United Kingdom", "Australia"], 1000,
+  "Soft blended tan, green and brown: designed in 2002, but in photos it means 2010+ (US troops in Afghanistan from 2010, US Army standard as OCP from 2015)", ["MultiCam"])
 m("UCP (US Army digital)", "Universal Camouflage Pattern", X, 2004, 2019, "United States", US, 1500,
   "Grey-green pixels: US Army in Iraq/Afghanistan 2005–2014", ["Universal Camouflage Pattern"])
 m("EMR 'Digital Flora' (Russia)", None, X, 2008, None, "Russia", SOVIET, 800, "Russian pixel camouflage in green, brown and black", ["EMR camouflage"])
