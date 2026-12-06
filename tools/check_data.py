@@ -9,8 +9,9 @@ Exit code 1 when something is broken (an error), 0 otherwise. Warnings are print
 The offline check runs on every push (.github/workflows/check.yml) and before every deploy; the
 online check runs once a week, because articles get renamed and files get deleted on Wikimedia.
 
-The online check reads the ordinary Wikipedia/Commons pages and the Wikipedia REST API, not the
-MediaWiki action API: shared cloud machines are often rate-limited on that one.
+The online check asks the MediaWiki API 50 titles at a time, the way the site does in the browser, so it
+sees the same redirects, disambiguation pages and lead pictures as players (about 35 requests in all).
+Anything it could not check because of rate limits is a warning, not an error.
 """
 import concurrent.futures, datetime, json, os, re, sys, time, urllib.error, urllib.parse, urllib.request
 
@@ -406,36 +407,85 @@ def get(url, method="GET", tries=6):
     return None, ""
 
 
-def article(title):
-    """'ok', 'nolead', 'disambiguation' or 'missing' for an English Wikipedia article."""
-    st, text = get("https://en.wikipedia.org/api/rest_v1/page/summary/" + urllib.parse.quote(title.replace(" ", "_"), safe=""))
-    if st == 404:
-        return "missing"
+WP_API = "https://en.wikipedia.org/w/api.php"
+COMMONS_API = "https://commons.wikimedia.org/w/api.php"
+
+
+def api(base, params):
+    """One MediaWiki API answer (dict), or None when it could not be had (rate limits, network)."""
+    q = dict(params, action="query", format="json", formatversion="2", redirects="1")
+    st, text = get(base + "?" + urllib.parse.urlencode(q), tries=8)
     if st != 200:
-        return f"HTTP {st}"
-    d = json.loads(text)
-    if d.get("type") == "disambiguation":
-        return "disambiguation"
-    return "ok" if d.get("thumbnail") else "nolead"
+        return None
+    try:
+        return json.loads(text)
+    except json.JSONDecodeError:
+        return None
 
 
-def category(cat):
-    """'ok', 'empty' or 'missing' for a Commons category (soft redirects count as missing: their files moved)."""
-    st, t = get("https://commons.wikimedia.org/wiki/Category:" + urllib.parse.quote(cat.replace(" ", "_")))
-    if st == 404 or (st == 200 and "noarticletext" in t):
-        return "missing"
-    if st != 200:
-        return f"HTTP {st}"
-    if "The following" not in t and re.search(r"category redirect|has been moved|Category redirect", t, re.I):
-        return "redirect"
-    has_files = re.search(r"The following [\d,]+ files? (?:are|is) in this category|This category contains only the following file", t)
-    has_subs = re.search(r"the following [\d,]+ subcategor|This category has only the following subcategory", t, re.I)
-    return "ok" if has_files or has_subs else "empty"
+def batched(base, titles, params, prefix=""):
+    """Look up titles 50 at a time, the way the site does in the browser. Returns {title: page or None}.
+    None means the batch could not be checked; follows redirects, so a page is the one the site ends up on."""
+    out = {}
+    titles = sorted(titles)
+    for i in range(0, len(titles), 50):
+        chunk = titles[i:i + 50]
+        d = api(base, dict(params, titles="|".join(prefix + t for t in chunk)))
+        if d is None:
+            out.update({t: None for t in chunk})
+            continue
+        q = d.get("query", {})
+        name = {prefix + t: prefix + t for t in chunk}
+        for step in ("normalized", "redirects"):
+            for n in q.get(step, []):
+                for k, v in name.items():
+                    if v == n["from"]:
+                        name[k] = n["to"]
+        pages = {pg["title"]: pg for pg in q.get("pages", [])}
+        for t in chunk:
+            out[t] = pages.get(name[prefix + t], {"missing": True})
+        print(f"  {base.split('/')[2]}: {min(i + 50, len(titles))}/{len(titles)}", file=sys.stderr)
+        time.sleep(0.5)
+    return out
 
 
-def commons_file(name):
-    st, _ = get("https://commons.wikimedia.org/wiki/File:" + urllib.parse.quote(name.replace(" ", "_")), method="HEAD")
-    return "ok" if st == 200 else "missing" if st == 404 else f"HTTP {st}"
+def articles_status(titles):
+    """'ok', 'nolead', 'disambiguation', 'missing' or 'unchecked' per Wikipedia article (lead picture as the site sees it)."""
+    pages = batched(WP_API, titles, {"prop": "pageimages|pageprops", "piprop": "name", "ppprop": "disambiguation"})
+    res = {}
+    for t, pg in pages.items():
+        if pg is None:
+            res[t] = "unchecked"
+        elif pg.get("missing") or pg.get("invalid"):
+            res[t] = "missing"
+        elif "disambiguation" in (pg.get("pageprops") or {}):
+            res[t] = "disambiguation"
+        else:
+            res[t] = "ok" if pg.get("pageimage") else "nolead"
+    return res
+
+
+def categories_status(cats):
+    """'ok', 'empty', 'redirect', 'missing' or 'unchecked' per Commons category."""
+    pages = batched(COMMONS_API, cats, {"prop": "categoryinfo|templates", "tltemplates": "Template:Category redirect"}, prefix="Category:")
+    res = {}
+    for c, pg in pages.items():
+        if pg is None:
+            res[c] = "unchecked"
+        elif pg.get("missing") and not pg.get("categoryinfo"):
+            res[c] = "missing"
+        elif pg.get("templates"):
+            res[c] = "redirect"
+        else:
+            info = pg.get("categoryinfo") or {}
+            res[c] = "ok" if info.get("files") or info.get("subcats") else "empty"
+    return res
+
+
+def files_status(files):
+    """'ok', 'missing' or 'unchecked' per Commons file."""
+    pages = batched(COMMONS_API, files, {"prop": "info"}, prefix="File:")
+    return {f: "unchecked" if pg is None else "missing" if pg.get("missing") and not pg.get("known") else "ok" for f, pg in pages.items()}
 
 
 def url_ok(u):
@@ -496,31 +546,34 @@ def check_online(D):
     print(f"Checking {len(leads | articles)} Wikipedia articles, {len(cats)} Commons categories, "
           f"{len(D.get('countries', {}).get('items', [])) + len(D.get('flags', {}).get('items', []))} flag files, "
           f"{len(cover_urls)} cover pictures…", file=sys.stderr)
-    res = run(article, sorted(leads | articles))
-    for t, r in res.items():
+    for t, r in articles_status(leads | articles).items():
         where = ", ".join(users.get(("lead", t), []) + users.get(("article", t), []))
         if r in ("missing", "disambiguation"):
-            err(where, f"Wikipedia article {t!r} is {r}")
+            err(where, f"Wikipedia article {t!r} is {'missing' if r == 'missing' else 'a disambiguation page'}")
         elif r == "nolead" and t in leads:
             warn(where, f"Wikipedia article {t!r} has no lead picture (the quiz falls back to its Commons categories)")
-        elif r.startswith("HTTP") or r == "HTTP None":
-            warn(where, f"Wikipedia article {t!r} could not be checked ({r})")
-    for c, r in run(category, sorted(cats)).items():
+        elif r == "unchecked":
+            warn(where, f"Wikipedia article {t!r} could not be checked (Wikipedia busy or rate-limiting)")
+    for c, r in categories_status(cats).items():
         where = ", ".join(users[("cat", c)])
         if r in ("missing", "redirect"):
             err(where, f"Commons category {c!r} is {'missing' if r == 'missing' else 'a redirect (use its new name)'}")
         elif r == "empty":
             warn(where, f"Commons category {c!r} is empty")
-        elif r != "ok":
-            warn(where, f"Commons category {c!r} could not be checked ({r})")
+        elif r == "unchecked":
+            warn(where, f"Commons category {c!r} could not be checked (Commons busy or rate-limiting)")
     flags = {x["flag"]: f"countries.json · {x['c']}" for x in D.get("countries", {}).get("items", [])}
     flags.update({x["file"]: f"flags.json · {x['n']}" for x in D.get("flags", {}).get("items", [])})
-    for f, r in run(commons_file, sorted(flags)).items():
-        if r != "ok":
-            err(flags[f], f"flag file {f!r} on Commons: {r}")
+    for f, r in files_status(flags).items():
+        if r == "missing":
+            err(flags[f], f"flag file {f!r} is missing on Commons")
+        elif r == "unchecked":
+            warn(flags[f], f"flag file {f!r} could not be checked")
     for t, r in run(url_ok, sorted(cover_urls.values())).items():
-        if r != "ok":
+        if r in ("HTTP 404", "HTTP 410"):
             err("js/app.js · COVER_SRC", f"{t} → {r}")
+        elif r != "ok":
+            warn("js/app.js · COVER_SRC", f"{t} could not be checked ({r})")
     # The photo archives behind Full round and Era mix: one small request each.
     st, t = get("https://www.loc.gov/photos/?dates=1955/1955&fa=online-format:image&fo=json&c=5&at=results")
     if st != 200 or '"results"' not in t:

@@ -1581,8 +1581,8 @@
     } else if (id === 'tech') {
       app.innerHTML = `<section>${head('Tech & gadgets', `<p class="sub">${esc(TE.about)} Click any picture for the explanation.</p>`)}
         <div class="chips">${TE.kinds.map((k, i) => `<a class="chip" href="#tg${i}" data-jump="tg${i}">${esc(k)}</a>`).join('')}</div>
-        ${TE.kinds.map((k, i) => `<h2 id="tg${i}" class="dechead">${esc(k)}</h2><div class="grid gallery">${techs.filter(x => x.k === k).sort((a, b) => a.f - b.f).map(x => leadCard(x.w, `<div class="cap"><b>${esc(x.n)}</b><span>${x.f}</span><em>${esc(x.tell)}</em></div>`,
-          () => ({ title: `${esc(x.n)} <small>${x.f}</small>`, body: `<p class="tell">${esc(x.tell)}</p>${why(x.f, x.f, ['tech', 'street'], { sum: 'Its time:' })}` }))).join('')}</div>`).join('')}</section>`;
+        ${TE.kinds.map((k, i) => `<h2 id="tg${i}" class="dechead">${esc(k)}</h2><div class="grid gallery">${techs.filter(x => x.k === k).sort((a, b) => a.f - b.f).map(x => leadCard(x.nolead ? '' : x.w, `<div class="cap"><b>${esc(x.n)}</b><span>${x.f}</span><em>${esc(x.tell)}</em></div>`,
+          () => ({ title: `${esc(x.n)} <small>${x.f}</small>`, body: `<p class="tell">${esc(x.tell)}</p>${why(x.f, x.f, ['tech', 'street'], { sum: 'Its time:' })}` }), x.nolead ? catsOf(x)[0] : '')).join('')}</div>`).join('')}</section>`;
       $$('[data-jump]').forEach(a => a.onclick = ev => { ev.preventDefault(); document.getElementById(a.dataset.jump).scrollIntoView({ behavior: 'smooth' }); });
       loadLeads();
     } else if (id === 'domains') {

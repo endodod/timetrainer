@@ -53,8 +53,8 @@ C = {  # city coordinates
 CATS = {
     "PCC streetcar": ["PCC-II streetcars of SEPTA", "PCC streetcars in Philadelphia in the 1970s"],
     "Tatra T3": ["Tatra T3", "Tatra T3 in Prague"], "Tatra KT4": ["Tatra KT4"], "Konstal 105Na": ["Konstal 105Na", "Konstal 105N"],
-    "W-class Melbourne tram": ["W class trams", "W-class tram in Melbourne"], "E-class Melbourne tram": ["E class trams"],
-    "Siemens Combino": ["Combino"], "Canadian Light Rail Vehicle": ["CLRVs in Toronto", "Canadian Light Rail Vehicles in Toronto"],
+    "W-class Melbourne tram": ["W class trams"], "E-class Melbourne tram": ["E class trams"],
+    "Siemens Combino": ["Combino"], "Canadian Light Rail Vehicle": ["Canadian Light Rail Vehicles in Toronto"],
     "Alstom Citadis": ["Alstom Citadis"],
     "AEC Routemaster": ["AEC Routemaster"], "New Routemaster": ["New Routemaster"], "Leyland National": ["Leyland National"],
     "Bristol Lodekka": ["Bristol Lodekka"], "GM New Look bus": ["GM New Look buses"], "Ikarus 280": ["Ikarus 280"],
@@ -223,7 +223,7 @@ v("Vande Bharat Express", "Vande Bharat Express", "Train", 2019, None, SA, 200, 
   "Indian semi-high-speed train, first white-blue, then saffron-grey; 2019+")
 v("Indian WDM-2 diesel", "Indian locomotive class WDM-2", "Train", 1962, None, SA, 600, ["Delhi", "Mumbai", "Kolkata", "Chennai"],
   "Hood-unit diesel with a short nose, in many regional liveries; India's workhorse 1962–2010s")
-v("ER2 elektrichka", "ER2", "Train", 1962, None, EB, 150, ["Moscow", "St Petersburg", "Riga", "Tallinn", "Kyiv"],
+v("ER2 elektrichka", "ER2 electric trainset", "Train", 1962, None, EB, 150, ["Moscow", "St Petersburg", "Riga", "Tallinn", "Kyiv"],
   "Green Soviet commuter train ('elektrichka') with a rounded cab, 1962+")
 v("Sapsan", "Sapsan", "Train", 2009, None, EB, 100, ["Moscow", "St Petersburg", "Tver"],
   "Russian Velaro high-speed train, white-red; Moscow–St Petersburg 2009+")
