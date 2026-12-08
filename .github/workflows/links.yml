@@ -1,0 +1,24 @@
+name: Link check
+
+# Once a week: every Wikipedia article, Commons category, flag file and cover picture the site uses
+# still exists, and the Library of Congress and Europeana still answer. Articles get renamed and files
+# deleted on Wikimedia all the time; a failed run (GitHub emails you) lists what to fix in data/*.json.
+on:
+  schedule:
+    - cron: '23 5 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Online data check
+        run: python3 tools/check_data.py --online

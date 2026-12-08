@@ -1,0 +1,34 @@
+name: Check
+
+# On every push and pull request: the data files are valid and the bundle is up to date,
+# the scripts parse, and every page opens and two games play to the end without errors.
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Data files
+        run: python3 tools/check_data.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Scripts parse
+        run: for f in js/*.js tools/smoke.js; do node --check "$f"; done
+      - name: Install a headless browser
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Smoke test (every page, two games, missed-photos pile)
+        run: node tools/smoke.js

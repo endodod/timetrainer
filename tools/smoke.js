@@ -1,0 +1,84 @@
+#!/usr/bin/env node
+/* Smoke test: opens every page of the site in headless Chromium with the network switched off and fails on
+ * any JavaScript error. Also plays two games that need no network (Languages, Domain endings) to the end,
+ * and replays a photo from the missed-photos pile.
+ *
+ *     npm install --no-save playwright && npx playwright install chromium   (once)
+ *     node tools/smoke.js
+ */
+const path = require('path');
+const { chromium } = require('playwright');
+
+const BASE = 'file://' + path.resolve(__dirname, '..', 'index.html');
+// A 1×1 picture, so a pile photo "downloads" without the network.
+const PIXEL = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==';
+const failures = [];
+const fail = msg => { failures.push(msg); console.log('  ✗ ' + msg); };
+
+async function playToEnd(p, hash, answer) {
+  await p.goto(BASE + hash);
+  for (let i = 0; i < 25; i++) {
+    const el = await p.waitForSelector('#go, .choice, .result, #retry', { timeout: 20000 }).catch(() => null);
+    if (!el) return fail(`${hash}: no round appeared`);
+    if (await p.$('.result')) return;
+    if (await p.$('#retry')) return fail(`${hash}: "Couldn't load pictures"`);
+    await answer(p);
+    const next = await p.waitForSelector('#next', { timeout: 5000 }).catch(() => null);
+    if (!next || !(await p.$('#reveal .reveal'))) return fail(`${hash}: no answer shown`);
+    await next.click();
+  }
+  fail(`${hash}: never reached the results`);
+}
+
+(async () => {
+  const browser = await chromium.launch();
+  const ctx = await browser.newContext({ viewport: { width: 1280, height: 860 } });
+  await ctx.route(/^https?:/, r => r.abort()); // no network: fonts, maps and pictures just don't load
+  const p = await ctx.newPage();
+  let errors = [];
+  p.on('pageerror', e => errors.push(e.message));
+  const check = async (label, fn) => {
+    errors = [];
+    try { await fn(); } catch (e) { fail(`${label}: ${e.message.split('\n')[0]}`); }
+    await p.waitForTimeout(300);
+    if (errors.length) fail(`${label}: ${errors.join(' | ')}`);
+    else console.log('  ✓ ' + label);
+  };
+
+  await p.goto(BASE);
+  const modes = await p.$$eval('.card.mode', as => as.map(a => a.getAttribute('href').split('/').pop()));
+  if (modes.length < 10) fail(`home page lists only ${modes.length} modes`);
+  const learn = ['cars', 'outfits', 'plates', 'landmarks', 'architecture', 'houses', 'transport', 'uniforms', 'people', 'events', 'tech', 'hair', 'domains', 'flags', 'languages'];
+  const pages = ['#/', '#/sheets/eras', '#/sheets/languages', '#/stats', '#/mode/review'].concat(modes.map(m => '#/mode/' + m), learn.map(m => '#/learn/' + m));
+  for (const h of pages) {
+    await check(h, async () => {
+      await p.goto(BASE + h);
+      await p.waitForSelector('main#app > *', { timeout: 5000 });
+      if (h.startsWith('#/mode/') && !(await p.$('#setup'))) throw new Error('no setup form');
+    });
+  }
+
+  await check('play Languages to the end', () => playToEnd(p, '#/play/languages?type=lang&filter=all&n=3', p => p.click('.choice')));
+  await check('play Languages (typed) to the end', () => playToEnd(p, '#/play/languages?type=type&filter=all&n=2', async p => { await p.fill('#ta', 'Spanish'); await p.click('#go'); }));
+  await check('play Domain endings to the end', () => playToEnd(p, '#/play/domains?type=which&filter=all&n=3', p => p.click('.choice')));
+
+  await check('missed-photos pile', async () => {
+    await p.evaluate(px => localStorage.setItem('tt_review_v1', JSON.stringify([
+      { id: 'era|test', m: 'era', y: 1955, imgs: [{ src: px, file: '', link: 'https://example.org/photo', desc: 'Test photo', year: 1955, source: 'Test' }], miss: 1, at: Date.now(), last: { year: 1990 } }])), PIXEL);
+    await p.goto(BASE + '#/');
+    if (!(await p.$('.pilebar'))) throw new Error('home page shows no missed-photos bar');
+    await p.goto(BASE + '#/mode/review');
+    await p.check('input[name=type][value=era]', { force: true });
+    await p.click('#setup button[type=submit]');
+    await p.waitForSelector('#go', { timeout: 10000 });
+    await p.click('#go');
+    const last = await p.textContent('.lasttime').catch(() => '');
+    if (!/1990/.test(last)) throw new Error('replay does not show the last answer');
+    await p.click('#next');
+    await p.waitForSelector('.result .pilenote', { timeout: 10000 });
+  });
+
+  await browser.close();
+  console.log(failures.length ? `\n${failures.length} problem(s)` : '\nAll good');
+  process.exit(failures.length ? 1 : 0);
+})();

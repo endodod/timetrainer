@@ -41,6 +41,9 @@ Picture-based training for **TimeGuessr** (1900–today), made for practising 2v
   standard-size thumbnails, and lookups are cached in your browser.
 * **Timer:** optional 60 / 30 / 15 s per round, to practise under ranked pressure.
 * **Weak spots:** items you miss come back more often (stored in your browser).
+* **📌 Missed photos:** every Full round or Era mix photo you score badly on (under 6,000 of 10,000, or 4+ years off in Era mix) goes
+  into a pile in your browser. The home page shows it and the *Missed photos* mode replays it, with what you answered last time.
+  A good answer (8,000+, or within a year) takes a photo out of the pile; another miss makes it come back more often.
 * **Challenge links:** press *Challenge link* and send it to your teammate. You both get the same rounds; compare scores with *Copy result*.
 
 ## Run it
@@ -83,7 +86,12 @@ All content is in `data/*.json` (`cars`, `outfits`, `languages`, `plates`, `land
 `cheatsheet.json` holds the era cards and the language 'tell apart' lists.
 `python3 tools/check_pics.py` counts the pictures behind every building type, vehicle, uniform and person (and shows which regions and decades are covered); it reads the normal Wikipedia/Commons pages, so it works where the API is rate-limited.
 `eras.json` holds the decade-by-decade tells behind the *Why this date?* explanations.
-After editing, rebuild the bundle and the Excel file:
+After editing, check the data, then rebuild the bundle and the Excel file:
+
+```bash
+python3 tools/check_data.py
+```
+
 
 ```bash
 python3 tools/build_data.py
@@ -98,6 +106,16 @@ Map coordinates for landmarks and buildings (`lat`, `lon`) come from each item's
 ```bash
 python3 tools/add_coords.py
 ```
+
+### Checks
+
+| Check | What it catches | When it runs |
+|---|---|---|
+| `python3 tools/check_data.py` | Broken JSON, missing fields, impossible years (ends before it starts), bad coordinates, duplicate answers, links between files (a building's style, a plate's country…), a stale `data/bundle.js` | Every push ([`check.yml`](.github/workflows/check.yml)) and before every deploy |
+| `node tools/smoke.js` | JavaScript errors: opens every page with the network off, plays Languages and Domain endings to the end, replays a missed photo | Every push |
+| `python3 tools/check_data.py --online` | Wikipedia articles that were renamed or deleted, missing Commons categories and flag files, dead cover pictures, the Library of Congress or Europeana not answering | Weekly ([`links.yml`](.github/workflows/links.yml)); GitHub emails you when it fails |
+
+The smoke test needs Playwright once: `npm install --no-save playwright && npx playwright install chromium`.
 
 Optional: `python3 tools/build_data.py --fetch` pre-resolves all image URLs into `data/images.json`
 so the site doesn't have to look them up in the browser. Wikimedia rate-limits shared cloud IPs, so run it from your own machine.
