@@ -45,7 +45,7 @@ m("Advanced Combat Helmet", "Advanced Combat Helmet", H, 2003, None, "United Sta
 m("Slouch hat", "Slouch hat", G, 1900, None, "Australia, New Zealand", ["Australia", "New Zealand"], 1500,
   "Wide-brim felt hat with one side pinned up: Australian troops since the Boer War", ["Slouch hat"])
 m("Budenovka", "Budenovka", G, 1919, 1940, "Red Army", SOVIET, 800, "Pointed cloth helmet with a big red star: Russian Civil War and 1920s–30s",
-  ["People wearing budenovka hat", "Budenovkas"])
+  ["People wearing budenovkas", "Budenovkas"])
 m("Ushanka", "Ushanka", G, 1940, None, "Soviet Union, Russia", SOVIET, 800, "Fur hat with ear flaps, often with a red-star badge: Soviet army from 1940", ["Ushankas"])
 m("Boonie hat", "Boonie hat", G, 1967, None, "United States and many others", US, 1500, "Soft wide-brim jungle hat, first in Vietnam", ["Boonie hats"])
 m("Splittertarnmuster", "Splittertarnmuster", X, 1931, 1945, "Germany", ["Germany"], 400,

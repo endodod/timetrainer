@@ -546,7 +546,66 @@
     }
     return out;
   }
+  /* A Full round question for one photo. Also used to rebuild a photo from the missed-photos pile, so it
+   * needs nothing but the year, the photo and its place. */
+  function roundQ(y, img, pl, filter) {
+    const exact = img.lat != null;
+    const truth = exact ? { lat: img.lat, lon: img.lon, r: 0 } : { lat: pl.lat, lon: pl.lon, r: pl.r };
+    const reveal = `<b>${y}</b> · ${esc(pl.n)}${exact ? ' <small>(📍 where the photo was taken)</small>' : ` <small>(no exact spot on file: a pin within ${pl.r.toLocaleString('en')} km of the centre counts as spot on)</small>`}
+      ${picDesc(img) ? `<p class="thispic"><b>This picture:</b> ${esc(picDesc(img))}</p>` : ''}
+      <p class="sub">Scored like TimeGuessr: the year is worth 5,000 (about 4,500 at 4 years off, 2,500 at 12, 1,000 at 24) and the place 5,000 (about 4,600 at 100 km, 3,000 at 1,000 km, 1,750 at 2,000 km).</p>
+      ${why(y, y, ['photo', 'people', 'street', 'cars', 'tech', 'build'])}`;
+    return Object.assign({ key: 'round:' + y, label: `${y} · ${pl.n}`, media: figure(img, 'a photo'), img, prompt: 'When and where was this photo taken?', kind: 'full',
+      f: y, t: y, place: pl.n, lat: truth.lat, lon: truth.lon, r: truth.r, reveal,
+      photo: { m: 'round', y, pl: { n: pl.n, lat: pl.lat, lon: pl.lon, r: pl.r }, img } }, sliderFor(filter));
+  }
+  // An Era mix question: one picture, or four from the same year.
+  function eraQ(y, imgs, filter) {
+    const n = imgs.length;
+    const media = n === 1 ? figure(imgs[0], 'a photo')
+      : `<div class="media quad">${imgs.map((im, i) => `<button class="qcell" type="button" data-q="${i}" style="--img:url(&quot;${esc(im.src)}&quot;)" aria-label="Open picture ${i + 1}"><img src="${esc(im.src)}" alt="" decoding="async"></button>`).join('')}</div>`;
+    const list = imgs.map(im => `<li>${esc(picDesc(im) || im.desc || 'Untitled photo')}${im.place ? ` <small>(${esc(im.place)})</small>` : ''} <small>· ${esc(im.source || 'Wikimedia Commons')}</small></li>`).join('');
+    const reveal = `<b>${y}</b>${n > 1 ? ' · all four pictures' : ''}<ul class="timeline">${list}</ul>${why(y, y, ['photo', 'people', 'street', 'cars', 'tech'])}`;
+    return Object.assign({ key: 'era:' + y, label: `${y}`, media, img: imgs[0], imgs, prompt: n === 1 ? 'Which year is this photo from?' : 'All four photos are from the same year. Which year?', kind: 'year', f: y, t: y, reveal,
+      photo: { m: 'era', y, imgs } }, sliderFor(filter));
+  }
+
+  /* ---------- missed photos ----------
+   * Full round and Era mix photos you scored badly on go into a pile (in this browser) that the "Missed photos"
+   * mode replays. A good answer takes a photo out of the pile; another miss makes it come back more often. */
+  const REVIEW = 'tt_review_v1', REVIEW_MAX = 60;
+  const MISS_BELOW = 600, CLEAR_FROM = 800; // points on the 1,000 scale (Full round: 6,000 and 8,000 of 10,000)
+  const reviewList = () => store.get(REVIEW, []);
+  const photoImgs = p => p.imgs || [p.img];
+  const photoId = p => p.m + '|' + photoImgs(p).map(im => im.link || im.file || im.src).join('|');
+  // Returns +1 when the photo went into the pile, -1 when it left it, 0 otherwise.
+  function reviewTrack(q, pts1000, last) {
+    if (!q.photo) return 0;
+    const list = reviewList(), id = photoId(q.photo), i = list.findIndex(x => x.id === id);
+    if (pts1000 >= CLEAR_FROM) { if (i < 0) return 0; list.splice(i, 1); store.set(REVIEW, list); return -1; }
+    if (pts1000 >= MISS_BELOW) return 0;
+    const e = i >= 0 ? list.splice(i, 1)[0] : Object.assign({ id, miss: 0, at: Date.now() }, q.photo);
+    e.miss++; e.last = last;
+    list.unshift(e); store.set(REVIEW, list.slice(0, REVIEW_MAX));
+    return i >= 0 ? 0 : 1;
+  }
+  const lastTime = e => !e.last ? '' : `<p class="lasttime">📌 Last time you said <b>${e.last.year}</b>${e.last.year === e.y ? '' : ` (${Math.abs(e.last.year - e.y)} off)`}${e.last.km != null ? `, ${fmtKm(e.last.km)} away` : ''}${e.miss > 1 ? ` · missed ${e.miss} times` : ''}.</p>`;
+
   const MODES = {
+    review: {
+      icon: '📌', title: 'Missed photos', hue: 8, hidden: true, noLearn: true, personal: true,
+      blurb: 'The Full round and Era mix photos you scored badly on. Get one right (or close) and it leaves the pile; miss it again and it comes back more often.',
+      types: [{ id: 'round', label: 'Full round photos (year + place)' }, { id: 'era', label: 'Era mix photos (year only)' }], rounds: '0',
+      maxFor: s => s.type === 'era' ? 1000 : 10000,
+      count: s => reviewList().filter(x => x.m === s.type).length,
+      async question(rng, s, weight) {
+        const pool = reviewList().filter(x => x.m === s.type);
+        if (!pool.length) return null;
+        const e = weightedPick(rng, pool, x => weight('review:' + x.id) * (1 + x.miss));
+        const q = e.m === 'round' ? roundQ(e.y, e.img, e.pl) : eraQ(e.y, e.imgs);
+        return Object.assign(q, { key: 'review:' + e.id, reveal: lastTime(e) + q.reveal });
+      }
+    },
     round: {
       icon: '🌍', title: 'Full round', hue: 200, cover: 'Times Square', noLearn: true, max: 10000, rounds: '5', archives: true,
       blurb: 'The real thing: one everyday photo from anywhere in the world, 1900 to today, from real photo archives (Library of Congress, European national and local archives via Europeana, Wikimedia Commons). Guess the year AND drop a pin, scored like TimeGuessr (up to 5,000 + 5,000 per round).',
@@ -556,15 +615,7 @@
         const f = s.filter || 'all', region = f.startsWith('g:') ? f.slice(2) : null;
         const y = weightedPick(rng, yearSpan(f), yy => weight('round:' + yy));
         const r = await roundPic(rng, y, region);
-        if (!r) return null;
-        const { img, pl } = r, exact = img.lat != null;
-        const truth = exact ? { lat: img.lat, lon: img.lon, r: 0 } : { lat: pl.lat, lon: pl.lon, r: pl.r };
-        const reveal = `<b>${y}</b> · ${esc(pl.n)}${exact ? ' <small>(📍 where the photo was taken)</small>' : ` <small>(no exact spot on file: a pin within ${pl.r.toLocaleString('en')} km of the centre counts as spot on)</small>`}
-          ${picDesc(img) ? `<p class="thispic"><b>This picture:</b> ${esc(picDesc(img))}</p>` : ''}
-          <p class="sub">Scored like TimeGuessr: the year is worth 5,000 (about 4,500 at 4 years off, 2,500 at 12, 1,000 at 24) and the place 5,000 (about 4,600 at 100 km, 3,000 at 1,000 km, 1,750 at 2,000 km).</p>
-          ${why(y, y, ['photo', 'people', 'street', 'cars', 'tech', 'build'])}`;
-        return Object.assign({ key: 'round:' + y, label: `${y} · ${pl.n}`, media: figure(img, 'a photo'), img, prompt: 'When and where was this photo taken?', kind: 'full',
-          f: y, t: y, place: pl.n, lat: truth.lat, lon: truth.lon, r: truth.r, reveal }, sliderFor(f));
+        return r ? roundQ(y, r.img, r.pl, f) : null;
       }
     },
     cars: {
@@ -900,12 +951,7 @@
         const ys = yearSpan(s.filter);
         const y = weightedPick(rng, ys, yy => weight('era:' + yy));
         const imgs = await eraPics(rng, y, n);
-        if (imgs.length < n) return null;
-        const media = n === 1 ? figure(imgs[0], 'a photo')
-          : `<div class="media quad">${imgs.map((im, i) => `<button class="qcell" type="button" data-q="${i}" style="--img:url(&quot;${esc(im.src)}&quot;)" aria-label="Open picture ${i + 1}"><img src="${esc(im.src)}" alt="" decoding="async"></button>`).join('')}</div>`;
-        const list = imgs.map(im => `<li>${esc(picDesc(im) || im.desc || 'Untitled photo')}${im.place ? ` <small>(${esc(im.place)})</small>` : ''} <small>· ${esc(im.source || 'Wikimedia Commons')}</small></li>`).join('');
-        const reveal = `<b>${y}</b>${n > 1 ? ' · all four pictures' : ''}<ul class="timeline">${list}</ul>${why(y, y, ['photo', 'people', 'street', 'cars', 'tech'])}`;
-        return Object.assign({ key: 'era:' + y, label: `${y}`, media, img: imgs[0], imgs, prompt: n === 1 ? 'Which year is this photo from?' : 'All four photos are from the same year. Which year?', kind: 'year', f: y, t: y, reveal }, sliderFor(s.filter));
+        return imgs.length < n ? null : eraQ(y, imgs, s.filter);
       }
     },
   };
@@ -938,12 +984,23 @@
   };
   function loadCovers(root = app) {
     $$('[data-cover]', root).forEach(el => {
-      const src = COVER_SRC[el.dataset.cover];
-      (src ? Promise.resolve({ src }) : Wiki.lead(el.dataset.cover)).then(img => {
-        if (!img) return;
-        const im = new Image(); im.onload = () => { el.style.setProperty('--cv', `url("${img.src}")`); el.classList.add('has-img'); }; im.src = img.src;
+      const t = el.dataset.cover;
+      const show = src => new Promise(res => {
+        const im = new Image();
+        im.onload = () => { el.style.setProperty('--cv', `url("${src}")`); el.classList.add('has-img'); res(true); };
+        im.onerror = () => res(false); im.src = src;
       });
+      // A direct thumbnail that fails (renamed file, busy server) falls back to the article's lead picture.
+      (COVER_SRC[t] ? show(COVER_SRC[t]) : Promise.resolve(false))
+        .then(ok => ok || Wiki.lead(t).then(img => img && show(img.src)));
     });
+  }
+  // Thumbnails of the photos in the missed-photos pile (no answers on them, so they spoil nothing).
+  const pileThumbs = (list, n) => list.slice(0, n).map(e => `<img src="${esc(thumb(photoImgs(e)[0].src, 330))}" alt="" loading="lazy" decoding="async">`).join('');
+  function pileBar(list) {
+    return `<a class="pilebar" href="#/mode/review"><span class="pb-thumbs">${pileThumbs(list, 4)}</span>
+      <span class="pb-text"><b>📌 ${list.length} missed photo${list.length === 1 ? '' : 's'} to replay</b><small>The Full round and Era mix photos you got wrong. Get one right and it leaves the pile.</small></span>
+      <span class="btn sm primary">Replay ▶</span></a>`;
   }
   const grade = p => p >= .85 ? 'Ranked-ready' : p >= .65 ? 'Solid round' : p >= .4 ? 'Getting there' : 'Keep training';
 
@@ -972,7 +1029,6 @@
             <a class="btn primary big" href="#/play/round?type=full&filter=all&n=5">🌍 Full round ▶</a>
             <a class="btn big" href="#/play/architecture?type=mix&filter=all&n=10">Date buildings</a>
             <a class="btn big" href="#/play/landmarks?type=where&filter=all&n=10">📍 Pin landmarks</a>
-            <a class="btn ghost big" href="#/sheets">Cheat sheets</a>
           </div>
           <p class="sub small">Playing 2v2? Open a mode, press <b>Challenge link</b> and send it: you both get the same rounds.</p>
         </div>
@@ -981,8 +1037,9 @@
         </div>
       </section>
       <div class="ribbon" aria-hidden="true">${decs.map(d => `<span>${d}</span>`).join('')}</div>
+      ${reviewList().length ? pileBar(reviewList()) : ''}
       ${rounds ? `<div class="statline"><div><b>${rounds}</b><span>rounds played</span></div><div><b>${avg}</b><span>average points</span></div><div><b>${perfect}</b><span>spot on</span></div><div><b>${st.games.length}</b><span>games finished</span></div><a class="btn sm ghost" href="#/stats">Progress →</a></div>` : ''}
-      <section class="modegroup"><div class="grid modes">${Object.keys(MODES).map(card).join('')}
+      <section class="modegroup"><div class="grid modes">${Object.keys(MODES).filter(k => !MODES[k].hidden).map(card).join('')}
       </div></section>`;
     loadCovers();
   }
@@ -992,6 +1049,10 @@
     setNav('home');
     const last = store.get('tt_last_' + id, {});
     const ms = stats().modes[id];
+    const pile = reviewList();
+    // The missed-photos pile: each question type shows how many photos it holds, and starts on one that has some.
+    const types = !m.count ? m.types : m.types.map(t => ({ id: t.id, label: t.label.replace(/\)$/, ` · ${m.count({ type: t.id })} in the pile)`) }));
+    if (m.count && !m.count({ type: last.type })) last.type = (m.types.find(t => m.count({ type: t.id })) || m.types[0]).id;
     // Radio tiles: "Main label (detail)" shows the detail as a second line.
     const seg = (name, key, list, cur, cls = '') => {
       const c = list.some(o => o.id === cur) ? cur : list[0].id;
@@ -1007,18 +1068,21 @@
       </section>
       <div class="modepage">
         <form id="setup" class="setup panel">
-          ${seg('Question', 'type', m.types, last.type, m.types.length > 2 ? 'wide' : '')}
+          ${seg(m.count ? 'Photos' : 'Question', 'type', types, last.type, m.types.length > 2 ? 'wide' : '')}
           ${m.filters ? `<label class="field"><span>Focus</span><select name="filter">${m.filters.map(o => `<option value="${o.id}"${o.id === last.filter ? ' selected' : ''}>${esc(o.label)}</option>`).join('')}</select></label>` : ''}
           <div class="two">
-            ${seg('Rounds', 'rounds', [{ id: '5', label: '5' }, { id: '10', label: '10' }, { id: '20', label: '20' }, { id: '0', label: '∞' }], last.rounds || m.rounds || '10', 'compact')}
+            ${seg('Rounds', 'rounds', [{ id: '5', label: '5' }, { id: '10', label: '10' }, { id: '20', label: '20' }, { id: '0', label: m.count ? 'All' : '∞' }], last.rounds || m.rounds || '10', 'compact')}
             ${seg('Timer', 'timer', [{ id: '0', label: 'Off' }, { id: '60', label: '60s' }, { id: '30', label: '30s' }, { id: '15', label: '15s' }], last.timer || '0', 'compact')}
           </div>
           <div class="row actions">
             <button class="btn primary big" type="submit">Start ▶</button>
-            <button class="btn big" type="button" id="challenge">🔗 Challenge link</button>
+            ${m.personal ? '' : '<button class="btn big" type="button" id="challenge">🔗 Challenge link</button>'}
           </div>
         </form>
         <aside class="side">
+          ${m.count ? (pile.length ? `<div class="panel pilepanel"><h3>Your pile <small>${pile.length}</small></h3><div class="pilegrid">${pileThumbs(pile, 12)}</div>
+            <button class="btn sm ghost" type="button" id="clearpile">Empty the pile</button></div>` : `<div class="panel pilepanel"><h3>Your pile is empty</h3><p class="sub small">Photos you score badly on in Full round or Era mix land here.</p></div>`) : ''}
+          ${(id === 'round' || id === 'era') && pile.some(x => x.m === id) ? `<a class="panel pilelink" href="#/mode/review"><b>📌 ${pile.filter(x => x.m === id).length} missed photo${pile.filter(x => x.m === id).length === 1 ? '' : 's'}</b><small>Replay the ones you got wrong ▶</small></a>` : ''}
           ${ms ? `<div class="panel mini-stats"><h3>Your record</h3><div class="ring sm" style="--p:${ms.pts / ms.rounds / 10}"><div><b>${Math.round(ms.pts / ms.rounds)}</b><small>avg</small></div></div>
             <p>${ms.rounds} rounds · ${Math.round(100 * ms.perfect / ms.rounds)}% spot on</p>
             ${Object.keys(ms.miss).length ? `<p class="sub small">Weak spots: ${Object.entries(ms.miss).sort((a, b) => b[1] - a[1]).slice(0, 4).map(([k]) => esc(ms.labels[k] || k)).join(', ')}</p>` : ''}</div>` : ''}
@@ -1034,7 +1098,8 @@
     const params = () => { const f = new FormData($('#setup')); const o = { type: f.get('type'), filter: f.get('filter') || 'all', rounds: f.get('rounds'), timer: f.get('timer') || '0' }; store.set('tt_last_' + id, o); return o; };
     const qs = (p, n) => `type=${p.type}&filter=${encodeURIComponent(p.filter)}&n=${n}${+p.timer ? '&t=' + p.timer : ''}`;
     $('#setup').onsubmit = e => { e.preventDefault(); const p = params(); location.hash = `#/play/${id}?${qs(p, p.rounds)}`; };
-    $('#challenge').onclick = () => {
+    if ($('#clearpile')) $('#clearpile').onclick = () => { if (confirm('Remove every photo from your missed-photos pile?')) { store.set(REVIEW, []); viewMode(id); } };
+    if ($('#challenge')) $('#challenge').onclick = () => {
       const p = params(); const seed = Math.random().toString(36).slice(2, 8);
       const url = location.href.split('#')[0] + `#/play/${id}?${qs(p, p.rounds === '0' ? 10 : p.rounds)}&seed=${seed}`;
       copyText(url);
@@ -1047,9 +1112,15 @@
   async function viewPlay(id, q) {
     const m = MODES[id]; if (!m) return viewHome();
     setNav('home');
-    const n = +(q.get('n') || 10);
+    let n = +(q.get('n') || 10);
     const seed = q.get('seed');
-    game = { id, m, n, seed, limit: +(q.get('t') || 0), rng: rngFrom(seed || Math.random()), s: { type: m.types.some(t => t.id === q.get('type')) ? q.get('type') : m.types[0].id, filter: q.get('filter') || 'all' }, round: 0, total: 0, log: [], token: Symbol(), max: m.max || 1000 };
+    const s = { type: m.types.some(t => t.id === q.get('type')) ? q.get('type') : m.types[0].id, filter: q.get('filter') || 'all' };
+    if (m.count) { // the missed-photos pile: never more rounds than photos in it
+      const c = m.count(s);
+      if (!c) { app.innerHTML = `<section class="panel narrow empty-state"><h2>${m.icon} Nothing to replay</h2><p class="sub">No ${s.type === 'era' ? 'Era mix' : 'Full round'} photos in your pile right now. Photos you score badly on in ${s.type === 'era' ? 'Era mix' : 'Full round'} land here.</p><div class="row"><a class="btn primary" href="#/mode/${s.type === 'era' ? 'era' : 'round'}">Play ${s.type === 'era' ? 'Era mix' : 'a Full round'} ▶</a><a class="btn ghost" href="#/">Home</a></div></section>`; game = null; return; }
+      n = n ? Math.min(n, c) : c;
+    }
+    game = { id, m, n, seed, limit: +(q.get('t') || 0), rng: rngFrom(seed || Math.random()), s, round: 0, total: 0, log: [], token: Symbol(), max: m.maxFor ? m.maxFor(s) : m.max || 1000, added: 0, cleared: 0 };
     const baseWeight = seed ? NO_WEIGHT : missWeight(id);
     // Items already shown in this game are very unlikely to be picked again.
     const seen = game.seen = new Set();
@@ -1284,8 +1355,9 @@
     clearInterval(g.timerId);
     const tb = $('.timebar'); if (tb) tb.classList.add('stop');
     let pts, verdict;
+    let last = null; // your answer, kept with a missed photo
     if (q.kind === 'year') {
-      g.lastGuess = val;
+      g.lastGuess = val; last = { year: val };
       const r = yearScore(val, q.f, q.t, q.also); pts = r.pts;
       verdict = r.off === 0 ? `Spot on: <b>${val}</b>` : `You said <b>${val}</b>, ${r.off} year${r.off === 1 ? '' : 's'} off`;
       $('#answer').innerHTML = `<div class="yearline">${yearLine(val, q.f, q.t, q.also)}</div>`;
@@ -1303,7 +1375,7 @@
       g.lastGuess = val.year;
       const off = Math.abs(val.year - q.f), yp = tgYear(off);
       const d = val.pin ? km(val.pin, q) : null, gp = val.pin ? tgGeo(Math.max(0, d - (q.r || 0))) : 0;
-      pts = yp + gp;
+      pts = yp + gp; last = { year: val.year, km: d == null ? null : Math.round(Math.max(0, d - (q.r || 0))) };
       const fmt = n => n.toLocaleString('en');
       verdict = `📅 <b>${val.year}</b>${off ? `, ${off} off` : ', spot on'} · ${fmt(yp)} &nbsp; 📍 ${val.pin ? `<b>${fmtKm(d)}</b>${q.r && d <= q.r ? ' (in the country)' : ''}` : 'no pin'} · ${fmt(gp)}`;
       $('#tapebox').innerHTML = `<div class="yearline">${yearLine(val.year, q.f, q.t)}</div>`;
@@ -1322,6 +1394,8 @@
     g.total += pts;
     g.log.push({ label: q.label, pts, sub: q.sub });
     recordRound(q.sub || g.id, q.key, q.label, Math.round(pts * 1000 / g.max)); // stats stay on the 1000 scale
+    const pile = reviewTrack(q, pts * 1000 / g.max, last);
+    if (pile > 0) g.added++; else if (pile < 0) g.cleared++;
     $('#score').innerHTML = `<span class="rd">Round ${g.round}${g.n ? ' / ' + g.n : ''}</span><b>${g.total.toLocaleString('en')}</b><small>pts</small>`;
     const pp = $('.pips'); if (pp) pp.outerHTML = pips(g);
     const credits = `<div class="credits">${roundImgs(q).map(credit).join('')}</div>`;
@@ -1363,6 +1437,13 @@
     const band2 = also ? `<div class="band" style="left:${pos(also[0])};width:calc(${pos(also[1] == null ? NOW : also[1])} - ${pos(also[0])} + 4px)"></div>` : '';
     return `<div class="track"><div class="band" style="left:${pos(f)};width:calc(${pos(hi)} - ${pos(f)} + 4px)"></div>${band2}<div class="mark guess" style="left:${pos(guess)}"><span>${guess}</span></div><div class="mark truth" style="left:${pos(f)}"><span>${f === hi ? f : f + '–' + (t == null ? 'now' : hi)}</span></div></div><div class="axis">${[1900, 1925, 1950, 1975, 2000].map(y => `<span style="left:${pos(y)}">${y}</span>`).join('')}<span style="left:100%">${NOW}</span></div>`;
   }
+  // End of a game: what happened to the missed-photos pile.
+  function pileNote(g) {
+    const left = reviewList().length;
+    if (g.id === 'review') return `<p class="pilenote">📌 ${g.cleared ? `<b>${g.cleared}</b> photo${g.cleared === 1 ? '' : 's'} cleared from your pile. ` : 'No photos cleared this time. '}${left ? `${left} still to go.` : 'The pile is empty: well done!'}</p>`;
+    if (!g.added) return '';
+    return `<p class="pilenote">📌 <b>${g.added}</b> photo${g.added === 1 ? '' : 's'} you missed went into your pile. <a href="#/mode/review">Replay ${g.added === 1 ? 'it' : 'them'} →</a></p>`;
+  }
   function endGame() {
     const g = game; const max = g.log.length * g.max;
     const spot = g.log.filter(l => l.pts >= g.max * .9).length;
@@ -1374,6 +1455,7 @@
         <div class="ring" style="--p:${(p * 100).toFixed(1)}"><div><b>${g.total.toLocaleString('en')}</b><small>of ${max.toLocaleString('en')}</small></div></div>
         <div><p class="eyebrow">${g.m.icon} ${g.m.title}${g.seed ? ` · challenge ${esc(g.seed)}` : ''}</p><h1>${grade(p)}</h1>
         <p class="sub">${spot} of ${g.log.length} spot on · ${Math.round(p * 100)}% of the maximum</p>
+        ${pileNote(g)}
         <div class="row"><button class="btn primary" id="again">Play again ▶</button><button class="btn" id="share">Copy result</button><a class="btn ghost" href="#/mode/${g.id}">Settings</a><a class="btn ghost" href="#/sheets/${sheetFor(g.id)}">Cheat sheet</a></div></div>
       </div>
       <ol class="results">${g.log.map(l => `<li class="${cls(l.pts, g.max)}"><span class="lab">${l.sub ? MODES[l.sub].icon + ' ' : ''}${esc(l.label)}</span><span class="bar"><i style="width:${l.pts / g.max * 100}%"></i></span><b>${l.pts.toLocaleString('en')}</b></li>`).join('')}</ol></section>`;
@@ -1499,8 +1581,8 @@
     } else if (id === 'tech') {
       app.innerHTML = `<section>${head('Tech & gadgets', `<p class="sub">${esc(TE.about)} Click any picture for the explanation.</p>`)}
         <div class="chips">${TE.kinds.map((k, i) => `<a class="chip" href="#tg${i}" data-jump="tg${i}">${esc(k)}</a>`).join('')}</div>
-        ${TE.kinds.map((k, i) => `<h2 id="tg${i}" class="dechead">${esc(k)}</h2><div class="grid gallery">${techs.filter(x => x.k === k).sort((a, b) => a.f - b.f).map(x => leadCard(x.w, `<div class="cap"><b>${esc(x.n)}</b><span>${x.f}</span><em>${esc(x.tell)}</em></div>`,
-          () => ({ title: `${esc(x.n)} <small>${x.f}</small>`, body: `<p class="tell">${esc(x.tell)}</p>${why(x.f, x.f, ['tech', 'street'], { sum: 'Its time:' })}` }))).join('')}</div>`).join('')}</section>`;
+        ${TE.kinds.map((k, i) => `<h2 id="tg${i}" class="dechead">${esc(k)}</h2><div class="grid gallery">${techs.filter(x => x.k === k).sort((a, b) => a.f - b.f).map(x => leadCard(x.nolead ? '' : x.w, `<div class="cap"><b>${esc(x.n)}</b><span>${x.f}</span><em>${esc(x.tell)}</em></div>`,
+          () => ({ title: `${esc(x.n)} <small>${x.f}</small>`, body: `<p class="tell">${esc(x.tell)}</p>${why(x.f, x.f, ['tech', 'street'], { sum: 'Its time:' })}` }), x.nolead ? catsOf(x)[0] : '')).join('')}</div>`).join('')}</section>`;
       $$('[data-jump]').forEach(a => a.onclick = ev => { ev.preventDefault(); document.getElementById(a.dataset.jump).scrollIntoView({ behavior: 'smooth' }); });
       loadLeads();
     } else if (id === 'domains') {
@@ -1653,6 +1735,7 @@
     const ids = [...new Set([...Object.keys(MODES), ...Object.keys(s.modes)])].filter(k => s.modes[k]);
     app.innerHTML = `<section>
       <p class="eyebrow">Your training</p><h1>Progress</h1>
+      ${reviewList().length ? pileBar(reviewList()) : ''}
       ${ids.length ? `<div class="grid statgrid">${ids.map(k => { const m = s.modes[k], M = MODES[k] || { title: k, icon: '', hue: 30 }, avg = Math.round(m.pts / m.rounds); return `<div class="card statcard" style="--h:${M.hue}">
         <div class="sc-top"><div class="ring sm" style="--p:${avg / 10}"><div><b>${avg}</b><small>avg</small></div></div>
         <div><h3>${M.icon} ${M.title}</h3><p class="sub small">${m.rounds} rounds · ${Math.round(100 * m.perfect / m.rounds)}% spot on</p>${MODES[k] ? `<a class="btn sm" href="#/mode/${k}">Train ▶</a>` : ''}</div></div>
@@ -1660,7 +1743,7 @@
       ${s.games.length ? `<h2>Recent games</h2><div class="panel tablewrap"><table class="mini"><tbody>${s.games.slice(0, 15).map(g => `<tr><td>${new Date(g.at).toLocaleString()}</td><td>${(MODES[g.mode] || { icon: '' }).icon} ${(MODES[g.mode] || { title: g.mode }).title}</td><td class="num"><span class="bar"><i style="width:${g.max ? g.pts / g.max * 100 : 0}%"></i></span>${g.pts.toLocaleString('en')} / ${g.max.toLocaleString('en')}</td><td>${g.seed ? '<span class="pill">challenge ' + esc(g.seed) + '</span>' : ''}</td></tr>`).join('')}</tbody></table></div>` : ''}
       <div class="row"><button class="btn ghost" id="reset">Reset progress</button><button class="btn ghost" id="cache">Clear image cache (${Wiki.cacheSize()})</button></div>
     </section>`;
-    $('#reset').onclick = () => { if (confirm('Reset all progress?')) { store.set(STATS, { modes: {}, games: [] }); viewStats(); } };
+    $('#reset').onclick = () => { if (confirm('Reset all progress, including your missed-photos pile?')) { store.set(STATS, { modes: {}, games: [] }); store.set(REVIEW, []); viewStats(); } };
     $('#cache').onclick = () => { Wiki.clearCache(); Sources.clearCache(); toast('Image cache cleared'); viewStats(); };
   }
 

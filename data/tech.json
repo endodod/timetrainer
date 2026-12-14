@@ -95,7 +95,11 @@
   },
   {
    "n": "Leica I",
-   "w": "Leica I",
+   "w": "Leica Standard",
+   "nolead": true,
+   "cats": [
+    "Leica I"
+   ],
    "k": "Cameras",
    "f": 1925,
    "tell": "First successful 35 mm camera: candid street photography begins."
@@ -487,7 +491,11 @@
   },
   {
    "n": "Kodak Brownie Hawkeye",
-   "w": "Brownie Hawkeye",
+   "w": "Kodak Brownie",
+   "nolead": true,
+   "cats": [
+    "Kodak Brownie Hawkeye"
+   ],
    "k": "Cameras",
    "f": 1949,
    "tell": "Bakelite box camera with a flash attachment; post-war family snapshots."

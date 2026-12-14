@@ -527,7 +527,7 @@ td.num .bar { display: inline-block; width: 80px; vertical-align: middle; margin
   .film { gap: 8px; }
   .frame { border-width: 4px; border-bottom-width: 20px; }
   .frame span { bottom: -18px; font-size: .78rem; }
-  .ribbon span:nth-child(even) { visibility: hidden; }
+  .ribbon span:nth-child(even) { display: none; } /* 13 labels don't fit a phone: they pushed the page wider than the screen */
   .statline > div { padding-right: 12px; }
   .panel { padding: 16px; }
   .mh-text { padding: 18px; }
@@ -600,3 +600,52 @@ td.num .bar { display: inline-block; width: 80px; vertical-align: middle; margin
 .qcell::before { content: ""; position: absolute; inset: -30px; z-index: -1; background: var(--img) center/cover; filter: blur(24px) brightness(.4); }
 .qcell img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block; animation: develop .7s var(--ease) both; }
 .qcell:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+
+/* ---------------------------------------------------------------- missed photos pile */
+.pilebar { display: flex; align-items: center; gap: 16px; margin: 24px 0 0; padding: 12px 16px 12px 12px; border-radius: var(--r); color: var(--ink); text-decoration: none;
+  background: linear-gradient(100deg, #3a1f17, var(--panel) 65%); border: 1px solid #ee6f5f44; box-shadow: var(--shadow); transition: border-color .2s, transform .2s var(--ease); }
+.pilebar:hover { border-color: #ee6f5faa; transform: translateY(-2px); }
+.pb-thumbs { display: flex; flex: none; }
+.pb-thumbs img { width: 54px; height: 54px; object-fit: cover; border-radius: 10px; border: 2px solid #14110e; background: var(--card2); box-shadow: 0 6px 14px -6px #000; }
+.pb-thumbs img + img { margin-left: -20px; }
+.pb-thumbs img:nth-child(odd) { rotate: -4deg; } .pb-thumbs img:nth-child(even) { rotate: 3deg; }
+.pb-text { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.pb-text b { font-size: 1.02rem; }
+.pb-text small { color: var(--mute); font-size: .84rem; line-height: 1.35; }
+.pilebar .btn { flex: none; }
+.pilepanel h3 small { color: var(--bad); font-size: .9rem; letter-spacing: 0; margin-left: 4px; }
+.pilegrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; margin-bottom: 12px; }
+.pilegrid img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 7px; background: var(--card2); display: block; }
+.pilelink { display: grid; gap: 2px; padding: 14px 18px; color: var(--ink); text-decoration: none; border-color: #ee6f5f44; transition: border-color .2s; }
+.pilelink:hover { border-color: #ee6f5faa; }
+.pilelink small { color: var(--mute); }
+.pilenote { margin: 10px 0 0; padding: 8px 12px; border-radius: 10px; background: #ee6f5f14; border: 1px solid #ee6f5f33; font-size: .92rem; }
+.lasttime { margin: 0 0 10px; padding: 7px 12px; border-radius: 8px; background: #ee6f5f14; color: #f3c9c2; font-size: .9rem; }
+.lasttime b { color: var(--ink); }
+@media (max-width: 600px) {
+  .pilebar { flex-wrap: wrap; gap: 12px; }
+  .pb-thumbs img { width: 44px; height: 44px; }
+  .pilebar .btn { width: 100%; }
+}
+
+/* ---------------------------------------------------------------- phones: compact cards */
+@media (max-width: 600px) {
+  .modes { grid-template-columns: 1fr; gap: 10px; }
+  .card.mode { flex-direction: row; }
+  .card.mode:hover { transform: none; }
+  .card.mode .cover { width: 104px; height: auto; min-height: 118px; flex: none; }
+  .card.mode .cover::after { background: linear-gradient(90deg, hsl(var(--h) 60% 30% / .25), #25201b55); }
+  .card.mode .cv-icon { left: 50%; top: 50%; bottom: auto; transform: translate(-50%, -50%); width: 42px; height: 42px; font-size: 1.35rem; border-radius: 12px; }
+  .card.mode .body { padding: 11px 14px 12px; min-width: 0; }
+  .card.mode h3 { font-size: 1.02rem; margin-bottom: 2px; }
+  .card.mode p { flex: none; margin: 0 0 8px; font-size: .84rem; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .gallery, .gallery.small { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .card.pic .cap { padding: 8px 10px 10px; font-size: .8rem; }
+  .card.pic .cap span { font-size: .74rem; }
+  .card.pic .cap em { font-size: .74rem; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+}
+.card.pic .ph.none { display: flex; } /* beats ".card.pic .ph { display: block }" so the label is centred */
+@media (max-width: 600px) {
+  .card.mode .cv-icon { left: 8px; top: auto; bottom: 8px; transform: none; width: 34px; height: 34px; font-size: 1.1rem; border-radius: 10px; }
+  .hero-art { max-width: 340px; padding: 4px 10px 18px; }
+}

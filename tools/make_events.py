@@ -173,7 +173,7 @@ E = [
      "Fireworks on the Harbour Bridge, Olympic rings, Cathy Freeman's hooded bodysuit."),
     ("September 11 attacks", "September 11 attacks", ["September 11 attacks"], 2001, 2001, "New York City", 40.71, -74.01, 15, "North America", "Disaster",
      "Smoke from the Twin Towers, dust-covered people in Lower Manhattan, firefighters at Ground Zero."),
-    ("Iraq War: fall of Baghdad", "Fall of Baghdad (2003)", ["Firdos Square statue destruction", "Iraq War"], 2003, 2003, "Baghdad", 33.31, 44.42, 20, "Middle East & Africa", "War",
+    ("Iraq War: fall of Baghdad", "Battle of Baghdad (2003)", ["Firdos Square statue destruction", "Iraq War"], 2003, 2003, "Baghdad", 33.31, 44.42, 20, "Middle East & Africa", "War",
      "Toppling the Saddam statue on Firdos Square, US Humvees and desert-tan uniforms, early digital photos."),
     ("Indian Ocean tsunami", "2004 Indian Ocean earthquake and tsunami", ["Rescue and recovery effort after the 2004 Indian Ocean tsunami", "2004 Indian Ocean tsunami"], 2004, 2004, "Banda Aceh / Thai coast", 5.55, 95.32, 60, "Asia", "Disaster",
      "Debris fields of palm trunks and boats inland, tourists and locals in shorts, flattened coastal towns.", [["Khao Lak, Thailand", 8.64, 98.25], ["Sri Lanka coast", 7.0, 81.8]]),
