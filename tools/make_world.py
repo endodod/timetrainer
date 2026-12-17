@@ -85,6 +85,16 @@ def main():
         name = next((q[k] for k in ("ADMIN", "NAME", "NAME_LONG", "NAME_EN") if q.get(k) in names), None)
         if name and name not in world:
             world[name] = geom(ft["geometry"])
+    # Every other country/territory too, with its languages from tools/world_langs.json (for the language colours).
+    extra_langs = json.load(open(os.path.join(ROOT, "tools", "world_langs.json"), encoding="utf-8"))
+    extra = {}
+    for ft in source()["features"]:
+        n = ft["properties"]["ADMIN"]
+        if n in extra_langs and n not in world and n not in extra:
+            world[n] = geom(ft["geometry"]); extra[n] = extra_langs[n]
+    no_langs = sorted(ft["properties"]["ADMIN"] for ft in source()["features"]
+                      if ft["properties"]["ADMIN"] not in extra and not any(ft["properties"].get(k) in names for k in ("ADMIN", "NAME", "NAME_LONG", "NAME_EN")))
+    print("left out (no languages listed):", ", ".join(no_langs))
     missing = sorted(names - set(world))
     if missing:
         print("no outline for:", ", ".join(missing))
@@ -93,6 +103,7 @@ def main():
         f.write("/* Country outlines for the Map cheat sheet: Natural Earth 1:50m admin-0 countries (public domain,\n"
                 " * naturalearthdata.com), simplified. Built by tools/make_world.py: do not edit by hand. */\n")
         f.write("window.TT_WORLD = " + body + ";\n")
+        f.write("window.TT_EXTRA = " + json.dumps(extra, ensure_ascii=False, separators=(",", ":")) + ";\n")
         f.write("window.TT_FLAGS = " + json.dumps(flags, ensure_ascii=False, separators=(",", ":")) + ";\n")
     print(f"data/world.js: {len(world)} countries, {len(body) // 1024} KB")
 

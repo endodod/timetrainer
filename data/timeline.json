@@ -522,10 +522,10 @@
        "k": "women"
       },
       {
-       "n": "Beatnik goatee",
-       "w": "Beatnik",
-       "n_de": "Beatnik-Spitzbart",
-       "k": "beard"
+       "n": "Goatee (jazz / beatnik)",
+       "n_de": "Spitzbart (Jazz / Beatnik)",
+       "k": "beard",
+       "file": "File:Dizzy Gillespie 1955.jpg"
       }
      ]
     },
@@ -575,9 +575,9 @@
       },
       {
        "n": "Big moustache",
-       "w": "Burt Reynolds",
        "n_de": "Dicker Schnurrbart",
-       "k": "beard"
+       "k": "beard",
+       "file": "File:Zappa 16011977 01 300.jpg"
       }
      ]
     },
@@ -601,9 +601,9 @@
       },
       {
        "n": "Magnum moustache",
-       "w": "Tom Selleck",
        "n_de": "Magnum-Schnauzer",
-       "k": "beard"
+       "k": "beard",
+       "file": "File:Tom Selleck filming Magnum P. I., Hawaii, 1984.jpg"
       }
      ]
     },
@@ -938,8 +938,8 @@
       {
        "n": "Suit, tie & hat",
        "n_de": "Anzug, Krawatte & Hut",
-       "file": "File:Grey's Monument, 1955 (15485420215).jpg",
-       "k": "mclothes"
+       "k": "mclothes",
+       "file": "File:Frank Sinatra (1957 studio portrait close-up).jpg"
       },
       {
        "n": "Cat-eye glasses",

@@ -45,6 +45,11 @@ kbd { display: inline-grid; place-items: center; min-width: 1.6em; height: 1.6em
 .top nav a { color: var(--mute); text-decoration: none; padding: 6px 14px; border-radius: 999px; font-size: .92rem; font-weight: 500; transition: color .15s, background .15s; }
 .top nav a:hover { color: var(--ink); }
 .top nav a.on { color: var(--accent-ink); background: var(--accent); }
+/* second bar: the cheat-sheet tabs, a full-width row under the main nav */
+.top .subnav { order: 10; flex-basis: 100%; justify-content: center; background: none; border: 0; padding: 2px 0 0; gap: 6px; flex-wrap: wrap; }
+.top .subnav[hidden] { display: none; }
+.top .subnav a { border: 1px solid var(--line2); background: #ffffff08; }
+.top .subnav a.on { border-color: var(--accent); }
 main { max-width: 1200px; margin: 0 auto; padding: 24px 16px 72px; }
 .foot { max-width: 1200px; margin: 0 auto; padding: 24px 16px 48px; color: var(--dim); font-size: .8rem; border-top: 1px solid var(--line2); display: grid; gap: 4px; }
 .foot b { color: var(--mute); }
@@ -725,8 +730,8 @@ td.num .bar { display: inline-block; width: 80px; vertical-align: middle; margin
 .wm-modes button { background: none; border: 0; color: var(--mute); font: inherit; font-weight: 600; font-size: .9rem; padding: 7px 16px; border-radius: 999px; cursor: pointer; }
 .wm-modes button.on { background: var(--accent); color: var(--accent-ink); }
 .wm-legend.dim { opacity: .55; }
+.wm-modes button:disabled { opacity: .55; cursor: not-allowed; }
 .wm-map .loading { height: 100%; display: grid; place-content: center; color: #1d1a16; }
-.wm-map .leaflet-interactive { transition: fill-opacity .2s; }
 .wm-map path.leaflet-interactive:hover { stroke: #fff; stroke-width: 2; }
 .wm-row.flash { border-color: var(--accent); background: var(--card2); }
 .wm-pop { color: var(--ink); font-size: .85rem; }
@@ -759,3 +764,5 @@ td.num .bar { display: inline-block; width: 80px; vertical-align: middle; margin
 .pltext { padding: 10px 12px 12px; }
 .pltext h3 small { color: var(--mute); font-weight: 400; font-size: .78rem; }
 .pltext p { margin: 0; font-size: .86rem; line-height: 1.45; color: var(--mute); }
+.fagrid { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+.facard .card.pic { aspect-ratio: 16/10; }

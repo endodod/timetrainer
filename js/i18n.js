@@ -26,7 +26,7 @@ window.I18N = (function () {
     'rounds played': 'Runden gespielt', 'average points': 'Punkte im Schnitt', 'spot on': 'Volltreffer', 'games finished': 'Spiele beendet', 'Progress →': 'Fortschritt →',
     '{n} rounds': '{n} Runden', 'Not played yet': 'Noch nicht gespielt',
     '📅 Timeline: cars, hair, clothes & military by decade': '📅 Zeitstrahl: Autos, Frisuren, Kleidung & Militär nach Jahrzehnt',
-    '🏙️ Places: tell look-alike cities apart': '🏙️ Orte: ähnliche Städte unterscheiden', 'Places': 'Orte', '🏙️ Places': '🏙️ Orte',
+    '🏙️ Places: tell look-alike cities apart': '🏙️ Orte: ähnliche Städte unterscheiden', 'Places': 'Orte', '🏙️ Places': '🏙️ Orte', 'Facts': 'Fakten', '💡 Facts': '💡 Fakten',
     'How to tell them apart': 'So unterscheidest du sie', 'Filter… (e.g. trams, tiles, left)': 'Filtern… (z. B. Straßenbahn, Fliesen, Linksverkehr)',
     '🗺️ Map: flags, domains & languages': '🗺️ Karte: Flaggen, Domains & Sprachen',
     // missed-photos pile
@@ -119,7 +119,8 @@ window.I18N = (function () {
     'Main language': 'Hauptsprache', 'Domain': 'Domain', 'Flag': 'Flagge', 'Country': 'Land', 'Languages': 'Sprachen',
     'Flags, domain endings and languages of {n} countries. Search by country, domain ending or language.': 'Flaggen, Domainendungen und Sprachen von {n} Ländern. Suche nach Land, Domainendung oder Sprache.',
     'Flags in the country': 'Flaggen im Land', 'Countries by language': 'Länder nach Sprache', 'Loading the map…': 'Karte wird geladen…',
-    'Each country is coloured by its main language; click a language to colour every country where it is spoken.': 'Jedes Land ist nach seiner Hauptsprache eingefärbt; klicke eine Sprache, um alle Länder zu färben, in denen sie gesprochen wird.',
+    'Every language spoken in two or more countries has its own colour; countries with several of them are striped. Grey: a language of only one country. Click a language to show every country where it is spoken.': 'Jede Sprache, die in mindestens zwei Ländern gesprochen wird, hat ihre eigene Farbe; Länder mit mehreren davon sind gestreift. Grau: Sprache nur eines Landes. Klicke eine Sprache, um alle Länder zu zeigen, in denen sie gesprochen wird.',
+    'only in one country': 'nur in einem Land', 'Work in progress': 'In Arbeit', 'in progress': 'in Arbeit',
     '{n} countries': '{n} Länder', 'Clear': 'Löschen', 'Marker colour = main language. Click a language to show only its countries.':
       'Markierungsfarbe = Hauptsprache. Klicke eine Sprache, um nur ihre Länder zu zeigen.'
   };
