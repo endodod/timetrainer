@@ -2,6 +2,7 @@
 (function () {
   'use strict';
   const D = window.TT_DATA;
+  const I = window.I18N, t = I.t, LANG = I.lang;
   const app = document.getElementById('app');
   const NOW = new Date().getFullYear();
   const MIN_YEAR = 1900;
@@ -43,8 +44,8 @@
     setTimeout(() => t.classList.add('show'), 10); setTimeout(() => { t.classList.remove('show'); setTimeout(() => t.remove(), 300); }, 2200);
   }
   async function copyText(s) {
-    try { await navigator.clipboard.writeText(s); toast('Copied to clipboard'); }
-    catch (e) { const ta = document.createElement('textarea'); ta.value = s; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); toast('Copied'); }
+    try { await navigator.clipboard.writeText(s); toast(t('Copied to clipboard')); }
+    catch (e) { const ta = document.createElement('textarea'); ta.value = s; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); toast(t('Copied')); }
   }
   function download(name, text, type = 'text/plain') {
     const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type })); a.download = name; a.click();
@@ -110,7 +111,7 @@
    * github.com/sjlarimer/TimeGuessr), so treat them as close, not exact. */
   const tgYear = off => Math.round(5000 / (1 + (off / 12) ** 2));
   const tgGeo = dkm => { const d = Math.max(dkm - 0.05, 0); return Math.round(5000 * Math.exp(-((d / 6000) ** 0.62) - (d / 3000) ** 1.5)); };
-  const fmtKm = d => d < 1 ? 'under 1 km' : `${Math.round(d).toLocaleString('en')} km`;
+  const fmtKm = d => d < 1 ? t('under 1 km') : `${Math.round(d).toLocaleString(I.locale)} km`;
   function dropMap(g) { if (g && g.map) { try { g.map.remove(); } catch (e) { } g.map = null; g.pinM = null; } }
   function credit(img) {
     if (img && !img.file && img.link) return `<a class="credit" href="${esc(img.link)}" target="_blank" rel="noopener">${esc(img.desc || 'Photo')} · ${esc(img.source || 'source')}</a>`;
@@ -955,6 +956,7 @@
       }
     },
   };
+  I.modes(MODES); // German names, descriptions and question types when the page is in German
 
   /* ------------------------------------------------------------ views */
   function setNav(id) { $$('header nav a').forEach(a => a.classList.toggle('on', a.dataset.nav === id)); }
@@ -999,10 +1001,10 @@
   const pileThumbs = (list, n) => list.slice(0, n).map(e => `<img src="${esc(thumb(photoImgs(e)[0].src, 330))}" alt="" loading="lazy" decoding="async">`).join('');
   function pileBar(list) {
     return `<a class="pilebar" href="#/mode/review"><span class="pb-thumbs">${pileThumbs(list, 4)}</span>
-      <span class="pb-text"><b>📌 ${list.length} missed photo${list.length === 1 ? '' : 's'} to replay</b><small>The Full round and Era mix photos you got wrong. Get one right and it leaves the pile.</small></span>
-      <span class="btn sm primary">Replay ▶</span></a>`;
+      <span class="pb-text"><b>${t(list.length === 1 ? '📌 {n} missed photo to replay' : '📌 {n} missed photos to replay', { n: list.length })}</b><small>${t('The Full round and Era mix photos you got wrong. Get one right and it leaves the pile.')}</small></span>
+      <span class="btn sm primary">${t('Replay ▶')}</span></a>`;
   }
-  const grade = p => p >= .85 ? 'Ranked-ready' : p >= .65 ? 'Solid round' : p >= .4 ? 'Getting there' : 'Keep training';
+  const grade = p => t(p >= .85 ? 'Ranked-ready' : p >= .65 ? 'Solid round' : p >= .4 ? 'Getting there' : 'Keep training');
 
   function viewHome() {
     setNav('home');
@@ -1012,7 +1014,7 @@
       const avg = ms && ms.rounds ? Math.round(ms.pts / ms.rounds) : null;
       return `<a class="card mode" href="#/mode/${id}" style="--h:${m.hue}">${cover(m)}
         <div class="body"><h3>${m.title}</h3><p>${m.blurb}</p>
-        <div class="meta">${ms ? `<span>${ms.rounds} rounds</span><span class="meter"><i style="width:${avg / 10}%"></i></span><b>${avg}</b>` : '<span>Not played yet</span>'}</div></div></a>`;
+        <div class="meta">${ms ? `<span>${t('{n} rounds', { n: ms.rounds })}</span><span class="meter"><i style="width:${avg / 10}%"></i></span><b>${avg}</b>` : `<span>${t('Not played yet')}</span>`}</div></div></a>`;
     };
     const all = Object.values(st.modes); const rounds = all.reduce((a, m) => a + m.rounds, 0);
     const avg = rounds ? Math.round(all.reduce((a, m) => a + m.pts, 0) / rounds) : 0;
@@ -1021,16 +1023,16 @@
     app.innerHTML = `
       <section class="hero">
         <div class="hero-text">
-          <p class="eyebrow">Training ground for TimeGuessr</p>
-          <h1>Read any photo for <em>when</em> and <em>where</em>.</h1>
-          <p class="lede">Picture-first drills for the tells that win rounds: buildings and streets, cars, trams and buses, clothes, landmarks, signs, plates and flags.
-          Every round ends with a <b>💡 Why this date?</b> breakdown, and the pictures you miss come back more often.</p>
+          <p class="eyebrow">${t('Training ground for TimeGuessr')}</p>
+          <h1>${t('Read any photo for <em>when</em> and <em>where</em>.')}</h1>
+          <p class="lede">${t('Picture-first drills for the tells that win rounds: buildings and streets, cars, trams and buses, clothes, landmarks, signs, plates and flags. Every round ends with a <b>💡 Why this date?</b> breakdown, and the pictures you miss come back more often.')}</p>
           <div class="row">
-            <a class="btn primary big" href="#/play/round?type=full&filter=all&n=5">🌍 Full round ▶</a>
-            <a class="btn big" href="#/play/architecture?type=mix&filter=all&n=10">Date buildings</a>
-            <a class="btn big" href="#/play/landmarks?type=where&filter=all&n=10">📍 Pin landmarks</a>
+            <a class="btn primary big" href="#/play/round?type=full&filter=all&n=5">${t('🌍 Full round ▶')}</a>
+            <a class="btn big" href="#/play/architecture?type=mix&filter=all&n=10">${t('Date buildings')}</a>
+            <a class="btn big" href="#/play/landmarks?type=where&filter=all&n=10">${t('📍 Pin landmarks')}</a>
           </div>
-          <p class="sub small">Playing 2v2? Open a mode, press <b>Challenge link</b> and send it: you both get the same rounds.</p>
+          <div class="row homelinks"><a class="btn sm ghost" href="#/sheets/zeitstrahl">${t('📅 Timeline: cars, hair, clothes & military by decade')}</a><a class="btn sm ghost" href="#/sheets/karte">${t('🗺️ Map: flags, domains & languages')}</a><a class="btn sm ghost" href="#/sheets/orte">${t('🏙️ Places: tell look-alike cities apart')}</a></div>
+          <p class="sub small">${t('Playing 2v2? Open a mode, press <b>Challenge link</b> and send it: you both get the same rounds.')}</p>
         </div>
         <div class="hero-art" aria-hidden="true">
           <div class="film">${['Migrant Mother', 'Ford Model T', '1920s in Western fashion', 'Golden Gate Bridge', 'Fagus Factory', 'Times Square'].map((t, i) => `<div class="frame f${i}" data-cover="${esc(t)}"><span>${['1936', '1925', '1920s', '1937', '1913', 'today'][i]}</span></div>`).join('')}</div>
@@ -1038,7 +1040,7 @@
       </section>
       <div class="ribbon" aria-hidden="true">${decs.map(d => `<span>${d}</span>`).join('')}</div>
       ${reviewList().length ? pileBar(reviewList()) : ''}
-      ${rounds ? `<div class="statline"><div><b>${rounds}</b><span>rounds played</span></div><div><b>${avg}</b><span>average points</span></div><div><b>${perfect}</b><span>spot on</span></div><div><b>${st.games.length}</b><span>games finished</span></div><a class="btn sm ghost" href="#/stats">Progress →</a></div>` : ''}
+      ${rounds ? `<div class="statline"><div><b>${rounds}</b><span>${t('rounds played')}</span></div><div><b>${avg}</b><span>${t('average points')}</span></div><div><b>${perfect}</b><span>${t('spot on')}</span></div><div><b>${st.games.length}</b><span>${t('games finished')}</span></div><a class="btn sm ghost" href="#/stats">${t('Progress →')}</a></div>` : ''}
       <section class="modegroup"><div class="grid modes">${Object.keys(MODES).filter(k => !MODES[k].hidden).map(card).join('')}
       </div></section>`;
     loadCovers();
@@ -1063,33 +1065,33 @@
     };
     app.innerHTML = `
       <section class="modehero" style="--h:${m.hue}">${cover(m)}
-        <div class="mh-text"><div class="crumb"><a href="#/">Train</a> / ${m.title}</div>
+        <div class="mh-text"><div class="crumb"><a href="#/">${t('Train')}</a> / ${m.title}</div>
         <h1>${m.title}</h1><p>${m.blurb}</p></div>
       </section>
       <div class="modepage">
         <form id="setup" class="setup panel">
-          ${seg(m.count ? 'Photos' : 'Question', 'type', types, last.type, m.types.length > 2 ? 'wide' : '')}
-          ${m.filters ? `<label class="field"><span>Focus</span><select name="filter">${m.filters.map(o => `<option value="${o.id}"${o.id === last.filter ? ' selected' : ''}>${esc(o.label)}</option>`).join('')}</select></label>` : ''}
+          ${seg(t(m.count ? 'Photos' : 'Question'), 'type', types, last.type, m.types.length > 2 ? 'wide' : '')}
+          ${m.filters ? `<label class="field"><span>${t('Focus')}</span><select name="filter">${m.filters.map(o => `<option value="${o.id}"${o.id === last.filter ? ' selected' : ''}>${esc(o.label)}</option>`).join('')}</select></label>` : ''}
           <div class="two">
-            ${seg('Rounds', 'rounds', [{ id: '5', label: '5' }, { id: '10', label: '10' }, { id: '20', label: '20' }, { id: '0', label: m.count ? 'All' : '∞' }], last.rounds || m.rounds || '10', 'compact')}
-            ${seg('Timer', 'timer', [{ id: '0', label: 'Off' }, { id: '60', label: '60s' }, { id: '30', label: '30s' }, { id: '15', label: '15s' }], last.timer || '0', 'compact')}
+            ${seg(t('Rounds'), 'rounds', [{ id: '5', label: '5' }, { id: '10', label: '10' }, { id: '20', label: '20' }, { id: '0', label: m.count ? t('All') : '∞' }], last.rounds || m.rounds || '10', 'compact')}
+            ${seg(t('Timer'), 'timer', [{ id: '0', label: t('Off') }, { id: '60', label: '60s' }, { id: '30', label: '30s' }, { id: '15', label: '15s' }], last.timer || '0', 'compact')}
           </div>
           <div class="row actions">
-            <button class="btn primary big" type="submit">Start ▶</button>
-            ${m.personal ? '' : '<button class="btn big" type="button" id="challenge">🔗 Challenge link</button>'}
+            <button class="btn primary big" type="submit">${t('Start ▶')}</button>
+            ${m.personal ? '' : `<button class="btn big" type="button" id="challenge">${t('🔗 Challenge link')}</button>`}
           </div>
         </form>
         <aside class="side">
-          ${m.count ? (pile.length ? `<div class="panel pilepanel"><h3>Your pile <small>${pile.length}</small></h3><div class="pilegrid">${pileThumbs(pile, 12)}</div>
-            <button class="btn sm ghost" type="button" id="clearpile">Empty the pile</button></div>` : `<div class="panel pilepanel"><h3>Your pile is empty</h3><p class="sub small">Photos you score badly on in Full round or Era mix land here.</p></div>`) : ''}
-          ${(id === 'round' || id === 'era') && pile.some(x => x.m === id) ? `<a class="panel pilelink" href="#/mode/review"><b>📌 ${pile.filter(x => x.m === id).length} missed photo${pile.filter(x => x.m === id).length === 1 ? '' : 's'}</b><small>Replay the ones you got wrong ▶</small></a>` : ''}
-          ${ms ? `<div class="panel mini-stats"><h3>Your record</h3><div class="ring sm" style="--p:${ms.pts / ms.rounds / 10}"><div><b>${Math.round(ms.pts / ms.rounds)}</b><small>avg</small></div></div>
-            <p>${ms.rounds} rounds · ${Math.round(100 * ms.perfect / ms.rounds)}% spot on</p>
-            ${Object.keys(ms.miss).length ? `<p class="sub small">Weak spots: ${Object.entries(ms.miss).sort((a, b) => b[1] - a[1]).slice(0, 4).map(([k]) => esc(ms.labels[k] || k)).join(', ')}</p>` : ''}</div>` : ''}
-          <div class="panel links"><h3>Study</h3>
-            ${!m.noLearn ? `<a href="#/learn/${id}">🖼️ Learn gallery<small>Every picture with its tells</small></a>` : ''}
-            <a href="#/sheets/${sheetFor(id)}">📋 Cheat sheet<small>${id === 'languages' ? 'Tell similar languages apart' : 'Decade by decade: cars, clothes, buildings…'}</small></a>
-            ${id === 'architecture' ? `<a href="#/learn/houses">🏠 Everyday buildings<small>Homes, apartments and streets by region</small></a>` : ''}
+          ${m.count ? (pile.length ? `<div class="panel pilepanel"><h3>${t('Your pile')} <small>${pile.length}</small></h3><div class="pilegrid">${pileThumbs(pile, 12)}</div>
+            <button class="btn sm ghost" type="button" id="clearpile">${t('Empty the pile')}</button></div>` : `<div class="panel pilepanel"><h3>${t('Your pile is empty')}</h3><p class="sub small">${t('Photos you score badly on in Full round or Era mix land here.')}</p></div>`) : ''}
+          ${(id === 'round' || id === 'era') && pile.some(x => x.m === id) ? `<a class="panel pilelink" href="#/mode/review"><b>📌 ${pile.filter(x => x.m === id).length} missed photo${pile.filter(x => x.m === id).length === 1 ? '' : 's'}</b><small>${t('Replay the ones you got wrong ▶')}</small></a>` : ''}
+          ${ms ? `<div class="panel mini-stats"><h3>${t('Your record')}</h3><div class="ring sm" style="--p:${ms.pts / ms.rounds / 10}"><div><b>${Math.round(ms.pts / ms.rounds)}</b><small>${t('avg')}</small></div></div>
+            <p>${t('{n} rounds · {p}% spot on', { n: ms.rounds, p: Math.round(100 * ms.perfect / ms.rounds) })}</p>
+            ${Object.keys(ms.miss).length ? `<p class="sub small">${t('Weak spots: ')}${Object.entries(ms.miss).sort((a, b) => b[1] - a[1]).slice(0, 4).map(([k]) => esc(ms.labels[k] || k)).join(', ')}</p>` : ''}</div>` : ''}
+          <div class="panel links"><h3>${t('Study')}</h3>
+            ${!m.noLearn ? `<a href="#/learn/${id}">${t('🖼️ Learn gallery')}<small>${t('Every picture with its tells')}</small></a>` : ''}
+            <a href="#/sheets/${sheetFor(id)}">${t({ karte: '🗺️ Map: flags, domains & languages', orte: '🏙️ Places: tell look-alike cities apart', zeitstrahl: '📅 Timeline: cars, hair, clothes & military by decade' }[sheetFor(id)])}<small>${t('📋 Cheat sheet')}</small></a>
+            ${id === 'architecture' ? `<a href="#/learn/houses">${t('🏠 Everyday buildings')}<small>${t('Homes, apartments and streets by region')}</small></a>` : ''}
           </div>
           ${(D[SHEET_DATA[id] || id] || {}).about ? `<p class="sub small about">${esc((D[SHEET_DATA[id] || id] || {}).about)}</p>` : ''}
         </aside>
@@ -1098,12 +1100,12 @@
     const params = () => { const f = new FormData($('#setup')); const o = { type: f.get('type'), filter: f.get('filter') || 'all', rounds: f.get('rounds'), timer: f.get('timer') || '0' }; store.set('tt_last_' + id, o); return o; };
     const qs = (p, n) => `type=${p.type}&filter=${encodeURIComponent(p.filter)}&n=${n}${+p.timer ? '&t=' + p.timer : ''}`;
     $('#setup').onsubmit = e => { e.preventDefault(); const p = params(); location.hash = `#/play/${id}?${qs(p, p.rounds)}`; };
-    if ($('#clearpile')) $('#clearpile').onclick = () => { if (confirm('Remove every photo from your missed-photos pile?')) { store.set(REVIEW, []); viewMode(id); } };
+    if ($('#clearpile')) $('#clearpile').onclick = () => { if (confirm(t('Remove every photo from your missed-photos pile?'))) { store.set(REVIEW, []); viewMode(id); } };
     if ($('#challenge')) $('#challenge').onclick = () => {
       const p = params(); const seed = Math.random().toString(36).slice(2, 8);
       const url = location.href.split('#')[0] + `#/play/${id}?${qs(p, p.rounds === '0' ? 10 : p.rounds)}&seed=${seed}`;
       copyText(url);
-      toast('Challenge link copied: send it to your teammate');
+      toast(t('Challenge link copied: send it to your teammate'));
     };
   }
 
@@ -1117,7 +1119,7 @@
     const s = { type: m.types.some(t => t.id === q.get('type')) ? q.get('type') : m.types[0].id, filter: q.get('filter') || 'all' };
     if (m.count) { // the missed-photos pile: never more rounds than photos in it
       const c = m.count(s);
-      if (!c) { app.innerHTML = `<section class="panel narrow empty-state"><h2>${m.icon} Nothing to replay</h2><p class="sub">No ${s.type === 'era' ? 'Era mix' : 'Full round'} photos in your pile right now. Photos you score badly on in ${s.type === 'era' ? 'Era mix' : 'Full round'} land here.</p><div class="row"><a class="btn primary" href="#/mode/${s.type === 'era' ? 'era' : 'round'}">Play ${s.type === 'era' ? 'Era mix' : 'a Full round'} ▶</a><a class="btn ghost" href="#/">Home</a></div></section>`; game = null; return; }
+      if (!c) { app.innerHTML = `<section class="panel narrow empty-state"><h2>${m.icon} ${t('Nothing to replay')}</h2><p class="sub">No ${s.type === 'era' ? 'Era mix' : 'Full round'} photos in your pile right now. Photos you score badly on in ${s.type === 'era' ? 'Era mix' : 'Full round'} land here.</p><div class="row"><a class="btn primary" href="#/mode/${s.type === 'era' ? 'era' : 'round'}">Play ${s.type === 'era' ? 'Era mix' : 'a Full round'} ▶</a><a class="btn ghost" href="#/">Home</a></div></section>`; game = null; return; }
       n = n ? Math.min(n, c) : c;
     }
     game = { id, m, n, seed, limit: +(q.get('t') || 0), rng: rngFrom(seed || Math.random()), s, round: 0, total: 0, log: [], token: Symbol(), max: m.maxFor ? m.maxFor(s) : m.max || 1000, added: 0, cleared: 0 };
@@ -1136,9 +1138,10 @@
     return `<div class="hud" style="--h:${g.m.hue}">
       <a class="hud-mode" href="#/mode/${g.id}"><span class="ic">${g.m.icon}</span><span>${g.m.title}${q && q.sub ? `<small>${MODES[q.sub].title}</small>` : ''}</span></a>
       ${g.seed ? `<span class="pill">challenge ${esc(g.seed)}</span>` : ''}
-      <span class="hud-r">${g.limit && clock ? `<span class="clock" id="clock">⏱ ${g.limit}s</span>` : ''}<span id="score"><span class="rd">Round ${g.round}${g.n ? ' / ' + g.n : ''}</span><b>${g.total.toLocaleString('en')}</b><small>pts</small></span></span>
+      <span class="hud-r">${g.limit && clock ? `<span class="clock" id="clock">⏱ ${g.limit}s</span>` : ''}<span id="score">${scoreHtml(g)}</span></span>
     </div>${pips(g)}${g.limit && clock ? `<div class="timebar"><i style="animation-duration:${g.limit}s"></i></div>` : ''}`;
   }
+  const scoreHtml = g => `<span class="rd">${t('Round {r}', { r: g.round })}${g.n ? ' / ' + g.n : ''}</span><b>${g.total.toLocaleString(I.locale)}</b><small>${t('pts')}</small>`;
   const roundImgs = q => (q.imgs || [q.img]).filter(Boolean);
   const seenIds = q => [q.key, 'label:' + String(q.label || '').replace(/\s*\([^)]*\)$/, '').toLowerCase()].concat(roundImgs(q).map(im => 'img:' + (im.file ? normFile(im.file) : im.src)));
   const preload = src => new Promise(res => { const im = new Image(); im.onload = () => res(true); im.onerror = () => res(false); im.src = src; setTimeout(() => res(true), 6000); });
@@ -1174,12 +1177,12 @@
     clearInterval(g.timerId); dropMap(g);
     if (g.n && g.round >= g.n) return endGame();
     g.round++;
-    app.innerHTML = `<section class="play"><div class="fit">${hud(g, null, false)}<div class="loading"><span class="spinner"></span>Developing the next picture…</div></div></section>`;
+    app.innerHTML = `<section class="play"><div class="fit">${hud(g, null, false)}<div class="loading"><span class="spinner"></span>${t('Developing the next picture…')}</div></div></section>`;
     const qn = await (g.next || prepare(g)); g.next = null;
     if (tok !== game.token) return;
     if (!qn) {
-      app.innerHTML = `<section class="panel narrow"><h2>Couldn't load pictures</h2><p>${Wiki.health.fails || Sources.health.fails ? 'The picture archives (Wikimedia Commons, Library of Congress, Europeana) are not answering right now (busy or rate-limited). Wait a minute and try again.' : 'No usable picture was found for these settings.'} If it keeps happening, check your connection or whether an ad/privacy blocker blocks wikimedia.org, loc.gov or europeana.eu.</p>
-        <div class="row"><button class="btn primary" id="retry">Try again</button><a class="btn" href="#/mode/${g.id}">Back</a></div></section>`;
+      app.innerHTML = `<section class="panel narrow"><h2>${t("Couldn't load pictures")}</h2><p>${t(Wiki.health.fails || Sources.health.fails ? 'The picture archives (Wikimedia Commons, Library of Congress, Europeana) are not answering right now (busy or rate-limited). Wait a minute and try again.' : 'No usable picture was found for these settings.')} ${t('If it keeps happening, check your connection or whether an ad/privacy blocker blocks wikimedia.org, loc.gov or europeana.eu.')}</p>
+        <div class="row"><button class="btn primary" id="retry">${t('Try again')}</button><a class="btn" href="#/mode/${g.id}">${t('Back')}</a></div></section>`;
       g.round--; g.next = null; $('#retry').onclick = () => { app.innerHTML = '<section class="play"></section>'; nextRound(); };
       return;
     }
@@ -1267,27 +1270,27 @@
     const start = Math.max(lo, Math.min(hi, g.lastGuess || Math.round((lo + hi) / 2)));
     if (q.kind === 'year') {
       answerUi = tapeHtml(lo, hi);
-      bar = `<div class="barval"><span class="yearval" id="yv">${start}</span><small>drag the scale</small></div><button class="btn primary big" id="go">Lock in</button>`;
+      bar = `<div class="barval"><span class="yearval" id="yv">${start}</span><small>${t('drag the scale')}</small></div><button class="btn primary big" id="go">${t('Lock in')}</button>`;
     } else if (q.kind === 'full') {
       answerUi = `<div id="tapebox">${tapeHtml(lo, hi)}</div>` + (hasMap()
-        ? `<div class="mapbox"><div id="map" class="map"></div><div class="maphint" id="maphint">📍 Tap the map to drop your pin</div></div>`
-        : `<p class="sub center">The map could not load (is cdnjs or the map tile server blocked?).</p>`);
-      bar = `<div class="barval"><span class="yearval" id="yv">${start}</span><small id="pinstate">drag the scale · drop a pin</small></div><button class="btn primary big" id="go" disabled>Lock in</button>`;
+        ? `<div class="mapbox"><div id="map" class="map"></div><div class="maphint" id="maphint">${t('📍 Tap the map to drop your pin')}</div></div>`
+        : `<p class="sub center">${t('The map could not load (is cdnjs or the map tile server blocked?).')}</p>`);
+      bar = `<div class="barval"><span class="yearval" id="yv">${start}</span><small id="pinstate">${t('drag the scale · drop a pin')}</small></div><button class="btn primary big" id="go" disabled>${t('Lock in')}</button>`;
     } else if (q.kind === 'map') {
       answerUi = hasMap()
-        ? `<div class="mapbox"><div id="map" class="map"></div><div class="maphint" id="maphint">📍 Tap the map to drop your pin</div></div>`
-        : `<p class="sub center">The map could not load (is cdnjs or the map tile server blocked?). Pick another question type for this mode.</p>`;
-      bar = `<div class="barval"><span class="barhint" id="pinstate">No pin yet</span></div><button class="btn primary big" id="go" disabled>Lock in</button>`;
+        ? `<div class="mapbox"><div id="map" class="map"></div><div class="maphint" id="maphint">${t('📍 Tap the map to drop your pin')}</div></div>`
+        : `<p class="sub center">${t('The map could not load (is cdnjs or the map tile server blocked?).')} ${t('Pick another question type for this mode.')}</p>`;
+      bar = `<div class="barval"><span class="barhint" id="pinstate">${t('No pin yet')}</span></div><button class="btn primary big" id="go" disabled>${t('Lock in')}</button>`;
     } else if (q.kind === 'text') {
-      bar = `<form class="typeans" id="tform" autocomplete="off"><input id="ta" type="text" list="langlist" placeholder="e.g. Norwegian, Thai…" aria-label="language name" autocapitalize="off" spellcheck="false" enterkeyhint="go">
+      bar = `<form class="typeans" id="tform" autocomplete="off"><input id="ta" type="text" list="langlist" placeholder="${t('e.g. Norwegian, Thai…')}" aria-label="language name" autocapitalize="off" spellcheck="false" enterkeyhint="go">
         <datalist id="langlist">${[...new Set(langs.map(l => l.n).concat(['Spanish', 'Portuguese', 'Chinese']))].sort().map(n => `<option value="${esc(n)}">`).join('')}</datalist>
-        <button class="btn primary big" id="go" type="submit">Guess</button></form>`;
+        <button class="btn primary big" id="go" type="submit">${t('Guess')}</button></form>`;
     } else {
       answerUi = `<div class="choices">${q.options.map((o, i) => `<button class="btn choice" data-id="${esc(o.id)}"><kbd>${i + 1}</kbd><span>${esc(o.label)}</span></button>`).join('')}</div>`;
-      bar = `<div class="barval"><span class="barhint">Tap an answer<span class="kbdhint"> · or press <kbd>1</kbd>–<kbd>4</kbd></span></span></div>`;
+      bar = `<div class="barval"><span class="barhint">${t('Tap an answer')}<span class="kbdhint">${t(' · or press ')}<kbd>1</kbd>–<kbd>4</kbd></span></span></div>`;
     }
     $('.play').innerHTML = `<div class="fit">${hud(g, q)}<div class="board k-${q.kind}${q.kind === 'map' || q.kind === 'full' ? ' maplay' : ''}"><div class="stage">${q.media}</div>
-      <div class="console"><h2 class="prompt">${q.prompt}</h2>
+      <div class="console"><h2 class="prompt">${I.prompt(q.prompt)}</h2>
       <div id="answer">${answerUi}</div></div></div></div>
       <div class="actbar" id="actbar">${bar}</div>
       <div id="reveal"></div>`;
@@ -1312,14 +1315,14 @@
     } else {
       $$('.choice').forEach(b => b.onclick = () => answer(b.dataset.id));
     }
-    $$('.qcell').forEach(c => c.onclick = () => { const im = q.imgs[+c.dataset.q]; openLB({ src: im.hi || im.src, title: `Picture ${+c.dataset.q + 1} of ${q.imgs.length}`, body: '<p class="sub">Tap outside the picture to go back.</p>' }); });
+    $$('.qcell').forEach(c => c.onclick = () => { const im = q.imgs[+c.dataset.q]; openLB({ src: im.hi || im.src, title: t('Picture {i} of {n}', { i: +c.dataset.q + 1, n: q.imgs.length }), body: `<p class="sub">${t('Tap outside the picture to go back.')}</p>` }); });
     if (g.limit) startClock(g);
   }
   // The pin map of a map / full round: tap to drop the pin, drag it to adjust; "Lock in" unlocks once a pin is down.
   function pinMap(g) {
     const map = g.map = newMap($('#map'));
     g.pin = null; g.pinM = null;
-    const setPin = ll => { const w = ll.wrap(); g.pin = { lat: w.lat, lon: w.lng }; $('#go').disabled = false; $('#maphint').hidden = true; $('#pinstate').textContent = '📍 Pin dropped · drag it to adjust'; };
+    const setPin = ll => { const w = ll.wrap(); g.pin = { lat: w.lat, lon: w.lng }; $('#go').disabled = false; $('#maphint').hidden = true; $('#pinstate').textContent = t('📍 Pin dropped · drag it to adjust'); };
     map.on('click', e => {
       if (g.answered === g.round) return;
       if (g.pinM) g.pinM.setLatLng(e.latlng);
@@ -1359,7 +1362,7 @@
     if (q.kind === 'year') {
       g.lastGuess = val; last = { year: val };
       const r = yearScore(val, q.f, q.t, q.also); pts = r.pts;
-      verdict = r.off === 0 ? `Spot on: <b>${val}</b>` : `You said <b>${val}</b>, ${r.off} year${r.off === 1 ? '' : 's'} off`;
+      verdict = r.off === 0 ? t('Spot on: <b>{v}</b>', { v: val }) : t(r.off === 1 ? 'You said <b>{v}</b>, {n} year off' : 'You said <b>{v}</b>, {n} years off', { v: val, n: r.off });
       $('#answer').innerHTML = `<div class="yearline">${yearLine(val, q.f, q.t, q.also)}</div>`;
     } else if (q.kind === 'map') {
       // A question can have several right places (a tram that runs in many cities): the nearest one counts.
@@ -1367,7 +1370,7 @@
       const near = val ? places.reduce((a, b) => km(val, a) <= km(val, b) ? a : b) : places[0];
       const d = val ? km(val, near) : null, r = q.r || 25;
       pts = val ? geoScore(d, r) : 0;
-      verdict = !val ? 'No pin dropped' : d <= r ? `Spot on: <b>${fmtKm(d)}</b> from ${esc(near.n)}` : `<b>${fmtKm(d)}</b> from ${esc(near.n)}`;
+      verdict = !val ? t('No pin dropped') : t(d <= r ? 'Spot on: <b>{d}</b> from {p}' : '<b>{d}</b> from {p}', { d: fmtKm(d), p: esc(near.n) });
       showTruth(g, q, places, near);
     } else if (q.kind === 'full') {
       // TimeGuessr scoring: year (out of 5,000) + place (out of 5,000). Without exact coordinates the whole
@@ -1376,8 +1379,8 @@
       const off = Math.abs(val.year - q.f), yp = tgYear(off);
       const d = val.pin ? km(val.pin, q) : null, gp = val.pin ? tgGeo(Math.max(0, d - (q.r || 0))) : 0;
       pts = yp + gp; last = { year: val.year, km: d == null ? null : Math.round(Math.max(0, d - (q.r || 0))) };
-      const fmt = n => n.toLocaleString('en');
-      verdict = `📅 <b>${val.year}</b>${off ? `, ${off} off` : ', spot on'} · ${fmt(yp)} &nbsp; 📍 ${val.pin ? `<b>${fmtKm(d)}</b>${q.r && d <= q.r ? ' (in the country)' : ''}` : 'no pin'} · ${fmt(gp)}`;
+      const fmt = n => n.toLocaleString(I.locale);
+      verdict = `📅 <b>${val.year}</b>${off ? t(', {n} off', { n: off }) : t(', spot on')} · ${fmt(yp)} &nbsp; 📍 ${val.pin ? `<b>${fmtKm(d)}</b>${q.r && d <= q.r ? t(' (in the country)') : ''}` : t('no pin')} · ${fmt(gp)}`;
       $('#tapebox').innerHTML = `<div class="yearline">${yearLine(val.year, q.f, q.t)}</div>`;
       const pl = { n: q.place, lat: q.lat, lon: q.lon };
       showTruth(g, q, [pl], pl);
@@ -1387,29 +1390,29 @@
       const inp = $('#ta'); inp.disabled = true; inp.classList.add(pts >= 900 ? 'right' : pts ? 'close' : 'wrong'); $('#go').disabled = true;
     } else {
       pts = val === q.answer ? 1000 : 0;
-      verdict = pts ? 'Correct!' : timedOut && val == null ? 'No answer' : 'Not quite';
+      verdict = t(pts ? 'Correct!' : timedOut && val == null ? 'No answer' : 'Not quite');
       $$('.choice').forEach(b => { b.disabled = true; if (b.dataset.id === q.answer) b.classList.add('right'); else if (b.dataset.id === val) b.classList.add('wrong'); });
     }
-    if (timedOut) verdict = `⏱ Time's up. ${verdict}`;
+    if (timedOut) verdict = t("⏱ Time's up. ") + verdict;
     g.total += pts;
     g.log.push({ label: q.label, pts, sub: q.sub });
     recordRound(q.sub || g.id, q.key, q.label, Math.round(pts * 1000 / g.max)); // stats stay on the 1000 scale
     const pile = reviewTrack(q, pts * 1000 / g.max, last);
     if (pile > 0) g.added++; else if (pile < 0) g.cleared++;
-    $('#score').innerHTML = `<span class="rd">Round ${g.round}${g.n ? ' / ' + g.n : ''}</span><b>${g.total.toLocaleString('en')}</b><small>pts</small>`;
+    $('#score').innerHTML = scoreHtml(g);
     const pp = $('.pips'); if (pp) pp.outerHTML = pips(g);
     const credits = `<div class="credits">${roundImgs(q).map(credit).join('')}</div>`;
     // Score and "Next" take the place of "Lock in" in the bar pinned to the bottom of the screen, so they never
     // need a scroll; the explanation sits underneath it.
     const bar = $('#actbar');
     bar.className = `actbar done ${cls(pts, g.max)}`;
-    bar.innerHTML = `<div class="barres"><div class="ptsbox"><span class="pts" id="pts">+0</span><small>/ ${g.max.toLocaleString('en')}</small></div><div class="vwrap"><div class="verdict">${verdict}</div><button class="whylink" id="why" type="button">Why? See the answer ↓</button></div></div>
-      <button class="btn primary big" id="next">${g.n && g.round >= g.n ? 'Results' : 'Next'} <span aria-hidden="true">→</span></button>
+    bar.innerHTML = `<div class="barres"><div class="ptsbox"><span class="pts" id="pts">+0</span><small>/ ${g.max.toLocaleString(I.locale)}</small></div><div class="vwrap"><div class="verdict">${verdict}</div><button class="whylink" id="why" type="button">${t('Why? See the answer ↓')}</button></div></div>
+      <button class="btn primary big" id="next">${t(g.n && g.round >= g.n ? 'Results' : 'Next')} <span aria-hidden="true">→</span></button>
       <div class="scorebar"><i style="width:${pts / g.max * 100}%"></i></div>`;
     $('#reveal').innerHTML = `<div class="reveal ${cls(pts, g.max)}">
-        <p class="eyebrow">The answer</p>
+        <p class="eyebrow">${t('The answer')}</p>
         <div class="explain">${q.reveal}</div>${credits}
-        <div class="row"><a class="btn ghost sm" href="#/mode/${g.id}">Quit game</a></div></div>`;
+        <div class="row"><a class="btn ghost sm" href="#/mode/${g.id}">${t('Quit game')}</a></div></div>`;
     countUp($('#pts'), pts);
     $('#next').onclick = nextRound;
     $('#why').onclick = () => $('#reveal .reveal').scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -1452,13 +1455,13 @@
     const p = max ? g.total / max : 0;
     app.innerHTML = `<section class="panel result" style="--h:${g.m.hue}">
       <div class="result-top">
-        <div class="ring" style="--p:${(p * 100).toFixed(1)}"><div><b>${g.total.toLocaleString('en')}</b><small>of ${max.toLocaleString('en')}</small></div></div>
+        <div class="ring" style="--p:${(p * 100).toFixed(1)}"><div><b>${g.total.toLocaleString(I.locale)}</b><small>${t('of {n}', { n: max.toLocaleString(I.locale) })}</small></div></div>
         <div><p class="eyebrow">${g.m.icon} ${g.m.title}${g.seed ? ` · challenge ${esc(g.seed)}` : ''}</p><h1>${grade(p)}</h1>
-        <p class="sub">${spot} of ${g.log.length} spot on · ${Math.round(p * 100)}% of the maximum</p>
+        <p class="sub">${t('{s} of {n} spot on · {p}% of the maximum', { s: spot, n: g.log.length, p: Math.round(p * 100) })}</p>
         ${pileNote(g)}
-        <div class="row"><button class="btn primary" id="again">Play again ▶</button><button class="btn" id="share">Copy result</button><a class="btn ghost" href="#/mode/${g.id}">Settings</a><a class="btn ghost" href="#/sheets/${sheetFor(g.id)}">Cheat sheet</a></div></div>
+        <div class="row"><button class="btn primary" id="again">${t('Play again ▶')}</button><button class="btn" id="share">${t('Copy result')}</button><a class="btn ghost" href="#/mode/${g.id}">${t('Settings')}</a><a class="btn ghost" href="#/sheets/${sheetFor(g.id)}">${t('Cheat sheet')}</a></div></div>
       </div>
-      <ol class="results">${g.log.map(l => `<li class="${cls(l.pts, g.max)}"><span class="lab">${l.sub ? MODES[l.sub].icon + ' ' : ''}${esc(l.label)}</span><span class="bar"><i style="width:${l.pts / g.max * 100}%"></i></span><b>${l.pts.toLocaleString('en')}</b></li>`).join('')}</ol></section>`;
+      <ol class="results">${g.log.map(l => `<li class="${cls(l.pts, g.max)}"><span class="lab">${l.sub ? MODES[l.sub].icon + ' ' : ''}${esc(l.label)}</span><span class="bar"><i style="width:${l.pts / g.max * 100}%"></i></span><b>${l.pts.toLocaleString(I.locale)}</b></li>`).join('')}</ol></section>`;
     $('#share').onclick = () => copyText(text + (g.seed ? '\n' + location.href : ''));
     $('#again').onclick = () => { const q = new URLSearchParams(location.hash.split('?')[1] || ''); q.delete('seed'); location.hash = `#/play/${g.id}?${q}&r=${Date.now() % 1e5}`; };
   }
@@ -1537,7 +1540,7 @@
     if (list.length) map.fitBounds(L.latLngBounds(list.map(x => [x.lat, x.lon])).pad(0.08));
   }
   const archTabs = on => `<div class="tabs">${[['architecture', '🏛️ Famous buildings & styles'], ['houses', '🏠 Everyday homes, apartments & streets']].map(([k, l]) => `<a class="tab${k === on ? ' on' : ''}" href="#/learn/${k}">${l}</a>`).join('')}</div>`;
-  function learnHead(id, t, extra = '') { return `<div class="crumb"><a href="#/">Train</a> / <a href="#/mode/${id}">${MODES[id].title}</a> / Learn</div><p class="eyebrow">Learn gallery</p><h1>${MODES[id].icon} ${t}</h1>${extra}`; }
+  function learnHead(id, title, extra = '') { return `<div class="crumb"><a href="#/">${t('Train')}</a> / <a href="#/mode/${id}">${MODES[id].title}</a> / ${t('Learn gallery')}</div><p class="eyebrow">${t('Learn gallery')}</p><h1>${MODES[id].icon} ${title}</h1>${extra}`; }
 
   function viewLearn(id) {
     setNav('home'); LB = [];
@@ -1655,78 +1658,14 @@
     } else viewHome();
   }
 
-  /* ---------------- cheat sheets ----------------
-   * Each sheet is a list of sections. A section is shown as cards (one per group) and
-   * keeps a flat table (cols/rows) for the CSV download. A fact is
-   * { tag, h, sub, body, kv: [[label, text]], note }. */
-  const CS = D.cheatsheet;
-  const ERA_ROWS = [['photo', '📷 Photo'], ['cars', '🚗 Cars'], ['clothes', '👗 Clothes'], ['build', '🏠 Buildings'], ['transport', '🚋 Transport'], ['tech', '📱 Objects']];
-  // A few things from the training modes that first appear in this decade.
-  function eraFirsts(d) {
-    const inD = y => y >= d && y < d + 10;
-    const pickN = (arr, n) => arr.slice(0, n);
-    return [].concat(pickN(marks.filter(l => inD(l.y)).map(l => l.n), 2), pickN(trans.filter(x => inD(x.f)).map(x => x.n), 2),
-      pickN(houses.filter(h => inD(h.f)).map(h => h.n), 2)).slice(0, 5);
-  }
-  function sheetSections(id) {
-    if (id === 'languages') {
-      const fam = Object.entries(D.languages.groups);
-      return [
-        { title: 'Tell similar languages apart', cols: ['Family', 'If you see', 'It is'], rows: [].concat(...CS.deciders.map(f => f.rules.map(r => [f.name, r[0], r[1]]))), grid: true,
-          groups: CS.deciders.map(f => ({ name: f.name, items: f.rules.map(([clue, lang]) => ({ h: lang, body: clue })) })) },
-        { title: 'Every language', cols: ['Language', 'Script', 'Special letters', 'Giveaway words'], rows: langs.map(l => [l.n, l.script, l.uniq, l.words]), grid: true,
-          groups: fam.map(([g, label]) => ({ name: label, items: langs.filter(l => l.g[0] === g).map(l => ({ h: l.n, sub: l.script, kv: [['Letters', l.uniq], ['Words', l.words]] })) })) }];
-    }
-    return [
-      { title: 'Decade by decade', cols: ['Decade', 'Giveaway', ...ERA_ROWS.map(r => r[1].replace(/^\S+\s/, ''))], rows: CS.eras.map(e => [`${e.d}s`, e.tell, ...ERA_ROWS.map(([k]) => e[k])]), grid: true, eras: true,
-        groups: CS.eras.map(e => { const f = eraFirsts(e.d); return { name: `${e.d}s`, id: `era${e.d}`, lead: `⚡ ${e.tell}`, items: [{ kv: ERA_ROWS.map(([k, l]) => [l, e[k]]) }].concat(f.length ? [{ note: `New this decade: ${f.join(' · ')}` }] : []) }; }) },
-      { title: 'Work through a photo like this', cols: ['#', 'Tip'], rows: D.general.baseline_tips.map((t, i) => [i + 1, t]), one: true,
-        groups: [{ ordered: true, items: D.general.baseline_tips.map(t => ({ body: t })) }] }];
-  }
-  function renderFact(f) {
-    return `<li class="fact">${f.tag != null ? `<span class="tag">${esc(f.tag)}</span>` : ''}${f.h ? `<b>${esc(f.h)}</b>${f.sub ? ` <small>${esc(f.sub)}</small>` : ''}${f.body || f.kv ? '<br>' : ''}` : ''}${f.body ? `<span>${esc(f.body)}</span>` : ''}${(f.kv || []).map(([k, v]) => `<div class="kv"><span>${esc(k)}</span>${esc(v)}</div>`).join('')}${f.note ? `<div class="note">${esc(f.note)}</div>` : ''}</li>`;
-  }
-  const SHEET_TABS = [['eras', '🕰️ By era'], ['languages', '🔤 Languages']];
+  /* ---------------- cheat sheets: the Zeitstrahl (timeline) and the Karte (map) ---------------- */
+  const SHEET_TABS = [['zeitstrahl', '📅 Timeline'], ['karte', '🗺️ Map'], ['orte', '🏙️ Places']];
   const SHEET_DATA = { uniforms: 'military', domains: 'countries' };
   // Which cheat sheet a mode links to.
-  const sheetFor = id => id === 'languages' ? 'languages' : 'eras';
-  function viewSheets(id) {
-    setNav('sheets');
-    if (id !== 'languages') id = 'eras';
-    const secs = sheetSections(id);
-    const about = id === 'languages' ? CS.lang_about : CS.eras_about;
-    app.innerHTML = `<section class="sheets">
-      <p class="eyebrow">Study</p><h1>Cheat sheets</h1>
-      <div class="tabs">${SHEET_TABS.map(([k, l]) => `<a class="tab${k === id ? ' on' : ''}" href="#/sheets/${k}">${l}</a>`).join('')}</div>
-      ${about ? `<p class="sub about">${esc(about)}</p>` : ''}
-      ${id === 'eras' ? `<div class="chips">${CS.eras.map(e => `<a class="chip" href="#era${e.d}" data-jump="era${e.d}">${e.d}s</a>`).join('')}</div>` : ''}
-      <div class="sheettools"><input class="search" id="flt" placeholder="${id === 'eras' ? 'Filter… (e.g. tail fins, flares, panel)' : 'Filter… (e.g. Nordic, ř, Thai)'}"><button class="btn sm" id="print">Print</button><a class="btn sm ghost" href="TimeTrainer_Cheatsheets.xlsx">Excel ⬇</a></div>
-      ${secs.map((t, i) => `<section class="sheet" data-sec>
-        <div class="sheethead"><h2>${esc(t.title)}</h2><button class="btn sm ghost" data-csv="${i}">CSV ⬇</button></div>
-        <div class="sgroups${t.one ? ' one' : ''}${t.grid ? ' gridded' : ''}${t.eras ? ' eras' : ''}">${t.groups.map(g => `<div class="sgroup" data-g${g.id ? ` id="${g.id}"` : ''}>
-          ${g.name ? `<h3>${esc(g.name)}</h3>` : ''}${g.lead ? `<p class="lead">${esc(g.lead)}</p>` : ''}
-          <${g.ordered ? 'ol' : 'ul'} class="facts">${g.items.map(renderFact).join('')}</${g.ordered ? 'ol' : 'ul'}></div>`).join('')}</div></section>`).join('')}
-      <p class="sub empty" id="none" hidden>Nothing matches.</p>
-    </section>`;
-    $$('[data-csv]').forEach(b => b.onclick = () => { const t = secs[+b.dataset.csv]; download(`timetrainer-${id}-${t.title.toLowerCase().replace(/\W+/g, '-').replace(/-$/, '')}.csv`, '﻿' + [t.cols, ...t.rows].map(r => r.map(csvCell).join(',')).join('\n'), 'text/csv'); });
-    $('#print').onclick = () => window.print();
-    $$('[data-jump]').forEach(a => a.onclick = ev => { ev.preventDefault(); document.getElementById(a.dataset.jump).scrollIntoView({ behavior: 'smooth', block: 'start' }); });
-    $('#flt').oninput = e => {
-      const v = e.target.value.trim().toLowerCase(); let any = false;
-      $$('[data-sec]').forEach(sec => {
-        let secAny = false;
-        $$('[data-g]', sec).forEach(gr => {
-          const head = (($('h3', gr) || {}).textContent || '') + ' ' + (($('.lead', gr) || {}).textContent || '');
-          const whole = !v || head.toLowerCase().includes(v);
-          let n = 0;
-          $$('.fact', gr).forEach(li => { const show = whole || li.textContent.toLowerCase().includes(v); li.hidden = !show; n += show; });
-          gr.hidden = !n; secAny = secAny || n > 0;
-        });
-        sec.hidden = !secAny; any = any || secAny;
-      });
-      $('#none').hidden = any;
-    };
-  }
+  const sheetFor = id => ['languages', 'flags', 'domains', 'plates'].includes(id) ? 'karte' : ['landmarks', 'architecture', 'transport', 'round'].includes(id) ? 'orte' : 'zeitstrahl';
+  const sheetTabs = on => `<div class="tabs">${SHEET_TABS.map(([k, l]) => `<a class="tab${k === on ? ' on' : ''}" href="#/sheets/${k}">${t(l)}</a>`).join('')}</div>`;
+  // Old links (#/sheets/eras, #/sheets/languages) land on the matching new sheet.
+  function viewSheets(id) { return ['karte', 'map', 'languages'].includes(id) ? viewWorldMap() : ['orte', 'places'].includes(id) ? viewPlaces() : viewTimeline(); }
 
   /* ---------------- progress ---------------- */
   function viewStats() {
@@ -1734,17 +1673,162 @@
     const s = stats();
     const ids = [...new Set([...Object.keys(MODES), ...Object.keys(s.modes)])].filter(k => s.modes[k]);
     app.innerHTML = `<section>
-      <p class="eyebrow">Your training</p><h1>Progress</h1>
+      <p class="eyebrow">${t('Your training')}</p><h1>${t('Progress')}</h1>
       ${reviewList().length ? pileBar(reviewList()) : ''}
       ${ids.length ? `<div class="grid statgrid">${ids.map(k => { const m = s.modes[k], M = MODES[k] || { title: k, icon: '', hue: 30 }, avg = Math.round(m.pts / m.rounds); return `<div class="card statcard" style="--h:${M.hue}">
-        <div class="sc-top"><div class="ring sm" style="--p:${avg / 10}"><div><b>${avg}</b><small>avg</small></div></div>
-        <div><h3>${M.icon} ${M.title}</h3><p class="sub small">${m.rounds} rounds · ${Math.round(100 * m.perfect / m.rounds)}% spot on</p>${MODES[k] ? `<a class="btn sm" href="#/mode/${k}">Train ▶</a>` : ''}</div></div>
-        ${Object.keys(m.miss).length ? `<p class="weakhead">Weak spots <small>(come up more often)</small></p><ul class="weak">${Object.entries(m.miss).sort((a, b) => b[1] - a[1]).slice(0, 8).map(([key, n]) => `<li><span>${esc(m.labels[key] || key)}</span><small>×${n}</small></li>`).join('')}</ul>` : '<p class="sub small">No weak spots right now.</p>'}</div>`; }).join('')}</div>` : '<div class="panel narrow empty-state"><p>No rounds played yet.</p><a class="btn primary" href="#/">Start training ▶</a></div>'}
-      ${s.games.length ? `<h2>Recent games</h2><div class="panel tablewrap"><table class="mini"><tbody>${s.games.slice(0, 15).map(g => `<tr><td>${new Date(g.at).toLocaleString()}</td><td>${(MODES[g.mode] || { icon: '' }).icon} ${(MODES[g.mode] || { title: g.mode }).title}</td><td class="num"><span class="bar"><i style="width:${g.max ? g.pts / g.max * 100 : 0}%"></i></span>${g.pts.toLocaleString('en')} / ${g.max.toLocaleString('en')}</td><td>${g.seed ? '<span class="pill">challenge ' + esc(g.seed) + '</span>' : ''}</td></tr>`).join('')}</tbody></table></div>` : ''}
-      <div class="row"><button class="btn ghost" id="reset">Reset progress</button><button class="btn ghost" id="cache">Clear image cache (${Wiki.cacheSize()})</button></div>
+        <div class="sc-top"><div class="ring sm" style="--p:${avg / 10}"><div><b>${avg}</b><small>${t('avg')}</small></div></div>
+        <div><h3>${M.icon} ${M.title}</h3><p class="sub small">${t('{n} rounds · {p}% spot on', { n: m.rounds, p: Math.round(100 * m.perfect / m.rounds) })}</p>${MODES[k] ? `<a class="btn sm" href="#/mode/${k}">${t('Train ▶')}</a>` : ''}</div></div>
+        ${Object.keys(m.miss).length ? `<p class="weakhead">${t('Weak spots')} <small>${t('(come up more often)')}</small></p><ul class="weak">${Object.entries(m.miss).sort((a, b) => b[1] - a[1]).slice(0, 8).map(([key, n]) => `<li><span>${esc(m.labels[key] || key)}</span><small>×${n}</small></li>`).join('')}</ul>` : `<p class="sub small">${t('No weak spots right now.')}</p>`}</div>`; }).join('')}</div>` : `<div class="panel narrow empty-state"><p>${t('No rounds played yet.')}</p><a class="btn primary" href="#/">${t('Start training ▶')}</a></div>`}
+      ${s.games.length ? `<h2>${t('Recent games')}</h2><div class="panel tablewrap"><table class="mini"><tbody>${s.games.slice(0, 15).map(g => `<tr><td>${new Date(g.at).toLocaleString(I.locale)}</td><td>${(MODES[g.mode] || { icon: '' }).icon} ${(MODES[g.mode] || { title: g.mode }).title}</td><td class="num"><span class="bar"><i style="width:${g.max ? g.pts / g.max * 100 : 0}%"></i></span>${g.pts.toLocaleString(I.locale)} / ${g.max.toLocaleString(I.locale)}</td><td>${g.seed ? '<span class="pill">challenge ' + esc(g.seed) + '</span>' : ''}</td></tr>`).join('')}</tbody></table></div>` : ''}
+      <div class="row"><button class="btn ghost" id="reset">${t('Reset progress')}</button><button class="btn ghost" id="cache">${t('Clear image cache ({n})', { n: Wiki.cacheSize() })}</button></div>
     </section>`;
-    $('#reset').onclick = () => { if (confirm('Reset all progress, including your missed-photos pile?')) { store.set(STATS, { modes: {}, games: [] }); store.set(REVIEW, []); viewStats(); } };
-    $('#cache').onclick = () => { Wiki.clearCache(); Sources.clearCache(); toast('Image cache cleared'); viewStats(); };
+    $('#reset').onclick = () => { if (confirm(t('Reset all progress, including your missed-photos pile?'))) { store.set(STATS, { modes: {}, games: [] }); store.set(REVIEW, []); viewStats(); } };
+    $('#cache').onclick = () => { Wiki.clearCache(); Sources.clearCache(); toast(t('Image cache cleared')); viewStats(); };
+  }
+
+  /* ---------------- timeline (Zeitstrahl): one classic example per decade for cars, hair and clothes ---------------- */
+  const decLabel = d => `${d}${LANG === 'de' ? 'er' : 's'}`;
+  const KIND_L = { uniform: 'Uniform', vehicle: 'Vehicle', weapon: 'Weapon' };
+  function viewTimeline() {
+    setNav('sheets'); LB = [];
+    const TL = D.timeline, P = I.pick;
+    const strands = TL.strands;
+    const name = e => LANG === 'de' && e.n_de ? e.n_de : e.n;
+    const card = (s, e) => leadCard(e.w, `<div class="cap"><b>${esc(name(e))}</b><small>${esc(e.y)}</small></div>`,
+      () => ({ title: `${decLabel(e.d)} · ${esc(name(e))}`, body: `<p class="tl-y">${s.icon} ${esc(P(s.title))} · ${esc(e.y)}</p><p>${esc(P(e))}</p>` }));
+    app.innerHTML = `<section class="timeline">
+      <p class="eyebrow">${t('Cheat sheets')}</p>${sheetTabs('zeitstrahl')}<h1>📅 ${t('Timeline')}</h1>
+      <p class="sub about">${esc(P(TL.about))}</p>
+      <div class="chips">${strands.map(s => `<a class="chip" href="#tl-${s.id}" data-jump="tl-${s.id}">${s.icon} ${esc(P(s.title))}</a>`).join('')}</div>
+      ${strands.map(s => `<section class="strand" id="tl-${s.id}">
+        <div class="strandhead"><h2>${s.icon} ${esc(P(s.title))}</h2><small class="sub">${t(s.eras[0].items ? 'Uniform, vehicle and weapon per decade' : 'Classic example per decade')}</small></div>
+        <div class="strahl"><div class="strahl-track${s.eras[0].items ? ' wide' : ''}">${s.eras.map(e => `<div class="era">
+          <div class="era-dot"><b>${decLabel(e.d)}</b></div>
+          ${e.items ? `<div class="trio">${e.items.map(x => leadCard(x.w, `<div class="cap"><small class="kind">${t(KIND_L[x.k] || x.k)}</small><b>${esc(name(x))}</b></div>`,
+            () => ({ title: `${decLabel(e.d)} · ${esc(name(x))}`, body: `<p class="tl-y">${s.icon} ${t(KIND_L[x.k] || x.k)} · ${esc(e.y)}</p><p>${esc(P(e))}</p>` }))).join('')}</div>` : card(s, e)}
+          <p class="era-note">${esc(P(e))}</p></div>`).join('')}</div></div>
+        <div class="lagbox"><h3>⏳ ${t('Delay by region')} <small>${t('years behind the trend (estimate)')}</small></h3>
+          <ul class="lag">${s.lag.map(l => `<li><span class="lag-r">${esc(P(l.r))}</span><b class="lag-v${/^±/.test(l.v) ? ' zero' : ''}">${esc(l.v)}</b><span class="lag-n">${esc(P(l))}</span></li>`).join('')}</ul>
+        </div></section>`).join('')}
+      <p class="sub small">${t('Rough estimate: how many years a look reaches the street later than where it started. In a photo, the newest thing you see still gives the earliest possible year.')}</p>
+    </section>`;
+    $$('[data-jump]').forEach(a => a.onclick = ev => { ev.preventDefault(); document.getElementById(a.dataset.jump).scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+    loadLeads();
+  }
+
+  /* ---------------- world map (Karte): flags, domain endings and languages ---------------- */
+  // Every language spoken in two or more countries gets its own colour, the same on the map and in the list.
+  const LANG_COLORS = ['#f0a83c', '#3d8be8', '#e5484d', '#2fa35f', '#a259d9', '#13b5c4', '#ff7ab6', '#8b5a2b', '#c9d941', '#1f4fa8', '#ffe066', '#0f8f7a',
+    '#ff6a00', '#7a6cf0', '#9e1f3a', '#6b8e23', '#ffb3a7', '#5cc8ff', '#c48b9f', '#40e0a0', '#d4a5ff', '#556b2f', '#00ced1', '#ff1493'];
+  const LANG_SOLO = '#8a8178';
+  function langColors(list) {
+    const n = {}; list.forEach(c => (c.langs || []).forEach(l => { n[l] = (n[l] || 0) + 1; }));
+    const prim = {}; list.forEach(c => { const l = (c.langs || [])[0]; if (l) prim[l] = (prim[l] || 0) + 1; });
+    // Main languages of many countries take the first (most distinct) colours.
+    const shared = Object.keys(n).filter(l => n[l] > 1).sort((a, b) => (prim[b] || 0) - (prim[a] || 0) || n[b] - n[a] || a.localeCompare(b));
+    const col = {}; shared.forEach((l, i) => { col[l] = LANG_COLORS[i] || `hsl(${(i * 137.5) % 360} 55% 50%)`; });
+    return { col: l => col[l] || LANG_SOLO, shared, n };
+  }
+  function viewWorldMap() {
+    setNav('sheets');
+    const list = countries.slice().sort((a, b) => I.countryName(a.c).localeCompare(I.countryName(b.c), I.locale));
+    const LC = langColors(list), LN = I.langName, CN = I.countryName;
+    const flagSrc = (f, w) => flagImg(f, w).src;
+    const chip = l => `<button type="button" class="lchip" data-l="${esc(l)}" style="--lc:${LC.col(l)}">${esc(LN(l))}</button>`;
+    app.innerHTML = `<section class="worldmap">
+      <p class="eyebrow">${t('Cheat sheets')}</p>${sheetTabs('karte')}<h1>🗺️ ${t('Map')}</h1>
+      <p class="sub about">${t('Flags, domain endings and languages of {n} countries. Search by country, domain ending or language; markers on the map are coloured by main language.', { n: list.length })}</p>
+      <div class="wm-legend"><h3>${t('Languages shared by several countries')}</h3>
+        <div class="lchips">${LC.shared.map(l => `<span class="lwrap">${chip(l)}<small class="lcount">${LC.n[l]}</small></span>`).join('')}<span class="lchip solo" style="--lc:${LANG_SOLO}">${t('only in one country here')}</span></div>
+        <p class="sub small">${t('Marker colour = main language. Click a language to show only its countries.')}</p></div>
+      <div class="wm-tools"><input class="search" id="wmq" type="search" placeholder="${esc(t('Search: country, .de, Spanish…'))}" autocomplete="off"><span class="pill" id="wmn"></span><button class="btn sm ghost" id="wmclear">${t('Clear')}</button></div>
+      <div class="wm-body">
+        <div class="wm-list" id="wmlist">${list.map((c, i) => `<div class="wm-row" data-i="${i}" tabindex="0">
+          <img class="wm-flag" src="${esc(flagSrc(c.flag, 80))}" alt="" loading="lazy" decoding="async" onerror="this.style.visibility='hidden'">
+          <div class="wm-main"><b>${esc(CN(c.c))}</b>${CN(c.c) !== c.c ? ` <small>${esc(c.c)}</small>` : ''}
+            <div class="wm-tld">${c.tld.map(d => `<code>${esc(d)}</code>`).join('')}</div>
+            <div class="wm-langs">${(c.langs || []).map(chip).join('')}</div></div></div>`).join('')}
+          <p class="sub empty" id="wmnone" hidden>${t('Nothing matches.')}</p></div>
+        <div class="wm-mapwrap">${hasMap() ? '<div id="lmap" class="wm-map"></div>' : `<p class="sub center">${t('The map could not load (is cdnjs or the map tile server blocked?).')}</p>`}</div>
+      </div></section>`;
+    // Search text per country: names in both languages, endings, capital, languages in both languages.
+    const hay = list.map(c => [c.c, CN(c.c), c.cap[0], ...c.tld, ...(c.langs || []), ...(c.langs || []).map(l => I.LANG_DE[l] || l)].join(' ').toLowerCase());
+    let markers = [];
+    if (hasMap()) {
+      const map = learnMap = newMap($('#lmap'), { minZoom: 2 });
+      markers = list.map(c => {
+        const col = LC.col((c.langs || [])[0]);
+        const icon = L.divIcon({ className: 'wm-pin', html: `<span style="--lc:${col}"><img src="${esc(flagSrc(c.flag, 60))}" alt="" onerror="this.style.visibility='hidden'"></span><i>${esc(c.tld[0])}</i>`, iconSize: [34, 34], iconAnchor: [17, 17] });
+        return L.marker([c.cap[1], c.cap[2]], { icon, title: CN(c.c) }).addTo(map)
+          .bindTooltip(`<b>${esc(CN(c.c))}</b> · ${esc(c.tld.join(' '))}<br>${(c.langs || []).map(LN).map(esc).join(', ')}`, { direction: 'top', offset: [0, -16] })
+          .bindPopup(`<div class="wm-pop"><img src="${esc(flagSrc(c.flag, 160))}" alt=""><b>${esc(CN(c.c))}</b><br><small>${esc(c.cap[0])}</small>
+            <p>${c.tld.map(d => `<code>${esc(d)}</code>`).join(' ')}</p><p>${(c.langs || []).map(l => `<span class="dot" style="background:${LC.col(l)}"></span>${esc(LN(l))}`).join('<br>')}</p>
+            ${c.ftell ? `<p class="small">🏳️ ${esc(c.ftell)}</p>` : ''}${c.dtell ? `<p class="small">🌐 ${esc(c.dtell)}</p>` : ''}</div>`, { maxWidth: 260 });
+      });
+      map.setView([30, 15], 2);
+      setTimeout(() => map.invalidateSize(), 60);
+    }
+    // Filter: free text, or exactly one language after a click on a language chip.
+    let only = null;
+    const rows = $$('.wm-row');
+    const apply = () => {
+      const v = $('#wmq').value.trim().toLowerCase(); let n = 0;
+      const vis = [];
+      list.forEach((c, i) => {
+        const show = only ? (c.langs || []).includes(only) : !v || hay[i].includes(v);
+        rows[i].hidden = !show; n += show;
+        const m = markers[i]; if (!m) return;
+        if (show) { vis.push(m); if (!learnMap.hasLayer(m)) m.addTo(learnMap); } else if (learnMap.hasLayer(m)) learnMap.removeLayer(m);
+      });
+      $('#wmn').textContent = t('{n} countries', { n }); $('#wmnone').hidden = n > 0;
+      $$('.lchip[data-l]').forEach(b => b.classList.toggle('on', b.dataset.l === only));
+      if (learnMap && vis.length && (v || only)) learnMap.flyToBounds(L.latLngBounds(vis.map(m => m.getLatLng())).pad(0.25), { maxZoom: 6, duration: 0.6 });
+    };
+    $('#wmq').oninput = () => { only = null; apply(); };
+    $('#wmclear').onclick = () => { only = null; $('#wmq').value = ''; apply(); if (learnMap) learnMap.flyTo([30, 15], 2, { duration: 0.6 }); };
+    const root = $('.worldmap');
+    root.addEventListener('click', e => {
+      const b = e.target.closest('.lchip[data-l]');
+      if (b) { only = only === b.dataset.l ? null : b.dataset.l; $('#wmq').value = only ? LN(only) : ''; apply(); return; }
+      const r = e.target.closest('.wm-row'); if (!r || !learnMap) return;
+      const m = markers[+r.dataset.i]; learnMap.flyTo(m.getLatLng(), 5, { duration: 0.6 }); setTimeout(() => m.openPopup(), 650);
+      $('.wm-mapwrap').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+    root.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('.wm-row')) e.target.click(); });
+    apply();
+  }
+
+  /* ---------------- places (Orte): how to tell look-alike cities apart, one classic picture per city ---------------- */
+  function viewPlaces() {
+    setNav('sheets'); LB = [];
+    const PL = D.places, P = I.pick;
+    const name = c => LANG === 'de' && c.n_de ? c.n_de : c.n;
+    app.innerHTML = `<section class="places">
+      <p class="eyebrow">${t('Cheat sheets')}</p>${sheetTabs('orte')}<h1>🏙️ ${t('Places')}</h1>
+      <p class="sub about">${esc(P(PL.about))}</p>
+      <div class="chips">${PL.groups.map(g => `<a class="chip" href="#pl-${g.id}" data-jump="pl-${g.id}">${g.icon} ${esc(P(g.title))}</a>`).join('')}</div>
+      <div class="sheettools"><input class="search" id="plq" type="search" placeholder="${esc(t('Filter… (e.g. trams, tiles, left)'))}" autocomplete="off"></div>
+      ${PL.groups.map(g => `<section class="plgroup" id="pl-${g.id}" data-g>
+        <h2>${g.icon} ${esc(P(g.title))}</h2>
+        <p class="pllead">🔎 <b>${t('How to tell them apart')}:</b> ${esc(P(g.lead))}</p>
+        <div class="plgrid">${g.cities.map(c => `<div class="plcity" data-city>${leadCard(c.w, '',
+          () => ({ title: `${esc(name(c))} <small>${esc(I.countryName(c.c))}</small>`, body: `<p>${esc(P(c))}</p><p class="sub small">${g.icon} ${esc(P(g.title))}</p>` }))}
+          <div class="pltext"><h3>${esc(name(c))} <small>${esc(I.countryName(c.c))}</small></h3><p>${esc(P(c))}</p></div></div>`).join('')}</div>
+      </section>`).join('')}
+      <p class="sub empty" id="plnone" hidden>${t('Nothing matches.')}</p>
+    </section>`;
+    $$('[data-jump]').forEach(a => a.onclick = ev => { ev.preventDefault(); document.getElementById(a.dataset.jump).scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+    $('#plq').oninput = e => {
+      const v = e.target.value.trim().toLowerCase(); let any = false;
+      $$('[data-g]').forEach(gr => {
+        const whole = !v || $('.pllead', gr).textContent.toLowerCase().includes(v) || $('h2', gr).textContent.toLowerCase().includes(v);
+        let n = 0;
+        $$('[data-city]', gr).forEach(c => { const show = whole || c.textContent.toLowerCase().includes(v); c.hidden = !show; n += show; });
+        gr.hidden = !n; any = any || n > 0;
+      });
+      $('#plnone').hidden = any;
+    };
+    loadLeads();
   }
 
   /* ------------------------------------------------------------ router */
@@ -1771,9 +1855,13 @@
       case 'learn': return viewLearn(parts[1]);
       case 'sheets': return viewSheets(parts[1]);
       case 'stats': return viewStats();
+      case 'zeitstrahl': case 'timeline': return location.replace('#/sheets/zeitstrahl');
+      case 'karte': case 'map': return location.replace('#/sheets/karte');
       default: game = null; return viewHome();
     }
   }
+  $$('[data-i18n]').forEach(el => { el.innerHTML = esc(t(el.textContent.trim())); });
+  $$('.langsw [data-lang]').forEach(b => { b.classList.toggle('on', b.dataset.lang === LANG); b.setAttribute('aria-pressed', b.dataset.lang === LANG); b.onclick = () => { if (b.dataset.lang !== LANG) I.set(b.dataset.lang); }; });
   window.addEventListener('hashchange', route);
   route();
 })();

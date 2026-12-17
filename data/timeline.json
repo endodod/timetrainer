@@ -1,0 +1,863 @@
+{
+ "title": "Timeline",
+ "about": {
+  "en": "One classic example per decade for the tells that date people and streets fastest: cars, hairstyles, clothes and the military (uniforms, vehicles, weapons). Read it left to right for a quick glance; click a picture for the bigger version. Each strand ends with how many years late a look usually reaches other regions.",
+  "de": "Ein klassisches Beispiel pro Jahrzehnt für die Merkmale, die Menschen und Straßen am schnellsten datieren: Autos, Frisuren, Kleidung und Militär (Uniformen, Fahrzeuge, Waffen). Von links nach rechts lesen für den schnellen Überblick; ein Klick aufs Bild zeigt es groß. Am Ende jedes Strahls steht, wie viele Jahre später ein Look meist in anderen Regionen ankommt."
+ },
+ "strands": [
+  {
+   "id": "cars",
+   "icon": "🚗",
+   "title": {
+    "en": "Cars",
+    "de": "Autos"
+   },
+   "eras": [
+    {
+     "d": 1900,
+     "n": "Oldsmobile Curved Dash",
+     "y": "1901",
+     "w": "Oldsmobile Curved Dash",
+     "en": "Horseless carriages: open, no roof, tiller steering, bicycle-like wheels. Cars are rare; horses rule the street.",
+     "de": "Kutschen ohne Pferd: offen, kein Dach, Lenkhebel, fahrradähnliche Räder. Autos sind selten, Pferde beherrschen die Straße."
+    },
+    {
+     "d": 1910,
+     "n": "Ford Model T",
+     "y": "1908",
+     "w": "Ford Model T",
+     "en": "Tall, upright and black, spoked wheels, brass radiator. The first mass-produced car; open tourers dominate.",
+     "de": "Hoch, aufrecht und schwarz, Speichenräder, Messingkühler. Das erste Massenauto; offene Tourenwagen dominieren."
+    },
+    {
+     "d": 1920,
+     "n": "Ford Model A",
+     "y": "1927",
+     "w": "Ford Model A (1927–1931)",
+     "en": "Boxy closed saloons, separate mudguards and running boards, upright windscreen, headlamps on stalks.",
+     "de": "Kastenförmige geschlossene Limousinen, freistehende Kotflügel und Trittbretter, senkrechte Frontscheibe, Lampen auf Stielen."
+    },
+    {
+     "d": 1930,
+     "n": "Citroën Traction Avant",
+     "y": "1934",
+     "w": "Citroën Traction Avant",
+     "en": "Lower, rounder, first streamlining; mudguards still separate but swept. Sloping grilles, dark paint.",
+     "de": "Tiefer, runder, erste Stromlinie; Kotflügel noch separat, aber geschwungen. Schräge Kühlergrills, dunkler Lack."
+    },
+    {
+     "d": 1940,
+     "n": "Willys MB Jeep",
+     "y": "1941",
+     "w": "Willys MB",
+     "en": "War years: military jeeps and trucks everywhere, few new civilian cars. Prewar models keep running.",
+     "de": "Kriegsjahre: Militärjeeps und Lastwagen überall, kaum neue Zivilautos. Vorkriegsmodelle fahren weiter."
+    },
+    {
+     "d": 1950,
+     "n": "Volkswagen Beetle",
+     "y": "1938 / 1950s",
+     "w": "Volkswagen Beetle",
+     "n_de": "VW Käfer",
+     "en": "Round small cars in Europe (Beetle, 2CV, Fiat 500); chrome, two-tone paint and tail fins in the US.",
+     "de": "Runde Kleinwagen in Europa (Käfer, 2CV, Fiat 500); Chrom, Zweifarblack und Heckflossen in den USA."
+    },
+    {
+     "d": 1960,
+     "n": "Mini",
+     "y": "1959",
+     "w": "Mini",
+     "en": "Clean, flatter, boxier lines; small hatchbacks and fastbacks. Fins fade out; Mustang and Mini define the decade.",
+     "de": "Klare, flachere, kantigere Linien; kleine Fließ- und Steilheckwagen. Die Heckflossen verschwinden; Mustang und Mini prägen das Jahrzehnt."
+    },
+    {
+     "d": 1970,
+     "n": "Volkswagen Golf Mk1",
+     "y": "1974",
+     "w": "Volkswagen Golf Mk1",
+     "n_de": "VW Golf I",
+     "en": "Wedge and box shapes, black plastic bumpers arrive, brown, orange and mustard paint. Compact hatchbacks take over.",
+     "de": "Keil- und Kastenformen, schwarze Kunststoffstoßstangen kommen, Lackfarben Braun, Orange und Senf. Kompakte Schrägheckautos übernehmen."
+    },
+    {
+     "d": 1980,
+     "n": "BMW 3 Series (E30)",
+     "y": "1982",
+     "w": "BMW 3 Series (E30)",
+     "n_de": "BMW 3er (E30)",
+     "en": "Sharp, boxy and flat-faced, square headlights, lots of grey plastic, pop-up lamps on sports cars.",
+     "de": "Kantig, kastig und flach im Gesicht, eckige Scheinwerfer, viel graues Plastik, Klappscheinwerfer bei Sportwagen."
+    },
+    {
+     "d": 1990,
+     "n": "Ford Mondeo",
+     "y": "1993",
+     "w": "Ford Mondeo (first generation)",
+     "en": "Soft, rounded 'jelly-bean' shapes, body-coloured bumpers, teal, dark green and burgundy paint.",
+     "de": "Weiche, rundliche „Jelly-Bean“-Formen, Stoßstangen in Wagenfarbe, Lack in Petrol, Dunkelgrün und Weinrot."
+    },
+    {
+     "d": 2000,
+     "n": "Toyota Prius (2nd gen)",
+     "y": "2003",
+     "w": "Toyota Prius (XW20)",
+     "en": "Tall, bulbous cars, big clear-lens headlights, silver everywhere; MPVs and the first hybrids.",
+     "de": "Hohe, bauchige Autos, große Klarglas-Scheinwerfer, Silber überall; Vans und die ersten Hybride."
+    },
+    {
+     "d": 2010,
+     "n": "Tesla Model S",
+     "y": "2012",
+     "w": "Tesla Model S",
+     "en": "LED daytime-running strips, aggressive grilles, crossover SUVs everywhere, white and grey paint, first electric cars.",
+     "de": "LED-Tagfahrlichtleisten, aggressive Grills, Crossover-SUVs überall, Weiß und Grau, erste Elektroautos."
+    },
+    {
+     "d": 2020,
+     "n": "Tesla Model Y",
+     "y": "2020",
+     "w": "Tesla Model Y",
+     "en": "Electric crossovers, closed grilles, full-width light bars, flush door handles; Chinese brands (BYD, MG) appear in Europe.",
+     "de": "Elektro-Crossover, geschlossene Grills, durchgehende Lichtleisten, bündige Türgriffe; chinesische Marken (BYD, MG) tauchen in Europa auf."
+    }
+   ],
+   "lag": [
+    {
+     "r": {
+      "en": "USA",
+      "de": "USA"
+     },
+     "v": "±0",
+     "en": "Sets the trend; old cars are scrapped fast, so streets look new.",
+     "de": "Setzt den Trend; alte Autos werden schnell verschrottet, Straßen wirken neu."
+    },
+    {
+     "r": {
+      "en": "Western Europe & Japan",
+      "de": "Westeuropa & Japan"
+     },
+     "v": "+0–5",
+     "en": "New models arrive at once, but the average car on the street is 5–10 years old.",
+     "de": "Neue Modelle kommen sofort, aber das Durchschnittsauto auf der Straße ist 5–10 Jahre alt."
+    },
+    {
+     "r": {
+      "en": "Eastern Bloc (to 1990)",
+      "de": "Ostblock (bis 1990)"
+     },
+     "v": "+10–20",
+     "en": "Trabant, Lada, Škoda: designs frozen for decades; a 1970s look lasts into the 1990s.",
+     "de": "Trabant, Lada, Škoda: Designs jahrzehntelang eingefroren; ein 70er-Look hält bis in die 90er."
+    },
+    {
+     "r": {
+      "en": "Latin America",
+      "de": "Lateinamerika"
+     },
+     "v": "+10–15",
+     "en": "Old models keep being built locally (VW Beetle in Mexico until 2003); Cuba is stuck in the 1950s.",
+     "de": "Alte Modelle werden lokal weitergebaut (Käfer in Mexiko bis 2003); Kuba steckt in den 1950ern fest."
+    },
+    {
+     "r": {
+      "en": "Africa, India, Middle East",
+      "de": "Afrika, Indien, Naher Osten"
+     },
+     "v": "+15–30",
+     "en": "Imported used cars and long-lived local models (Hindustan Ambassador 1958–2014).",
+     "de": "Importierte Gebrauchtwagen und langlebige lokale Modelle (Hindustan Ambassador 1958–2014)."
+    }
+   ]
+  },
+  {
+   "id": "hair",
+   "icon": "💇",
+   "title": {
+    "en": "Hairstyles",
+    "de": "Frisuren"
+   },
+   "eras": [
+    {
+     "d": 1900,
+     "n": "Gibson Girl updo",
+     "n_de": "Gibson-Girl-Hochsteckfrisur",
+     "y": "1900–1914",
+     "w": "Gibson Girl",
+     "en": "Women: long hair piled full and high, under huge hats. Men: short hair, big moustaches, hats always.",
+     "de": "Frauen: langes Haar voll und hoch aufgesteckt, unter riesigen Hüten. Männer: kurzes Haar, große Schnurrbärte, immer Hut."
+    },
+    {
+     "d": 1910,
+     "n": "Undercut",
+     "y": "1910s–1940s",
+     "w": "Undercut (hairstyle)",
+     "en": "Men: shaved back and sides, longer slicked top (WWI soldiers). Women: hair still long, worn lower and looser.",
+     "de": "Männer: Seiten und Nacken rasiert, oben länger und gegelt (Soldaten im Ersten Weltkrieg). Frauen: Haar noch lang, tiefer und lockerer getragen."
+    },
+    {
+     "d": 1920,
+     "n": "Flapper bob",
+     "n_de": "Bubikopf",
+     "y": "1922–1932",
+     "w": "Bob cut",
+     "en": "Women cut it off: chin-length bob, often with a fringe, under a cloche hat. Men: slicked back with a centre parting.",
+     "de": "Frauen schneiden ab: kinnlanger Bubikopf, oft mit Pony, unter dem Glockenhut. Männer: nach hinten gegelt mit Mittelscheitel."
+    },
+    {
+     "d": 1930,
+     "n": "Finger waves",
+     "n_de": "Wasserwelle",
+     "y": "1923–1935",
+     "w": "Finger wave",
+     "en": "Short hair set in flat, glossy S-waves close to the head; Hollywood glamour. Men: side parting, pencil moustache.",
+     "de": "Kurzes Haar in flachen, glänzenden S-Wellen eng am Kopf; Hollywood-Glamour. Männer: Seitenscheitel, Bleistiftbart."
+    },
+    {
+     "d": 1940,
+     "n": "Victory rolls",
+     "y": "1940–1950",
+     "w": "Victory rolls",
+     "en": "Shoulder-length hair with big rolls pinned at the top and sides, often under a headscarf. Men: short back and sides.",
+     "de": "Schulterlanges Haar mit großen Rollen oben und an den Seiten, oft unterm Kopftuch. Männer: kurz an den Seiten."
+    },
+    {
+     "d": 1950,
+     "n": "Pompadour / quiff",
+     "n_de": "Pomade-Tolle",
+     "y": "1953–1962",
+     "w": "Pompadour (hairstyle)",
+     "en": "Men: greased-up quiff (Elvis) or a flat-top. Women: short, curled, set hair or a ponytail.",
+     "de": "Männer: pomadisierte Tolle (Elvis) oder Flattop. Frauen: kurzes, gelocktes, gelegtes Haar oder Pferdeschwanz."
+    },
+    {
+     "d": 1960,
+     "n": "Beehive",
+     "n_de": "Bienenkorb",
+     "y": "1960–1966",
+     "w": "Beehive (hairstyle)",
+     "en": "Teased, sprayed volume piled on top; later long straight hair. Men: Beatles mop-top, hair over the ears.",
+     "de": "Toupiertes, gesprühtes Volumen hoch aufgetürmt; später langes glattes Haar. Männer: Beatles-Pilzkopf, Haare über den Ohren."
+    },
+    {
+     "d": 1970,
+     "n": "Afro",
+     "y": "1966–1980",
+     "w": "Afro",
+     "en": "Big natural hair, long straight centre partings, feathered 'Farrah' flicks; men with long hair, big sideburns and moustaches.",
+     "de": "Großes Naturhaar, lange glatte Mittelscheitel, gefönte „Farrah“-Locken; Männer mit langem Haar, Koteletten und Schnurrbart."
+    },
+    {
+     "d": 1980,
+     "n": "Mullet",
+     "n_de": "Vokuhila",
+     "y": "1980–1992",
+     "w": "Mullet (haircut)",
+     "en": "Short at the front, long at the back; big permed, crimped and hair-sprayed volume, high fringes, perms on men.",
+     "de": "Vorne kurz, hinten lang; große Dauerwellen, gekreppt und mit Haarspray, hohe Ponys, Dauerwelle auch bei Männern."
+    },
+    {
+     "d": 1990,
+     "n": "Curtains",
+     "n_de": "Mittelscheitel-Gardine",
+     "y": "1990–1999",
+     "w": "Curtained hair",
+     "en": "Boys: centre-parted curtains or 'curtains' with an undercut. Women: layered, straight hair, the 'Rachel', scrunchies.",
+     "de": "Jungs: Mittelscheitel-„Curtains“, gern mit Undercut. Frauen: gestuftes, glattes Haar, der „Rachel“-Schnitt, Scrunchies."
+    },
+    {
+     "d": 2000,
+     "n": "Frosted tips",
+     "n_de": "Gefärbte Spitzen",
+     "y": "1997–2005",
+     "w": "Frosted tips",
+     "en": "Gelled spikes with bleached tips, then emo side fringes. Women: poker-straight hair from flat irons, chunky highlights.",
+     "de": "Gegelte Stacheln mit blondierten Spitzen, dann Emo-Seitenponys. Frauen: glattgeglättetes Haar, breite Strähnchen."
+    },
+    {
+     "d": 2010,
+     "n": "Man bun",
+     "n_de": "Männerdutt",
+     "y": "2012–2019",
+     "w": "Bun (hairstyle)",
+     "en": "Undercuts, man buns, full hipster beards. Women: long ombré waves and messy top knots.",
+     "de": "Undercuts, Männerdutts, volle Hipster-Bärte. Frauen: lange Ombré-Wellen und lockere Dutts."
+    },
+    {
+     "d": 2020,
+     "n": "Butterfly cut",
+     "n_de": "Butterfly Cut",
+     "y": "2021–today",
+     "w": "Butterfly haircut",
+     "en": "Curtain bangs and layered butterfly cuts, 90s revivals; men with textured crops, mullets and buzz cuts.",
+     "de": "Curtain Bangs und gestufte Butterfly Cuts, 90er-Revivals; Männer mit Textured Crop, Vokuhila und Buzzcut."
+    }
+   ],
+   "lag": [
+    {
+     "r": {
+      "en": "USA & UK",
+      "de": "USA & GB"
+     },
+     "v": "±0",
+     "en": "Most styles start here, with film, TV and music stars.",
+     "de": "Die meisten Frisuren starten hier, mit Film-, TV- und Musikstars."
+    },
+    {
+     "r": {
+      "en": "Western Europe",
+      "de": "Westeuropa"
+     },
+     "v": "+1–3",
+     "en": "Follows within a few years; young city people first.",
+     "de": "Folgt innerhalb weniger Jahre; junge Städter zuerst."
+    },
+    {
+     "r": {
+      "en": "Eastern Europe",
+      "de": "Osteuropa"
+     },
+     "v": "+5–10",
+     "en": "Western styles arrive late and stay longer (mullets well into the 1990s).",
+     "de": "Westliche Frisuren kommen spät und bleiben länger (Vokuhila bis weit in die 90er)."
+    },
+    {
+     "r": {
+      "en": "Countryside & older people",
+      "de": "Land & ältere Menschen"
+     },
+     "v": "+10–20",
+     "en": "People keep the haircut of their youth: date by the youngest people in the photo.",
+     "de": "Menschen behalten die Frisur ihrer Jugend: nach den Jüngsten im Bild datieren."
+    }
+   ]
+  },
+  {
+   "id": "clothes",
+   "icon": "👗",
+   "title": {
+    "en": "Clothes",
+    "de": "Kleidung"
+   },
+   "eras": [
+    {
+     "d": 1900,
+     "n": "S-bend silhouette",
+     "n_de": "S-Linie (Korsett)",
+     "y": "1900–1908",
+     "w": "1900s in Western fashion",
+     "en": "Corsets pushing an S-curve, floor-length skirts, high collars, huge hats. Men: three-piece suits, bowlers, boaters.",
+     "de": "Korsett mit S-Kurve, bodenlange Röcke, hohe Kragen, riesige Hüte. Männer: dreiteiliger Anzug, Melone, Kreissäge."
+    },
+    {
+     "d": 1910,
+     "n": "Hobble skirt",
+     "n_de": "Humpelrock",
+     "y": "1910–1915",
+     "w": "1910s in Western fashion",
+     "en": "Narrow, high-waisted columns, skirts lifting to the ankle in the war years. Uniforms everywhere 1914–18.",
+     "de": "Schmale, hoch taillierte Linie, Röcke rutschen in den Kriegsjahren auf Knöchelhöhe. Uniformen überall 1914–18."
+    },
+    {
+     "d": 1920,
+     "n": "Flapper dress",
+     "n_de": "Charleston-Kleid",
+     "y": "1924–1929",
+     "w": "1920s in Western fashion",
+     "en": "Straight, dropped-waist shift dresses to the knee, cloche hats, long beads. Men: wide 'Oxford bags', flat caps, boaters.",
+     "de": "Gerade Hängerkleider mit tiefer Taille bis zum Knie, Glockenhüte, lange Perlenketten. Männer: weite „Oxford Bags“, Schiebermützen."
+    },
+    {
+     "d": 1930,
+     "n": "Bias-cut dress",
+     "n_de": "Schrägschnitt-Kleid",
+     "y": "1930–1939",
+     "w": "1930s in fashion",
+     "en": "Waist back in place, longer bias-cut skirts, padded shoulders begin. Men: wide double-breasted suits, fedoras.",
+     "de": "Taille wieder an ihrem Platz, längere schräg geschnittene Röcke, erste Schulterpolster. Männer: weite Zweireiher, Fedora."
+    },
+    {
+     "d": 1940,
+     "n": "Utility suit",
+     "n_de": "Utility-Kostüm",
+     "y": "1941–1947",
+     "w": "1940s in fashion",
+     "en": "Rationing: short, plain knee-length skirts, square shoulders, headscarves, trousers on women at work. Uniforms.",
+     "de": "Rationierung: kurze, schlichte knielange Röcke, eckige Schultern, Kopftücher, Hosen bei arbeitenden Frauen. Uniformen."
+    },
+    {
+     "d": 1950,
+     "n": "Dior New Look",
+     "y": "1947–1960",
+     "w": "1945–1960 in Western fashion",
+     "en": "Cinched waists and full circle skirts (or pencil skirts), gloves; men in grey suits and hats, teens in jeans and leather.",
+     "de": "Wespentaille und weite Tellerröcke (oder Bleistiftröcke), Handschuhe; Männer in grauem Anzug mit Hut, Teenager in Jeans und Leder."
+    },
+    {
+     "d": 1960,
+     "n": "Miniskirt",
+     "n_de": "Minirock",
+     "y": "1964–1970",
+     "w": "1960s in fashion",
+     "en": "Mini skirts, shift dresses, bold mod patterns; men drop the hat, slim suits, then hippie fringes and flowers.",
+     "de": "Miniröcke, Hängerkleider, kräftige Mod-Muster; Männer legen den Hut ab, schmale Anzüge, dann Hippie-Fransen und Blumen."
+    },
+    {
+     "d": 1970,
+     "n": "Bell-bottoms",
+     "n_de": "Schlaghose",
+     "y": "1968–1979",
+     "w": "1970s in fashion",
+     "en": "Flares, platform shoes, wide collars, earth tones (brown, orange, mustard), denim everywhere, disco shine.",
+     "de": "Schlaghosen, Plateauschuhe, breite Kragen, Erdtöne (Braun, Orange, Senf), Jeansstoff überall, Disco-Glanz."
+    },
+    {
+     "d": 1980,
+     "n": "Shoulder pads",
+     "n_de": "Schulterpolster",
+     "y": "1980–1990",
+     "w": "1980s in fashion",
+     "en": "Big shoulders, neon and pastels, shell suits, leg warmers, high-waisted 'mom' jeans, power suits.",
+     "de": "Breite Schultern, Neon und Pastell, Ballonseide-Trainingsanzüge, Stulpen, hoch geschnittene Karottenjeans, Power-Suits."
+    },
+    {
+     "d": 1990,
+     "n": "Grunge flannel",
+     "n_de": "Grunge-Flanellhemd",
+     "y": "1991–1999",
+     "w": "1990s in fashion",
+     "en": "Baggy jeans, flannel shirts, oversized sportswear, slip dresses, chokers, chunky trainers; muted, darker colours.",
+     "de": "Weite Jeans, Flanellhemden, übergroße Sportkleidung, Slipdresses, Choker, klobige Turnschuhe; gedeckte, dunklere Farben."
+    },
+    {
+     "d": 2000,
+     "n": "Low-rise jeans",
+     "n_de": "Hüftjeans",
+     "y": "2000–2008",
+     "w": "2000s in fashion",
+     "en": "Low-rise and bootcut jeans, velour tracksuits, trucker caps, cargo trousers, layered tank tops.",
+     "de": "Hüftjeans und Bootcut, Nicki-Trainingsanzüge, Trucker-Caps, Cargohosen, übereinander getragene Tops."
+    },
+    {
+     "d": 2010,
+     "n": "Skinny jeans",
+     "n_de": "Skinny Jeans",
+     "y": "2008–2019",
+     "w": "2010s in fashion",
+     "en": "Skinny jeans, athleisure, white sneakers, puffer jackets, beards and smartphones in every hand.",
+     "de": "Skinny Jeans, Athleisure, weiße Sneaker, Steppjacken, Bärte und Smartphones in jeder Hand."
+    },
+    {
+     "d": 2020,
+     "n": "Wide-leg & oversized",
+     "n_de": "Weite Hosen & Oversize",
+     "y": "2020–today",
+     "w": "2020s in fashion",
+     "en": "Face masks (2020–22), wide-leg trousers and baggy jeans, oversized hoodies, chunky sneakers, earbuds.",
+     "de": "Masken (2020–22), weite Hosen und Baggy Jeans, Oversize-Hoodies, klobige Sneaker, kabellose Kopfhörer."
+    }
+   ],
+   "lag": [
+    {
+     "r": {
+      "en": "Paris, London, New York",
+      "de": "Paris, London, New York"
+     },
+     "v": "±0",
+     "en": "Fashion capitals set the trend; magazines show it first.",
+     "de": "Modehauptstädte setzen den Trend; Magazine zeigen ihn zuerst."
+    },
+    {
+     "r": {
+      "en": "Western Europe & North America",
+      "de": "Westeuropa & Nordamerika"
+     },
+     "v": "+1–3",
+     "en": "High streets copy the catwalk within a couple of seasons.",
+     "de": "Die Einkaufsstraßen kopieren den Laufsteg innerhalb weniger Saisons."
+    },
+    {
+     "r": {
+      "en": "Eastern Bloc (to 1990)",
+      "de": "Ostblock (bis 1990)"
+     },
+     "v": "+5–10",
+     "en": "Shortages and state factories: plainer, older cuts; jeans are a status symbol.",
+     "de": "Mangel und Staatsbetriebe: schlichtere, ältere Schnitte; Jeans sind ein Statussymbol."
+    },
+    {
+     "r": {
+      "en": "Rural areas & Global South",
+      "de": "Land & Globaler Süden"
+     },
+     "v": "+10–20",
+     "en": "Second-hand Western clothes and traditional dress mix; older people dress older.",
+     "de": "Westliche Second-Hand-Kleidung und Tracht mischen sich; Ältere kleiden sich älter."
+    }
+   ]
+  },
+  {
+   "id": "military",
+   "icon": "🪖",
+   "title": {
+    "en": "Military",
+    "de": "Militär"
+   },
+   "eras": [
+    {
+     "d": 1900,
+     "y": "1900–1914",
+     "items": [
+      {
+       "k": "uniform",
+       "n": "Pickelhaube",
+       "w": "Pickelhaube"
+      },
+      {
+       "k": "vehicle",
+       "n": "Cavalry",
+       "w": "Cavalry",
+       "n_de": "Kavallerie"
+      },
+      {
+       "k": "weapon",
+       "n": "Maxim gun",
+       "w": "Maxim gun",
+       "n_de": "Maxim-Maschinengewehr"
+      }
+     ],
+     "en": "Colourful dress uniforms, spiked helmets and peaked caps, horses and cavalry; the first machine guns.",
+     "de": "Bunte Paradeuniformen, Pickelhauben und Schirmmützen, Pferde und Kavallerie; die ersten Maschinengewehre."
+    },
+    {
+     "d": 1910,
+     "y": "1914–1918",
+     "items": [
+      {
+       "k": "uniform",
+       "n": "Brodie helmet",
+       "w": "Brodie helmet",
+       "n_de": "Brodie-Helm"
+      },
+      {
+       "k": "vehicle",
+       "n": "Mark I tank",
+       "w": "Mark I tank",
+       "n_de": "Mark-I-Panzer"
+      },
+      {
+       "k": "weapon",
+       "n": "Vickers machine gun",
+       "w": "Vickers machine gun",
+       "n_de": "Vickers-MG"
+      }
+     ],
+     "en": "World War I: khaki and field grey, puttees, steel helmets from 1915–16, trenches, the first tanks and biplanes.",
+     "de": "Erster Weltkrieg: Khaki und Feldgrau, Wickelgamaschen, Stahlhelme ab 1915–16, Schützengräben, die ersten Panzer und Doppeldecker."
+    },
+    {
+     "d": 1920,
+     "y": "1919–1929",
+     "items": [
+      {
+       "k": "uniform",
+       "n": "Budenovka",
+       "w": "Budenovka",
+       "n_de": "Budjonowka"
+      },
+      {
+       "k": "vehicle",
+       "n": "Rolls-Royce Armoured Car",
+       "w": "Rolls-Royce Armoured Car",
+       "n_de": "Rolls-Royce-Panzerwagen"
+      },
+      {
+       "k": "weapon",
+       "n": "Thompson submachine gun",
+       "w": "Thompson submachine gun",
+       "n_de": "Thompson-MP"
+      }
+     ],
+     "en": "Between the wars: WWI kit worn on, Red Army budenovka caps, armoured cars, the 'Tommy gun'.",
+     "de": "Zwischenkriegszeit: WK-I-Ausrüstung wird weiter getragen, Budjonowka der Roten Armee, Panzerwagen, die „Tommy Gun“."
+    },
+    {
+     "d": 1930,
+     "y": "1930–1939",
+     "items": [
+      {
+       "k": "uniform",
+       "n": "Stahlhelm (M35)",
+       "w": "Stahlhelm"
+      },
+      {
+       "k": "vehicle",
+       "n": "Panzer I",
+       "w": "Panzer I"
+      },
+      {
+       "k": "weapon",
+       "n": "Karabiner 98k",
+       "w": "Karabiner 98k"
+      }
+     ],
+     "en": "Rearmament: German M35 helmet, first splinter camouflage, light tanks; Spanish Civil War photos.",
+     "de": "Aufrüstung: deutscher Stahlhelm M35, erste Splittertarnung, leichte Panzer; Fotos aus dem Spanischen Bürgerkrieg."
+    },
+    {
+     "d": 1940,
+     "y": "1939–1945",
+     "items": [
+      {
+       "k": "uniform",
+       "n": "M1 helmet",
+       "w": "M1 helmet",
+       "n_de": "M1-Helm"
+      },
+      {
+       "k": "vehicle",
+       "n": "T-34",
+       "w": "T-34"
+      },
+      {
+       "k": "weapon",
+       "n": "M1 Garand",
+       "w": "M1 Garand"
+      }
+     ],
+     "en": "World War II: M1, Stahlhelm and SSh-40 helmets, olive drab, jeeps, T-34 and Sherman tanks, mass uniforms everywhere.",
+     "de": "Zweiter Weltkrieg: M1-, Stahl- und SSh-40-Helme, Oliv, Jeeps, T-34- und Sherman-Panzer, Uniformen überall."
+    },
+    {
+     "d": 1950,
+     "y": "1950–1959",
+     "items": [
+      {
+       "k": "uniform",
+       "n": "Lizard camouflage",
+       "w": "Lizard (camouflage)",
+       "n_de": "Lizard-Tarnmuster"
+      },
+      {
+       "k": "vehicle",
+       "n": "M48 Patton",
+       "w": "M48 Patton"
+      },
+      {
+       "k": "weapon",
+       "n": "AK-47",
+       "w": "AK-47"
+      }
+     ],
+     "en": "Korea and Cold War: olive drab, M1 helmets, French lizard camo, Patton tanks, the AK-47 spreads.",
+     "de": "Korea und Kalter Krieg: Oliv, M1-Helme, französisches Lizard-Muster, Patton-Panzer, die AK-47 verbreitet sich."
+    },
+    {
+     "d": 1960,
+     "y": "1960–1969",
+     "items": [
+      {
+       "k": "uniform",
+       "n": "Tigerstripe",
+       "w": "Tigerstripe",
+       "n_de": "Tigerstripe-Tarnung"
+      },
+      {
+       "k": "vehicle",
+       "n": "Bell UH-1 Huey",
+       "w": "Bell UH-1 Iroquois"
+      },
+      {
+       "k": "weapon",
+       "n": "M16 rifle",
+       "w": "M16 rifle",
+       "n_de": "M16-Gewehr"
+      }
+     ],
+     "en": "Vietnam: jungle fatigues, boonie hats, tigerstripe, Huey helicopters, black M16 rifles.",
+     "de": "Vietnam: Dschungeluniformen, Boonie Hats, Tigerstripe, Huey-Hubschrauber, schwarze M16-Gewehre."
+    },
+    {
+     "d": 1970,
+     "y": "1970–1979",
+     "items": [
+      {
+       "k": "uniform",
+       "n": "DPM camouflage",
+       "w": "Disruptive Pattern Material",
+       "n_de": "DPM-Tarnmuster"
+      },
+      {
+       "k": "vehicle",
+       "n": "Leopard 1",
+       "w": "Leopard 1"
+      },
+      {
+       "k": "weapon",
+       "n": "AK-74",
+       "w": "AK-74"
+      }
+     ],
+     "en": "Woodland camouflage spreads (British DPM, US ERDL), Leopard and T-72 tanks, Soviet SSh-68 helmets.",
+     "de": "Waldtarnmuster setzen sich durch (britisches DPM, US-ERDL), Leopard- und T-72-Panzer, sowjetische SSh-68-Helme."
+    },
+    {
+     "d": 1980,
+     "y": "1980–1989",
+     "items": [
+      {
+       "k": "uniform",
+       "n": "PASGT helmet",
+       "w": "Personnel Armor System for Ground Troops",
+       "n_de": "PASGT-Helm"
+      },
+      {
+       "k": "vehicle",
+       "n": "M1 Abrams",
+       "w": "M1 Abrams"
+      },
+      {
+       "k": "weapon",
+       "n": "SA80",
+       "w": "SA80"
+      }
+     ],
+     "en": "US woodland BDU and the kevlar 'Fritz' helmet, chocolate-chip desert camo, Abrams tanks, bullpup rifles.",
+     "de": "US-Woodland-BDU und der Kevlar-„Fritz“-Helm, Chocolate-Chip-Wüstentarnung, Abrams-Panzer, Bullpup-Gewehre."
+    },
+    {
+     "d": 1990,
+     "y": "1990–1999",
+     "items": [
+      {
+       "k": "uniform",
+       "n": "Flecktarn",
+       "w": "Flecktarn"
+      },
+      {
+       "k": "vehicle",
+       "n": "Humvee",
+       "w": "Humvee"
+      },
+      {
+       "k": "weapon",
+       "n": "Heckler & Koch G36",
+       "w": "Heckler & Koch G36"
+      }
+     ],
+     "en": "Gulf War desert uniforms, Flecktarn for the Bundeswehr, Humvees, blue UN helmets in the Balkans.",
+     "de": "Wüstenuniformen im Golfkrieg, Flecktarn bei der Bundeswehr, Humvees, blaue UN-Helme auf dem Balkan."
+    },
+    {
+     "d": 2000,
+     "y": "2000–2009",
+     "items": [
+      {
+       "k": "uniform",
+       "n": "Universal Camouflage Pattern",
+       "w": "Universal Camouflage Pattern",
+       "n_de": "UCP-Digitaltarnung"
+      },
+      {
+       "k": "vehicle",
+       "n": "Stryker",
+       "w": "Stryker"
+      },
+      {
+       "k": "weapon",
+       "n": "M4 carbine",
+       "w": "M4 carbine",
+       "n_de": "M4-Karabiner"
+      }
+     ],
+     "en": "Digital camouflage (MARPAT, CADPAT, UCP), body armour and plate carriers, armoured wheeled vehicles, M4s with optics.",
+     "de": "Digitaltarnung (MARPAT, CADPAT, UCP), Schutzwesten und Plattenträger, gepanzerte Radfahrzeuge, M4 mit Zielvisier."
+    },
+    {
+     "d": 2010,
+     "y": "2010–2019",
+     "items": [
+      {
+       "k": "uniform",
+       "n": "MultiCam",
+       "w": "MultiCam"
+      },
+      {
+       "k": "vehicle",
+       "n": "MQ-9 Reaper",
+       "w": "General Atomics MQ-9 Reaper"
+      },
+      {
+       "k": "weapon",
+       "n": "FN SCAR",
+       "w": "FN SCAR"
+      }
+     ],
+     "en": "MultiCam everywhere, high-cut helmets, night-vision mounts, drones, special forces look.",
+     "de": "MultiCam überall, High-Cut-Helme, Nachtsicht-Halterungen, Drohnen, Spezialkräfte-Look."
+    },
+    {
+     "d": 2020,
+     "y": "2020–today",
+     "items": [
+      {
+       "k": "uniform",
+       "n": "OCP camouflage",
+       "w": "Operational Camouflage Pattern",
+       "n_de": "OCP-Tarnmuster"
+      },
+      {
+       "k": "vehicle",
+       "n": "Bayraktar TB2",
+       "w": "Baykar Bayraktar TB2"
+      },
+      {
+       "k": "weapon",
+       "n": "FGM-148 Javelin",
+       "w": "FGM-148 Javelin"
+      }
+     ],
+     "en": "War in Ukraine: coloured tape armbands, mixed camo, FPV and TB2 drones, Javelin and NLAW anti-tank weapons.",
+     "de": "Krieg in der Ukraine: farbige Klebeband-Armbinden, gemischte Tarnung, FPV- und TB2-Drohnen, Javelin- und NLAW-Panzerabwehr."
+    }
+   ],
+   "lag": [
+    {
+     "r": {
+      "en": "USA, UK, Germany, Russia",
+      "de": "USA, GB, Deutschland, Russland"
+     },
+     "v": "±0",
+     "en": "Big armies introduce new patterns and weapons first.",
+     "de": "Große Armeen führen neue Muster und Waffen zuerst ein."
+    },
+    {
+     "r": {
+      "en": "NATO & Warsaw Pact allies",
+      "de": "NATO- & Warschauer-Pakt-Partner"
+     },
+     "v": "+5–10",
+     "en": "Smaller allies get last-generation gear handed down.",
+     "de": "Kleinere Verbündete bekommen die Ausrüstung der vorigen Generation."
+    },
+    {
+     "r": {
+      "en": "Reserve, police & second-line units",
+      "de": "Reserve, Polizei & Nachschubtruppen"
+     },
+     "v": "+10–20",
+     "en": "Old helmets and uniforms stay in stores for decades.",
+     "de": "Alte Helme und Uniformen lagern jahrzehntelang in Depots."
+    },
+    {
+     "r": {
+      "en": "Africa, Asia, Latin America",
+      "de": "Afrika, Asien, Lateinamerika"
+     },
+     "v": "+20–40",
+     "en": "Surplus AKs, M1 helmets and old tanks serve on for generations: a weapon only gives the earliest year.",
+     "de": "Ausgemusterte AKs, M1-Helme und alte Panzer dienen generationenlang: eine Waffe gibt nur das früheste Jahr."
+    }
+   ]
+  }
+ ]
+}
