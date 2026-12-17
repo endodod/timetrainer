@@ -822,3 +822,5 @@ h2.grouphead small { color: var(--mute); font-size: .88rem; font-weight: 400; }
 .facard .fapics .card.pic { aspect-ratio: auto; display: flex; flex-direction: column; }
 .fapics .card.pic img { width: 100%; height: 110px; flex: none; }
 .facap { color: var(--ink); font-weight: 600; text-align: center; background: var(--card); }
+.fapics .card.diag { display: flex; flex-direction: column; overflow: hidden; }
+.fapics .card.diag svg { width: 100%; height: 110px; display: block; }

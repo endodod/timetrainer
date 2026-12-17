@@ -78,13 +78,61 @@
      "n": "Yellow centre lines",
      "n_de": "Gelbe Mittellinien",
      "en": "Yellow centre lines: the Americas, Norway, Finland, China, South Korea, Thailand, the Philippines. White centre lines: almost all of Europe, Japan, Australia, Africa.",
-     "de": "Gelbe Mittellinien: Amerika, Norwegen, Finnland, China, Südkorea, Thailand, Philippinen. Weiße Mittellinien: fast ganz Europa, Japan, Australien, Afrika."
+     "de": "Gelbe Mittellinien: Amerika, Norwegen, Finnland, China, Südkorea, Thailand, Philippinen. Weiße Mittellinien: fast ganz Europa, Japan, Australien, Afrika.",
+     "pics": [
+      [
+       "Colours of Centre Line.svg",
+       "World map · yellow vs white"
+      ],
+      [
+       "@road-yellow",
+       "Americas, China, Korea, Norway, Finland"
+      ],
+      [
+       "@road-white",
+       "Europe, Japan, Australia, Africa"
+      ],
+      [
+       "@road-jp",
+       "Japan · yellow = no overtaking"
+      ],
+      [
+       "@road-nz",
+       "New Zealand · yellow no-passing line"
+      ]
+     ]
     },
     {
      "n": "Kerbs and edge lines",
      "n_de": "Bordsteine und Randlinien",
      "en": "Black-and-white kerbs: Russia, Eastern Europe, Thailand. Yellow-and-black: India. Double yellow lines at the kerb: UK and Malaysia (no parking). Yellow edge lines: South Africa and Ireland. Raised Botts' dots instead of paint: California.",
-     "de": "Schwarz-weiße Bordsteine: Russland, Osteuropa, Thailand. Gelb-schwarz: Indien. Doppelte gelbe Linien am Rand: UK und Malaysia (Parkverbot). Gelbe Randlinien: Südafrika und Irland. Botts' Dots statt Farbe: Kalifornien."
+     "de": "Schwarz-weiße Bordsteine: Russland, Osteuropa, Thailand. Gelb-schwarz: Indien. Doppelte gelbe Linien am Rand: UK und Malaysia (Parkverbot). Gelbe Randlinien: Südafrika und Irland. Botts' Dots statt Farbe: Kalifornien.",
+     "pics": [
+      [
+       "@kerb-bw",
+       "Russia, Eastern Europe, Thailand"
+      ],
+      [
+       "@kerb-yb",
+       "India"
+      ],
+      [
+       "@kerb-rw",
+       "Israel, Thailand · no stopping"
+      ],
+      [
+       "@kerb-blw",
+       "Israel · paid parking"
+      ],
+      [
+       "@road-dyl",
+       "UK, Malaysia · double yellow = no parking"
+      ],
+      [
+       "@road-sa",
+       "South Africa, Ireland · yellow edge line"
+      ]
+     ]
     },
     {
      "n": "Stop signs",
@@ -135,7 +183,33 @@
      "n": "Traffic lights",
      "n_de": "Ampeln",
      "en": "Hanging on wires over the junction: USA. Horizontal: Japan and South Korea. Small repeater lights at eye level: France. Countdown timers: Russia, Asia, Latin America. Ampelmännchen: former East Germany.",
-     "de": "An Drähten über der Kreuzung: USA. Waagerecht: Japan und Südkorea. Kleine Wiederholungsampeln auf Augenhöhe: Frankreich. Countdown-Anzeigen: Russland, Asien, Lateinamerika. Ampelmännchen: ehemalige DDR."
+     "de": "An Drähten über der Kreuzung: USA. Waagerecht: Japan und Südkorea. Kleine Wiederholungsampeln auf Augenhöhe: Frankreich. Countdown-Anzeigen: Russland, Asien, Lateinamerika. Ampelmännchen: ehemalige DDR.",
+     "pics": [
+      [
+       "@tl-wire",
+       "USA · hanging over the junction"
+      ],
+      [
+       "@tl-horiz",
+       "Japan, South Korea · horizontal"
+      ],
+      [
+       "@tl-repeat",
+       "France · small repeater at eye level"
+      ],
+      [
+       "@tl-count",
+       "Russia, Asia, Latin America · countdown"
+      ],
+      [
+       "@tl-redamber",
+       "UK, Germany · red + amber before green"
+      ],
+      [
+       "Ampelmann.svg",
+       "East Germany · Ampelmännchen"
+      ]
+     ]
     },
     {
      "n": "Warning signs",

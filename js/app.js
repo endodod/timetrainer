@@ -2114,6 +2114,34 @@
     loadLeads();
   }
 
+  /* Simple drawings for the Facts sheet where no clean, comparable photos exist: roads from above, kerbs, traffic lights. */
+  const DIAG = (() => {
+    const sv = b => `<svg viewBox="0 0 160 100" xmlns="http://www.w3.org/2000/svg" role="img">${b}</svg>`;
+    const road = inner => sv(`<rect width="160" height="100" fill="#7d8a6a"/><rect y="18" width="160" height="64" fill="#4a4a4d"/>${inner}`);
+    const edge = (c = '#fff') => `<rect y="22" width="160" height="3" fill="${c}"/><rect y="75" width="160" height="3" fill="${c}"/>`;
+    const dash = (y, c = '#fff') => Array.from({ length: 6 }, (_, i) => `<rect x="${i * 28 + 4}" y="${y}" width="16" height="3" fill="${c}"/>`).join('');
+    const kerb = stripes => sv(`<rect width="160" height="100" fill="#4a4a4d"/><rect y="0" width="160" height="40" fill="#b9b2a6"/>${stripes.map((c, i) => `<rect x="${i * 20}" y="40" width="20" height="16" fill="${c}"/>`).join('')}`);
+    const alt = (a, b) => Array.from({ length: 8 }, (_, i) => i % 2 ? b : a);
+    const lamp = (x, y, c, on) => `<circle cx="${x}" cy="${y}" r="7" fill="${on ? c : '#2b2b2b'}"/>`;
+    const head = (x, y, on, horiz) => horiz
+      ? `<rect x="${x}" y="${y}" width="52" height="20" rx="4" fill="#111"/>${lamp(x + 10, y + 10, '#3fcf6b', on === 'g')}${lamp(x + 26, y + 10, '#f2b134', on === 'a')}${lamp(x + 42, y + 10, '#e5484d', on === 'r')}`
+      : `<rect x="${x}" y="${y}" width="20" height="52" rx="4" fill="#111"/>${lamp(x + 10, y + 10, '#e5484d', on === 'r' || on === 'ra')}${lamp(x + 10, y + 26, '#f2b134', on === 'a' || on === 'ra')}${lamp(x + 10, y + 42, '#3fcf6b', on === 'g')}`;
+    const sky = b => sv(`<rect width="160" height="100" fill="#cfe3f2"/>${b}`);
+    return {
+      'road-yellow': road(edge() + '<rect y="47" width="160" height="2.5" fill="#f2c232"/><rect y="51" width="160" height="2.5" fill="#f2c232"/>'),
+      'road-white': road(edge() + dash(48)),
+      'road-jp': road(edge() + '<rect y="48" width="160" height="3" fill="#f2c232"/>'),
+      'road-nz': road(edge() + dash(46) + '<rect y="52" width="160" height="2.5" fill="#f2c232"/>'),
+      'road-dyl': road(dash(48) + '<rect y="20" width="160" height="2" fill="#f2c232"/><rect y="24" width="160" height="2" fill="#f2c232"/><rect y="74" width="160" height="2" fill="#f2c232"/><rect y="78" width="160" height="2" fill="#f2c232"/>'),
+      'road-sa': road('<rect y="22" width="160" height="3" fill="#f2c232"/><rect y="75" width="160" height="3" fill="#f2c232"/>' + dash(48)),
+      'kerb-bw': kerb(alt('#111', '#f5f5f5')), 'kerb-yb': kerb(alt('#f2c232', '#111')), 'kerb-rw': kerb(alt('#d6343a', '#f5f5f5')), 'kerb-blw': kerb(alt('#2f6fd6', '#f5f5f5')),
+      'tl-wire': sky('<line x1="0" y1="14" x2="160" y2="22" stroke="#222" stroke-width="2"/>' + `<rect x="0" y="10" width="6" height="90" fill="#555"/><rect x="154" y="18" width="6" height="82" fill="#555"/>` + head(46, 18, 'r') + head(96, 20, 'g')),
+      'tl-horiz': sky('<rect x="10" y="20" width="6" height="80" fill="#888"/><rect x="10" y="26" width="90" height="5" fill="#888"/>' + head(94, 18, 'g', true)),
+      'tl-repeat': sky('<rect x="76" y="10" width="6" height="90" fill="#555"/>' + head(82, 10, 'r') + `<rect x="84" y="66" width="12" height="28" rx="3" fill="#111"/>${lamp(90, 73, '#e5484d', true).replace('r="7"', 'r="4"')}${lamp(90, 81, '#f2b134', false).replace('r="7"', 'r="4"')}${lamp(90, 89, '#3fcf6b', false).replace('r="7"', 'r="4"')}`),
+      'tl-count': sky('<rect x="56" y="20" width="6" height="80" fill="#555"/>' + head(62, 18, 'r') + '<rect x="86" y="30" width="34" height="24" rx="3" fill="#111"/><text x="103" y="49" font-size="18" font-family="monospace" fill="#e5484d" text-anchor="middle">27</text>'),
+      'tl-redamber': sky('<rect x="72" y="40" width="6" height="60" fill="#555"/>' + head(65, 6, 'ra'))
+    };
+  })();
   function viewFacts() {
     setNav('sheets'); LB = [];
     const F = D.facts, P = I.pick;
@@ -2129,7 +2157,7 @@
         <div class="plgrid fagrid">${s.items.map(x => {
           const lbox = () => ({ title: esc(name(x)), body: `<p>${esc(P(x))}</p><p class="sub small">${s.icon} ${esc(P(s.title))}</p>` });
           // Several pictures (e.g. every country's stop sign): a wide tile with a captioned strip.
-          if (x.pics) return `<div class="plcity facard wide" data-city><div class="fapics">${x.pics.map(([f, c]) => picCard({ file: 'File:' + f }, `<small class="facap">${esc(c)}</small>`, () => ({ title: `${esc(name(x))} · ${esc(c)}`, body: `<p>${esc(P(x))}</p>` }))).join('')}</div>
+          if (x.pics) return `<div class="plcity facard wide" data-city><div class="fapics">${x.pics.map(([f, c]) => f[0] === '@' ? `<div class="card pic diag">${DIAG[f.slice(1)] || ''}<small class="facap">${esc(c)}</small></div>` : picCard({ file: 'File:' + f }, `<small class="facap">${esc(c)}</small>`, () => ({ title: `${esc(name(x))} · ${esc(c)}`, body: `<p>${esc(P(x))}</p>` }))).join('')}</div>
           <div class="pltext"><h3>${esc(name(x))}</h3><p>${esc(P(x))}</p></div></div>`;
           return `<div class="plcity facard" data-city>${x.w || x.file || x.img || x.cat ? picCard({ img: x.img, file: x.file, w: x.w, cat: x.cat }, '', lbox) : ''}
           <div class="pltext"><h3>${esc(name(x))}</h3><p>${esc(P(x))}</p></div></div>`; }).join('')}</div>
