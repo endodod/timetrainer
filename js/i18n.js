@@ -98,6 +98,7 @@ window.I18N = (function () {
     // sheets, learn
     'Learn gallery': 'Lerngalerie', 'Print': 'Drucken', 'Nothing matches.': 'Keine Treffer.', 'Filter…': 'Filtern…',
     // filters
+    'Famous': 'Berühmt', 'Faces and landmarks that give away the year and the place': 'Gesichter und Wahrzeichen, die Jahr und Ort verraten', 'Get the year from clothes, hair, gadgets and the whole picture': 'Das Jahr aus Kleidung, Haaren, Geräten und dem ganzen Bild lesen',
     '💡 Facts: roads, plates, flags & more': '💡 Fakten: Straßen, Kennzeichen, Flaggen & mehr',
     'Script': 'Schrift', 'Give-away letters': 'Verräterische Buchstaben', 'Example words': 'Beispielwörter', 'On signs': 'Auf Schildern', 'No example words for this language yet.': 'Für diese Sprache gibt es noch keine Beispielwörter.',
     'Must know (Stalin, Churchill, JFK…)': 'Muss man kennen (Stalin, Churchill, JFK…)', 'US presidents': 'US-Präsidenten', 'Must know (D-Day, Berlin Wall, 9/11…)': 'Muss man kennen (D-Day, Mauer, 9/11…)',

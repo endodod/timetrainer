@@ -456,6 +456,7 @@
   // Traffic: road signs, markings and lights by country (data/traffic.json); flags, maps and logos in the articles are skipped.
   const traffic = (D.traffic || { items: [] }).items.map(x => Object.assign({ co: countries.find(c => c.c === x.c) || null }, x));
   const TRAFFIC_BAD = /Flag_of|Flag of|Coat_of_arms|Coat of arms|map|Map|locator|Locator|Commons-logo|Question_book|Symbol_|Wiki|Ambox|Edit-clear|Emblem/;
+  const trafficCat = x => ({ 'South Africa': 'Road signs in South Africa', Switzerland: 'Road signs in Switzerland' })[x.c] || x.w;
   const plateCountry = p => countries.find(x => x.c === (PLATE_ALIAS[p.c] || p.c)) || null;
   // Flags load as PNG renders of the Commons SVG files: no API call needed.
   const flagImg = (file, w = 640) => ({ src: `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(file.replace(/ /g, '_'))}?width=${w}`, file: 'File:' + file });
@@ -987,7 +988,8 @@
         const pool = traffic.filter(x => x.co && (!s.filter || s.filter === 'all' || x.co.g === s.filter));
         const x = weightedPick(rng, pool, y => weight(kp + y.c));
         const which = rng(), others = shuffle(rng, traffic.filter(y => y !== x && y.co)); // drawn before any network call, so challenge links stay identical
-        const gal = (await Wiki.gallery(x.w, { allowSvg: true })).filter(im => !TRAFFIC_BAD.test(im.file));
+        let gal = (await Wiki.category(trafficCat(x), { pages: 2, sub: 4 })).filter(im => !TRAFFIC_BAD.test(im.file));
+        if (gal.length < 3) gal = gal.concat((await Wiki.gallery(x.w)).filter(im => !TRAFFIC_BAD.test(im.file)));
         if (!gal.length) return null;
         const img = gal[Math.floor(which * gal.length)];
         const reveal = `<b>${esc(x.c)}</b><br><span class="tell">${esc(x.tell)}</span>${picDesc(img) ? `<p class="thispic"><b>This picture:</b> ${esc(picDesc(img))}</p>` : ''}`;
@@ -1069,9 +1071,9 @@
   // Home page: Full round on top, then the modes in categories.
   const HOME_GROUPS = [
     { icon: '⭐', title: 'Must know', sub: 'The tells that come up in almost every round', ids: ['cars', 'flags', 'languages', 'events'] },
-    { icon: '🧑', title: 'People', sub: 'Faces, clothes and hair date a photo to a few years', ids: ['people', 'outfits', 'hair'] },
-    { icon: '📍', title: 'Places', sub: 'Pin the country and the city', ids: ['traffic', 'landmarks', 'architecture', 'plates', 'domains'] },
-    { icon: '📅', title: 'Dating', sub: 'Get the year from the whole picture', ids: ['era', 'tech'] }
+    { icon: '🌟', title: 'Famous', sub: 'Faces and landmarks that give away the year and the place', ids: ['people', 'landmarks'] },
+    { icon: '📅', title: 'Dating', sub: 'Get the year from clothes, hair, gadgets and the whole picture', ids: ['era', 'outfits', 'hair', 'tech'] },
+    { icon: '📍', title: 'Places', sub: 'Pin the country and the city', ids: ['traffic', 'architecture', 'plates', 'domains'] }
   ];
   function viewHome() {
     setNav('home');
@@ -2126,6 +2128,9 @@
         <p class="pllead">💡 ${esc(P(s.lead))}</p>
         <div class="plgrid fagrid">${s.items.map(x => {
           const lbox = () => ({ title: esc(name(x)), body: `<p>${esc(P(x))}</p><p class="sub small">${s.icon} ${esc(P(s.title))}</p>` });
+          // Several pictures (e.g. every country's stop sign): a wide tile with a captioned strip.
+          if (x.pics) return `<div class="plcity facard wide" data-city><div class="fapics">${x.pics.map(([f, c]) => picCard({ file: 'File:' + f }, `<small class="facap">${esc(c)}</small>`, () => ({ title: `${esc(name(x))} · ${esc(c)}`, body: `<p>${esc(P(x))}</p>` }))).join('')}</div>
+          <div class="pltext"><h3>${esc(name(x))}</h3><p>${esc(P(x))}</p></div></div>`;
           return `<div class="plcity facard" data-city>${x.w || x.file || x.img || x.cat ? picCard({ img: x.img, file: x.file, w: x.w, cat: x.cat }, '', lbox) : ''}
           <div class="pltext"><h3>${esc(name(x))}</h3><p>${esc(P(x))}</p></div></div>`; }).join('')}</div>
       </section>`).join('')}

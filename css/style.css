@@ -814,3 +814,8 @@ h2.grouphead small { color: var(--mute); font-size: .88rem; font-weight: 400; }
 .wm-info p { margin: 4px 0; font-size: .9rem; }
 .wi-uniq { font-size: 1.05rem; letter-spacing: .04em; color: var(--accent); }
 .wi-sign { display: inline-block; background: #1b4d2c; color: #fff; border: 2px solid #fff; border-radius: 4px; padding: 1px 7px; margin: 2px 2px 2px 0; font-size: .82rem; font-weight: 600; }
+/* facts: tiles with several pictures span the whole row */
+.facard.wide { grid-column: 1 / -1; }
+.fapics { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 8px; }
+.fapics .card.pic img { height: 110px; object-fit: contain; background: #f4f1ec; padding: 6px; }
+.facap { display: block; padding: 5px 7px; font-size: .74rem; color: var(--mute); }

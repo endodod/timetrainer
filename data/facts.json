@@ -79,7 +79,29 @@
      "n_de": "Gelbe Mittellinien",
      "w": "Road surface marking",
      "en": "Yellow centre lines: the Americas, Norway, Finland, China, South Korea, Thailand, the Philippines. White centre lines: almost all of Europe, Japan, Australia, Africa.",
-     "de": "Gelbe Mittellinien: Amerika, Norwegen, Finnland, China, Südkorea, Thailand, Philippinen. Weiße Mittellinien: fast ganz Europa, Japan, Australien, Afrika."
+     "de": "Gelbe Mittellinien: Amerika, Norwegen, Finnland, China, Südkorea, Thailand, Philippinen. Weiße Mittellinien: fast ganz Europa, Japan, Australien, Afrika.",
+     "pics": [
+      [
+       "Colours of Centre Line.svg",
+       "World map: centre line colours"
+      ],
+      [
+       "Road marking tapes on a New York City street.jpg",
+       "USA · yellow"
+      ],
+      [
+       "Where white meets yellow.png",
+       "White meets yellow"
+      ],
+      [
+       "Tiemerkintä.jpg",
+       "Finland · yellow"
+      ],
+      [
+       "Road marking in Russia.jpg",
+       "Russia · white"
+      ]
+     ]
     },
     {
      "n": "Kerbs and edge lines",
@@ -93,14 +115,78 @@
      "n_de": "Stoppschilder",
      "w": "Stop sign",
      "en": "STOP in most of Europe and Asia; ALTO in Mexico and Central America; PARE in Brazil, Colombia, Argentina; ARRÊT in Quebec; DUR in Turkey; 停 in China and Taiwan. Japan uses a red downward triangle (止まれ).",
-     "de": "STOP in fast ganz Europa und Asien; ALTO in Mexiko und Mittelamerika; PARE in Brasilien, Kolumbien, Argentinien; ARRÊT in Quebec; DUR in der Türkei; 停 in China und Taiwan. Japan nutzt ein rotes, nach unten zeigendes Dreieck (止まれ)."
+     "de": "STOP in fast ganz Europa und Asien; ALTO in Mexiko und Mittelamerika; PARE in Brasilien, Kolumbien, Argentinien; ARRÊT in Quebec; DUR in der Türkei; 停 in China und Taiwan. Japan nutzt ein rotes, nach unten zeigendes Dreieck (止まれ).",
+     "pics": [
+      [
+       "MUTCD R1-1.svg",
+       "USA · STOP"
+      ],
+      [
+       "Mexico road sign SR-06.svg",
+       "Mexico · ALTO"
+      ],
+      [
+       "Brasil R-1.svg",
+       "Brazil · PARE"
+      ],
+      [
+       "CA-QC road sign P-010-fr.svg",
+       "Quebec · ARRÊT"
+      ],
+      [
+       "Turkey road sign TT-2.svg",
+       "Turkey · DUR"
+      ],
+      [
+       "Israel road sign 302.svg",
+       "Israel"
+      ],
+      [
+       "Iran road sign - stop.svg",
+       "Iran"
+      ],
+      [
+       "Taiwan road sign f1.svg",
+       "Taiwan · 停"
+      ],
+      [
+       "Japan road sign 330-A.svg",
+       "Japan · 止まれ"
+      ]
+     ]
     },
     {
      "n": "Traffic lights",
      "n_de": "Ampeln",
      "w": "Traffic light",
      "en": "Hanging on wires over the junction: USA. Horizontal: Japan and South Korea. Small repeater lights at eye level: France. Countdown timers: Russia, Asia, Latin America. Ampelmännchen: former East Germany.",
-     "de": "An Drähten über der Kreuzung: USA. Waagerecht: Japan und Südkorea. Kleine Wiederholungsampeln auf Augenhöhe: Frankreich. Countdown-Anzeigen: Russland, Asien, Lateinamerika. Ampelmännchen: ehemalige DDR."
+     "de": "An Drähten über der Kreuzung: USA. Waagerecht: Japan und Südkorea. Kleine Wiederholungsampeln auf Augenhöhe: Frankreich. Countdown-Anzeigen: Russland, Asien, Lateinamerika. Ampelmännchen: ehemalige DDR.",
+     "pics": [
+      [
+       "Span Wire - Simple Two Pole Span.svg",
+       "USA · on wires"
+      ],
+      [
+       "Modern British LED Traffic Light.jpg",
+       "UK"
+      ],
+      [
+       "Japanese signal aokibashi.jpg",
+       "Japan · horizontal"
+      ],
+      [
+       "Signal korea 5green and left right 2.JPG",
+       "South Korea"
+      ],
+      [
+       "CountDownTrafficLight.gif",
+       "Countdown timer"
+      ],
+      [
+       "Ampelmann.svg",
+       "East Germany · Ampelmännchen"
+      ]
+     ]
     },
     {
      "n": "Warning signs",
