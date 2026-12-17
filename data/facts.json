@@ -77,36 +77,12 @@
     {
      "n": "Yellow centre lines",
      "n_de": "Gelbe Mittellinien",
-     "w": "Road surface marking",
      "en": "Yellow centre lines: the Americas, Norway, Finland, China, South Korea, Thailand, the Philippines. White centre lines: almost all of Europe, Japan, Australia, Africa.",
-     "de": "Gelbe Mittellinien: Amerika, Norwegen, Finnland, China, Südkorea, Thailand, Philippinen. Weiße Mittellinien: fast ganz Europa, Japan, Australien, Afrika.",
-     "pics": [
-      [
-       "Colours of Centre Line.svg",
-       "World map: centre line colours"
-      ],
-      [
-       "Road marking tapes on a New York City street.jpg",
-       "USA · yellow"
-      ],
-      [
-       "Where white meets yellow.png",
-       "White meets yellow"
-      ],
-      [
-       "Tiemerkintä.jpg",
-       "Finland · yellow"
-      ],
-      [
-       "Road marking in Russia.jpg",
-       "Russia · white"
-      ]
-     ]
+     "de": "Gelbe Mittellinien: Amerika, Norwegen, Finnland, China, Südkorea, Thailand, Philippinen. Weiße Mittellinien: fast ganz Europa, Japan, Australien, Afrika."
     },
     {
      "n": "Kerbs and edge lines",
      "n_de": "Bordsteine und Randlinien",
-     "w": "Botts' dots",
      "en": "Black-and-white kerbs: Russia, Eastern Europe, Thailand. Yellow-and-black: India. Double yellow lines at the kerb: UK and Malaysia (no parking). Yellow edge lines: South Africa and Ireland. Raised Botts' dots instead of paint: California.",
      "de": "Schwarz-weiße Bordsteine: Russland, Osteuropa, Thailand. Gelb-schwarz: Indien. Doppelte gelbe Linien am Rand: UK und Malaysia (Parkverbot). Gelbe Randlinien: Südafrika und Irland. Botts' Dots statt Farbe: Kalifornien."
     },
@@ -158,42 +134,72 @@
     {
      "n": "Traffic lights",
      "n_de": "Ampeln",
-     "w": "Traffic light",
      "en": "Hanging on wires over the junction: USA. Horizontal: Japan and South Korea. Small repeater lights at eye level: France. Countdown timers: Russia, Asia, Latin America. Ampelmännchen: former East Germany.",
-     "de": "An Drähten über der Kreuzung: USA. Waagerecht: Japan und Südkorea. Kleine Wiederholungsampeln auf Augenhöhe: Frankreich. Countdown-Anzeigen: Russland, Asien, Lateinamerika. Ampelmännchen: ehemalige DDR.",
-     "pics": [
-      [
-       "Span Wire - Simple Two Pole Span.svg",
-       "USA · on wires"
-      ],
-      [
-       "Modern British LED Traffic Light.jpg",
-       "UK"
-      ],
-      [
-       "Japanese signal aokibashi.jpg",
-       "Japan · horizontal"
-      ],
-      [
-       "Signal korea 5green and left right 2.JPG",
-       "South Korea"
-      ],
-      [
-       "CountDownTrafficLight.gif",
-       "Countdown timer"
-      ],
-      [
-       "Ampelmann.svg",
-       "East Germany · Ampelmännchen"
-      ]
-     ]
+     "de": "An Drähten über der Kreuzung: USA. Waagerecht: Japan und Südkorea. Kleine Wiederholungsampeln auf Augenhöhe: Frankreich. Countdown-Anzeigen: Russland, Asien, Lateinamerika. Ampelmännchen: ehemalige DDR."
     },
     {
      "n": "Warning signs",
      "n_de": "Warnschilder",
-     "w": "Yield sign",
      "en": "Yellow diamonds: the Americas, Australia, New Zealand, Ireland, Japan. Red-bordered triangles: Europe. Yellow-background triangles: Sweden, Finland, Poland, Greece.",
-     "de": "Gelbe Rauten: Amerika, Australien, Neuseeland, Irland, Japan. Dreiecke mit rotem Rand: Europa. Dreiecke mit gelbem Grund: Schweden, Finnland, Polen, Griechenland."
+     "de": "Gelbe Rauten: Amerika, Australien, Neuseeland, Irland, Japan. Dreiecke mit rotem Rand: Europa. Dreiecke mit gelbem Grund: Schweden, Finnland, Polen, Griechenland.",
+     "pics": [
+      [
+       "MUTCD W1-2R.svg",
+       "USA · yellow diamond"
+      ],
+      [
+       "IE road sign W-001.svg",
+       "Ireland · yellow diamond"
+      ],
+      [
+       "Brasil A-1a.svg",
+       "Brazil · yellow diamond"
+      ],
+      [
+       "Japan road sign 215.svg",
+       "Japan · yellow diamond"
+      ],
+      [
+       "UK traffic sign 562.svg",
+       "UK · red triangle"
+      ],
+      [
+       "Zeichen 101 - Gefahrstelle, StVO 1970.svg",
+       "Germany · red triangle"
+      ],
+      [
+       "France road sign A14.svg",
+       "France · red triangle"
+      ],
+      [
+       "Italian traffic signs - altri pericoli.svg",
+       "Italy · red triangle"
+      ],
+      [
+       "Spain traffic signal p50.svg",
+       "Spain · red triangle"
+      ],
+      [
+       "RU road sign 1.33.svg",
+       "Russia · red triangle"
+      ],
+      [
+       "Sweden road sign A40.svg",
+       "Sweden · yellow triangle"
+      ],
+      [
+       "Finland road sign A33.svg",
+       "Finland · yellow triangle"
+      ],
+      [
+       "PL road sign A-30.svg",
+       "Poland · yellow triangle"
+      ],
+      [
+       "Traffic Sign GR - KOK 2009 - K-32.svg",
+       "Greece · yellow triangle"
+      ]
+     ]
     }
    ]
   },
