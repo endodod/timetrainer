@@ -107,7 +107,8 @@ window.I18N = (function () {
     'Delay by region': 'Verzögerung nach Region', 'years behind the trend (estimate)': 'Jahre hinter dem Trend (Schätzung)',
     'Rough estimate: how many years a look reaches the street later than where it started. In a photo, the newest thing you see still gives the earliest possible year.':
       'Grobe Schätzung: wie viele Jahre ein Look später auf der Straße ankommt als dort, wo er begann. Im Foto gibt das Neueste, das du siehst, trotzdem das frühestmögliche Jahr.',
-    'Uniform': 'Uniform', 'Vehicle': 'Fahrzeug', 'Weapon': 'Waffe', 'Uniform, vehicle and weapon per decade': 'Uniform, Fahrzeug und Waffe pro Jahrzehnt',
+    'Uniform': 'Uniform', 'Helmet': 'Helm', 'Rifle': 'Gewehr', 'Truck': 'Lkw', 'Scroll over a strand to move through time.': 'Scrolle über einem Strahl, um durch die Zeit zu wandern.',
+    'Old': 'Früher', 'Today': 'Heute', 'Click a picture to see it big.': 'Klicke ein Bild, um es groß zu sehen.',
     '📅 Timeline': '📅 Zeitstrahl', '🗺️ Map': '🗺️ Karte',
     'Jump to': 'Springe zu', 'Show all three': 'Alle drei zeigen',
     // map
@@ -116,6 +117,9 @@ window.I18N = (function () {
     'Search: country, .de, Spanish…': 'Suche: Land, .de, Spanisch…', 'Show on map': 'Auf der Karte zeigen',
     'Languages shared by several countries': 'Sprachen, die mehrere Länder teilen', 'only in one country here': 'hier nur in einem Land',
     'Main language': 'Hauptsprache', 'Domain': 'Domain', 'Flag': 'Flagge', 'Country': 'Land', 'Languages': 'Sprachen',
+    'Flags, domain endings and languages of {n} countries. Search by country, domain ending or language.': 'Flaggen, Domainendungen und Sprachen von {n} Ländern. Suche nach Land, Domainendung oder Sprache.',
+    'Flags in the country': 'Flaggen im Land', 'Countries by language': 'Länder nach Sprache', 'Loading the map…': 'Karte wird geladen…',
+    'Each country is coloured by its main language; click a language to colour every country where it is spoken.': 'Jedes Land ist nach seiner Hauptsprache eingefärbt; klicke eine Sprache, um alle Länder zu färben, in denen sie gesprochen wird.',
     '{n} countries': '{n} Länder', 'Clear': 'Löschen', 'Marker colour = main language. Click a language to show only its countries.':
       'Markierungsfarbe = Hauptsprache. Klicke eine Sprache, um nur ihre Länder zu zeigen.'
   };

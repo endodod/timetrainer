@@ -31,13 +31,16 @@ Picture-based training for **TimeGuessr** (1900–today), made for practising 2v
 * **Learn galleries:** every mode has a browsable gallery with the tells. Click any picture to open it big with its explanation.
   Outfits are browsable year by year (1900–today); Architecture has a famous-buildings page by style and an everyday-buildings page by region.
 * **Cheat sheets** (all picture-based):
-  * *📅 Timeline (Zeitstrahl):* one strand each for cars, hairstyles, clothes and the military (uniform, vehicle and weapon),
-    with one classic example per decade (1900s → 2020s), a picture and a short note. Each strand ends with an estimate of how
+  * *📅 Timeline (Zeitstrahl):* one strand each for cars, hairstyles, clothes and the military (helmet, uniform, main rifle and truck),
+    with 2–4 pictures stacked per decade (1900s → 2020s) and a short note. Scrolling the mouse wheel over a strand moves through time. Each strand ends with an estimate of how
     many years late a look reaches other regions (e.g. cars +10–20 years in the Eastern Bloc).
   * *🗺️ Map (Karte):* flags, domain endings and languages of 99 countries on a zoomable map, with a searchable list.
-    Markers are coloured by main language, and a language spoken in several countries has the same colour everywhere; click a language to show only its countries.
-  * *🏙️ Places (Orte):* how to tell look-alike cities apart (Western/Central Europe, Nordic capitals, Southern Europe,
-    Eastern Europe, Asia, English-speaking cities from London and New York to Sydney and Quebec), with a picture per city.
+    Two modes: each country filled with its flag, or each country coloured by language (a language spoken in several countries
+    has the same colour everywhere; click a language to colour every country where it is spoken). Country outlines come from
+    Natural Earth and live in `data/world.js` (rebuild with `python3 tools/make_world.py`).
+  * *🏙️ Places (Orte):* how to tell look-alike cities apart (Western/Central Europe, Nordic capitals, Southern Europe & Turkey,
+    Eastern Europe, Asia, English-speaking cities from London and New York to Sydney and Quebec), each with a photo from today
+    and one from the 1950s/60s.
 * **English / Deutsch:** switch the language in the header (the first visit follows the browser's language). The interface, modes,
   questions, results and all cheat sheets are translated; the long round explanations from the data files are still English.
 * **Map guessing:** place questions (Landmarks, Architecture, Public transport, Uniforms, People) are answered by dropping a pin on an OpenStreetMap map

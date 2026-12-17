@@ -1688,24 +1688,39 @@
 
   /* ---------------- timeline (Zeitstrahl): one classic example per decade for cars, hair and clothes ---------------- */
   const decLabel = d => `${d}${LANG === 'de' ? 'er' : 's'}`;
-  const KIND_L = { uniform: 'Uniform', vehicle: 'Vehicle', weapon: 'Weapon' };
+  const KIND_L = { helmet: 'Helmet', uniform: 'Uniform', rifle: 'Rifle', truck: 'Truck', women: 'Women', men: 'Men' };
+  // A picture card from a Wikipedia article's lead picture (w) or a fixed Commons file (file), opening the lightbox.
+  const fileThumb = (f, w) => `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(f.replace(/^File:/, '').replace(/ /g, '_'))}?width=${w}`;
+  function picCard(x, inner, fn) {
+    if (!x.file) return leadCard(x.w, inner, fn);
+    return `<div class="card pic" tabindex="0" data-lb="${lb(() => Object.assign({ file: x.file }, fn()))}"><img src="${esc(fileThumb(x.file, 400))}" data-full="${esc(fileThumb(x.file, 1280))}" alt="" loading="lazy" decoding="async">${inner}</div>`;
+  }
+  // The mouse wheel over a strand moves it through time (sideways) instead of scrolling the page; at either end the page scrolls on.
+  function wheelSideways(el) {
+    el.addEventListener('wheel', e => {
+      if (e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+      const max = el.scrollWidth - el.clientWidth, d = e.deltaY * (e.deltaMode === 1 ? 32 : 1);
+      if ((d < 0 && el.scrollLeft <= 0) || (d > 0 && el.scrollLeft >= max - 1)) return;
+      e.preventDefault(); el.scrollLeft += d;
+    }, { passive: false });
+  }
   function viewTimeline() {
     setNav('sheets'); LB = [];
     const TL = D.timeline, P = I.pick;
     const strands = TL.strands;
     const name = e => LANG === 'de' && e.n_de ? e.n_de : e.n;
-    const card = (s, e) => leadCard(e.w, `<div class="cap"><b>${esc(name(e))}</b><small>${esc(e.y)}</small></div>`,
-      () => ({ title: `${decLabel(e.d)} · ${esc(name(e))}`, body: `<p class="tl-y">${s.icon} ${esc(P(s.title))} · ${esc(e.y)}</p><p>${esc(P(e))}</p>` }));
+    const card = (s, e, x) => picCard(x, `<div class="cap">${x.k ? `<small class="kind">${t(KIND_L[x.k] || x.k)}</small>` : ''}<b>${esc(name(x))}</b>${x.y ? `<small>${esc(x.y)}</small>` : ''}</div>`,
+      () => ({ title: `${decLabel(e.d)} · ${esc(name(x))}`, body: `<p class="tl-y">${s.icon} ${esc(P(s.title))}${x.k ? ' · ' + t(KIND_L[x.k] || x.k) : ''} · ${esc(x.y || e.y)}</p><p>${esc(P(e))}</p>` }));
     app.innerHTML = `<section class="timeline">
       <p class="eyebrow">${t('Cheat sheets')}</p>${sheetTabs('zeitstrahl')}<h1>📅 ${t('Timeline')}</h1>
       <p class="sub about">${esc(P(TL.about))}</p>
       <div class="chips">${strands.map(s => `<a class="chip" href="#tl-${s.id}" data-jump="tl-${s.id}">${s.icon} ${esc(P(s.title))}</a>`).join('')}</div>
+      <p class="sub small tl-hint">🖱️ ${t('Scroll over a strand to move through time.')}</p>
       ${strands.map(s => `<section class="strand" id="tl-${s.id}">
-        <div class="strandhead"><h2>${s.icon} ${esc(P(s.title))}</h2><small class="sub">${t(s.eras[0].items ? 'Uniform, vehicle and weapon per decade' : 'Classic example per decade')}</small></div>
-        <div class="strahl"><div class="strahl-track${s.eras[0].items ? ' wide' : ''}">${s.eras.map(e => `<div class="era">
-          <div class="era-dot"><b>${decLabel(e.d)}</b></div>
-          ${e.items ? `<div class="trio">${e.items.map(x => leadCard(x.w, `<div class="cap"><small class="kind">${t(KIND_L[x.k] || x.k)}</small><b>${esc(name(x))}</b></div>`,
-            () => ({ title: `${decLabel(e.d)} · ${esc(name(x))}`, body: `<p class="tl-y">${s.icon} ${t(KIND_L[x.k] || x.k)} · ${esc(e.y)}</p><p>${esc(P(e))}</p>` }))).join('')}</div>` : card(s, e)}
+        <div class="strandhead"><h2>${s.icon} ${esc(P(s.title))}</h2><small class="sub">${esc(P(s.sub || ''))}</small></div>
+        <div class="strahl"><div class="strahl-track">${s.eras.map(e => `<div class="era">
+          <div class="era-dot"><b>${decLabel(e.d)}</b><small>${esc(e.y)}</small></div>
+          <div class="stack">${(e.items || [e]).map(x => card(s, e, x)).join('')}</div>
           <p class="era-note">${esc(P(e))}</p></div>`).join('')}</div></div>
         <div class="lagbox"><h3>⏳ ${t('Delay by region')} <small>${t('years behind the trend (estimate)')}</small></h3>
           <ul class="lag">${s.lag.map(l => `<li><span class="lag-r">${esc(P(l.r))}</span><b class="lag-v${/^±/.test(l.v) ? ' zero' : ''}">${esc(l.v)}</b><span class="lag-n">${esc(P(l))}</span></li>`).join('')}</ul>
@@ -1713,6 +1728,7 @@
       <p class="sub small">${t('Rough estimate: how many years a look reaches the street later than where it started. In a photo, the newest thing you see still gives the earliest possible year.')}</p>
     </section>`;
     $$('[data-jump]').forEach(a => a.onclick = ev => { ev.preventDefault(); document.getElementById(a.dataset.jump).scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+    $$('.strahl').forEach(wheelSideways);
     loadLeads();
   }
 
@@ -1729,18 +1745,31 @@
     const col = {}; shared.forEach((l, i) => { col[l] = LANG_COLORS[i] || `hsl(${(i * 137.5) % 360} 55% 50%)`; });
     return { col: l => col[l] || LANG_SOLO, shared, n };
   }
+  // Country outlines (data/world.js, ~550 KB) load only when the map is opened.
+  let worldReq = null;
+  const loadWorld = () => worldReq || (worldReq = window.TT_WORLD ? Promise.resolve(window.TT_WORLD) : new Promise(res => {
+    const s = document.createElement('script'); s.src = 'data/world.js';
+    s.onload = () => res(window.TT_WORLD || null); s.onerror = () => { worldReq = null; res(null); };
+    document.head.appendChild(s);
+  }));
+  const SVGNS = 'http://www.w3.org/2000/svg';
   function viewWorldMap() {
     setNav('sheets');
     const list = countries.slice().sort((a, b) => I.countryName(a.c).localeCompare(I.countryName(b.c), I.locale));
     const LC = langColors(list), LN = I.langName, CN = I.countryName;
     const flagSrc = (f, w) => flagImg(f, w).src;
     const chip = l => `<button type="button" class="lchip" data-l="${esc(l)}" style="--lc:${LC.col(l)}">${esc(LN(l))}</button>`;
+    let mode = store.get('tt_mapmode', 'flags');
     app.innerHTML = `<section class="worldmap">
       <p class="eyebrow">${t('Cheat sheets')}</p>${sheetTabs('karte')}<h1>🗺️ ${t('Map')}</h1>
-      <p class="sub about">${t('Flags, domain endings and languages of {n} countries. Search by country, domain ending or language; markers on the map are coloured by main language.', { n: list.length })}</p>
-      <div class="wm-legend"><h3>${t('Languages shared by several countries')}</h3>
+      <p class="sub about">${t('Flags, domain endings and languages of {n} countries. Search by country, domain ending or language.', { n: list.length })}</p>
+      <div class="wm-modes" role="tablist">
+        <button type="button" data-mode="flags">🏳️ ${t('Flags in the country')}</button>
+        <button type="button" data-mode="langs">🗣️ ${t('Countries by language')}</button>
+      </div>
+      <div class="wm-legend" id="wmlegend"><h3>${t('Languages shared by several countries')}</h3>
         <div class="lchips">${LC.shared.map(l => `<span class="lwrap">${chip(l)}<small class="lcount">${LC.n[l]}</small></span>`).join('')}<span class="lchip solo" style="--lc:${LANG_SOLO}">${t('only in one country here')}</span></div>
-        <p class="sub small">${t('Marker colour = main language. Click a language to show only its countries.')}</p></div>
+        <p class="sub small">${t('Each country is coloured by its main language; click a language to colour every country where it is spoken.')}</p></div>
       <div class="wm-tools"><input class="search" id="wmq" type="search" placeholder="${esc(t('Search: country, .de, Spanish…'))}" autocomplete="off"><span class="pill" id="wmn"></span><button class="btn sm ghost" id="wmclear">${t('Clear')}</button></div>
       <div class="wm-body">
         <div class="wm-list" id="wmlist">${list.map((c, i) => `<div class="wm-row" data-i="${i}" tabindex="0">
@@ -1749,53 +1778,102 @@
             <div class="wm-tld">${c.tld.map(d => `<code>${esc(d)}</code>`).join('')}</div>
             <div class="wm-langs">${(c.langs || []).map(chip).join('')}</div></div></div>`).join('')}
           <p class="sub empty" id="wmnone" hidden>${t('Nothing matches.')}</p></div>
-        <div class="wm-mapwrap">${hasMap() ? '<div id="lmap" class="wm-map"></div>' : `<p class="sub center">${t('The map could not load (is cdnjs or the map tile server blocked?).')}</p>`}</div>
+        <div class="wm-mapwrap">${hasMap() ? `<div id="lmap" class="wm-map"><div class="loading"><span class="spinner"></span>${t('Loading the map…')}</div></div>` : `<p class="sub center">${t('The map could not load (is cdnjs or the map tile server blocked?).')}</p>`}</div>
       </div></section>`;
-    // Search text per country: names in both languages, endings, capital, languages in both languages.
     const hay = list.map(c => [c.c, CN(c.c), c.cap[0], ...c.tld, ...(c.langs || []), ...(c.langs || []).map(l => I.LANG_DE[l] || l)].join(' ').toLowerCase());
-    let markers = [];
-    if (hasMap()) {
-      const map = learnMap = newMap($('#lmap'), { minZoom: 2 });
-      markers = list.map(c => {
-        const col = LC.col((c.langs || [])[0]);
-        const icon = L.divIcon({ className: 'wm-pin', html: `<span style="--lc:${col}"><img src="${esc(flagSrc(c.flag, 60))}" alt="" onerror="this.style.visibility='hidden'"></span><i>${esc(c.tld[0])}</i>`, iconSize: [34, 34], iconAnchor: [17, 17] });
-        return L.marker([c.cap[1], c.cap[2]], { icon, title: CN(c.c) }).addTo(map)
-          .bindTooltip(`<b>${esc(CN(c.c))}</b> · ${esc(c.tld.join(' '))}<br>${(c.langs || []).map(LN).map(esc).join(', ')}`, { direction: 'top', offset: [0, -16] })
-          .bindPopup(`<div class="wm-pop"><img src="${esc(flagSrc(c.flag, 160))}" alt=""><b>${esc(CN(c.c))}</b><br><small>${esc(c.cap[0])}</small>
-            <p>${c.tld.map(d => `<code>${esc(d)}</code>`).join(' ')}</p><p>${(c.langs || []).map(l => `<span class="dot" style="background:${LC.col(l)}"></span>${esc(LN(l))}`).join('<br>')}</p>
-            ${c.ftell ? `<p class="small">🏳️ ${esc(c.ftell)}</p>` : ''}${c.dtell ? `<p class="small">🌐 ${esc(c.dtell)}</p>` : ''}</div>`, { maxWidth: 260 });
-      });
-      map.setView([30, 15], 2);
-      setTimeout(() => map.invalidateSize(), 60);
-    }
-    // Filter: free text, or exactly one language after a click on a language chip.
-    let only = null;
     const rows = $$('.wm-row');
-    const apply = () => {
+    let shapes = [], dots = [], map = null, defs = null, only = null, match = list.map(() => true);
+    const popup = c => `<div class="wm-pop"><img src="${esc(flagSrc(c.flag, 160))}" alt=""><b>${esc(CN(c.c))}</b><br><small>${esc(c.cap[0])}</small>
+      <p>${c.tld.map(d => `<code>${esc(d)}</code>`).join(' ')}</p><p>${(c.langs || []).map(l => `<span class="dot" style="background:${LC.col(l)}"></span>${esc(LN(l))}`).join('<br>')}</p>
+      ${c.ftell ? `<p class="small">🏳️ ${esc(c.ftell)}</p>` : ''}${c.dtell ? `<p class="small">🌐 ${esc(c.dtell)}</p>` : ''}</div>`;
+    // Colour of country i in the current mode and filter.
+    const fillOf = i => {
+      const c = list[i];
+      if (mode === 'flags') return `url(#wmf${i})`;
+      if (only) return (c.langs || []).includes(only) ? LC.col(only) : '#3a3129';
+      return LC.col((c.langs || [])[0]);
+    };
+    const paint = () => {
+      shapes.forEach((s, i) => {
+        if (!s) return;
+        const on = match[i] && (!only || (list[i].langs || []).includes(only) || mode === 'langs');
+        s.setStyle({ fillColor: fillOf(i), fillOpacity: on ? (mode === 'flags' ? 1 : 0.82) : 0.12, color: on ? '#1d1a16' : '#1d1a1644', weight: on ? 0.8 : 0.4 });
+      });
+      dots.forEach((d, i) => { if (!d) return; const on = match[i]; d.setStyle({ fillColor: mode === 'flags' ? '#fff' : fillOf(i), fillOpacity: on ? 1 : 0.15, opacity: on ? 1 : 0.2 }); });
+      fitFlags();
+      $$('.wm-modes [data-mode]').forEach(b => { b.classList.toggle('on', b.dataset.mode === mode); b.setAttribute('aria-selected', b.dataset.mode === mode); });
+      $('#wmlegend').classList.toggle('dim', mode === 'flags');
+    };
+    // Each flag is an SVG pattern stretched over its country's bounding box ("slice", so it keeps its proportions).
+    const fitFlags = () => {
+      if (!defs || mode !== 'flags') return;
+      shapes.forEach((s, i) => {
+        const pat = defs.querySelector('#wmf' + i); if (!s || !pat || !s._path) return;
+        let b; try { b = s._path.getBBox(); } catch (e) { return; }
+        if (!b.width) return;
+        ['x', 'y', 'width', 'height'].forEach(k => pat.setAttribute(k, b[k]));
+        const [bg, im] = pat.children; bg.setAttribute('width', b.width); bg.setAttribute('height', b.height); im.setAttribute('width', b.width); im.setAttribute('height', b.height);
+      });
+    };
+    const apply = (fly) => {
       const v = $('#wmq').value.trim().toLowerCase(); let n = 0;
-      const vis = [];
       list.forEach((c, i) => {
         const show = only ? (c.langs || []).includes(only) : !v || hay[i].includes(v);
-        rows[i].hidden = !show; n += show;
-        const m = markers[i]; if (!m) return;
-        if (show) { vis.push(m); if (!learnMap.hasLayer(m)) m.addTo(learnMap); } else if (learnMap.hasLayer(m)) learnMap.removeLayer(m);
+        match[i] = show; rows[i].hidden = !show; n += show;
       });
       $('#wmn').textContent = t('{n} countries', { n }); $('#wmnone').hidden = n > 0;
       $$('.lchip[data-l]').forEach(b => b.classList.toggle('on', b.dataset.l === only));
-      if (learnMap && vis.length && (v || only)) learnMap.flyToBounds(L.latLngBounds(vis.map(m => m.getLatLng())).pad(0.25), { maxZoom: 6, duration: 0.6 });
+      paint();
+      if (map && fly && (v || only)) {
+        const ls = shapes.filter((s, i) => s && match[i]);
+        if (ls.length) map.flyToBounds(L.featureGroup(ls).getBounds().pad(0.15), { maxZoom: 5, duration: 0.6 });
+      }
     };
-    $('#wmq').oninput = () => { only = null; apply(); };
-    $('#wmclear').onclick = () => { only = null; $('#wmq').value = ''; apply(); if (learnMap) learnMap.flyTo([30, 15], 2, { duration: 0.6 }); };
+    $$('.wm-modes [data-mode]').forEach(b => b.onclick = () => { mode = b.dataset.mode; store.set('tt_mapmode', mode); paint(); });
+    $('#wmq').oninput = () => { only = null; apply(true); };
+    $('#wmclear').onclick = () => { only = null; $('#wmq').value = ''; apply(); if (map) map.flyTo([30, 15], 2, { duration: 0.6 }); };
     const root = $('.worldmap');
     root.addEventListener('click', e => {
       const b = e.target.closest('.lchip[data-l]');
-      if (b) { only = only === b.dataset.l ? null : b.dataset.l; $('#wmq').value = only ? LN(only) : ''; apply(); return; }
-      const r = e.target.closest('.wm-row'); if (!r || !learnMap) return;
-      const m = markers[+r.dataset.i]; learnMap.flyTo(m.getLatLng(), 5, { duration: 0.6 }); setTimeout(() => m.openPopup(), 650);
+      if (b) { only = only === b.dataset.l ? null : b.dataset.l; if (only) { mode = 'langs'; store.set('tt_mapmode', mode); } $('#wmq').value = only ? LN(only) : ''; apply(true); return; }
+      const r = e.target.closest('.wm-row'); if (!r || !map) return;
+      const i = +r.dataset.i, s = shapes[i] || dots[i]; if (!s) return;
+      if (shapes[i]) map.flyToBounds(shapes[i].getBounds().pad(0.3), { maxZoom: 6, duration: 0.6 }); else map.flyTo(dots[i].getLatLng(), 7, { duration: 0.6 });
+      setTimeout(() => s.openPopup(shapes[i] ? shapes[i].getBounds().getCenter() : undefined), 650);
       $('.wm-mapwrap').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     });
     root.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('.wm-row')) e.target.click(); });
     apply();
+    if (!hasMap()) return;
+    loadWorld().then(W => {
+      const el = $('#lmap'); if (!el || !el.isConnected) return;
+      el.innerHTML = '';
+      map = learnMap = newMap(el, { minZoom: 2, worldCopyJump: false, maxBounds: [[-75, -200], [85, 220]] });
+      const renderer = L.svg({ padding: 0.6 }).addTo(map);
+      defs = document.createElementNS(SVGNS, 'defs'); renderer._container.insertBefore(defs, renderer._container.firstChild);
+      list.forEach((c, i) => {
+        const pat = document.createElementNS(SVGNS, 'pattern');
+        pat.setAttribute('id', 'wmf' + i); pat.setAttribute('patternUnits', 'userSpaceOnUse');
+        const im = document.createElementNS(SVGNS, 'image');
+        im.setAttribute('href', window.TT_FLAGS && TT_FLAGS[c.c] ? 'https://upload.wikimedia.org/wikipedia/commons/' + TT_FLAGS[c.c] : flagSrc(c.flag, 960)); im.setAttribute('preserveAspectRatio', 'xMidYMid slice');
+        const bg = document.createElementNS(SVGNS, 'rect'); bg.setAttribute('fill', '#6b625a'); bg.setAttribute('width', '100%'); bg.setAttribute('height', '100%');
+        pat.appendChild(bg); pat.appendChild(im); defs.appendChild(pat);
+        const geo = W && W[c.c] && W[c.c].length ? W[c.c] : null;
+        const tip = `<b>${esc(CN(c.c))}</b> · ${esc(c.tld.join(' '))}<br>${(c.langs || []).map(LN).map(esc).join(', ')}`;
+        if (geo) {
+          const latlngs = geo.map(poly => poly.map(ring => ring.map(([x, y]) => [y, x])));
+          const s = shapes[i] = L.polygon(latlngs, { renderer, smoothFactor: 0.6 }).addTo(map).bindTooltip(tip, { sticky: true }).bindPopup(popup(c), { maxWidth: 260 });
+          s.on('click', () => { rows[i].scrollIntoView({ block: 'nearest', behavior: 'smooth' }); rows[i].classList.add('flash'); setTimeout(() => rows[i].classList.remove('flash'), 1200); });
+          // Small countries (Malta, Singapore, Hong Kong, Tuvalu…) also get a dot, so they can be found zoomed out.
+          const bb = s.getBounds();
+          if (bb.getNorth() - bb.getSouth() < 1.2 && bb.getEast() - bb.getWest() < 1.2)
+            dots[i] = L.circleMarker([c.cap[1], c.cap[2]], { renderer, radius: 5, color: '#1d1a16', weight: 1.5 }).addTo(map).bindTooltip(tip).bindPopup(popup(c), { maxWidth: 260 });
+        } else dots[i] = L.circleMarker([c.cap[1], c.cap[2]], { renderer, radius: 6, color: '#1d1a16', weight: 1.5 }).addTo(map).bindTooltip(tip).bindPopup(popup(c), { maxWidth: 260 });
+      });
+      map.on('zoomend viewreset moveend', fitFlags);
+      map.setView([30, 15], 2);
+      setTimeout(() => { map.invalidateSize(); apply(); }, 60);
+    });
   }
 
   /* ---------------- places (Orte): how to tell look-alike cities apart, one classic picture per city ---------------- */
@@ -1811,9 +1889,11 @@
       ${PL.groups.map(g => `<section class="plgroup" id="pl-${g.id}" data-g>
         <h2>${g.icon} ${esc(P(g.title))}</h2>
         <p class="pllead">🔎 <b>${t('How to tell them apart')}:</b> ${esc(P(g.lead))}</p>
-        <div class="plgrid">${g.cities.map(c => `<div class="plcity" data-city>${leadCard(c.w, '',
-          () => ({ title: `${esc(name(c))} <small>${esc(I.countryName(c.c))}</small>`, body: `<p>${esc(P(c))}</p><p class="sub small">${g.icon} ${esc(P(g.title))}</p>` }))}
-          <div class="pltext"><h3>${esc(name(c))} <small>${esc(I.countryName(c.c))}</small></h3><p>${esc(P(c))}</p></div></div>`).join('')}</div>
+        <div class="plgrid">${g.cities.map(c => { const lbox = when => () => ({ title: `${esc(name(c))} · ${when} <small>${esc(I.countryName(c.c))}</small>`, body: `<p>${esc(P(c))}</p><p class="sub small">${g.icon} ${esc(P(g.title))}</p>` });
+          return `<div class="plcity" data-city><div class="plpics">
+          ${c.old ? picCard(c.old, `<span class="pltag">${esc(c.old.y || '1950s/60s')}</span>`, lbox(esc(c.old.y || ''))) : ''}
+          ${leadCard(c.w, `<span class="pltag now">${t('Today')}</span>`, lbox(t('Today')))}</div>
+          <div class="pltext"><h3>${esc(name(c))} <small>${esc(I.countryName(c.c))}</small></h3><p>${esc(P(c))}</p></div></div>`; }).join('')}</div>
       </section>`).join('')}
       <p class="sub empty" id="plnone" hidden>${t('Nothing matches.')}</p>
     </section>`;

@@ -1,8 +1,8 @@
 {
  "title": "Places",
  "about": {
-  "en": "How to tell cities apart that look alike in a photo: one classic picture per city and the details that give it away. First narrow it down by script, traffic side and climate, then check the group's tells.",
-  "de": "So unterscheidest du Städte, die sich im Foto ähneln: ein klassisches Bild pro Stadt und die Details, die sie verraten. Erst über Schrift, Fahrseite und Klima eingrenzen, dann die Merkmale der Gruppe prüfen."
+  "en": "How to tell cities apart that look alike in a photo: a picture from today and one from the 1950s/60s per city, plus the details that give it away. First narrow it down by script, traffic side and climate, then check the group's tells.",
+  "de": "So unterscheidest du Städte, die sich im Foto ähneln: pro Stadt ein Bild von heute und eines aus den 1950ern/60ern, dazu die Details, die sie verraten. Erst über Schrift, Fahrseite und Klima eingrenzen, dann die Merkmale der Gruppe prüfen."
  },
  "groups": [
   {
@@ -22,21 +22,33 @@
      "w": "Berlin",
      "c": "Germany",
      "en": "5-storey plastered Altbau blocks and big postwar gaps, wide pavements with small mosaic stones, yellow U-Bahn and trams in the east, graffiti everywhere.",
-     "de": "5-stöckige verputzte Altbauten und große Nachkriegslücken, breite Gehwege mit Mosaikpflaster, gelbe U-Bahn und Straßenbahn im Osten, Graffiti überall."
+     "de": "5-stöckige verputzte Altbauten und große Nachkriegslücken, breite Gehwege mit Mosaikpflaster, gelbe U-Bahn und Straßenbahn im Osten, Graffiti überall.",
+     "old": {
+      "file": "File:Gedächtniskirche 1962.jpg",
+      "y": "1962"
+     }
     },
     {
      "n": "Amsterdam",
      "w": "Amsterdam",
      "c": "Netherlands",
      "en": "Narrow brick canal houses with gables and hoisting beams, leaning facades, canals, bikes, red bike lanes, almost no tall buildings.",
-     "de": "Schmale Backstein-Grachtenhäuser mit Giebeln und Lastenbalken, schiefe Fassaden, Grachten, Fahrräder, rote Radwege, kaum Hochhäuser."
+     "de": "Schmale Backstein-Grachtenhäuser mit Giebeln und Lastenbalken, schiefe Fassaden, Grachten, Fahrräder, rote Radwege, kaum Hochhäuser.",
+     "old": {
+      "file": "File:05-02-1960 17230 1 Anne Frank Huis (4158265672).jpg",
+      "y": "1960"
+     }
     },
     {
      "n": "Paris",
      "w": "Paris",
      "c": "France",
      "en": "Cream limestone Haussmann blocks, grey zinc mansard roofs, wrought-iron balconies, chimney pots, green Wallace fountains and Morris columns.",
-     "de": "Cremefarbene Haussmann-Kalksteinblöcke, graue Zink-Mansarddächer, schmiedeeiserne Balkone, Schornsteine, grüne Wallace-Brunnen und Litfaßsäulen."
+     "de": "Cremefarbene Haussmann-Kalksteinblöcke, graue Zink-Mansarddächer, schmiedeeiserne Balkone, Schornsteine, grüne Wallace-Brunnen und Litfaßsäulen.",
+     "old": {
+      "file": "File:Avenue des Champs-Élysées, Parijs 1959 foto 1.jpg",
+      "y": "1959"
+     }
     },
     {
      "n": "Vienna",
@@ -44,7 +56,11 @@
      "c": "Austria",
      "en": "Grand Gründerzeit stone facades, red-white trams, wide Ringstraße boulevards, Baroque domes; very clean and tidy.",
      "de": "Prächtige Gründerzeit-Steinfassaden, rot-weiße Straßenbahnen, breite Ringstraße, Barockkuppeln; sehr sauber und ordentlich.",
-     "n_de": "Wien"
+     "n_de": "Wien",
+     "old": {
+      "file": "File:Kaerntner Strasse um 1965.jpg",
+      "y": "1965"
+     }
     },
     {
      "n": "Brussels",
@@ -52,7 +68,11 @@
      "c": "Belgium",
      "en": "Narrow Art Nouveau and brick town houses mixed with ugly office blocks, bilingual French/Dutch signs.",
      "de": "Schmale Jugendstil- und Backsteinhäuser gemischt mit hässlichen Bürotürmen, zweisprachige französisch/niederländische Schilder.",
-     "n_de": "Brüssel"
+     "n_de": "Brüssel",
+     "old": {
+      "file": "File:Grand-Place. Fortepan 100659.jpg",
+      "y": "1960"
+     }
     },
     {
      "n": "Zurich",
@@ -60,7 +80,11 @@
      "c": "Switzerland",
      "en": "Lake and mountains, blue-white trams, neat old town with green shutters, very clean.",
      "de": "See und Berge, blau-weiße Straßenbahnen, gepflegte Altstadt mit grünen Fensterläden, sehr sauber.",
-     "n_de": "Zürich"
+     "n_de": "Zürich",
+     "old": {
+      "file": "File:August 1964 Limmatquai.jpg",
+      "y": "1964"
+     }
     }
    ]
   },
@@ -82,28 +106,44 @@
      "c": "Denmark",
      "en": "Pastel gabled houses on Nyhavn, red brick, copper-green spires, flat city full of cargo bikes.",
      "de": "Pastellfarbene Giebelhäuser am Nyhavn, roter Backstein, grünspanige Kupfertürme, flache Stadt voller Lastenräder.",
-     "n_de": "Kopenhagen"
+     "n_de": "Kopenhagen",
+     "old": {
+      "file": "File:SAS Royal Hotel Copenhagen Street (1960).jpg",
+      "y": "1960"
+     }
     },
     {
      "n": "Stockholm",
      "w": "Stockholm",
      "c": "Sweden",
      "en": "Ochre, orange and rust-red facades, built on islands with lots of water and bridges, steep old town lanes (Gamla stan).",
-     "de": "Ocker-, orange- und rostrote Fassaden, auf Inseln gebaut mit viel Wasser und Brücken, steile Altstadtgassen (Gamla stan)."
+     "de": "Ocker-, orange- und rostrote Fassaden, auf Inseln gebaut mit viel Wasser und Brücken, steile Altstadtgassen (Gamla stan).",
+     "old": {
+      "file": "File:Artillerigatan söderut mot Storgatan.jpg",
+      "y": "1960s"
+     }
     },
     {
      "n": "Oslo",
      "w": "Oslo",
      "c": "Norway",
      "en": "Fjord, hills with forest, new glass waterfront (Opera, Barcode), fewer old buildings, green trams.",
-     "de": "Fjord, bewaldete Hügel, neue Glasfassaden am Wasser (Oper, Barcode), weniger Altbauten, Straßenbahnen."
+     "de": "Fjord, bewaldete Hügel, neue Glasfassaden am Wasser (Oper, Barcode), weniger Altbauten, Straßenbahnen.",
+     "old": {
+      "file": "File:Buss på nåværende Arbeidersamfunnets plass (Olaf Bulls plass), ca. 1960, Oslo byarkiv, A-40202 Ua 0008 092.jpg",
+      "y": "c. 1960"
+     }
     },
     {
      "n": "Helsinki",
      "w": "Helsinki",
      "c": "Finland",
      "en": "White Neoclassical Senate Square, grey granite Jugend buildings, green trams, Finnish + Swedish street signs.",
-     "de": "Weißer klassizistischer Senatsplatz, graue Granit-Jugendstilbauten, grüne Straßenbahnen, finnisch-schwedische Straßenschilder."
+     "de": "Weißer klassizistischer Senatsplatz, graue Granit-Jugendstilbauten, grüne Straßenbahnen, finnisch-schwedische Straßenschilder.",
+     "old": {
+      "file": "File:Albertinkatu 32, 34. Kansallisooppera - N23976 - hkm.HKMS000005-km0039f2.jpg",
+      "y": "1960s"
+     }
     }
    ]
   },
@@ -111,12 +151,12 @@
    "id": "south",
    "icon": "☀️",
    "title": {
-    "en": "Southern Europe",
-    "de": "Südeuropa"
+    "en": "Southern Europe & Turkey",
+    "de": "Südeuropa & Türkei"
    },
    "lead": {
-    "en": "Madrid is big and formal, Barcelona has the square Eixample grid with cut corners, Lisbon hills with tiles and yellow trams, Rome warm ochre ruins and umbrella pines.",
-    "de": "Madrid ist groß und repräsentativ, Barcelona hat das Eixample-Raster mit abgeschrägten Ecken, Lissabon Hügel mit Fliesen und gelben Trams, Rom warmes Ocker, Ruinen und Schirmpinien."
+    "en": "Madrid is big and formal, Barcelona has the square Eixample grid with cut corners, Lisbon hills with tiles and yellow trams, Rome warm ochre ruins and umbrella pines. Athens is a sea of white concrete blocks with Greek letters; Turkish cities show minarets, red flags and Latin letters with ç, ğ, ş, ı.",
+    "de": "Madrid ist groß und repräsentativ, Barcelona hat das Eixample-Raster mit abgeschrägten Ecken, Lissabon Hügel mit Fliesen und gelben Trams, Rom warmes Ocker, Ruinen und Schirmpinien. Athen ist ein Meer weißer Betonblöcke mit griechischer Schrift; türkische Städte zeigen Minarette, rote Flaggen und lateinische Buchstaben mit ç, ğ, ş, ı."
    },
    "cities": [
     {
@@ -124,14 +164,22 @@
      "w": "Madrid",
      "c": "Spain",
      "en": "Grand early-1900s boulevards (Gran Vía) with domed corner towers, iron balconies, tall flat blocks, dry light.",
-     "de": "Prächtige Boulevards (Gran Vía) mit Kuppel-Ecktürmen, Eisenbalkone, hohe flache Blöcke, trockenes Licht."
+     "de": "Prächtige Boulevards (Gran Vía) mit Kuppel-Ecktürmen, Eisenbalkone, hohe flache Blöcke, trockenes Licht.",
+     "old": {
+      "file": "File:Madrid, the Gran Via facing west.jpg",
+      "y": "1960s"
+     }
     },
     {
      "n": "Barcelona",
      "w": "Barcelona",
      "c": "Spain",
      "en": "Eixample grid with chamfered corners, Gaudí and Modernisme, Catalan signs, sea and palm trees.",
-     "de": "Eixample-Raster mit abgeschrägten Ecken, Gaudí und Modernisme, katalanische Schilder, Meer und Palmen."
+     "de": "Eixample-Raster mit abgeschrägten Ecken, Gaudí und Modernisme, katalanische Schilder, Meer und Palmen.",
+     "old": {
+      "file": "File:1954 Dr. Marina Soliva car DKW F5 Barcelona.jpg",
+      "y": "1954"
+     }
     },
     {
      "n": "Lisbon",
@@ -139,7 +187,11 @@
      "c": "Portugal",
      "en": "Steep hills, azulejo-tiled facades, yellow wooden trams, black-and-white calçada pavements, red roofs over the river.",
      "de": "Steile Hügel, Azulejo-Fliesenfassaden, gelbe Holz-Straßenbahnen, schwarz-weißes Calçada-Pflaster, rote Dächer am Fluss.",
-     "n_de": "Lissabon"
+     "n_de": "Lissabon",
+     "old": {
+      "file": "File:AvAlmReis2-2K(1950s).jpg",
+      "y": "1950s"
+     }
     },
     {
      "n": "Rome",
@@ -147,7 +199,56 @@
      "c": "Italy",
      "en": "Warm ochre and orange plaster, ancient ruins, umbrella pines, cobblestones (sampietrini), scooters, Fiat 500s.",
      "de": "Warmer ocker- und orangefarbener Putz, antike Ruinen, Schirmpinien, Kopfsteinpflaster (Sampietrini), Roller, Fiat 500.",
-     "n_de": "Rom"
+     "n_de": "Rom",
+     "old": {
+      "file": "File:Colosseum 1964.jpg",
+      "y": "1964"
+     }
+    },
+    {
+     "n": "Athens",
+     "w": "Athens",
+     "c": "Greece",
+     "en": "Endless white and beige concrete 'polykatoikia' blocks with balconies and awnings, the Acropolis on its rock, Greek letters, dry hills.",
+     "de": "Endlose weiße und beige Beton-„Polykatoikia“ mit Balkonen und Markisen, die Akropolis auf ihrem Felsen, griechische Buchstaben, trockene Hügel.",
+     "n_de": "Athen",
+     "old": {
+      "file": "File:Athens, Omonia Square at 60s.jpg",
+      "y": "1960s"
+     }
+    },
+    {
+     "n": "Istanbul",
+     "w": "Istanbul",
+     "c": "Turkey",
+     "en": "Mosques with domes and pencil minarets on hills by the Bosporus, ferries, red Turkish flags, wooden Ottoman houses, simit sellers.",
+     "de": "Moscheen mit Kuppeln und Bleistift-Minaretten auf Hügeln am Bosporus, Fähren, rote Türkei-Flaggen, osmanische Holzhäuser, Simit-Verkäufer.",
+     "old": {
+      "file": "File:Paolo Monti - Serie fotografica (Istanbul, 1962) - BEIC 6328612.jpg",
+      "y": "1962"
+     }
+    },
+    {
+     "n": "Ankara",
+     "w": "Ankara",
+     "c": "Turkey",
+     "en": "Planned capital on a dry steppe: wide boulevards, blocky modernist ministries, the Atatürk mausoleum (Anıtkabir), apartment blocks on bare hills.",
+     "de": "Geplante Hauptstadt in der Steppe: breite Boulevards, kantige moderne Ministerien, das Atatürk-Mausoleum (Anıtkabir), Wohnblöcke auf kahlen Hügeln.",
+     "old": {
+      "file": "File:Ankara (16290014657).jpg",
+      "y": "1960s"
+     }
+    },
+    {
+     "n": "Izmir",
+     "w": "İzmir",
+     "c": "Turkey",
+     "en": "Aegean port: long seafront promenade (Kordon) with palms, the clock tower, white apartment blocks climbing the hills around the bay.",
+     "de": "Ägäis-Hafen: lange Uferpromenade (Kordon) mit Palmen, der Uhrturm, weiße Wohnblöcke, die die Hügel um die Bucht hinaufklettern.",
+     "old": {
+      "file": "File:View of the waterfront at Izmir, Turkey, in September 1964.jpg",
+      "y": "1964"
+     }
     }
    ]
   },
@@ -169,14 +270,22 @@
      "c": "Czechia",
      "en": "Red-tiled roofs and spires, Baroque and Gothic, cobbles, red-cream trams, river Vltava with stone bridges.",
      "de": "Rote Ziegeldächer und Türme, Barock und Gotik, Kopfsteinpflaster, rot-cremefarbene Trams, Moldau mit Steinbrücken.",
-     "n_de": "Prag"
+     "n_de": "Prag",
+     "old": {
+      "file": "File:Klarov 196x 01.jpg",
+      "y": "1960s"
+     }
     },
     {
      "n": "Budapest",
      "w": "Budapest",
      "c": "Hungary",
      "en": "Wide Danube, Parliament and bridges, grand but worn eclectic facades, yellow trams, Hungarian signs full of accents (ő, ű).",
-     "de": "Breite Donau, Parlament und Brücken, prächtige, aber abgenutzte Fassaden, gelbe Trams, ungarische Schilder voller Akzente (ő, ű)."
+     "de": "Breite Donau, Parlament und Brücken, prächtige, aber abgenutzte Fassaden, gelbe Trams, ungarische Schilder voller Akzente (ő, ű).",
+     "old": {
+      "file": "File:Budapest anno - Móricz Zsigmond körtér.jpg",
+      "y": "1960s"
+     }
     },
     {
      "n": "Warsaw",
@@ -184,7 +293,11 @@
      "c": "Poland",
      "en": "Rebuilt colourful old town next to the Stalinist Palace of Culture and modern glass towers, Polish letters (ł, ż).",
      "de": "Wiederaufgebaute bunte Altstadt neben dem stalinistischen Kulturpalast und modernen Glastürmen, polnische Buchstaben (ł, ż).",
-     "n_de": "Warschau"
+     "n_de": "Warschau",
+     "old": {
+      "file": "File:Aleje Jerozolimskie w Warszawie w latach 60.jpg",
+      "y": "1960s"
+     }
     },
     {
      "n": "Moscow",
@@ -192,7 +305,11 @@
      "c": "Russia",
      "en": "Huge scale, eight-lane avenues, Stalinist 'Seven Sisters' towers, onion domes, Cyrillic signs, Ladas in older photos.",
      "de": "Riesige Dimensionen, achtspurige Prospekte, stalinistische „Sieben Schwestern“, Zwiebeltürme, kyrillische Schilder, Ladas auf älteren Fotos.",
-     "n_de": "Moskau"
+     "n_de": "Moskau",
+     "old": {
+      "file": "File:Church of the Transfiguration in Peski 1950s.jpg",
+      "y": "1950s"
+     }
     },
     {
      "n": "Kyiv",
@@ -200,7 +317,11 @@
      "c": "Ukraine",
      "en": "Golden domes of monasteries, hilly green city on the Dnipro, Stalinist Khreshchatyk avenue, Ukrainian Cyrillic (і, ї, є).",
      "de": "Goldene Klosterkuppeln, hügelige grüne Stadt am Dnipro, stalinistischer Chreschtschatyk, ukrainisches Kyrillisch (і, ї, є).",
-     "n_de": "Kiew"
+     "n_de": "Kiew",
+     "old": {
+      "file": "File:A Hrescsatik sugárút a Tarasz Sevcsenko sugárút közelében. Fortepan 62350.jpg",
+      "y": "1960"
+     }
     },
     {
      "n": "Bucharest",
@@ -208,7 +329,11 @@
      "c": "Romania",
      "en": "Belle Époque villas next to grey communist blocks and the gigantic Palace of the Parliament, messy overhead wires.",
      "de": "Belle-Époque-Villen neben grauen Plattenbauten und dem riesigen Parlamentspalast, wirre Oberleitungen.",
-     "n_de": "Bukarest"
+     "n_de": "Bukarest",
+     "old": {
+      "file": "File:Bulevardul Gheorghe Magheru during the early 1960s.jpg",
+      "y": "early 1960s"
+     }
     }
    ]
   },
@@ -229,7 +354,11 @@
      "w": "Tokyo",
      "c": "Japan",
      "en": "Dense tangled overhead wires, vertical signs, vending machines, spotless streets, small boxy kei cars, drive on the left.",
-     "de": "Dichte Kabelgewirre, senkrechte Schilder, Getränkeautomaten, blitzsaubere Straßen, kleine kastige Kei-Cars, Linksverkehr."
+     "de": "Dichte Kabelgewirre, senkrechte Schilder, Getränkeautomaten, blitzsaubere Straßen, kleine kastige Kei-Cars, Linksverkehr.",
+     "old": {
+      "file": "File:Akihabara Freight Station circa 1960.jpg",
+      "y": "c. 1960"
+     }
     },
     {
      "n": "Seoul",
@@ -237,7 +366,11 @@
      "c": "South Korea",
      "en": "Round Hangul letters, uniform numbered apartment towers, mountains behind the city, Hyundai and Kia cars, drive on the right.",
      "de": "Runde Hangul-Schrift, gleichförmige nummerierte Wohntürme, Berge hinter der Stadt, Hyundai und Kia, Rechtsverkehr.",
-     "n_de": "Seoul"
+     "n_de": "Seoul",
+     "old": {
+      "file": "File:1960년 3월 서울 반도호텔 앞.jpg",
+      "y": "1960"
+     }
     },
     {
      "n": "Beijing",
@@ -245,14 +378,22 @@
      "c": "China",
      "en": "Very wide ring roads, hutong alleys with grey brick walls, red imperial walls, smog in older photos, simplified characters.",
      "de": "Sehr breite Ringstraßen, Hutong-Gassen mit grauen Ziegelmauern, rote Kaisermauern, Smog auf älteren Fotos, vereinfachte Schriftzeichen.",
-     "n_de": "Peking"
+     "n_de": "Peking",
+     "old": {
+      "file": "File:Beijing Railway Station(Qianmen).jpg",
+      "y": "1950s"
+     }
     },
     {
      "n": "Shanghai",
      "w": "Shanghai",
      "c": "China",
      "en": "Pudong skyline (Pearl Tower, Shanghai Tower) facing the colonial Bund; before 1995 no skyline at all.",
-     "de": "Skyline von Pudong (Perlenturm, Shanghai Tower) gegenüber dem kolonialen Bund; vor 1995 gar keine Skyline."
+     "de": "Skyline von Pudong (Perlenturm, Shanghai Tower) gegenüber dem kolonialen Bund; vor 1995 gar keine Skyline.",
+     "old": {
+      "file": "File:003shanghai waitan.jpg",
+      "y": "1960"
+     }
     },
     {
      "n": "Hong Kong",
@@ -260,14 +401,22 @@
      "c": "Hong Kong",
      "en": "Extremely tall slim towers on steep green hills, double-decker trams and buses, traditional characters + English, drive on the left.",
      "de": "Extrem hohe schlanke Türme an steilen grünen Hügeln, Doppelstock-Trams und -Busse, traditionelle Zeichen + Englisch, Linksverkehr.",
-     "n_de": "Hongkong"
+     "n_de": "Hongkong",
+     "old": {
+      "file": "File:Hong Kong Skyline, circa 1964.jpg",
+      "y": "c. 1964"
+     }
     },
     {
      "n": "Bangkok",
      "w": "Bangkok",
      "c": "Thailand",
      "en": "Looped Thai script, golden temple roofs, tuk-tuks, pink taxis, elevated Skytrain, cables everywhere, drive on the left.",
-     "de": "Thai-Schrift mit Schleifen, goldene Tempeldächer, Tuk-Tuks, pinke Taxis, Hochbahn Skytrain, Kabel überall, Linksverkehr."
+     "de": "Thai-Schrift mit Schleifen, goldene Tempeldächer, Tuk-Tuks, pinke Taxis, Hochbahn Skytrain, Kabel überall, Linksverkehr.",
+     "old": {
+      "file": "File:Bangkok Monument, circa 1964 (49233010951).jpg",
+      "y": "c. 1964"
+     }
     },
     {
      "n": "Singapore",
@@ -275,14 +424,22 @@
      "c": "Singapore",
      "en": "Spotless and green, Marina Bay Sands, colourful shophouses, English signs, drive on the left.",
      "de": "Blitzsauber und grün, Marina Bay Sands, bunte Shophouses, englische Schilder, Linksverkehr.",
-     "n_de": "Singapur"
+     "n_de": "Singapur",
+     "old": {
+      "file": "File:Chinatown Singapore 1965 01.jpg",
+      "y": "1965"
+     }
     },
     {
      "n": "Mumbai",
      "w": "Mumbai",
      "c": "India",
      "en": "Victorian Gothic stone buildings, black-and-yellow taxis, crowds, slums beside towers, Devanagari + English, drive on the left.",
-     "de": "Viktorianisch-gotische Steinbauten, schwarz-gelbe Taxis, Menschenmassen, Slums neben Hochhäusern, Devanagari + Englisch, Linksverkehr."
+     "de": "Viktorianisch-gotische Steinbauten, schwarz-gelbe Taxis, Menschenmassen, Slums neben Hochhäusern, Devanagari + Englisch, Linksverkehr.",
+     "old": {
+      "file": "File:Bombay March 1965 01.jpg",
+      "y": "1965"
+     }
     }
    ]
   },
@@ -303,7 +460,11 @@
      "w": "London",
      "c": "United Kingdom",
      "en": "Red double-decker buses, black cabs, brick terraces and white stucco, red post boxes, 'LOOK RIGHT' on the road, drive on the left.",
-     "de": "Rote Doppeldeckerbusse, schwarze Taxis, Backstein-Reihenhäuser und weißer Stuck, rote Briefkästen, „LOOK RIGHT“ auf der Straße, Linksverkehr."
+     "de": "Rote Doppeldeckerbusse, schwarze Taxis, Backstein-Reihenhäuser und weißer Stuck, rote Briefkästen, „LOOK RIGHT“ auf der Straße, Linksverkehr.",
+     "old": {
+      "file": "File:Carnaby Street, London in 1968.jpg",
+      "y": "1968"
+     }
     },
     {
      "n": "New York City",
@@ -311,42 +472,66 @@
      "c": "United States",
      "en": "Yellow cabs, Manhattan street grid, brownstones with stoops, fire escapes, steam from the street, very tall towers.",
      "de": "Gelbe Taxis, Manhattans Straßenraster, Brownstones mit Treppen, Feuertreppen, Dampf aus der Straße, sehr hohe Türme.",
-     "n_de": "New York"
+     "n_de": "New York",
+     "old": {
+      "file": "File:Sidewalk in East Harlem, New York, 1969.jpg",
+      "y": "1969"
+     }
     },
     {
      "n": "Washington, D.C.",
      "w": "Washington, D.C.",
      "c": "United States",
      "en": "White Neoclassical marble, low skyline (height limit, no skyscrapers), wide diagonal avenues, Capitol dome and Obelisk.",
-     "de": "Weißer klassizistischer Marmor, niedrige Skyline (Höhenbegrenzung, keine Wolkenkratzer), breite diagonale Avenues, Kapitolkuppel und Obelisk."
+     "de": "Weißer klassizistischer Marmor, niedrige Skyline (Höhenbegrenzung, keine Wolkenkratzer), breite diagonale Avenues, Kapitolkuppel und Obelisk.",
+     "old": {
+      "file": "File:Marchers near Union Station with buses and trolley tracks.jpg",
+      "y": "1963"
+     }
     },
     {
      "n": "Los Angeles",
      "w": "Los Angeles",
      "c": "United States",
      "en": "Palm-lined wide boulevards, freeways, low sprawl, hazy hills, few pedestrians, lots of cars and billboards.",
-     "de": "Breite Palmenboulevards, Freeways, flache Zersiedelung, dunstige Hügel, kaum Fußgänger, viele Autos und Werbetafeln."
+     "de": "Breite Palmenboulevards, Freeways, flache Zersiedelung, dunstige Hügel, kaum Fußgänger, viele Autos und Werbetafeln.",
+     "old": {
+      "file": "File:Miracle Mile 1960s Postcard.jpg",
+      "y": "1960s"
+     }
     },
     {
      "n": "San Francisco",
      "w": "San Francisco",
      "c": "United States",
      "en": "Steep hills with cable cars, pastel Victorian 'painted ladies' with bay windows, fog, Golden Gate Bridge.",
-     "de": "Steile Hügel mit Cable Cars, pastellfarbene viktorianische „Painted Ladies“ mit Erkern, Nebel, Golden Gate Bridge."
+     "de": "Steile Hügel mit Cable Cars, pastellfarbene viktorianische „Painted Ladies“ mit Erkern, Nebel, Golden Gate Bridge.",
+     "old": {
+      "file": "File:Powell and Market turntable 1960s postcard.jpg",
+      "y": "1960s"
+     }
     },
     {
      "n": "Chicago",
      "w": "Chicago",
      "c": "United States",
      "en": "Elevated 'L' trains over the streets, early skyscrapers, river with bridges, brick three-flats in the neighbourhoods.",
-     "de": "Hochbahn „L“ über den Straßen, frühe Wolkenkratzer, Fluss mit Klappbrücken, Backstein-Mehrfamilienhäuser in den Vierteln."
+     "de": "Hochbahn „L“ über den Straßen, frühe Wolkenkratzer, Fluss mit Klappbrücken, Backstein-Mehrfamilienhäuser in den Vierteln.",
+     "old": {
+      "file": "File:19690200 05 North State Pkwy. (6819564726).jpg",
+      "y": "1969"
+     }
     },
     {
      "n": "Toronto",
      "w": "Toronto",
      "c": "Canada",
      "en": "CN Tower, glass condo towers, red streetcars, Victorian bay-and-gable houses; looks like the US but with Canadian flags and km/h.",
-     "de": "CN Tower, gläserne Wohntürme, rote Straßenbahnen, viktorianische Häuser; sieht aus wie die USA, aber mit kanadischen Flaggen und km/h."
+     "de": "CN Tower, gläserne Wohntürme, rote Straßenbahnen, viktorianische Häuser; sieht aus wie die USA, aber mit kanadischen Flaggen und km/h.",
+     "old": {
+      "file": "File:6409 27 University Avenue Toronto 1964 (51189011402).jpg",
+      "y": "1964"
+     }
     },
     {
      "n": "Quebec City",
@@ -354,21 +539,33 @@
      "c": "Canada",
      "en": "French-only signs, stone walls and steep metal roofs, Château Frontenac, looks like old France in North America, snow.",
      "de": "Nur französische Schilder, Stadtmauern und steile Blechdächer, Château Frontenac, wirkt wie Alt-Frankreich in Nordamerika, Schnee.",
-     "n_de": "Québec"
+     "n_de": "Québec",
+     "old": {
+      "file": "File:Q18 Quebec City 1964 (51186018022).jpg",
+      "y": "1964"
+     }
     },
     {
      "n": "Sydney",
      "w": "Sydney",
      "c": "Australia",
      "en": "Opera House and Harbour Bridge, sandstone and iron-lace terrace houses, gum trees, bright light, drive on the left.",
-     "de": "Opernhaus und Harbour Bridge, Sandstein- und Eisenspitzen-Reihenhäuser, Eukalyptus, grelles Licht, Linksverkehr."
+     "de": "Opernhaus und Harbour Bridge, Sandstein- und Eisenspitzen-Reihenhäuser, Eukalyptus, grelles Licht, Linksverkehr.",
+     "old": {
+      "file": "File:00 3178 Sydney, Australia.jpg",
+      "y": "1950s"
+     }
     },
     {
      "n": "Melbourne",
      "w": "Melbourne",
      "c": "Australia",
      "en": "Big green-and-white tram network, laneways with graffiti, Victorian arcades, drive on the left.",
-     "de": "Großes Straßenbahnnetz, Gassen mit Graffiti, viktorianische Arkaden, Linksverkehr."
+     "de": "Großes Straßenbahnnetz, Gassen mit Graffiti, viktorianische Arkaden, Linksverkehr.",
+     "old": {
+      "file": "File:View of Melbourne, Australia, in February 1968.jpg",
+      "y": "1968"
+     }
     }
    ]
   }

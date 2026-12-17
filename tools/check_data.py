@@ -382,8 +382,14 @@ def check_offline(D):
                 we = f"{w} · {e.get('d')}s"
                 need(we, e, ["y", "en", "de"])
                 pics = e.get("items") or [e]
+                if not pics:
+                    err(we, "no pictures")
                 for x in pics:
-                    need(we, x, ["n", "w"])
+                    need(we, x, ["n"])
+                    if not (x.get("w") or x.get("file")):
+                        err(f"{we} · {x.get('n')}", "needs an article ('w') or a Commons file ('file')")
+                    if x.get("k") and x["k"] not in ("helmet", "uniform", "rifle", "truck", "women", "men"):
+                        err(f"{we} · {x.get('n')}", f"unknown kind '{x['k']}'")
             for l in st.get("lag", []):
                 need(f"{w} · delay", l, ["v", "en", "de"])
                 if not (l.get("r", {}).get("en") and l.get("r", {}).get("de")):
@@ -398,6 +404,9 @@ def check_offline(D):
             unique(w, g.get("cities", []), lambda x: x.get("n"), "city")
             for c in g.get("cities", []):
                 need(f"{w} · {c.get('n')}", c, ["n", "w", "c", "en", "de"])
+                o = c.get("old")
+                if o is not None and not (isinstance(o, dict) and str(o.get("file", "")).startswith("File:") and o.get("y")):
+                    err(f"{w} · {c.get('n')}", "old picture needs file ('File:…') and y")
     if "countries" in D:
         for x in D["countries"]["items"]:
             if not (isinstance(x.get("langs"), list) and x["langs"] and all(isinstance(l, str) and l for l in x["langs"])):
@@ -560,7 +569,7 @@ def check_online(D):
             use("lead", w, f"hair.json · {label(x)}")
     for st in D.get("timeline", {}).get("strands", []):
         for e in st.get("eras", []):
-            for x in e.get("items") or [e]:
+            for x in [x for x in e.get("items") or [e] if x.get("w")]:
                 use("lead", x["w"], f"timeline.json · {st['id']} · {e['d']}s")
     for g in D.get("places", {}).get("groups", []):
         for c in g.get("cities", []):

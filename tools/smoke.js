@@ -83,6 +83,11 @@ async function playToEnd(p, hash, answer) {
     const strands = await p.$$eval('.strand', s => s.length), eras = await p.$$eval('.strand .era', s => s.length);
     if (strands < 4 || eras < strands * 12) throw new Error(`timeline shows ${strands} strands, ${eras} decades`);
     if ((await p.$$eval('.lagbox', s => s.length)) !== strands) throw new Error('a strand has no delay box');
+    const thin = await p.$$eval('.strand .era .stack', st => st.filter(s => s.querySelectorAll('.card').length < 2).length);
+    if (thin) throw new Error(`${thin} decades have fewer than 2 pictures`);
+    const before = await p.$eval('#tl-cars .strahl', el => el.scrollLeft);
+    await p.hover('#tl-cars .strahl'); await p.mouse.wheel(0, 600); await p.waitForTimeout(200);
+    if ((await p.$eval('#tl-cars .strahl', el => el.scrollLeft)) <= before) throw new Error('scrolling over a strand does not move through time');
     await p.goto(BASE + '#/sheets/karte');
     const all = await p.$$eval('.wm-row:not([hidden])', r => r.length);
     await p.fill('#wmq', '.de');
@@ -94,6 +99,8 @@ async function playToEnd(p, hash, answer) {
     if (es < 10) throw new Error(`only ${es} Spanish-speaking countries`);
     await p.goto(BASE + '#/sheets/orte');
     const cities = await p.$$eval('.plcity', c => c.length);
+    const lonely = await p.$$eval('.plcity', c => c.filter(x => x.querySelectorAll('.plpics .card').length < 2).length);
+    if (lonely) throw new Error(`${lonely} cities lack an old or a current picture`);
     await p.fill('#plq', 'tram');
     const tram = await p.$$eval('.plcity:not([hidden])', c => c.length);
     if (!(cities > 30 && tram >= 1 && tram < cities)) throw new Error(`places: ${cities} cities, ${tram} for "tram"`);
