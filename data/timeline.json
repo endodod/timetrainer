@@ -802,15 +802,15 @@
      "de": "Schmale, hoch taillierte Linie, Röcke rutschen in den Kriegsjahren auf Knöchelhöhe. Uniformen überall 1914–18.",
      "items": [
       {
-       "n": "Hobble skirt",
-       "w": "Hobble skirt",
-       "n_de": "Humpelrock",
+       "n": "Long skirt & coat",
+       "n_de": "Langer Rock & Mantel",
+       "file": "File:Women crossing downtown street, Seattle, ca 1917-ca 1920 (SEATTLE 4521).jpg",
        "k": "wclothes"
       },
       {
-       "n": "Norfolk jacket",
-       "w": "Norfolk jacket",
-       "n_de": "Norfolk-Jacke",
+       "n": "Three-piece suit & hat",
+       "n_de": "Dreiteiler & Hut",
+       "file": "File:Jas. Radley on street, New York LCCN2014685241.jpg",
        "k": "mclothes"
       },
       {
@@ -866,9 +866,9 @@
      "de": "Taille wieder an ihrem Platz, längere schräg geschnittene Röcke, erste Schulterpolster. Männer: weite Zweireiher, Fedora.",
      "items": [
       {
-       "n": "Bias-cut dress",
-       "w": "1930s in fashion",
-       "n_de": "Schrägschnitt-Kleid",
+       "n": "Mid-calf dress",
+       "n_de": "Wadenlanges Kleid",
+       "file": "File:1930s fashions (cropped).jpg",
        "k": "wclothes"
       },
       {
@@ -878,9 +878,9 @@
        "k": "mclothes"
       },
       {
-       "n": "Beret",
+       "n": "Small tilted hat",
+       "n_de": "Kleiner Schräghut",
        "w": "Beret",
-       "n_de": "Baskenmütze",
        "k": "wacc"
       },
       {
@@ -898,15 +898,15 @@
      "de": "Rationierung: kurze, schlichte knielange Röcke, eckige Schultern, Kopftücher, Hosen bei arbeitenden Frauen. Uniformen.",
      "items": [
       {
-       "n": "Utility suit",
-       "w": "Utility clothing",
-       "n_de": "Sparkostüm",
+       "n": "Square-shouldered skirt suit",
+       "n_de": "Kostüm mit breiten Schultern",
+       "file": "File:Celebrating VE Day on Bay Street in Toronto.jpg",
        "k": "wclothes"
       },
       {
-       "n": "Zoot suit",
-       "w": "Zoot suit",
-       "n_de": "Zoot Suit",
+       "n": "Wide suit & hat",
+       "n_de": "Weiter Anzug & Hut",
+       "w": "1940s in fashion",
        "k": "mclothes"
       },
       {
@@ -930,15 +930,15 @@
      "de": "Wespentaille und weite Tellerröcke (oder Bleistiftröcke), Handschuhe; Männer in grauem Anzug mit Hut, Teenager in Jeans und Leder.",
      "items": [
       {
-       "n": "Poodle skirt",
-       "w": "Poodle skirt",
-       "n_de": "Tellerrock",
+       "n": "Full-skirted dress",
+       "n_de": "Kleid mit weitem Rock",
+       "file": "File:Strapless dress being modelled on a young woman at North Quay, Brisbane, ca. 1951 (6090871882).jpg",
        "k": "wclothes"
       },
       {
-       "n": "Jeans & leather jacket",
-       "w": "Greaser (subculture)",
-       "n_de": "Jeans & Lederjacke",
+       "n": "Suit, tie & hat",
+       "n_de": "Anzug, Krawatte & Hut",
+       "file": "File:Grey's Monument, 1955 (15485420215).jpg",
        "k": "mclothes"
       },
       {
@@ -948,9 +948,9 @@
        "k": "wacc"
       },
       {
-       "n": "Wayfarer sunglasses",
-       "w": "Ray-Ban Wayfarer",
-       "n_de": "Wayfarer-Sonnenbrille",
+       "n": "Trilby hat",
+       "n_de": "Trilby",
+       "w": "Trilby",
        "k": "macc"
       }
      ]
@@ -968,9 +968,9 @@
        "k": "wclothes"
       },
       {
-       "n": "Slim Mod suit",
-       "w": "Mod (subculture)",
-       "n_de": "Schmaler Mod-Anzug",
+       "n": "Slim suit, thin tie",
+       "n_de": "Schmaler Anzug, dünne Krawatte",
+       "w": "1960s in fashion",
        "k": "mclothes"
       },
       {
@@ -1032,9 +1032,9 @@
        "k": "wclothes"
       },
       {
-       "n": "Preppy polo",
-       "w": "Preppy",
-       "n_de": "Preppy-Polo",
+       "n": "80s casual",
+       "n_de": "80er-Freizeitlook",
+       "file": "File:UTES Fashions 07.jpg",
        "k": "mclothes"
       },
       {
@@ -1070,15 +1070,15 @@
        "k": "mclothes"
       },
       {
-       "n": "Choker",
-       "w": "Choker",
-       "n_de": "Choker",
+       "n": "Scrunchie",
+       "n_de": "Haargummi (Scrunchie)",
+       "w": "Scrunchie",
        "k": "wacc"
       },
       {
-       "n": "Baseball cap",
-       "w": "Baseball cap",
-       "n_de": "Baseballkappe",
+       "n": "Baseball cap (backwards)",
+       "n_de": "Baseballkappe (verkehrt herum)",
+       "file": "File:Ken Griffey Jr. goes with his trademark backwards cap.jpg",
        "k": "macc"
       }
      ]
@@ -1128,9 +1128,9 @@
        "k": "wclothes"
       },
       {
-       "n": "Hipster look",
-       "w": "Hipster (contemporary subculture)",
-       "n_de": "Hipster-Look",
+       "n": "Hipster: beard, glasses, check",
+       "n_de": "Hipster: Bart, Brille, Karo",
+       "file": "File:Hipster-Man-Beard-Bowtie-Glasses.jpg",
        "k": "mclothes"
       },
       {
@@ -1166,9 +1166,9 @@
        "k": "mclothes"
       },
       {
-       "n": "Face mask",
-       "w": "Face masks during the COVID-19 pandemic",
-       "n_de": "Maske",
+       "n": "Claw clip",
+       "n_de": "Haarklammer",
+       "w": "Claw clip",
        "k": "wacc"
       },
       {
@@ -1241,15 +1241,16 @@
        "k": "helmet"
       },
       {
-       "n": "Khaki service dress",
-       "w": "Khaki",
-       "n_de": "Khaki-Uniform",
+       "n": "British khaki (Boer War)",
+       "n_de": "Britisches Khaki (Burenkrieg)",
+       "file": "File:Boer War Troops Sydney slnsw.jpg",
        "k": "uniform"
       },
       {
-       "n": "Gewehr 98",
-       "w": "Gewehr 98",
-       "k": "rifle"
+       "n": "German Empire, Prussian blue",
+       "n_de": "Kaiserreich, preußischblau",
+       "file": "File:UnteroffizierInfRgt130.jpg",
+       "k": "uniform"
       }
      ],
      "en": "Colourful dress uniforms, spiked helmets and peaked caps, horses and cavalry; the first machine guns.",
@@ -1266,14 +1267,16 @@
        "k": "helmet"
       },
       {
-       "n": "Feldgrau",
-       "w": "Feldgrau",
+       "n": "British Tommy (WW1)",
+       "n_de": "Britischer Tommy (1. WK)",
+       "file": "File:Royal Irish Rifles ration party Somme July 1916.jpg",
        "k": "uniform"
       },
       {
-       "n": "Lee–Enfield",
-       "w": "Lee–Enfield",
-       "k": "rifle"
+       "n": "German field grey (WW1)",
+       "n_de": "Deutsch, feldgrau (1. WK)",
+       "file": "File:Johann Häussler (vermißt seit 11. August 1918 Frankreich).jpg",
+       "k": "uniform"
       },
       {
        "n": "Liberty truck",
@@ -1296,15 +1299,16 @@
        "k": "helmet"
       },
       {
-       "n": "Budenovka",
-       "w": "Budenovka",
-       "n_de": "Budjonowka",
+       "n": "German Reichswehr",
+       "n_de": "Deutsche Reichswehr",
+       "file": "File:Bundesarchiv Bild 102-11934, Reichswehr, Soldaten mit Geschütz.jpg",
        "k": "uniform"
       },
       {
-       "n": "Mosin–Nagant",
-       "w": "Mosin–Nagant",
-       "k": "rifle"
+       "n": "Red Army (Civil War)",
+       "n_de": "Rote Armee (Bürgerkrieg)",
+       "file": "File:Туркестанский офицер, когда похода не будет.jpg",
+       "k": "uniform"
       },
       {
        "n": "Ford Model TT",
@@ -1325,15 +1329,16 @@
        "k": "helmet"
       },
       {
-       "n": "Splinter camo",
-       "w": "Splittertarnmuster",
-       "n_de": "Splittertarn",
+       "n": "German Reichswehr / Wehrmacht",
+       "n_de": "Reichswehr / Wehrmacht",
+       "file": "File:Bundesarchiv Bild 102-16108, Vereidigung von Reichswehr-Soldaten auf Hitler.jpg",
        "k": "uniform"
       },
       {
-       "n": "Karabiner 98k",
-       "w": "Karabiner 98k",
-       "k": "rifle"
+       "n": "Red Army",
+       "n_de": "Rote Armee",
+       "file": "File:Red army soldiers, end of 1920s-beginning of 1930s.jpg",
+       "k": "uniform"
       },
       {
        "n": "Opel Blitz",
@@ -1355,15 +1360,16 @@
        "k": "helmet"
       },
       {
-       "n": "M1943 uniform",
-       "w": "M1943 uniform",
-       "n_de": "M1943-Uniform",
+       "n": "US GI (WW2)",
+       "n_de": "US-GI (2. WK)",
+       "file": "File:SC180577t.jpg",
        "k": "uniform"
       },
       {
-       "n": "M1 Garand",
-       "w": "M1 Garand",
-       "k": "rifle"
+       "n": "German Wehrmacht (WW2)",
+       "n_de": "Deutsche Wehrmacht (2. WK)",
+       "file": "File:Bundesarchiv Bild 183-1985-0104-501, Ardennenoffensive, Grenadiere in Luxemburg.jpg",
+       "k": "uniform"
       },
       {
        "n": "GMC CCKW",
@@ -1384,15 +1390,16 @@
        "k": "helmet"
       },
       {
-       "n": "Lizard camo",
-       "w": "Lizard (camouflage)",
-       "n_de": "Lizard-Tarnmuster",
+       "n": "US (Korean War)",
+       "n_de": "USA (Koreakrieg)",
+       "file": "File:Chosin.jpg",
        "k": "uniform"
       },
       {
-       "n": "AK-47",
-       "w": "AK-47",
-       "k": "rifle"
+       "n": "Soviet (WW2 cut, into the 50s)",
+       "n_de": "Sowjetisch (Schnitt wie im 2. WK)",
+       "file": "File:Бойцы сержанта Ондрина форсируют Дон.jpg",
+       "k": "uniform"
       },
       {
        "n": "ZIL-157",
@@ -1414,15 +1421,16 @@
        "k": "helmet"
       },
       {
-       "n": "Tigerstripe",
-       "w": "Tigerstripe",
-       "n_de": "Tigerstripe-Tarnung",
+       "n": "US olive drab (Vietnam)",
+       "n_de": "US-Oliv (Vietnam)",
+       "file": "File:My Tho, Vietnam. A Viet Cong base camp being. In the foreground is Private First Class Raymond Rumpa, St Paul, Minnesota - NARA - 530621 edit.jpg",
        "k": "uniform"
       },
       {
-       "n": "M16",
-       "w": "M16 rifle",
-       "k": "rifle"
+       "n": "West German Bundeswehr",
+       "n_de": "Bundeswehr (West)",
+       "file": "File:West German Bundeswehr 1960.jpg",
+       "k": "uniform"
       },
       {
        "n": "M35 truck",
@@ -1444,15 +1452,16 @@
        "k": "helmet"
       },
       {
-       "n": "DPM camo",
-       "w": "Disruptive Pattern Material",
-       "n_de": "DPM-Tarnmuster",
+       "n": "US OG-107 fatigues",
+       "n_de": "US-Feldanzug OG-107",
+       "file": "File:Soldier models durable press OG-507 uniform, 1977.jpg",
        "k": "uniform"
       },
       {
-       "n": "AK-74",
-       "w": "AK-74",
-       "k": "rifle"
+       "n": "British DPM (Northern Ireland)",
+       "n_de": "Britisch DPM (Nordirland)",
+       "file": "File:British Army roadblock 1988.jpg",
+       "k": "uniform"
       },
       {
        "n": "Ural-4320",
@@ -1474,15 +1483,16 @@
        "k": "helmet"
       },
       {
-       "n": "Woodland BDU",
-       "w": "Battle Dress Uniform",
-       "n_de": "Woodland-BDU",
+       "n": "US woodland BDU",
+       "n_de": "US-Woodland-BDU",
+       "file": "File:3d ACR Commander.JPG",
        "k": "uniform"
       },
       {
-       "n": "Steyr AUG",
-       "w": "Steyr AUG",
-       "k": "rifle"
+       "n": "Soviet \"Afghanka\"",
+       "n_de": "Sowjetische „Afghanka“",
+       "file": "File:Soviet Soldier in Gardez colorized by colorbykevin.jpg",
+       "k": "uniform"
       },
       {
        "n": "M939 truck",
@@ -1505,14 +1515,16 @@
        "k": "helmet"
       },
       {
-       "n": "Flecktarn",
-       "w": "Flecktarn",
+       "n": "US Marines, Desert Storm",
+       "n_de": "US-Marines, Desert Storm",
+       "file": "File:A Marine sights a target with his M-249 squad automatic weapon during Operation DESERT STORM DM-ST-93-03509.jpg",
        "k": "uniform"
       },
       {
-       "n": "HK G36",
-       "w": "Heckler & Koch G36",
-       "k": "rifle"
+       "n": "US desert uniform (DCU)",
+       "n_de": "US-Wüstenuniform (DCU)",
+       "file": "File:U.S. Army soldiers in Baghdad, Iraq, in April 2003.jpg",
+       "k": "uniform"
       },
       {
        "n": "Humvee",
@@ -1533,16 +1545,16 @@
        "k": "helmet"
       },
       {
-       "n": "UCP (digital grey)",
-       "w": "Universal Camouflage Pattern",
-       "n_de": "UCP (Digital-Grau)",
+       "n": "US grey digital (UCP)",
+       "n_de": "US-Grau digital (UCP)",
+       "file": "File:25th Infantry Soldiers Patrol Riyad, Iraq DVIDS50545.jpg",
        "k": "uniform"
       },
       {
-       "n": "M4 carbine",
-       "w": "M4 carbine",
-       "n_de": "M4-Karabiner",
-       "k": "rifle"
+       "n": "Coalition patrol, Iraq",
+       "n_de": "Koalitionspatrouille, Irak",
+       "file": "File:Coalition Soldiers patrolling Arab Jabour, Iraq during Operation Marne Torch.jpg",
+       "k": "uniform"
       },
       {
        "n": "MRAP",
@@ -1564,14 +1576,16 @@
        "k": "helmet"
       },
       {
-       "n": "MultiCam",
-       "w": "MultiCam",
+       "n": "British MTP (Afghanistan)",
+       "n_de": "Britisch MTP (Afghanistan)",
+       "file": "File:BRF Soldiers Patrol Between Compounds in Afghanistan MOD 45154182.jpg",
        "k": "uniform"
       },
       {
-       "n": "HK416",
-       "w": "Heckler & Koch HK416",
-       "k": "rifle"
+       "n": "Russian \"Ratnik\" kit",
+       "n_de": "Russisch „Ratnik“",
+       "file": "File:4thTankDivisionOpenDay17p2-08.jpg",
+       "k": "uniform"
       },
       {
        "n": "JLTV",
@@ -1593,15 +1607,16 @@
        "k": "helmet"
       },
       {
-       "n": "OCP camo",
-       "w": "Operational Camouflage Pattern",
-       "n_de": "OCP-Tarnmuster",
+       "n": "US OCP",
+       "n_de": "US-OCP",
+       "file": "File:211028-Z-IB607-1035 - 44th IBCT M110A1 Range (Image 24 of 30).jpg",
        "k": "uniform"
       },
       {
-       "n": "AK-12",
-       "w": "AK-12",
-       "k": "rifle"
+       "n": "Ukrainian army",
+       "n_de": "Ukrainische Armee",
+       "file": "File:Ukrainian soldiers in mariupol.jpg",
+       "k": "uniform"
       },
       {
        "n": "KamAZ-5350",
@@ -1652,8 +1667,8 @@
     }
    ],
    "sub": {
-    "en": "Per decade: helmet, uniform/camo, main rifle and standard truck.",
-    "de": "Pro Jahrzehnt: Helm, Uniform/Tarnmuster, Standardgewehr und Lkw."
+    "en": "Per decade: helmet, two typical uniforms (both sides in the world wars, then West and East) and the standard truck.",
+    "de": "Pro Jahrzehnt: Helm, zwei typische Uniformen (beide Seiten in den Weltkriegen, dann West und Ost) und der Standard-Lkw."
    }
   }
  ]
