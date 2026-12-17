@@ -649,3 +649,102 @@ td.num .bar { display: inline-block; width: 80px; vertical-align: middle; margin
   .card.mode .cv-icon { left: 8px; top: auto; bottom: 8px; transform: none; width: 34px; height: 34px; font-size: 1.1rem; border-radius: 10px; }
   .hero-art { max-width: 340px; padding: 4px 10px 18px; }
 }
+
+/* ---------------------------------------------------------------- language switch */
+.langsw { display: flex; gap: 2px; padding: 3px; background: #ffffff08; border: 1px solid var(--line2); border-radius: 999px; }
+.langsw button { background: none; border: 0; color: var(--mute); font: inherit; font-size: .78rem; font-weight: 600; padding: 4px 9px; border-radius: 999px; cursor: pointer; }
+.langsw button:hover { color: var(--ink); }
+.langsw button.on { background: var(--card2); color: var(--ink); }
+.homelinks { margin-top: 10px; }
+
+/* ---------------------------------------------------------------- cheat sheet: Zeitstrahl (timeline) */
+.timeline .about { max-width: 820px; }
+.strand { margin-top: 26px; }
+.strandhead { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; border-bottom: 1px solid var(--line2); margin-bottom: 4px; }
+.strandhead h2 { margin: 0 0 8px; }
+.strahl { overflow-x: auto; padding: 6px 2px 14px; scroll-snap-type: x proximity; scrollbar-color: var(--line) transparent; }
+.strahl-track { display: grid; grid-auto-flow: column; grid-auto-columns: 210px; gap: 14px; position: relative; padding-top: 8px; }
+/* the line itself, through the decade dots */
+.strahl-track::before { content: ""; position: absolute; left: 0; right: 0; top: 22px; height: 3px; border-radius: 3px; background: linear-gradient(90deg, var(--accent), #8a5a2a); opacity: .7; }
+.era { scroll-snap-align: start; display: flex; flex-direction: column; gap: 8px; position: relative; }
+.era-dot { position: relative; z-index: 1; height: 30px; display: flex; align-items: center; }
+.era-dot b { background: var(--accent); color: var(--accent-ink); border-radius: 999px; padding: 2px 10px; font-size: .82rem; font-weight: 700; box-shadow: 0 0 0 4px var(--bg); }
+.era .card.pic img, .era .card.pic .ph { aspect-ratio: 4/3; }
+.era .card.pic .cap small { color: var(--mute); font-size: .76rem; }
+.era-note { margin: 0; font-size: .84rem; line-height: 1.45; color: var(--mute); }
+.strahl-track.wide { grid-auto-columns: 300px; }
+.trio { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 5px; }
+.trio .card.pic .cap { padding: 5px 6px 7px; font-size: .7rem; gap: 1px; }
+.trio .card.pic .cap b { font-size: .74rem; line-height: 1.2; overflow-wrap: anywhere; hyphens: auto; }
+.trio .card.pic .cap .kind { color: var(--accent2); font-size: .62rem; text-transform: uppercase; letter-spacing: .06em; }
+.trio .card.pic img, .trio .card.pic .ph { aspect-ratio: 1; }
+.lagbox { margin-top: 6px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: 12px 14px; }
+.lagbox h3 small { color: var(--mute); font-weight: 400; font-size: .8rem; }
+.lag { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 6px; }
+.lag li { display: grid; grid-template-columns: minmax(150px, 230px) 70px 1fr; gap: 10px; align-items: baseline; font-size: .88rem; }
+.lag-r { font-weight: 600; }
+.lag-v { color: var(--bad); font-variant-numeric: tabular-nums; text-align: right; }
+.lag-v.zero { color: var(--good); }
+.lag-n { color: var(--mute); }
+.tl-y { color: var(--accent2); font-weight: 600; }
+@media (max-width: 600px) {
+  .strahl-track { grid-auto-columns: 170px; }
+  .strahl-track.wide { grid-auto-columns: 260px; }
+  .lag li { grid-template-columns: 1fr auto; }
+  .lag-n { grid-column: 1 / -1; margin-top: -4px; }
+}
+
+/* ---------------------------------------------------------------- cheat sheet: Karte (flags, domains, languages) */
+.worldmap .about { max-width: 820px; }
+.wm-legend { margin: 10px 0 4px; }
+.lchips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 6px 0; }
+.lwrap { display: inline-flex; align-items: center; gap: 3px; }
+.lcount { color: var(--dim); font-size: .72rem; }
+.lchip { --lc: #888; display: inline-flex; align-items: center; gap: 6px; background: var(--card); border: 1px solid var(--line); color: var(--ink); border-radius: 999px; padding: 3px 10px 3px 8px; font: inherit; font-size: .78rem; cursor: pointer; white-space: nowrap; }
+.lchip::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--lc); flex: none; }
+.lchip:hover { border-color: var(--lc); }
+.lchip.on { background: var(--lc); color: #160f08; border-color: var(--lc); font-weight: 600; }
+.lchip.on::before { background: #160f08; }
+.lchip.solo { cursor: default; color: var(--mute); }
+.wm-tools { display: flex; gap: 8px; align-items: center; position: sticky; top: var(--toph, 62px); z-index: 6; padding: 8px 0; background: linear-gradient(var(--bg) 75%, transparent); }
+.wm-tools .search { flex: 1; }
+.wm-body { display: grid; grid-template-columns: minmax(280px, 380px) 1fr; gap: 14px; align-items: start; }
+.wm-list { max-height: calc(100vh - var(--toph, 62px) - 80px); overflow-y: auto; display: grid; gap: 6px; padding-right: 4px; scrollbar-color: var(--line) transparent; }
+.wm-row { display: grid; grid-template-columns: 54px 1fr; gap: 10px; align-items: start; background: var(--card); border: 1px solid var(--line); border-radius: var(--r-sm); padding: 8px 10px; cursor: pointer; transition: border-color .15s, background .15s; }
+.wm-row:hover, .wm-row:focus-visible { border-color: var(--accent); background: var(--card2); }
+.wm-flag { width: 54px; aspect-ratio: 3/2; object-fit: contain; background: #0003; border-radius: 4px; }
+.wm-main small { color: var(--dim); font-size: .75rem; }
+.wm-tld, .wm-langs { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+.wm-tld code, .wm-pop code { background: #0004; border: 1px solid var(--line); border-radius: 6px; padding: 0 6px; font-size: .78rem; color: var(--accent2); }
+.wm-langs .lchip { font-size: .7rem; padding: 1px 8px 1px 6px; }
+.wm-mapwrap { position: sticky; top: calc(var(--toph, 62px) + 64px); }
+.wm-map { height: calc(100vh - var(--toph, 62px) - 90px); min-height: 360px; border-radius: var(--r); border: 1px solid var(--line); background: #aad3df; }
+.wm-pin { background: none; border: 0; }
+.wm-pin span { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--lc); padding: 4px; box-shadow: 0 2px 6px #0008; }
+.wm-pin img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; background: #fff; }
+.wm-pin i { position: absolute; left: 50%; top: 33px; transform: translateX(-50%); font-style: normal; font: 600 10px/1 var(--font); color: #1d1a16; background: #fffd; border-radius: 4px; padding: 1px 3px; white-space: nowrap; }
+.wm-pop { color: #1d1a16; font-size: .85rem; }
+.wm-pop img { display: block; width: 100px; margin-bottom: 6px; border: 1px solid #0002; }
+.wm-pop p { margin: 6px 0 0; }
+.wm-pop code { background: #f3ead9; color: #6b3f05; border-color: #e0d3bb; }
+.wm-pop .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 5px; }
+@media (max-width: 820px) {
+  .wm-body { grid-template-columns: 1fr; }
+  .wm-mapwrap { position: static; order: -1; }
+  .wm-map { height: 52vh; }
+  .wm-list { max-height: none; overflow: visible; }
+}
+
+/* ---------------------------------------------------------------- cheat sheet: Orte (places) */
+.places .about { max-width: 820px; }
+.plgroup { margin-top: 22px; }
+.plgroup h2 { margin-bottom: 6px; }
+.pllead { background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: var(--r-sm); padding: 10px 14px; margin: 0 0 12px; max-width: 980px; font-size: .92rem; }
+.plgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
+.plcity { display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--line); border-radius: var(--r); overflow: hidden; }
+.plcity .card.pic { border: 0; border-radius: 0; background: none; }
+.plcity .card.pic:hover { transform: none; }
+.plcity .card.pic img, .plcity .card.pic .ph { aspect-ratio: 16/10; }
+.pltext { padding: 10px 12px 12px; }
+.pltext h3 small { color: var(--mute); font-weight: 400; font-size: .78rem; }
+.pltext p { margin: 0; font-size: .86rem; line-height: 1.45; color: var(--mute); }

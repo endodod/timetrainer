@@ -49,7 +49,7 @@ async function playToEnd(p, hash, answer) {
   const modes = await p.$$eval('.card.mode', as => as.map(a => a.getAttribute('href').split('/').pop()));
   if (modes.length < 10) fail(`home page lists only ${modes.length} modes`);
   const learn = ['cars', 'outfits', 'plates', 'landmarks', 'architecture', 'houses', 'transport', 'uniforms', 'people', 'events', 'tech', 'hair', 'domains', 'flags', 'languages'];
-  const pages = ['#/', '#/sheets/eras', '#/sheets/languages', '#/stats', '#/mode/review'].concat(modes.map(m => '#/mode/' + m), learn.map(m => '#/learn/' + m));
+  const pages = ['#/', '#/sheets/zeitstrahl', '#/sheets/karte', '#/sheets/orte', '#/sheets/eras', '#/stats', '#/mode/review'].concat(modes.map(m => '#/mode/' + m), learn.map(m => '#/learn/' + m));
   for (const h of pages) {
     await check(h, async () => {
       await p.goto(BASE + h);
@@ -76,6 +76,42 @@ async function playToEnd(p, hash, answer) {
     if (!/1990/.test(last)) throw new Error('replay does not show the last answer');
     await p.click('#next');
     await p.waitForSelector('.result .pilenote', { timeout: 10000 });
+  });
+
+  await check('cheat sheets: timeline strands and map search', async () => {
+    await p.goto(BASE + '#/sheets/zeitstrahl');
+    const strands = await p.$$eval('.strand', s => s.length), eras = await p.$$eval('.strand .era', s => s.length);
+    if (strands < 4 || eras < strands * 12) throw new Error(`timeline shows ${strands} strands, ${eras} decades`);
+    if ((await p.$$eval('.lagbox', s => s.length)) !== strands) throw new Error('a strand has no delay box');
+    await p.goto(BASE + '#/sheets/karte');
+    const all = await p.$$eval('.wm-row:not([hidden])', r => r.length);
+    await p.fill('#wmq', '.de');
+    const de = await p.$$eval('.wm-row:not([hidden])', r => r.length);
+    if (!(all > 50 && de >= 1 && de < all)) throw new Error(`map search: ${all} rows, ${de} for ".de"`);
+    await p.fill('#wmq', '');
+    await p.click('.wm-legend .lchip[data-l="Spanish"]');
+    const es = await p.$$eval('.wm-row:not([hidden])', r => r.length);
+    if (es < 10) throw new Error(`only ${es} Spanish-speaking countries`);
+    await p.goto(BASE + '#/sheets/orte');
+    const cities = await p.$$eval('.plcity', c => c.length);
+    await p.fill('#plq', 'tram');
+    const tram = await p.$$eval('.plcity:not([hidden])', c => c.length);
+    if (!(cities > 30 && tram >= 1 && tram < cities)) throw new Error(`places: ${cities} cities, ${tram} for "tram"`);
+  });
+
+  await check('German interface', async () => {
+    await p.evaluate(() => localStorage.setItem('tt_lang', 'de'));
+    await p.reload();
+    for (const h of ['#/', '#/mode/cars', '#/sheets/zeitstrahl', '#/sheets/karte', '#/sheets/orte', '#/stats']) {
+      await p.goto(BASE + h); await p.waitForSelector('main#app > *', { timeout: 5000 });
+    }
+    await p.goto(BASE + '#/'); await p.reload();
+    const nav = await p.textContent('header nav');
+    if (!/Spickzettel/.test(nav)) throw new Error('header is not German: ' + nav);
+    await playToEnd(p, '#/play/domains?type=which&filter=all&n=2', p => p.click('.choice'));
+    if (!/Nochmal spielen/.test(await p.textContent('.result'))) throw new Error('results screen is not German');
+    await p.evaluate(() => localStorage.setItem('tt_lang', 'en'));
+    await p.reload();
   });
 
   await browser.close();

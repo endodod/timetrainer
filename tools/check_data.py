@@ -365,16 +365,43 @@ def check_offline(D):
             err("eras.json", f"decades should be {want[0]}…{want[-1]} in order, got {got}")
         for e in D["eras"]["decades"]:
             need(f"eras.json · {e.get('d')}s", e, ["photo", "people", "street", "cars", "tech", "build", "events"])
-    if "cheatsheet" in D:
-        got = [e.get("d") for e in D["cheatsheet"]["eras"]]
-        if got != want:
-            err("cheatsheet.json", f"era cards should be {want[0]}…{want[-1]} in order, got {got}")
-        for e in D["cheatsheet"]["eras"]:
-            need(f"cheatsheet.json · {e.get('d')}s", e, ["tell", "photo", "cars", "clothes", "build", "transport", "tech"])
-        for dcd in D["cheatsheet"].get("deciders", []):
-            for r in dcd.get("rules", []):
-                if not (isinstance(r, list) and len(r) == 2):
-                    err(f"cheatsheet.json · {dcd.get('name')}", f"rule {r!r} should be [clue, language]")
+    # ---- Zeitstrahl (timeline cheat sheet): every strand has one card per decade, in both languages
+    if "timeline" in D:
+        TL = D["timeline"]
+        for k in ("en", "de"):
+            if not TL.get("about", {}).get(k):
+                err("timeline.json", f"about text in '{k}' is missing")
+        for st in TL.get("strands", []):
+            w = f"timeline.json · {st.get('id')}"
+            if not (st.get("title", {}).get("en") and st.get("title", {}).get("de")):
+                err(w, "needs a title in en and de")
+            got = [e.get("d") for e in st.get("eras", [])]
+            if got != want:
+                err(w, f"decades should be {want[0]}…{want[-1]} in order, got {got}")
+            for e in st.get("eras", []):
+                we = f"{w} · {e.get('d')}s"
+                need(we, e, ["y", "en", "de"])
+                pics = e.get("items") or [e]
+                for x in pics:
+                    need(we, x, ["n", "w"])
+            for l in st.get("lag", []):
+                need(f"{w} · delay", l, ["v", "en", "de"])
+                if not (l.get("r", {}).get("en") and l.get("r", {}).get("de")):
+                    err(f"{w} · delay", "region needs en and de")
+    # ---- Orte (places cheat sheet): every city has a picture and tells in both languages
+    if "places" in D:
+        for g in D["places"].get("groups", []):
+            w = f"places.json · {g.get('id')}"
+            for k in ("title", "lead"):
+                if not (g.get(k, {}).get("en") and g.get(k, {}).get("de")):
+                    err(w, f"{k} needs en and de")
+            unique(w, g.get("cities", []), lambda x: x.get("n"), "city")
+            for c in g.get("cities", []):
+                need(f"{w} · {c.get('n')}", c, ["n", "w", "c", "en", "de"])
+    if "countries" in D:
+        for x in D["countries"]["items"]:
+            if not (isinstance(x.get("langs"), list) and x["langs"] and all(isinstance(l, str) and l for l in x["langs"])):
+                err(f"countries.json · {x.get('c')}", "langs should be a non-empty list of language names (main language first)")
 
     # ---- the bundle the site actually loads
     try:
@@ -531,6 +558,13 @@ def check_online(D):
             use("cat", c, f"hair.json · {label(x)}")
         for w, _ in x.get("leads", []):
             use("lead", w, f"hair.json · {label(x)}")
+    for st in D.get("timeline", {}).get("strands", []):
+        for e in st.get("eras", []):
+            for x in e.get("items") or [e]:
+                use("lead", x["w"], f"timeline.json · {st['id']} · {e['d']}s")
+    for g in D.get("places", {}).get("groups", []):
+        for c in g.get("cities", []):
+            use("lead", c["w"], f"places.json · {c['n']}")
     for a in D.get("outfits", {}).get("articles", []):
         use("article", a["w"], f"outfits.json · {a['w']}")
     for p in D.get("plates", {}).get("items", []):

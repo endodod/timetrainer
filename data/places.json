@@ -1,0 +1,376 @@
+{
+ "title": "Places",
+ "about": {
+  "en": "How to tell cities apart that look alike in a photo: one classic picture per city and the details that give it away. First narrow it down by script, traffic side and climate, then check the group's tells.",
+  "de": "So unterscheidest du Städte, die sich im Foto ähneln: ein klassisches Bild pro Stadt und die Details, die sie verraten. Erst über Schrift, Fahrseite und Klima eingrenzen, dann die Merkmale der Gruppe prüfen."
+ },
+ "groups": [
+  {
+   "id": "west",
+   "icon": "🏙️",
+   "title": {
+    "en": "Western & Central Europe",
+    "de": "West- & Mitteleuropa"
+   },
+   "lead": {
+    "en": "Look at roofs, windows and paving: Paris has grey zinc mansards, Amsterdam narrow brick gables, Berlin wide plastered blocks with no gables, Vienna ornate stone palaces.",
+    "de": "Achte auf Dächer, Fenster und Pflaster: Paris hat graue Zink-Mansarden, Amsterdam schmale Backsteingiebel, Berlin breite verputzte Blöcke ohne Giebel, Wien prunkvolle Steinpaläste."
+   },
+   "cities": [
+    {
+     "n": "Berlin",
+     "w": "Berlin",
+     "c": "Germany",
+     "en": "5-storey plastered Altbau blocks and big postwar gaps, wide pavements with small mosaic stones, yellow U-Bahn and trams in the east, graffiti everywhere.",
+     "de": "5-stöckige verputzte Altbauten und große Nachkriegslücken, breite Gehwege mit Mosaikpflaster, gelbe U-Bahn und Straßenbahn im Osten, Graffiti überall."
+    },
+    {
+     "n": "Amsterdam",
+     "w": "Amsterdam",
+     "c": "Netherlands",
+     "en": "Narrow brick canal houses with gables and hoisting beams, leaning facades, canals, bikes, red bike lanes, almost no tall buildings.",
+     "de": "Schmale Backstein-Grachtenhäuser mit Giebeln und Lastenbalken, schiefe Fassaden, Grachten, Fahrräder, rote Radwege, kaum Hochhäuser."
+    },
+    {
+     "n": "Paris",
+     "w": "Paris",
+     "c": "France",
+     "en": "Cream limestone Haussmann blocks, grey zinc mansard roofs, wrought-iron balconies, chimney pots, green Wallace fountains and Morris columns.",
+     "de": "Cremefarbene Haussmann-Kalksteinblöcke, graue Zink-Mansarddächer, schmiedeeiserne Balkone, Schornsteine, grüne Wallace-Brunnen und Litfaßsäulen."
+    },
+    {
+     "n": "Vienna",
+     "w": "Vienna",
+     "c": "Austria",
+     "en": "Grand Gründerzeit stone facades, red-white trams, wide Ringstraße boulevards, Baroque domes; very clean and tidy.",
+     "de": "Prächtige Gründerzeit-Steinfassaden, rot-weiße Straßenbahnen, breite Ringstraße, Barockkuppeln; sehr sauber und ordentlich.",
+     "n_de": "Wien"
+    },
+    {
+     "n": "Brussels",
+     "w": "Brussels",
+     "c": "Belgium",
+     "en": "Narrow Art Nouveau and brick town houses mixed with ugly office blocks, bilingual French/Dutch signs.",
+     "de": "Schmale Jugendstil- und Backsteinhäuser gemischt mit hässlichen Bürotürmen, zweisprachige französisch/niederländische Schilder.",
+     "n_de": "Brüssel"
+    },
+    {
+     "n": "Zurich",
+     "w": "Zurich",
+     "c": "Switzerland",
+     "en": "Lake and mountains, blue-white trams, neat old town with green shutters, very clean.",
+     "de": "See und Berge, blau-weiße Straßenbahnen, gepflegte Altstadt mit grünen Fensterläden, sehr sauber.",
+     "n_de": "Zürich"
+    }
+   ]
+  },
+  {
+   "id": "nordic",
+   "icon": "❄️",
+   "title": {
+    "en": "Nordic capitals",
+    "de": "Nordische Hauptstädte"
+   },
+   "lead": {
+    "en": "Colour tells them apart: Copenhagen is brick red and pastel by the water, Stockholm ochre and rust on islands, Oslo modern glass by the fjord, Helsinki grey-white Neoclassical granite.",
+    "de": "Die Farben verraten sie: Kopenhagen backsteinrot und pastell am Wasser, Stockholm ocker und rostrot auf Inseln, Oslo moderne Glasbauten am Fjord, Helsinki grau-weißer klassizistischer Granit."
+   },
+   "cities": [
+    {
+     "n": "Copenhagen",
+     "w": "Copenhagen",
+     "c": "Denmark",
+     "en": "Pastel gabled houses on Nyhavn, red brick, copper-green spires, flat city full of cargo bikes.",
+     "de": "Pastellfarbene Giebelhäuser am Nyhavn, roter Backstein, grünspanige Kupfertürme, flache Stadt voller Lastenräder.",
+     "n_de": "Kopenhagen"
+    },
+    {
+     "n": "Stockholm",
+     "w": "Stockholm",
+     "c": "Sweden",
+     "en": "Ochre, orange and rust-red facades, built on islands with lots of water and bridges, steep old town lanes (Gamla stan).",
+     "de": "Ocker-, orange- und rostrote Fassaden, auf Inseln gebaut mit viel Wasser und Brücken, steile Altstadtgassen (Gamla stan)."
+    },
+    {
+     "n": "Oslo",
+     "w": "Oslo",
+     "c": "Norway",
+     "en": "Fjord, hills with forest, new glass waterfront (Opera, Barcode), fewer old buildings, green trams.",
+     "de": "Fjord, bewaldete Hügel, neue Glasfassaden am Wasser (Oper, Barcode), weniger Altbauten, Straßenbahnen."
+    },
+    {
+     "n": "Helsinki",
+     "w": "Helsinki",
+     "c": "Finland",
+     "en": "White Neoclassical Senate Square, grey granite Jugend buildings, green trams, Finnish + Swedish street signs.",
+     "de": "Weißer klassizistischer Senatsplatz, graue Granit-Jugendstilbauten, grüne Straßenbahnen, finnisch-schwedische Straßenschilder."
+    }
+   ]
+  },
+  {
+   "id": "south",
+   "icon": "☀️",
+   "title": {
+    "en": "Southern Europe",
+    "de": "Südeuropa"
+   },
+   "lead": {
+    "en": "Madrid is big and formal, Barcelona has the square Eixample grid with cut corners, Lisbon hills with tiles and yellow trams, Rome warm ochre ruins and umbrella pines.",
+    "de": "Madrid ist groß und repräsentativ, Barcelona hat das Eixample-Raster mit abgeschrägten Ecken, Lissabon Hügel mit Fliesen und gelben Trams, Rom warmes Ocker, Ruinen und Schirmpinien."
+   },
+   "cities": [
+    {
+     "n": "Madrid",
+     "w": "Madrid",
+     "c": "Spain",
+     "en": "Grand early-1900s boulevards (Gran Vía) with domed corner towers, iron balconies, tall flat blocks, dry light.",
+     "de": "Prächtige Boulevards (Gran Vía) mit Kuppel-Ecktürmen, Eisenbalkone, hohe flache Blöcke, trockenes Licht."
+    },
+    {
+     "n": "Barcelona",
+     "w": "Barcelona",
+     "c": "Spain",
+     "en": "Eixample grid with chamfered corners, Gaudí and Modernisme, Catalan signs, sea and palm trees.",
+     "de": "Eixample-Raster mit abgeschrägten Ecken, Gaudí und Modernisme, katalanische Schilder, Meer und Palmen."
+    },
+    {
+     "n": "Lisbon",
+     "w": "Lisbon",
+     "c": "Portugal",
+     "en": "Steep hills, azulejo-tiled facades, yellow wooden trams, black-and-white calçada pavements, red roofs over the river.",
+     "de": "Steile Hügel, Azulejo-Fliesenfassaden, gelbe Holz-Straßenbahnen, schwarz-weißes Calçada-Pflaster, rote Dächer am Fluss.",
+     "n_de": "Lissabon"
+    },
+    {
+     "n": "Rome",
+     "w": "Rome",
+     "c": "Italy",
+     "en": "Warm ochre and orange plaster, ancient ruins, umbrella pines, cobblestones (sampietrini), scooters, Fiat 500s.",
+     "de": "Warmer ocker- und orangefarbener Putz, antike Ruinen, Schirmpinien, Kopfsteinpflaster (Sampietrini), Roller, Fiat 500.",
+     "n_de": "Rom"
+    }
+   ]
+  },
+  {
+   "id": "east",
+   "icon": "🏛️",
+   "title": {
+    "en": "Eastern Europe",
+    "de": "Osteuropa"
+   },
+   "lead": {
+    "en": "Prague and Budapest are intact old cities on a river; Warsaw is rebuilt plus glass towers; Moscow and Kyiv have huge Stalinist blocks and golden domes in Cyrillic; Bucharest grey communist boulevards.",
+    "de": "Prag und Budapest sind intakte Altstädte am Fluss; Warschau ist wiederaufgebaut mit Glastürmen; Moskau und Kiew haben riesige stalinistische Blöcke und goldene Kuppeln mit kyrillischer Schrift; Bukarest graue sozialistische Boulevards."
+   },
+   "cities": [
+    {
+     "n": "Prague",
+     "w": "Prague",
+     "c": "Czechia",
+     "en": "Red-tiled roofs and spires, Baroque and Gothic, cobbles, red-cream trams, river Vltava with stone bridges.",
+     "de": "Rote Ziegeldächer und Türme, Barock und Gotik, Kopfsteinpflaster, rot-cremefarbene Trams, Moldau mit Steinbrücken.",
+     "n_de": "Prag"
+    },
+    {
+     "n": "Budapest",
+     "w": "Budapest",
+     "c": "Hungary",
+     "en": "Wide Danube, Parliament and bridges, grand but worn eclectic facades, yellow trams, Hungarian signs full of accents (ő, ű).",
+     "de": "Breite Donau, Parlament und Brücken, prächtige, aber abgenutzte Fassaden, gelbe Trams, ungarische Schilder voller Akzente (ő, ű)."
+    },
+    {
+     "n": "Warsaw",
+     "w": "Warsaw",
+     "c": "Poland",
+     "en": "Rebuilt colourful old town next to the Stalinist Palace of Culture and modern glass towers, Polish letters (ł, ż).",
+     "de": "Wiederaufgebaute bunte Altstadt neben dem stalinistischen Kulturpalast und modernen Glastürmen, polnische Buchstaben (ł, ż).",
+     "n_de": "Warschau"
+    },
+    {
+     "n": "Moscow",
+     "w": "Moscow",
+     "c": "Russia",
+     "en": "Huge scale, eight-lane avenues, Stalinist 'Seven Sisters' towers, onion domes, Cyrillic signs, Ladas in older photos.",
+     "de": "Riesige Dimensionen, achtspurige Prospekte, stalinistische „Sieben Schwestern“, Zwiebeltürme, kyrillische Schilder, Ladas auf älteren Fotos.",
+     "n_de": "Moskau"
+    },
+    {
+     "n": "Kyiv",
+     "w": "Kyiv",
+     "c": "Ukraine",
+     "en": "Golden domes of monasteries, hilly green city on the Dnipro, Stalinist Khreshchatyk avenue, Ukrainian Cyrillic (і, ї, є).",
+     "de": "Goldene Klosterkuppeln, hügelige grüne Stadt am Dnipro, stalinistischer Chreschtschatyk, ukrainisches Kyrillisch (і, ї, є).",
+     "n_de": "Kiew"
+    },
+    {
+     "n": "Bucharest",
+     "w": "Bucharest",
+     "c": "Romania",
+     "en": "Belle Époque villas next to grey communist blocks and the gigantic Palace of the Parliament, messy overhead wires.",
+     "de": "Belle-Époque-Villen neben grauen Plattenbauten und dem riesigen Parlamentspalast, wirre Oberleitungen.",
+     "n_de": "Bukarest"
+    }
+   ]
+  },
+  {
+   "id": "asia",
+   "icon": "🏮",
+   "title": {
+    "en": "East & Southeast Asia, India",
+    "de": "Ost- & Südostasien, Indien"
+   },
+   "lead": {
+    "en": "Read the script first: Japanese mixes kana with kanji, Korean is round Hangul, Chinese only characters (traditional in Hong Kong), Thai looped letters. Then traffic side: Japan, Hong Kong, Thailand, Singapore and India drive on the left.",
+    "de": "Zuerst die Schrift lesen: Japanisch mischt Kana und Kanji, Koreanisch ist rundes Hangul, Chinesisch nur Zeichen (traditionell in Hongkong), Thai mit Schleifen. Dann die Fahrseite: Japan, Hongkong, Thailand, Singapur und Indien fahren links."
+   },
+   "cities": [
+    {
+     "n": "Tokyo",
+     "w": "Tokyo",
+     "c": "Japan",
+     "en": "Dense tangled overhead wires, vertical signs, vending machines, spotless streets, small boxy kei cars, drive on the left.",
+     "de": "Dichte Kabelgewirre, senkrechte Schilder, Getränkeautomaten, blitzsaubere Straßen, kleine kastige Kei-Cars, Linksverkehr."
+    },
+    {
+     "n": "Seoul",
+     "w": "Seoul",
+     "c": "South Korea",
+     "en": "Round Hangul letters, uniform numbered apartment towers, mountains behind the city, Hyundai and Kia cars, drive on the right.",
+     "de": "Runde Hangul-Schrift, gleichförmige nummerierte Wohntürme, Berge hinter der Stadt, Hyundai und Kia, Rechtsverkehr.",
+     "n_de": "Seoul"
+    },
+    {
+     "n": "Beijing",
+     "w": "Beijing",
+     "c": "China",
+     "en": "Very wide ring roads, hutong alleys with grey brick walls, red imperial walls, smog in older photos, simplified characters.",
+     "de": "Sehr breite Ringstraßen, Hutong-Gassen mit grauen Ziegelmauern, rote Kaisermauern, Smog auf älteren Fotos, vereinfachte Schriftzeichen.",
+     "n_de": "Peking"
+    },
+    {
+     "n": "Shanghai",
+     "w": "Shanghai",
+     "c": "China",
+     "en": "Pudong skyline (Pearl Tower, Shanghai Tower) facing the colonial Bund; before 1995 no skyline at all.",
+     "de": "Skyline von Pudong (Perlenturm, Shanghai Tower) gegenüber dem kolonialen Bund; vor 1995 gar keine Skyline."
+    },
+    {
+     "n": "Hong Kong",
+     "w": "Hong Kong",
+     "c": "Hong Kong",
+     "en": "Extremely tall slim towers on steep green hills, double-decker trams and buses, traditional characters + English, drive on the left.",
+     "de": "Extrem hohe schlanke Türme an steilen grünen Hügeln, Doppelstock-Trams und -Busse, traditionelle Zeichen + Englisch, Linksverkehr.",
+     "n_de": "Hongkong"
+    },
+    {
+     "n": "Bangkok",
+     "w": "Bangkok",
+     "c": "Thailand",
+     "en": "Looped Thai script, golden temple roofs, tuk-tuks, pink taxis, elevated Skytrain, cables everywhere, drive on the left.",
+     "de": "Thai-Schrift mit Schleifen, goldene Tempeldächer, Tuk-Tuks, pinke Taxis, Hochbahn Skytrain, Kabel überall, Linksverkehr."
+    },
+    {
+     "n": "Singapore",
+     "w": "Singapore",
+     "c": "Singapore",
+     "en": "Spotless and green, Marina Bay Sands, colourful shophouses, English signs, drive on the left.",
+     "de": "Blitzsauber und grün, Marina Bay Sands, bunte Shophouses, englische Schilder, Linksverkehr.",
+     "n_de": "Singapur"
+    },
+    {
+     "n": "Mumbai",
+     "w": "Mumbai",
+     "c": "India",
+     "en": "Victorian Gothic stone buildings, black-and-yellow taxis, crowds, slums beside towers, Devanagari + English, drive on the left.",
+     "de": "Viktorianisch-gotische Steinbauten, schwarz-gelbe Taxis, Menschenmassen, Slums neben Hochhäusern, Devanagari + Englisch, Linksverkehr."
+    }
+   ]
+  },
+  {
+   "id": "english",
+   "icon": "🇬🇧",
+   "title": {
+    "en": "English-speaking cities",
+    "de": "Englischsprachige Städte"
+   },
+   "lead": {
+    "en": "Traffic side first: London and Sydney drive on the left, North America on the right. US cities have yellow taxis or wide car-filled grids, Canada adds French (Quebec) and red maple flags, Australia has iron-lace verandas and gum trees.",
+    "de": "Zuerst die Fahrseite: London und Sydney fahren links, Nordamerika rechts. US-Städte haben gelbe Taxis oder breite Straßenraster voller Autos, Kanada zeigt Französisch (Québec) und Ahornflaggen, Australien Eisenspitzen-Veranden und Eukalyptus."
+   },
+   "cities": [
+    {
+     "n": "London",
+     "w": "London",
+     "c": "United Kingdom",
+     "en": "Red double-decker buses, black cabs, brick terraces and white stucco, red post boxes, 'LOOK RIGHT' on the road, drive on the left.",
+     "de": "Rote Doppeldeckerbusse, schwarze Taxis, Backstein-Reihenhäuser und weißer Stuck, rote Briefkästen, „LOOK RIGHT“ auf der Straße, Linksverkehr."
+    },
+    {
+     "n": "New York City",
+     "w": "New York City",
+     "c": "United States",
+     "en": "Yellow cabs, Manhattan street grid, brownstones with stoops, fire escapes, steam from the street, very tall towers.",
+     "de": "Gelbe Taxis, Manhattans Straßenraster, Brownstones mit Treppen, Feuertreppen, Dampf aus der Straße, sehr hohe Türme.",
+     "n_de": "New York"
+    },
+    {
+     "n": "Washington, D.C.",
+     "w": "Washington, D.C.",
+     "c": "United States",
+     "en": "White Neoclassical marble, low skyline (height limit, no skyscrapers), wide diagonal avenues, Capitol dome and Obelisk.",
+     "de": "Weißer klassizistischer Marmor, niedrige Skyline (Höhenbegrenzung, keine Wolkenkratzer), breite diagonale Avenues, Kapitolkuppel und Obelisk."
+    },
+    {
+     "n": "Los Angeles",
+     "w": "Los Angeles",
+     "c": "United States",
+     "en": "Palm-lined wide boulevards, freeways, low sprawl, hazy hills, few pedestrians, lots of cars and billboards.",
+     "de": "Breite Palmenboulevards, Freeways, flache Zersiedelung, dunstige Hügel, kaum Fußgänger, viele Autos und Werbetafeln."
+    },
+    {
+     "n": "San Francisco",
+     "w": "San Francisco",
+     "c": "United States",
+     "en": "Steep hills with cable cars, pastel Victorian 'painted ladies' with bay windows, fog, Golden Gate Bridge.",
+     "de": "Steile Hügel mit Cable Cars, pastellfarbene viktorianische „Painted Ladies“ mit Erkern, Nebel, Golden Gate Bridge."
+    },
+    {
+     "n": "Chicago",
+     "w": "Chicago",
+     "c": "United States",
+     "en": "Elevated 'L' trains over the streets, early skyscrapers, river with bridges, brick three-flats in the neighbourhoods.",
+     "de": "Hochbahn „L“ über den Straßen, frühe Wolkenkratzer, Fluss mit Klappbrücken, Backstein-Mehrfamilienhäuser in den Vierteln."
+    },
+    {
+     "n": "Toronto",
+     "w": "Toronto",
+     "c": "Canada",
+     "en": "CN Tower, glass condo towers, red streetcars, Victorian bay-and-gable houses; looks like the US but with Canadian flags and km/h.",
+     "de": "CN Tower, gläserne Wohntürme, rote Straßenbahnen, viktorianische Häuser; sieht aus wie die USA, aber mit kanadischen Flaggen und km/h."
+    },
+    {
+     "n": "Quebec City",
+     "w": "Quebec City",
+     "c": "Canada",
+     "en": "French-only signs, stone walls and steep metal roofs, Château Frontenac, looks like old France in North America, snow.",
+     "de": "Nur französische Schilder, Stadtmauern und steile Blechdächer, Château Frontenac, wirkt wie Alt-Frankreich in Nordamerika, Schnee.",
+     "n_de": "Québec"
+    },
+    {
+     "n": "Sydney",
+     "w": "Sydney",
+     "c": "Australia",
+     "en": "Opera House and Harbour Bridge, sandstone and iron-lace terrace houses, gum trees, bright light, drive on the left.",
+     "de": "Opernhaus und Harbour Bridge, Sandstein- und Eisenspitzen-Reihenhäuser, Eukalyptus, grelles Licht, Linksverkehr."
+    },
+    {
+     "n": "Melbourne",
+     "w": "Melbourne",
+     "c": "Australia",
+     "en": "Big green-and-white tram network, laneways with graffiti, Victorian arcades, drive on the left.",
+     "de": "Großes Straßenbahnnetz, Gassen mit Graffiti, viktorianische Arkaden, Linksverkehr."
+    }
+   ]
+  }
+ ]
+}
