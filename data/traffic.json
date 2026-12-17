@@ -1,0 +1,201 @@
+{
+ "title": "Traffic",
+ "about": "Road signs, road markings, stop signs and traffic lights by country, with pictures from each country's \"Road signs in …\" Wikipedia article. Yellow or white centre lines, the words on a stop sign and the colour of motorway signs narrow down the country fast.",
+ "items": [
+  {
+   "c": "United States",
+   "w": "Road signs in the United States",
+   "tell": "Yellow centre line, white edge lines. Yellow diamond warning signs, green motorway signs, speeds in mph. Traffic lights hang on wires or long arms over the junction. Four-way stops are everywhere."
+  },
+  {
+   "c": "Canada",
+   "w": "Road signs in Canada",
+   "tell": "Like the US (yellow centre line, yellow diamond warnings) but speeds in km/h. In Quebec the stop sign says ARRÊT and signs are in French."
+  },
+  {
+   "c": "Mexico",
+   "w": "Road signs in Mexico",
+   "tell": "Stop sign says ALTO. Yellow centre lines, km/h, white-on-green direction signs, lots of speed bumps (topes)."
+  },
+  {
+   "c": "Colombia",
+   "w": "Road signs in Colombia",
+   "tell": "Stop sign says PARE. Yellow centre lines, yellow diamond warning signs like the US, km/h."
+  },
+  {
+   "c": "Brazil",
+   "w": "Road signs in Brazil",
+   "tell": "Stop sign says PARE. Yellow centre lines, white edge lines, green direction signs, yellow diamond warnings, Portuguese text."
+  },
+  {
+   "c": "Argentina",
+   "w": "Road signs in Argentina",
+   "tell": "Stop sign says PARE. Yellow diamond warning signs, green motorway signs, Spanish text, km/h."
+  },
+  {
+   "c": "United Kingdom",
+   "w": "Road signs in the United Kingdom",
+   "tell": "Drives on the left. White centre lines, double yellow lines along the kerb (no parking), zig-zag lines at crossings, Belisha beacons at zebra crossings. Red and amber show together before green. Speeds in mph, blue motorway and green primary-road signs."
+  },
+  {
+   "c": "Ireland",
+   "w": "Road signs in Ireland",
+   "tell": "Drives on the left. Yellow diamond warning signs (unique in Europe), bilingual Irish/English signs, yellow edge lines along the hard shoulder, speeds in km/h since 2005."
+  },
+  {
+   "c": "France",
+   "w": "Road signs in France",
+   "tell": "White lines, often dashed edge lines. Blue autoroute signs, green for main roads. Town names on white signs with a red border. Small repeater traffic lights at eye level on the pole. Stop sign says STOP."
+  },
+  {
+   "c": "Belgium",
+   "w": "Road signs in Belgium",
+   "tell": "Signs in Dutch or French depending on the region (or both in Brussels). Shark-teeth give-way markings, red-brown cycle lanes, motorways lit at night."
+  },
+  {
+   "c": "Netherlands",
+   "w": "Road signs in the Netherlands",
+   "tell": "Shark-teeth (haaientanden) give-way markings, red asphalt cycle paths everywhere, blue ANWB direction signs, dashed edge lines on rural roads."
+  },
+  {
+   "c": "Germany",
+   "w": "Road signs in Germany",
+   "tell": "White lines (yellow only at roadworks). Yellow priority-road diamond, blue Autobahn signs, yellow direction signs on normal roads. In the east the Ampelmännchen man on pedestrian lights."
+  },
+  {
+   "c": "Switzerland",
+   "w": "Road signs in Switzerland and Liechtenstein",
+   "tell": "Yellow zebra crossings and yellow parking markings. Green motorway signs and blue signs for other roads, the opposite of most neighbours. Signs in German, French or Italian."
+  },
+  {
+   "c": "Austria",
+   "w": "Road signs in Austria",
+   "tell": "Green light flashes four times before amber. Blue motorway signs, white lines, German text; town name signs are white with a black border."
+  },
+  {
+   "c": "Italy",
+   "w": "Road signs in Italy",
+   "tell": "Green autostrada signs, blue for other roads. White lines, town names on white signs, brown signs for sights. Stop sign says STOP."
+  },
+  {
+   "c": "Spain",
+   "w": "Road signs in Spain",
+   "tell": "Blue autopista and autovía signs, white lines, Spanish (plus Catalan, Basque or Galician in some regions). Stop sign says STOP."
+  },
+  {
+   "c": "Portugal",
+   "w": "Road signs in Portugal",
+   "tell": "Blue motorway signs, white lines, Portuguese text, stone-paved (calçada) pavements in towns."
+  },
+  {
+   "c": "Sweden",
+   "w": "Road signs in Sweden",
+   "tell": "Warning triangles with a yellow background and red border, moose warning signs, white lines. Drives on the right since 1967 (Dagen H)."
+  },
+  {
+   "c": "Norway",
+   "w": "Road signs in Norway",
+   "tell": "Yellow centre lines (rare in Europe), yellow warning signs, tunnels and ferries signposted everywhere, white edge lines."
+  },
+  {
+   "c": "Finland",
+   "w": "Road signs in Finland",
+   "tell": "Yellow centre lines on two-way roads, yellow-background warning signs with elk and reindeer, signs in Finnish and Swedish."
+  },
+  {
+   "c": "Poland",
+   "w": "Road signs in Poland",
+   "tell": "Yellow-background warning triangles, blue motorway signs and green signs for other roads, white lines, Polish letters like ł, ż, ś."
+  },
+  {
+   "c": "Czechia",
+   "w": "Road signs in the Czech Republic",
+   "tell": "Green motorway signs, blue for other roads, white lines, Czech letters with háček (č, ř, ž)."
+  },
+  {
+   "c": "Greece",
+   "w": "Road signs in Greece",
+   "tell": "Direction signs in Greek with the Latin spelling underneath, blue for motorways, white lines, stop sign says STOP (often with ΣΤΟΠ)."
+  },
+  {
+   "c": "Turkey",
+   "w": "Road signs in Turkey",
+   "tell": "Stop sign says DUR. Green motorway signs and blue for other roads, white lines, Turkish letters (ş, ğ, ı)."
+  },
+  {
+   "c": "Russia",
+   "w": "Road signs in Russia",
+   "tell": "Cyrillic signs, blue direction signs, kerbs painted black and white, traffic lights often with countdown timers."
+  },
+  {
+   "c": "Ukraine",
+   "w": "Road signs in Ukraine",
+   "tell": "Like Russia but with Ukrainian letters (і, ї, є), and Latin spellings on main roads. Kerbs often painted black and white."
+  },
+  {
+   "c": "Israel",
+   "w": "Road signs in Israel",
+   "tell": "Signs in Hebrew, Arabic and English, kerbs painted red and white (no stopping) or blue and white (paid parking)."
+  },
+  {
+   "c": "South Africa",
+   "w": "Road signs in the Southern African Development Community",
+   "tell": "Drives on the left. Yellow edge lines with a wide shoulder, four-way stops, English signs (sometimes Afrikaans)."
+  },
+  {
+   "c": "Japan",
+   "w": "Road signs in Japan",
+   "tell": "Drives on the left. Stop sign is a red downward triangle (止まれ). White centre lines; a yellow centre line means no overtaking. Horizontal traffic lights with a blue-green light."
+  },
+  {
+   "c": "South Korea",
+   "w": "Road signs in South Korea",
+   "tell": "Drives on the right. Double yellow centre lines, horizontal traffic lights, signs in Korean and English."
+  },
+  {
+   "c": "China",
+   "w": "Road signs in China",
+   "tell": "Yellow centre lines, blue direction signs in Chinese with pinyin, stop sign says 停."
+  },
+  {
+   "c": "Taiwan",
+   "w": "Road signs in Taiwan",
+   "tell": "Lots of scooters with their own waiting boxes at junctions, red and yellow kerb lines, signs in traditional Chinese with English, stop sign says 停."
+  },
+  {
+   "c": "Thailand",
+   "w": "Road signs in Thailand",
+   "tell": "Drives on the left. Yellow centre lines, kerbs painted black and white or red and white, signs in Thai with English."
+  },
+  {
+   "c": "Malaysia",
+   "w": "Road signs in Malaysia",
+   "tell": "Drives on the left. Green expressway signs, Malay text, yellow lines along the kerb for no parking."
+  },
+  {
+   "c": "Indonesia",
+   "w": "Road signs in Indonesia",
+   "tell": "Drives on the left. Green direction signs, white lines, Indonesian text, crowds of motorbikes."
+  },
+  {
+   "c": "Philippines",
+   "w": "Road signs in the Philippines",
+   "tell": "Drives on the right (unlike most neighbours). Yellow centre lines, jeepneys and tricycles, English signs."
+  },
+  {
+   "c": "India",
+   "w": "Road signs in India",
+   "tell": "Drives on the left. Kerbs and medians painted yellow and black, signs in English, Hindi and the local language, few lane markings in cities."
+  },
+  {
+   "c": "Australia",
+   "w": "Road signs in Australia",
+   "tell": "Drives on the left. Yellow diamond warning signs, green direction signs, white lines, Give Way signs, kangaroo warnings."
+  },
+  {
+   "c": "New Zealand",
+   "w": "Road signs in New Zealand",
+   "tell": "Drives on the left. Yellow diamond warning signs, yellow no-overtaking lines next to the white centre line, lots of one-lane bridges."
+  }
+ ]
+}

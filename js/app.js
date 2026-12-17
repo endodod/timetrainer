@@ -453,6 +453,9 @@
   const CO = D.countries, countries = CO.items, oldFlags = D.flags.items;
   // A plate's country on the map (capital and "anywhere in the country" radius from data/countries.json).
   const PLATE_ALIAS = { 'Czech Republic': 'Czechia' };
+  // Traffic: road signs, markings and lights by country (data/traffic.json); flags, maps and logos in the articles are skipped.
+  const traffic = (D.traffic || { items: [] }).items.map(x => Object.assign({ co: countries.find(c => c.c === x.c) || null }, x));
+  const TRAFFIC_BAD = /Flag_of|Flag of|Coat_of_arms|Coat of arms|map|Map|locator|Locator|Commons-logo|Question_book|Symbol_|Wiki|Ambox|Edit-clear|Emblem/;
   const plateCountry = p => countries.find(x => x.c === (PLATE_ALIAS[p.c] || p.c)) || null;
   // Flags load as PNG renders of the Commons SVG files: no API call needed.
   const flagImg = (file, w = 640) => ({ src: `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(file.replace(/ /g, '_'))}?width=${w}`, file: 'File:' + file });
@@ -973,6 +976,28 @@
         return Object.assign(base, { prompt: 'Whose flag is this?', kind: 'choice', options: opts.map(o => ({ id: o.c, label: o.c })), answer: x.c });
       }
     },
+    traffic: {
+      icon: '🚦', title: 'Traffic', hue: 4, cover: 'Stop sign', noLearn: true,
+      blurb: 'Road signs, road markings, stop signs and traffic lights: yellow or white centre lines, ALTO or PARE, mph or km/h. Which country is it?',
+      types: [{ id: 'mix', label: 'Mixed: choices & map' }, { id: 'which', label: 'Which country? (4 choices)' }, { id: 'where', label: 'Where is it? (pin the country on the map)' }],
+      filters: [{ id: 'all', label: 'Whole world' }].concat(CO.regions.map(g => ({ id: g, label: g }))),
+      async question(rng, s, weight) {
+        const type = !s.type || s.type === 'mix' ? (rng() < 0.6 ? 'which' : 'where') : s.type;
+        const kp = 'traffic:' + type + ':';
+        const pool = traffic.filter(x => x.co && (!s.filter || s.filter === 'all' || x.co.g === s.filter));
+        const x = weightedPick(rng, pool, y => weight(kp + y.c));
+        const which = rng(), others = shuffle(rng, traffic.filter(y => y !== x && y.co)); // drawn before any network call, so challenge links stay identical
+        const gal = (await Wiki.gallery(x.w, { allowSvg: true })).filter(im => !TRAFFIC_BAD.test(im.file));
+        if (!gal.length) return null;
+        const img = gal[Math.floor(which * gal.length)];
+        const reveal = `<b>${esc(x.c)}</b><br><span class="tell">${esc(x.tell)}</span>${picDesc(img) ? `<p class="thispic"><b>This picture:</b> ${esc(picDesc(img))}</p>` : ''}`;
+        const base = { key: kp + x.c, label: x.c + (type === 'where' ? ' (where)' : ''), media: figure(img, 'a road sign'), img, reveal };
+        if (type === 'where') return Object.assign(base, { prompt: 'Which country is this road from? Pin it on the map', kind: 'map', place: x.c, lat: x.co.cap[1], lon: x.co.cap[2], r: x.co.r });
+        const near = others.filter(y => y.co.g === x.co.g);
+        const opts = shuffle(rng, [x, ...(near.length >= 3 ? near : others).slice(0, 3)]);
+        return Object.assign(base, { prompt: 'Which country is this from?', kind: 'choice', options: opts.map(o => ({ id: o.c, label: o.c })), answer: x.c });
+      }
+    },
     era: {
       icon: '🎞️', title: 'Era mix', hue: 40, cover: 'Migrant Mother', noLearn: true, archives: true,
       blurb: 'Everyday photos from one year, from the Library of Congress, European photo archives (Fortepan, Dutch National Archives, Nordic, Baltic, Greek… via Europeana) and Wikimedia Commons: streets, people, fashion, events. Guess the year from one picture, or from four at once.',
@@ -1045,7 +1070,7 @@
   const HOME_GROUPS = [
     { icon: '⭐', title: 'Must know', sub: 'The tells that come up in almost every round', ids: ['cars', 'flags', 'languages', 'events'] },
     { icon: '🧑', title: 'People', sub: 'Faces, clothes and hair date a photo to a few years', ids: ['people', 'outfits', 'hair'] },
-    { icon: '📍', title: 'Places', sub: 'Pin the country and the city', ids: ['landmarks', 'architecture', 'plates', 'domains'] },
+    { icon: '📍', title: 'Places', sub: 'Pin the country and the city', ids: ['traffic', 'landmarks', 'architecture', 'plates', 'domains'] },
     { icon: '📅', title: 'Dating', sub: 'Get the year from the whole picture', ids: ['era', 'tech'] }
   ];
   function viewHome() {
@@ -1135,7 +1160,7 @@
             ${Object.keys(ms.miss).length ? `<p class="sub small">${t('Weak spots: ')}${Object.entries(ms.miss).sort((a, b) => b[1] - a[1]).slice(0, 4).map(([k]) => esc(ms.labels[k] || k)).join(', ')}</p>` : ''}</div>` : ''}
           <div class="panel links"><h3>${t('Study')}</h3>
             ${!m.noLearn ? `<a href="#/learn/${id}">${t('🖼️ Learn gallery')}<small>${t('Every picture with its tells')}</small></a>` : ''}
-            <a href="#/sheets/${sheetFor(id)}">${t({ karte: '🗺️ Map: flags, domains & languages', orte: '🏙️ Places: tell look-alike cities apart', zeitstrahl: '📅 Timeline: cars, hair, clothes & military by decade' }[sheetFor(id)])}<small>${t('📋 Cheat sheet')}</small></a>
+            <a href="#/sheets/${sheetFor(id)}">${t({ fakten: '💡 Facts: roads, plates, flags & more', karte: '🗺️ Map: flags, domains & languages', orte: '🏙️ Places: tell look-alike cities apart', zeitstrahl: '📅 Timeline: cars, hair, clothes & military by decade' }[sheetFor(id)])}<small>${t('📋 Cheat sheet')}</small></a>
             ${id === 'architecture' ? `<a href="#/learn/houses">${t('🏠 Everyday buildings')}<small>${t('Homes, apartments and streets by region')}</small></a>` : ''}
           </div>
           ${(D[SHEET_DATA[id] || id] || {}).about ? `<p class="sub small about">${esc((D[SHEET_DATA[id] || id] || {}).about)}</p>` : ''}
@@ -1756,7 +1781,7 @@
   const SHEET_TABS = [['zeitstrahl', '📅 Timeline'], ['karte', '🗺️ Map'], ['orte', '🏙️ Places'], ['fakten', '💡 Facts']];
   const SHEET_DATA = { uniforms: 'military', domains: 'countries' };
   // Which cheat sheet a mode links to.
-  const sheetFor = id => ['languages', 'flags', 'domains', 'plates'].includes(id) ? 'karte' : ['landmarks', 'architecture', 'round'].includes(id) ? 'orte' : 'zeitstrahl';
+  const sheetFor = id => id === 'traffic' ? 'fakten' : ['languages', 'flags', 'domains', 'plates'].includes(id) ? 'karte' : ['landmarks', 'architecture', 'round'].includes(id) ? 'orte' : 'zeitstrahl';
   // The cheat-sheet tabs live in a second bar of the sticky header (shown only on cheat-sheet pages).
   const sheetTabs = on => {
     const sn = $('#subnav'); if (!sn) return '';

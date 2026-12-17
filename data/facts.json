@@ -63,6 +63,55 @@
    ]
   },
   {
+   "id": "road",
+   "icon": "🚦",
+   "title": {
+    "en": "Roads & traffic",
+    "de": "Straßen & Verkehr"
+   },
+   "lead": {
+    "en": "Road markings, stop signs and traffic lights change from country to country and are visible in most street photos.",
+    "de": "Fahrbahnmarkierungen, Stoppschilder und Ampeln unterscheiden sich von Land zu Land und sind auf den meisten Straßenfotos zu sehen."
+   },
+   "items": [
+    {
+     "n": "Yellow centre lines",
+     "n_de": "Gelbe Mittellinien",
+     "w": "Road surface marking",
+     "en": "Yellow centre lines: the Americas, Norway, Finland, China, South Korea, Thailand, the Philippines. White centre lines: almost all of Europe, Japan, Australia, Africa.",
+     "de": "Gelbe Mittellinien: Amerika, Norwegen, Finnland, China, Südkorea, Thailand, Philippinen. Weiße Mittellinien: fast ganz Europa, Japan, Australien, Afrika."
+    },
+    {
+     "n": "Kerbs and edge lines",
+     "n_de": "Bordsteine und Randlinien",
+     "w": "Botts' dots",
+     "en": "Black-and-white kerbs: Russia, Eastern Europe, Thailand. Yellow-and-black: India. Double yellow lines at the kerb: UK and Malaysia (no parking). Yellow edge lines: South Africa and Ireland. Raised Botts' dots instead of paint: California.",
+     "de": "Schwarz-weiße Bordsteine: Russland, Osteuropa, Thailand. Gelb-schwarz: Indien. Doppelte gelbe Linien am Rand: UK und Malaysia (Parkverbot). Gelbe Randlinien: Südafrika und Irland. Botts' Dots statt Farbe: Kalifornien."
+    },
+    {
+     "n": "Stop signs",
+     "n_de": "Stoppschilder",
+     "w": "Stop sign",
+     "en": "STOP in most of Europe and Asia; ALTO in Mexico and Central America; PARE in Brazil, Colombia, Argentina; ARRÊT in Quebec; DUR in Turkey; 停 in China and Taiwan. Japan uses a red downward triangle (止まれ).",
+     "de": "STOP in fast ganz Europa und Asien; ALTO in Mexiko und Mittelamerika; PARE in Brasilien, Kolumbien, Argentinien; ARRÊT in Quebec; DUR in der Türkei; 停 in China und Taiwan. Japan nutzt ein rotes, nach unten zeigendes Dreieck (止まれ)."
+    },
+    {
+     "n": "Traffic lights",
+     "n_de": "Ampeln",
+     "w": "Traffic light",
+     "en": "Hanging on wires over the junction: USA. Horizontal: Japan and South Korea. Small repeater lights at eye level: France. Countdown timers: Russia, Asia, Latin America. Ampelmännchen: former East Germany.",
+     "de": "An Drähten über der Kreuzung: USA. Waagerecht: Japan und Südkorea. Kleine Wiederholungsampeln auf Augenhöhe: Frankreich. Countdown-Anzeigen: Russland, Asien, Lateinamerika. Ampelmännchen: ehemalige DDR."
+    },
+    {
+     "n": "Warning signs",
+     "n_de": "Warnschilder",
+     "w": "Yield sign",
+     "en": "Yellow diamonds: the Americas, Australia, New Zealand, Ireland, Japan. Red-bordered triangles: Europe. Yellow-background triangles: Sweden, Finland, Poland, Greece.",
+     "de": "Gelbe Rauten: Amerika, Australien, Neuseeland, Irland, Japan. Dreiecke mit rotem Rand: Europa. Dreiecke mit gelbem Grund: Schweden, Finnland, Polen, Griechenland."
+    }
+   ]
+  },
+  {
    "id": "plates",
    "icon": "🔢",
    "title": {
@@ -293,6 +342,13 @@
      "w": "Decimal Day",
      "en": "Shillings and pence (s/d) on price tags before February 1971.",
      "de": "Shilling und Pence (s/d) auf Preisschildern vor Februar 1971."
+    },
+    {
+     "n": "Currency signs on prices",
+     "n_de": "Währungszeichen auf Preisen",
+     "w": "Euro",
+     "en": "€ on price tags means 1999 (cards) or 2002 (cash) and later. Before that: DM, FF (francs), Lire, Ptas, hfl. £ for the UK, Kč in Czechia, zł in Poland, Ft in Hungary, лв in Bulgaria, ₽ (Russia, sign from 2013), ₺ (Turkey, from 2012), ₹ (India, from 2010).",
+     "de": "€ auf Preisschildern heißt 1999 (bargeldlos) bzw. 2002 (Bargeld) oder später. Davor: DM, FF, Lire, Ptas, hfl. £ für UK, Kč in Tschechien, zł in Polen, Ft in Ungarn, лв in Bulgarien, ₽ (Russland, Zeichen ab 2013), ₺ (Türkei, ab 2012), ₹ (Indien, ab 2010)."
     }
    ]
   },
