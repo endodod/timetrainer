@@ -798,3 +798,19 @@ h2.grouphead small { color: var(--mute); font-size: .88rem; font-weight: 400; }
 .card.mode.feature p { flex: 0; font-size: .98rem; }
 .card.mode.feature .row { align-items: center; gap: 12px; }
 @media (max-width: 600px) { .card.mode.feature { flex-direction: column; } .card.mode.feature .cover { width: auto; height: 140px; } }
+/* language suggestions (opens upwards: the answer bar sits at the bottom of the screen) */
+.acwrap { position: relative; flex: 1; min-width: 0; display: flex; }
+.acwrap input { width: 100%; }
+.acl { position: absolute; left: 0; right: 0; bottom: calc(100% + 6px); margin: 0; padding: 6px; list-style: none; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 -18px 40px -18px #000; z-index: 30; max-height: 300px; overflow: auto; }
+.acl li { padding: 9px 12px; border-radius: 9px; cursor: pointer; color: var(--mute); }
+.acl li b { color: var(--ink); }
+.acl li:hover, .acl li.on { background: var(--card2); color: var(--ink); }
+.acl li.on { box-shadow: inset 3px 0 0 var(--accent); }
+/* language facts under the map */
+.wm-info { margin-top: 12px; padding: 14px 16px; }
+.wm-info h3 { margin: 0 0 8px; }
+.wm-info h3 small { color: var(--mute); font-weight: 400; font-size: .85rem; margin-left: 6px; }
+.wm-info h4 { margin: 10px 0 4px; font-size: .95rem; }
+.wm-info p { margin: 4px 0; font-size: .9rem; }
+.wi-uniq { font-size: 1.05rem; letter-spacing: .04em; color: var(--accent); }
+.wi-sign { display: inline-block; background: #1b4d2c; color: #fff; border: 2px solid #fff; border-radius: 4px; padding: 1px 7px; margin: 2px 2px 2px 0; font-size: .82rem; font-weight: 600; }

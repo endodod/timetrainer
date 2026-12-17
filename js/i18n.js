@@ -98,6 +98,7 @@ window.I18N = (function () {
     // sheets, learn
     'Learn gallery': 'Lerngalerie', 'Print': 'Drucken', 'Nothing matches.': 'Keine Treffer.', 'Filter…': 'Filtern…',
     // filters
+    'Script': 'Schrift', 'Give-away letters': 'Verräterische Buchstaben', 'Example words': 'Beispielwörter', 'On signs': 'Auf Schildern', 'No example words for this language yet.': 'Für diese Sprache gibt es noch keine Beispielwörter.',
     'Must know (Stalin, Churchill, JFK…)': 'Muss man kennen (Stalin, Churchill, JFK…)', 'US presidents': 'US-Präsidenten', 'Must know (D-Day, Berlin Wall, 9/11…)': 'Muss man kennen (D-Day, Mauer, 9/11…)',
     'Must know': 'Muss man kennen', 'The tells that come up in almost every round': 'Hinweise, die in fast jeder Runde vorkommen', 'People': 'Menschen', 'Faces, clothes and hair date a photo to a few years': 'Gesichter, Kleidung und Haare datieren ein Foto auf wenige Jahre',
     'Places': 'Orte', 'Pin the country and the city': 'Land und Stadt finden', 'Dating': 'Datieren', 'Get the year from the whole picture': 'Das Jahr aus dem ganzen Bild lesen', 'The real thing': 'Wie im echten Spiel',

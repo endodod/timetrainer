@@ -1310,6 +1310,31 @@
     return { get value() { return Math.round(clamp(cur)); } };
   }
   const canHover = () => matchMedia('(hover: hover)').matches;
+  // Suggestions under the "type the language" box (instead of the browser's own datalist): the closest names
+  // first, arrow keys to move, Enter or a click to pick and guess.
+  const LANG_NAMES = () => [...new Set(langs.map(l => l.n).concat(['Spanish', 'Portuguese', 'Chinese']))].sort();
+  function langSuggest(inp, ul, pickIt) {
+    const names = LANG_NAMES(); let items = [], cur = -1;
+    const close = () => { ul.hidden = true; inp.setAttribute('aria-expanded', 'false'); cur = -1; };
+    const draw = () => {
+      const v = inp.value.trim().toLowerCase();
+      items = !v ? [] : names.filter(n => n.toLowerCase().startsWith(v)).concat(names.filter(n => !n.toLowerCase().startsWith(v) && n.toLowerCase().includes(v))).slice(0, 7);
+      if (!items.length) return close();
+      cur = Math.min(cur, items.length - 1);
+      ul.innerHTML = items.map((n, i) => { const k = n.toLowerCase().indexOf(v); return `<li role="option" data-i="${i}" class="${i === cur ? 'on' : ''}" aria-selected="${i === cur}">${esc(n.slice(0, k))}<b>${esc(n.slice(k, k + v.length))}</b>${esc(n.slice(k + v.length))}</li>`; }).join('');
+      ul.hidden = false; inp.setAttribute('aria-expanded', 'true');
+    };
+    const choose = i => { inp.value = items[i]; close(); pickIt(); };
+    inp.addEventListener('input', () => { cur = -1; draw(); });
+    inp.addEventListener('keydown', e => {
+      if (ul.hidden) return;
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); cur = (cur + (e.key === 'ArrowDown' ? 1 : items.length - 1 + (cur < 0 ? 1 : 0))) % items.length; draw(); }
+      else if (e.key === 'Enter' && cur >= 0) { e.preventDefault(); choose(cur); }
+      else if (e.key === 'Escape') close();
+    });
+    ul.addEventListener('mousedown', e => { const li = e.target.closest('li'); if (li) { e.preventDefault(); choose(+li.dataset.i); } });
+    inp.addEventListener('blur', () => setTimeout(close, 100));
+  }
   function renderQuestion() {
     const g = game, q = g.q;
     let answerUi = '', bar = '';
@@ -1329,8 +1354,8 @@
         : `<p class="sub center">${t('The map could not load (is cdnjs or the map tile server blocked?).')} ${t('Pick another question type for this mode.')}</p>`;
       bar = `<div class="barval"><span class="barhint" id="pinstate">${t('No pin yet')}</span></div><button class="btn primary big" id="go" disabled>${t('Lock in')}</button>`;
     } else if (q.kind === 'text') {
-      bar = `<form class="typeans" id="tform" autocomplete="off"><input id="ta" type="text" list="langlist" placeholder="${t('e.g. Norwegian, Thai…')}" aria-label="language name" autocapitalize="off" spellcheck="false" enterkeyhint="go">
-        <datalist id="langlist">${[...new Set(langs.map(l => l.n).concat(['Spanish', 'Portuguese', 'Chinese']))].sort().map(n => `<option value="${esc(n)}">`).join('')}</datalist>
+      bar = `<form class="typeans" id="tform" autocomplete="off"><div class="acwrap"><input id="ta" type="text" placeholder="${t('e.g. Norwegian, Thai…')}" aria-label="language name" autocapitalize="off" spellcheck="false" enterkeyhint="go" role="combobox" aria-autocomplete="list" aria-controls="acl" aria-expanded="false">
+        <ul class="acl" id="acl" role="listbox" hidden></ul></div>
         <button class="btn primary big" id="go" type="submit">${t('Guess')}</button></form>`;
     } else {
       answerUi = `<div class="choices">${q.options.map((o, i) => `<button class="btn choice" data-id="${esc(o.id)}"><kbd>${i + 1}</kbd><span>${esc(o.label)}</span></button>`).join('')}</div>`;
@@ -1359,6 +1384,7 @@
       if (hasMap()) pinMap(g);
     } else if (q.kind === 'text') {
       $('#tform').onsubmit = e => { e.preventDefault(); answer($('#ta').value); };
+      langSuggest($('#ta'), $('#acl'), () => answer($('#ta').value));
       if (canHover()) $('#ta').focus({ preventScroll: true });
     } else {
       $$('.choice').forEach(b => b.onclick = () => answer(b.dataset.id));
@@ -1769,7 +1795,7 @@
   const fileThumb = (f, w) => `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(f.replace(/^File:/, '').replace(/ /g, '_'))}?width=${w}`;
   function picCard(x, inner, fn) {
     if (x.img) return `<div class="card pic" tabindex="0" data-lb="${lb(() => Object.assign({ file: x.file }, fn()))}"><img src="${esc(x.img)}" data-full="${esc(x.img)}" alt="" loading="lazy" decoding="async">${inner}</div>`;
-    if (!x.file) return leadCard(x.w, inner, fn);
+    if (!x.file) return leadCard(x.w, inner, fn, x.cat);
     return `<div class="card pic" tabindex="0" data-lb="${lb(() => Object.assign({ file: x.file }, fn()))}"><img src="${esc(fileThumb(x.file, 400))}" data-full="${esc(fileThumb(x.file, 1280))}" alt="" loading="lazy" decoding="async">${inner}</div>`;
   }
   // Click and drag a strand to move through time (touch screens swipe natively). A drag doesn't open the picture under it.
@@ -1844,6 +1870,41 @@
     document.head.appendChild(s);
   }));
   const SVGNS = 'http://www.w3.org/2000/svg';
+  /* Quick facts about a language for the map cheat sheet: script, letters that give it away, everyday words and sign words.
+   * From data/languages.json where it has the language, otherwise from this short list. */
+  const LANG_FACTS = {
+    English: ['Latin', 'no accents at all', 'street, road, exit, parking, pharmacy, open, sale, way out (UK) / exit (US)', 'UK: "Way out", "Car park", "Chemist"; US: "Exit", "Parking lot", "Drugstore"'],
+    German: ['Latin', 'ä ö ü ß, long compound words, nouns capitalised', 'Straße, Ausfahrt, Einfahrt, Apotheke, Bäckerei, geöffnet, Rathaus', 'Austria: "Trafik", "Jänner"; Switzerland: no ß ("Strasse")'],
+    Dutch: ['Latin', 'ij, double vowels (aa, ee, oo, uu)', 'straat, uitgang, ingang, apotheek, fietspad, gesloten, te koop', 'Belgium (Flemish) looks the same; "-straat" and "-weg" everywhere'],
+    Swahili: ['Latin', 'no special letters, many words start with ki-, wa-, m-', 'karibu (welcome), duka (shop), hoteli, barabara (road), soko (market)', 'East Africa: Kenya, Tanzania, Uganda; signs often mixed with English'],
+    Afrikaans: ['Latin', 'ê ë ô, "die" for "the"', 'straat, uitgang, apteek, winkel, verbode, welkom', 'Close to Dutch: "uitgang" but "apteek", "nie ... nie"'],
+    Irish: ['Latin', 'á é í ó ú (síneadh fada), bh, mh', 'sráid (street), fáilte (welcome), oifig an phoist (post office), amach (exit)', 'Always shown next to English on Irish road signs'],
+    Welsh: ['Latin', 'll, dd, w and y as vowels', 'stryd (street), croeso (welcome), allanfa (exit), araf (slow)', 'Bilingual signs in Wales, Welsh usually first'],
+    Maltese: ['Latin', 'ħ ġ ż ċ, "għ"', 'triq (street), ħanut (shop), spiżerija (pharmacy), merħba (welcome)', 'Arabic grammar in Latin letters, plenty of Italian and English loanwords'],
+    Basque: ['Latin', 'tx, tz, k where Spanish has c, -ak plurals', 'kalea (street), irteera (exit), ongi etorri (welcome), udala (town hall)', 'Next to Spanish on signs in the Basque Country and Navarre'],
+    Uzbek: ['Latin (older signs Cyrillic)', 'oʻ, gʻ, sh, ch', 'koʻchasi (street), chiqish (exit), dorixona (pharmacy), xush kelibsiz (welcome)', 'Mixed Latin and Cyrillic signs on the same street'],
+    Azerbaijani: ['Latin', 'ə (schwa), ş ç ğ ı ö ü', 'küçəsi (street), çıxış (exit), aptek (pharmacy), xoş gəlmisiniz (welcome)', 'Like Turkish, but the ə gives it away'],
+    Amharic: ["Ge'ez (Ethiopic) syllables", 'ሀ ለ ሐ መ … each sign is a syllable', 'selam (hello), megbiya (entrance), mewcha (exit)', 'Only Ethiopia (and Eritrea for Tigrinya) uses this script'],
+    Nepali: ['Devanagari', 'same script as Hindi', 'सडक (road), बाटो (way), नमस्ते (hello), पसल (shop)', 'Looks like Hindi; mountains, Kathmandu temples and prayer flags help'],
+    Somali: ['Latin', 'double vowels (aa, oo), x and q a lot', 'waddo (road), suuq (market), soo dhowow (welcome), farmashiye', 'Lots of x and q: "xaafad", "qaybta"'],
+    Hausa: ['Latin (also Arabic script)', 'ɓ ɗ ƙ ƴ hooked letters', 'sannu (hello), kasuwa (market), hanya (road)', 'Northern Nigeria and Niger, signs mostly English or French'],
+    Zulu: ['Latin', 'words start with um-, i-, ku-, aba-; clicks as c, q, x', 'sawubona (hello), umgwaqo (road), ngena (enter), phuma (exit)', 'South Africa: shown next to English and Afrikaans'],
+    Malagasy: ['Latin', 'no c, q, u, w, x; words end in -y', 'arabe (avenue), fivoahana (exit), tongasoa (welcome)', 'Madagascar: signs often in French too'],
+    Quechua: ['Latin', 'q, k, ll, ch, apostrophes (k\'a)', 'ñan (road), allillanchu (hello), wasi (house)', 'Peru and Bolivia, almost always next to Spanish']
+  };
+  function langInfo(l, n) {
+    const LN = I.langName, LD = D.languages.items.filter(x => x.n === l || x.n.startsWith(l + ' (') || (l === 'Persian' && x.n.startsWith('Persian')) || (l === 'Filipino' && x.n.startsWith('Filipino')));
+    const ex = LANG_FACTS[l];
+    const rows = LD.length ? LD.map(x => `<div class="wi-var">${LD.length > 1 ? `<h4>${esc(x.n)}</h4>` : ''}
+        <p><b>${t('Script')}:</b> ${esc(x.script || '')}${x.uniq ? ` · <b>${t('Give-away letters')}:</b> <span class="wi-uniq">${esc(x.uniq)}</span>` : ''}</p>
+        ${x.words ? `<p><b>${t('Example words')}:</b> ${esc(x.words)}</p>` : ''}
+        ${x.s && x.s.length ? `<p><b>${t('On signs')}:</b> ${x.s.slice(0, 5).map(w => `<span class="wi-sign">${esc(w)}</span>`).join(' ')}</p>` : ''}
+        ${x.vs ? `<p class="sub small">${esc(x.vs)}</p>` : ''}</div>`).join('')
+      : ex ? `<p><b>${t('Script')}:</b> ${esc(ex[0])} · <b>${t('Give-away letters')}:</b> <span class="wi-uniq">${esc(ex[1])}</span></p>
+        <p><b>${t('Example words')}:</b> ${esc(ex[2])}</p><p class="sub small">${esc(ex[3])}</p>`
+      : `<p class="sub small">${t('No example words for this language yet.')}</p>`;
+    return `<h3>🗣️ ${esc(LN(l))} <small>${t('{n} countries', { n })}</small></h3>${rows}`;
+  }
   function viewWorldMap() {
     setNav('sheets');
     const list = countries.slice().sort((a, b) => I.countryName(a.c).localeCompare(I.countryName(b.c), I.locale));
@@ -1869,7 +1930,8 @@
             <div class="wm-tld">${c.tld.map(d => `<code>${esc(d)}</code>`).join('')}</div>
             <div class="wm-langs">${(c.langs || []).map(chip).join('')}</div></div></div>`).join('')}
           <p class="sub empty" id="wmnone" hidden>${t('Nothing matches.')}</p></div>
-        <div class="wm-mapwrap">${hasMap() ? `<div id="lmap" class="wm-map"><div class="loading"><span class="spinner"></span>${t('Loading the map…')}</div></div>` : `<p class="sub center">${t('The map could not load (is cdnjs or the map tile server blocked?).')}</p>`}</div>
+        <div class="wm-mapwrap">${hasMap() ? `<div id="lmap" class="wm-map"><div class="loading"><span class="spinner"></span>${t('Loading the map…')}</div></div>` : `<p class="sub center">${t('The map could not load (is cdnjs or the map tile server blocked?).')}</p>`}
+          <div class="wm-info panel" id="wminfo" hidden></div></div>
       </div></section>`;
     const hay = list.map(c => [c.c, CN(c.c), c.cap[0], ...c.tld, ...(c.langs || []), ...(c.langs || []).map(l => I.LANG_DE[l] || l)].join(' ').toLowerCase());
     const rows = $$('.wm-row');
@@ -1906,6 +1968,9 @@
       // The other countries on the map (no flag/domain data) join the list when a language or search matches them.
       $$('.wm-row[data-x]').forEach(r => { const ls = EXL[r.dataset.x] || []; const show = only ? ls.includes(only) : !!v && r.dataset.hay.includes(v); r.hidden = !show; n += show; });
       $('#wmn').textContent = t('{n} countries', { n }); $('#wmnone').hidden = n > 0;
+      // Quick facts and example words for the language picked (or typed in full).
+      const lname = only || LC.shared.concat(Object.keys(LC.n)).find(l => l.toLowerCase() === v || LN(l).toLowerCase() === v);
+      $('#wminfo').hidden = !lname; if (lname) $('#wminfo').innerHTML = langInfo(lname, n);
       $$('.lchip[data-l]').forEach(b => b.classList.toggle('on', b.dataset.l === only));
       paint();
       if (map && fly && (v || only)) {
@@ -2036,7 +2101,7 @@
         <p class="pllead">💡 ${esc(P(s.lead))}</p>
         <div class="plgrid fagrid">${s.items.map(x => {
           const lbox = () => ({ title: esc(name(x)), body: `<p>${esc(P(x))}</p><p class="sub small">${s.icon} ${esc(P(s.title))}</p>` });
-          return `<div class="plcity facard" data-city>${x.w || x.file || x.img ? picCard({ img: x.img, file: x.file, w: x.w }, '', lbox) : ''}
+          return `<div class="plcity facard" data-city>${x.w || x.file || x.img || x.cat ? picCard({ img: x.img, file: x.file, w: x.w, cat: x.cat }, '', lbox) : ''}
           <div class="pltext"><h3>${esc(name(x))}</h3><p>${esc(P(x))}</p></div></div>`; }).join('')}</div>
       </section>`).join('')}
       <p class="sub empty" id="fanone" hidden>${t('Nothing matches.')}</p>

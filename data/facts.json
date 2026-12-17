@@ -8,86 +8,343 @@
   {
    "id": "drive",
    "icon": "🚗",
-   "title": {"en": "Driving on the left", "de": "Linksverkehr"},
-   "lead": {"en": "About 75 countries drive on the left, mostly former British colonies plus Japan. Look at which side parked cars face and where the steering wheel is.", "de": "Rund 75 Länder fahren links, meist ehemalige britische Kolonien plus Japan. Achte darauf, wie geparkte Autos stehen und wo das Lenkrad ist."},
+   "title": {
+    "en": "Driving on the left",
+    "de": "Linksverkehr"
+   },
+   "lead": {
+    "en": "About 75 countries drive on the left, mostly former British colonies plus Japan. Look at which side parked cars face and where the steering wheel is.",
+    "de": "Rund 75 Länder fahren links, meist ehemalige britische Kolonien plus Japan. Achte darauf, wie geparkte Autos stehen und wo das Lenkrad ist."
+   },
    "items": [
-    {"n": "UK, Ireland, Malta, Cyprus", "n_de": "UK, Irland, Malta, Zypern", "w": "Left- and right-hand traffic", "en": "The only left-driving countries in Europe (plus the Channel Islands and Isle of Man).", "de": "Die einzigen Linksverkehr-Länder Europas (dazu Kanalinseln und Isle of Man)."},
-    {"n": "Japan", "w": "Driving in Japan", "en": "Drives on the left although it was never British; trains run on the left too.", "de": "Fährt links, obwohl es nie britisch war; auch Züge fahren links."},
-    {"n": "South & Southeast Asia", "n_de": "Süd- & Südostasien", "w": "Traffic in Bangkok", "en": "India, Pakistan, Bangladesh, Sri Lanka, Nepal, Thailand, Malaysia, Singapore, Indonesia, Hong Kong, Macau drive on the left. China, Taiwan, Korea, Vietnam, Philippines drive on the right.", "de": "Indien, Pakistan, Bangladesch, Sri Lanka, Nepal, Thailand, Malaysia, Singapur, Indonesien, Hongkong, Macau fahren links. China, Taiwan, Korea, Vietnam, Philippinen rechts."},
-    {"n": "Southern & East Africa", "n_de": "Südliches & östliches Afrika", "w": "Transport in Kenya", "en": "South Africa, Namibia, Botswana, Zimbabwe, Zambia, Mozambique, Malawi, Kenya, Uganda, Tanzania drive on the left; West and North Africa on the right.", "de": "Südafrika, Namibia, Botswana, Simbabwe, Sambia, Mosambik, Malawi, Kenia, Uganda, Tansania fahren links; West- und Nordafrika rechts."},
-    {"n": "Australia & New Zealand", "n_de": "Australien & Neuseeland", "w": "Road transport in Australia", "en": "Left, like most Pacific islands (Fiji, Samoa since 2009). Caribbean: Jamaica, Bahamas, Barbados, Trinidad, Guyana and Suriname drive on the left.", "de": "Links, wie die meisten Pazifikinseln (Fidschi, Samoa seit 2009). Karibik: Jamaika, Bahamas, Barbados, Trinidad, Guyana und Suriname fahren links."},
-    {"n": "Sweden switched in 1967", "n_de": "Schweden wechselte 1967", "w": "Dagen H", "en": "Sweden drove on the left until 3 September 1967 (Dagen H), Iceland until 1968. Earlier switches: Portugal 1928, Austria 1938, Czechoslovakia 1939, Hungary 1941, Nigeria 1972, Ghana 1974.", "de": "Schweden fuhr bis zum 3. September 1967 links (Dagen H), Island bis 1968. Frühere Wechsel: Portugal 1928, Österreich 1938, Tschechoslowakei 1939, Ungarn 1941, Nigeria 1972, Ghana 1974."}
+    {
+     "n": "UK, Ireland, Malta, Cyprus",
+     "n_de": "UK, Irland, Malta, Zypern",
+     "w": "Left- and right-hand traffic",
+     "en": "The only left-driving countries in Europe (plus the Channel Islands and Isle of Man).",
+     "de": "Die einzigen Linksverkehr-Länder Europas (dazu Kanalinseln und Isle of Man)."
+    },
+    {
+     "n": "Japan",
+     "w": "Driving in Japan",
+     "en": "Drives on the left although it was never British; trains run on the left too.",
+     "de": "Fährt links, obwohl es nie britisch war; auch Züge fahren links.",
+     "file": "Shibuya Crossing, Aerial.jpg"
+    },
+    {
+     "n": "South & Southeast Asia",
+     "n_de": "Süd- & Südostasien",
+     "w": "Traffic in Bangkok",
+     "en": "India, Pakistan, Bangladesh, Sri Lanka, Nepal, Thailand, Malaysia, Singapore, Indonesia, Hong Kong, Macau drive on the left. China, Taiwan, Korea, Vietnam, Philippines drive on the right.",
+     "de": "Indien, Pakistan, Bangladesch, Sri Lanka, Nepal, Thailand, Malaysia, Singapur, Indonesien, Hongkong, Macau fahren links. China, Taiwan, Korea, Vietnam, Philippinen rechts.",
+     "file": "TH Tuk Tuk 1.jpg"
+    },
+    {
+     "n": "Southern & East Africa",
+     "n_de": "Südliches & östliches Afrika",
+     "w": "Transport in Kenya",
+     "en": "South Africa, Namibia, Botswana, Zimbabwe, Zambia, Mozambique, Malawi, Kenya, Uganda, Tanzania drive on the left; West and North Africa on the right.",
+     "de": "Südafrika, Namibia, Botswana, Simbabwe, Sambia, Mosambik, Malawi, Kenia, Uganda, Tansania fahren links; West- und Nordafrika rechts."
+    },
+    {
+     "n": "Australia & New Zealand",
+     "n_de": "Australien & Neuseeland",
+     "w": "Road transport in Australia",
+     "en": "Left, like most Pacific islands (Fiji, Samoa since 2009). Caribbean: Jamaica, Bahamas, Barbados, Trinidad, Guyana and Suriname drive on the left.",
+     "de": "Links, wie die meisten Pazifikinseln (Fidschi, Samoa seit 2009). Karibik: Jamaika, Bahamas, Barbados, Trinidad, Guyana und Suriname fahren links."
+    },
+    {
+     "n": "Sweden switched in 1967",
+     "n_de": "Schweden wechselte 1967",
+     "w": "Dagen H",
+     "en": "Sweden drove on the left until 3 September 1967 (Dagen H), Iceland until 1968. Earlier switches: Portugal 1928, Austria 1938, Czechoslovakia 1939, Hungary 1941, Nigeria 1972, Ghana 1974.",
+     "de": "Schweden fuhr bis zum 3. September 1967 links (Dagen H), Island bis 1968. Frühere Wechsel: Portugal 1928, Österreich 1938, Tschechoslowakei 1939, Ungarn 1941, Nigeria 1972, Ghana 1974."
+    }
    ]
   },
   {
    "id": "plates",
    "icon": "🔢",
-   "title": {"en": "Licence plates", "de": "Kennzeichen"},
-   "lead": {"en": "Plates give away country and decade. The blue EU strip with stars and the country code spread from the 1990s; before, plates were plainer, and often black in France, Italy and Spain.", "de": "Kennzeichen verraten Land und Jahrzehnt. Der blaue EU-Streifen mit Sternen und Länderkürzel verbreitete sich ab den 1990ern; davor waren Schilder schlichter, in Frankreich, Italien und Spanien oft schwarz."},
+   "title": {
+    "en": "Licence plates",
+    "de": "Kennzeichen"
+   },
+   "lead": {
+    "en": "Plates give away country and decade. The blue EU strip with stars and the country code spread from the 1990s; before, plates were plainer, and often black in France, Italy and Spain.",
+    "de": "Kennzeichen verraten Land und Jahrzehnt. Der blaue EU-Streifen mit Sternen und Länderkürzel verbreitete sich ab den 1990ern; davor waren Schilder schlichter, in Frankreich, Italien und Spanien oft schwarz."
+   },
    "items": [
-    {"n": "EU strip", "n_de": "EU-Streifen", "w": "Vehicle registration plates of the European Union", "en": "Blue band on the left with 12 yellow stars and the country code (D, F, NL…). Optional from the 1990s, so a plate without it is likely older.", "de": "Blauer Streifen links mit 12 gelben Sternen und Länderkürzel (D, F, NL…). Ab den 1990ern, ein Schild ohne ist also eher älter."},
-    {"n": "UK & Netherlands: yellow", "n_de": "UK & Niederlande: gelb", "w": "Vehicle registration plates of the United Kingdom", "en": "UK: white front, yellow rear. Netherlands and Luxembourg: yellow front and rear. Yellow plates are a quick tell.", "de": "UK: vorne weiß, hinten gelb. Niederlande und Luxemburg: vorne und hinten gelb. Gelbe Schilder sind ein schnelles Merkmal."},
-    {"n": "Germany", "n_de": "Deutschland", "w": "Vehicle registration plates of Germany", "en": "Black on white, city code (B, M, HH) + two round seals + letters and digits. Narrow FE font since 2000; long and narrow.", "de": "Schwarz auf Weiß, Städtekürzel (B, M, HH) + zwei runde Plaketten + Buchstaben und Ziffern. Schmale FE-Schrift seit 2000; lang und schmal."},
-    {"n": "France & Italy: two blue strips", "n_de": "Frankreich & Italien: zwei blaue Streifen", "w": "Vehicle registration plates of France", "en": "France since 2009 and Italy since 1999 have blue strips on both ends (France: region logo on the right). Old French plates: white front, yellow rear, or black.", "de": "Frankreich seit 2009 und Italien seit 1999 mit blauen Streifen an beiden Enden (Frankreich: Regionslogo rechts). Alte französische: vorne weiß, hinten gelb oder schwarz."},
-    {"n": "Spain, Portugal, Belgium", "n_de": "Spanien, Portugal, Belgien", "w": "Vehicle registration plates of Spain", "en": "Spain since 2000: 4 digits + 3 letters, no province. Portugal: yellow strip on the right with the year. Belgium: red letters on white.", "de": "Spanien seit 2000: 4 Ziffern + 3 Buchstaben, keine Provinz. Portugal: gelber Streifen rechts mit Jahr. Belgien: rote Schrift auf Weiß."},
-    {"n": "Outside the EU", "n_de": "Außerhalb der EU", "w": "Vehicle registration plates of Russia", "en": "Switzerland: canton crest, no EU strip. Russia: flag and region number on the right. USA: colourful state plates. Japan: small plates, yellow for kei cars. Brazil: blue Mercosur band since 2018.", "de": "Schweiz: Kantonswappen, kein EU-Streifen. Russland: Flagge und Regionsnummer rechts. USA: bunte Bundesstaaten-Schilder. Japan: kleine Schilder, gelb für Kei-Cars. Brasilien: blaues Mercosur-Band seit 2018."}
+    {
+     "n": "EU strip",
+     "n_de": "EU-Streifen",
+     "w": "Vehicle registration plates of the European Union",
+     "en": "Blue band on the left with 12 yellow stars and the country code (D, F, NL…). Optional from the 1990s, so a plate without it is likely older.",
+     "de": "Blauer Streifen links mit 12 gelben Sternen und Länderkürzel (D, F, NL…). Ab den 1990ern, ein Schild ohne ist also eher älter."
+    },
+    {
+     "n": "UK & Netherlands: yellow",
+     "n_de": "UK & Niederlande: gelb",
+     "w": "Vehicle registration plates of the United Kingdom",
+     "en": "UK: white front, yellow rear. Netherlands and Luxembourg: yellow front and rear. Yellow plates are a quick tell.",
+     "de": "UK: vorne weiß, hinten gelb. Niederlande und Luxemburg: vorne und hinten gelb. Gelbe Schilder sind ein schnelles Merkmal.",
+     "file": "Current series dutch license plate.jpg"
+    },
+    {
+     "n": "Germany",
+     "n_de": "Deutschland",
+     "w": "Vehicle registration plates of Germany",
+     "en": "Black on white, city code (B, M, HH) + two round seals + letters and digits. Narrow FE font since 2000; long and narrow.",
+     "de": "Schwarz auf Weiß, Städtekürzel (B, M, HH) + zwei runde Plaketten + Buchstaben und Ziffern. Schmale FE-Schrift seit 2000; lang und schmal.",
+     "file": "Germany NRW licenseplate.jpg"
+    },
+    {
+     "n": "France & Italy: two blue strips",
+     "n_de": "Frankreich & Italien: zwei blaue Streifen",
+     "w": "Vehicle registration plates of France",
+     "en": "France since 2009 and Italy since 1999 have blue strips on both ends (France: region logo on the right). Old French plates: white front, yellow rear, or black.",
+     "de": "Frankreich seit 2009 und Italien seit 1999 mit blauen Streifen an beiden Enden (Frankreich: Regionslogo rechts). Alte französische: vorne weiß, hinten gelb oder schwarz."
+    },
+    {
+     "n": "Spain, Portugal, Belgium",
+     "n_de": "Spanien, Portugal, Belgien",
+     "w": "Vehicle registration plates of Spain",
+     "en": "Spain since 2000: 4 digits + 3 letters, no province. Portugal: yellow strip on the right with the year. Belgium: red letters on white.",
+     "de": "Spanien seit 2000: 4 Ziffern + 3 Buchstaben, keine Provinz. Portugal: gelber Streifen rechts mit Jahr. Belgien: rote Schrift auf Weiß.",
+     "file": "Matrícula automovilística España 1971 A 0849 CS banda UE.jpg"
+    },
+    {
+     "n": "Outside the EU",
+     "n_de": "Außerhalb der EU",
+     "en": "Switzerland: canton crest, no EU strip. Russia: flag and region number on the right. USA: colourful state plates. Japan: small plates, yellow for kei cars. Brazil: blue Mercosur band since 2018.",
+     "de": "Schweiz: Kantonswappen, kein EU-Streifen. Russland: Flagge und Regionsnummer rechts. USA: bunte Bundesstaaten-Schilder. Japan: kleine Schilder, gelb für Kei-Cars. Brasilien: blaues Mercosur-Band seit 2018.",
+     "cat": "Vehicle registration plates of Russia"
+    }
    ]
   },
   {
    "id": "built",
    "icon": "🏗️",
-   "title": {"en": "When landmarks appeared", "de": "Wann Wahrzeichen entstanden"},
-   "lead": {"en": "If a building is in the photo, the photo is newer; if it should be there and isn't, the photo is older.", "de": "Ist ein Bauwerk im Foto, ist das Foto neuer; fehlt es, obwohl es da sein müsste, ist das Foto älter."},
+   "title": {
+    "en": "When landmarks appeared",
+    "de": "Wann Wahrzeichen entstanden"
+   },
+   "lead": {
+    "en": "If a building is in the photo, the photo is newer; if it should be there and isn't, the photo is older.",
+    "de": "Ist ein Bauwerk im Foto, ist das Foto neuer; fehlt es, obwohl es da sein müsste, ist das Foto älter."
+   },
    "items": [
-    {"n": "Eiffel Tower · 1889", "n_de": "Eiffelturm · 1889", "w": "Eiffel Tower", "en": "Paris skyline anchor since 1889; La Défense towers behind it from the late 1960s.", "de": "Pariser Wahrzeichen seit 1889; die Hochhäuser von La Défense dahinter ab den späten 1960ern."},
-    {"n": "Empire State · 1931", "w": "Empire State Building", "en": "Tallest building 1931–1970. Twin Towers stood 1973–2001; One World Trade Center from 2014.", "de": "Höchstes Gebäude 1931–1970. Die Twin Towers standen 1973–2001; das One World Trade Center ab 2014."},
-    {"n": "Berlin Wall · 1961–1989", "n_de": "Berliner Mauer · 1961–1989", "w": "Berlin Wall", "en": "Wall built August 1961, opened November 1989. TV tower (Fernsehturm) since 1969.", "de": "Mauer gebaut im August 1961, geöffnet im November 1989. Fernsehturm seit 1969."},
-    {"n": "Sydney Opera House · 1973", "w": "Sydney Opera House", "en": "Shells finished 1973; the Harbour Bridge is from 1932.", "de": "Muscheldach fertig 1973; die Harbour Bridge ist von 1932."},
-    {"n": "CN Tower · 1976", "w": "CN Tower", "en": "Toronto's tower from 1976; the Petronas Towers in Kuala Lumpur from 1998, Taipei 101 from 2004.", "de": "Torontos Turm seit 1976; die Petronas Towers in Kuala Lumpur seit 1998, Taipei 101 seit 2004."},
-    {"n": "London Eye · 2000", "w": "London Eye", "en": "From 2000; the Gherkin 2004, the Shard 2012. Before ~2000 the City of London had few towers.", "de": "Seit 2000; die Gurke 2004, der Shard 2012. Vor ~2000 hatte die City of London kaum Hochhäuser."},
-    {"n": "Burj Khalifa · 2010", "w": "Burj Khalifa", "en": "Dubai's skyline barely existed before the late 1990s (Burj Al Arab 1999); Burj Khalifa opened 2010.", "de": "Dubais Skyline gab es vor den späten 1990ern kaum (Burj Al Arab 1999); der Burj Khalifa eröffnete 2010."},
-    {"n": "Shanghai Pudong · 1990s", "w": "Oriental Pearl Tower", "en": "Pudong was fields until the 1990s: Oriental Pearl Tower 1994, Jin Mao 1999, Shanghai Tower 2015.", "de": "Pudong war bis in die 1990er Feld: Oriental Pearl Tower 1994, Jin Mao 1999, Shanghai Tower 2015."}
+    {
+     "n": "Eiffel Tower · 1889",
+     "n_de": "Eiffelturm · 1889",
+     "w": "Eiffel Tower",
+     "en": "Paris skyline anchor since 1889; La Défense towers behind it from the late 1960s.",
+     "de": "Pariser Wahrzeichen seit 1889; die Hochhäuser von La Défense dahinter ab den späten 1960ern."
+    },
+    {
+     "n": "Empire State · 1931",
+     "w": "Empire State Building",
+     "en": "Tallest building 1931–1970. Twin Towers stood 1973–2001; One World Trade Center from 2014.",
+     "de": "Höchstes Gebäude 1931–1970. Die Twin Towers standen 1973–2001; das One World Trade Center ab 2014."
+    },
+    {
+     "n": "Berlin Wall · 1961–1989",
+     "n_de": "Berliner Mauer · 1961–1989",
+     "w": "Berlin Wall",
+     "en": "Wall built August 1961, opened November 1989. TV tower (Fernsehturm) since 1969.",
+     "de": "Mauer gebaut im August 1961, geöffnet im November 1989. Fernsehturm seit 1969."
+    },
+    {
+     "n": "Sydney Opera House · 1973",
+     "w": "Sydney Opera House",
+     "en": "Shells finished 1973; the Harbour Bridge is from 1932.",
+     "de": "Muscheldach fertig 1973; die Harbour Bridge ist von 1932."
+    },
+    {
+     "n": "CN Tower · 1976",
+     "w": "CN Tower",
+     "en": "Toronto's tower from 1976; the Petronas Towers in Kuala Lumpur from 1998, Taipei 101 from 2004.",
+     "de": "Torontos Turm seit 1976; die Petronas Towers in Kuala Lumpur seit 1998, Taipei 101 seit 2004."
+    },
+    {
+     "n": "London Eye · 2000",
+     "w": "London Eye",
+     "en": "From 2000; the Gherkin 2004, the Shard 2012. Before ~2000 the City of London had few towers.",
+     "de": "Seit 2000; die Gurke 2004, der Shard 2012. Vor ~2000 hatte die City of London kaum Hochhäuser."
+    },
+    {
+     "n": "Burj Khalifa · 2010",
+     "w": "Burj Khalifa",
+     "en": "Dubai's skyline barely existed before the late 1990s (Burj Al Arab 1999); Burj Khalifa opened 2010.",
+     "de": "Dubais Skyline gab es vor den späten 1990ern kaum (Burj Al Arab 1999); der Burj Khalifa eröffnete 2010."
+    },
+    {
+     "n": "Shanghai Pudong · 1990s",
+     "w": "Oriental Pearl Tower",
+     "en": "Pudong was fields until the 1990s: Oriental Pearl Tower 1994, Jin Mao 1999, Shanghai Tower 2015.",
+     "de": "Pudong war bis in die 1990er Feld: Oriental Pearl Tower 1994, Jin Mao 1999, Shanghai Tower 2015."
+    }
    ]
   },
   {
    "id": "flags",
    "icon": "🏳️",
-   "title": {"en": "Flags that changed", "de": "Flaggen, die sich änderten"},
-   "lead": {"en": "A flag in the photo can date it to a few years.", "de": "Eine Flagge im Foto kann es auf wenige Jahre datieren."},
+   "title": {
+    "en": "Flags that changed",
+    "de": "Flaggen, die sich änderten"
+   },
+   "lead": {
+    "en": "A flag in the photo can date it to a few years.",
+    "de": "Eine Flagge im Foto kann es auf wenige Jahre datieren."
+   },
    "items": [
-    {"n": "USA · 50 stars 1960", "n_de": "USA · 50 Sterne 1960", "w": "Flag of the United States", "en": "48 stars 1912–1959, 49 in 1959–60, 50 since July 1960.", "de": "48 Sterne 1912–1959, 49 in 1959–60, 50 seit Juli 1960."},
-    {"n": "Canada · maple leaf 1965", "n_de": "Kanada · Ahornblatt 1965", "w": "Flag of Canada", "en": "Before 1965 Canada flew the Red Ensign (red with Union Jack).", "de": "Vor 1965 nutzte Kanada die Red Ensign (rot mit Union Jack)."},
-    {"n": "Soviet Union · until 1991", "n_de": "Sowjetunion · bis 1991", "w": "Flag of the Soviet Union", "en": "Red flag with hammer and sickle until December 1991; then Russia's white-blue-red tricolour.", "de": "Rote Flagge mit Hammer und Sichel bis Dezember 1991; dann Russlands Weiß-Blau-Rot."},
-    {"n": "Germany · East & West", "n_de": "Deutschland · Ost & West", "w": "Flag of East Germany", "en": "East Germany's flag had a hammer and compass emblem (1959–1990). Nazi flags only 1933–1945.", "de": "Die DDR-Flagge hatte Hammer und Zirkel (1959–1990). NS-Flaggen nur 1933–1945."},
-    {"n": "South Africa · 1994", "n_de": "Südafrika · 1994", "w": "Flag of South Africa", "en": "The colourful Y flag since 1994; before, orange-white-blue with small flags in the middle.", "de": "Die bunte Y-Flagge seit 1994; davor Orange-Weiß-Blau mit kleinen Flaggen in der Mitte."},
-    {"n": "EU flag · 1985", "n_de": "EU-Flagge · 1985", "w": "Flag of Europe", "en": "Twelve stars on blue, used by the EU institutions from 1985/86; common on buildings and plates from the 1990s.", "de": "Zwölf Sterne auf Blau, von den EU-Institutionen ab 1985/86 genutzt; an Gebäuden und Schildern ab den 1990ern üblich."}
+    {
+     "n": "USA · 50 stars 1960",
+     "n_de": "USA · 50 Sterne 1960",
+     "w": "Flag of the United States",
+     "en": "48 stars 1912–1959, 49 in 1959–60, 50 since July 1960.",
+     "de": "48 Sterne 1912–1959, 49 in 1959–60, 50 seit Juli 1960."
+    },
+    {
+     "n": "Canada · maple leaf 1965",
+     "n_de": "Kanada · Ahornblatt 1965",
+     "w": "Flag of Canada",
+     "en": "Before 1965 Canada flew the Red Ensign (red with Union Jack).",
+     "de": "Vor 1965 nutzte Kanada die Red Ensign (rot mit Union Jack)."
+    },
+    {
+     "n": "Soviet Union · until 1991",
+     "n_de": "Sowjetunion · bis 1991",
+     "w": "Flag of the Soviet Union",
+     "en": "Red flag with hammer and sickle until December 1991; then Russia's white-blue-red tricolour.",
+     "de": "Rote Flagge mit Hammer und Sichel bis Dezember 1991; dann Russlands Weiß-Blau-Rot."
+    },
+    {
+     "n": "Germany · East & West",
+     "n_de": "Deutschland · Ost & West",
+     "w": "Flag of East Germany",
+     "en": "East Germany's flag had a hammer and compass emblem (1959–1990). Nazi flags only 1933–1945.",
+     "de": "Die DDR-Flagge hatte Hammer und Zirkel (1959–1990). NS-Flaggen nur 1933–1945."
+    },
+    {
+     "n": "South Africa · 1994",
+     "n_de": "Südafrika · 1994",
+     "w": "Flag of South Africa",
+     "en": "The colourful Y flag since 1994; before, orange-white-blue with small flags in the middle.",
+     "de": "Die bunte Y-Flagge seit 1994; davor Orange-Weiß-Blau mit kleinen Flaggen in der Mitte."
+    },
+    {
+     "n": "EU flag · 1985",
+     "n_de": "EU-Flagge · 1985",
+     "w": "Flag of Europe",
+     "en": "Twelve stars on blue, used by the EU institutions from 1985/86; common on buildings and plates from the 1990s.",
+     "de": "Zwölf Sterne auf Blau, von den EU-Institutionen ab 1985/86 genutzt; an Gebäuden und Schildern ab den 1990ern üblich."
+    }
    ]
   },
   {
    "id": "borders",
    "icon": "🧭",
-   "title": {"en": "Countries & money that changed", "de": "Länder & Geld, die sich änderten"},
-   "lead": {"en": "Signs, prices and names can only appear in certain years.", "de": "Schilder, Preise und Namen können nur in bestimmten Jahren auftauchen."},
+   "title": {
+    "en": "Countries & money that changed",
+    "de": "Länder & Geld, die sich änderten"
+   },
+   "lead": {
+    "en": "Signs, prices and names can only appear in certain years.",
+    "de": "Schilder, Preise und Namen können nur in bestimmten Jahren auftauchen."
+   },
    "items": [
-    {"n": "Euro cash · 2002", "n_de": "Euro-Bargeld · 2002", "w": "Euro", "en": "Prices in € only from 2002 (Slovenia 2007, Slovakia 2009, Baltics 2011–15, Croatia 2023). Before: marks, francs, lira, pesetas…", "de": "Preise in € erst ab 2002 (Slowenien 2007, Slowakei 2009, Baltikum 2011–15, Kroatien 2023). Davor: Mark, Franc, Lira, Peseta…"},
-    {"n": "Germany reunited · 1990", "n_de": "Wiedervereinigung · 1990", "w": "German reunification", "en": "East Germany (DDR) existed 1949–1990: Trabants, grey facades, Russian-style signs.", "de": "Die DDR bestand 1949–1990: Trabis, graue Fassaden, sowjetisch geprägte Schilder."},
-    {"n": "USSR breaks up · 1991", "n_de": "Ende der UdSSR · 1991", "w": "Dissolution of the Soviet Union", "en": "15 new countries in 1991; Leningrad became Saint Petersburg again in 1991.", "de": "15 neue Staaten 1991; Leningrad heißt seit 1991 wieder Sankt Petersburg."},
-    {"n": "Yugoslavia · until 1991–92", "n_de": "Jugoslawien · bis 1991–92", "w": "Breakup of Yugoslavia", "en": "One country until 1991–92; Czechoslovakia split into Czechia and Slovakia in 1993.", "de": "Ein Staat bis 1991–92; die Tschechoslowakei teilte sich 1993 in Tschechien und Slowakei."},
-    {"n": "Hong Kong · 1997", "w": "Handover of Hong Kong", "en": "British colony until 1997 (Union Jack, colonial police); Macau went to China in 1999.", "de": "Britische Kolonie bis 1997 (Union Jack, Kolonialpolizei); Macau ging 1999 an China."},
-    {"n": "UK decimal money · 1971", "n_de": "UK-Dezimalgeld · 1971", "w": "Decimal Day", "en": "Shillings and pence (s/d) on price tags before February 1971.", "de": "Shilling und Pence (s/d) auf Preisschildern vor Februar 1971."}
+    {
+     "n": "Euro cash · 2002",
+     "n_de": "Euro-Bargeld · 2002",
+     "w": "Euro",
+     "en": "Prices in € only from 2002 (Slovenia 2007, Slovakia 2009, Baltics 2011–15, Croatia 2023). Before: marks, francs, lira, pesetas…",
+     "de": "Preise in € erst ab 2002 (Slowenien 2007, Slowakei 2009, Baltikum 2011–15, Kroatien 2023). Davor: Mark, Franc, Lira, Peseta…"
+    },
+    {
+     "n": "Germany reunited · 1990",
+     "n_de": "Wiedervereinigung · 1990",
+     "w": "German reunification",
+     "en": "East Germany (DDR) existed 1949–1990: Trabants, grey facades, Russian-style signs.",
+     "de": "Die DDR bestand 1949–1990: Trabis, graue Fassaden, sowjetisch geprägte Schilder."
+    },
+    {
+     "n": "USSR breaks up · 1991",
+     "n_de": "Ende der UdSSR · 1991",
+     "w": "Dissolution of the Soviet Union",
+     "en": "15 new countries in 1991; Leningrad became Saint Petersburg again in 1991.",
+     "de": "15 neue Staaten 1991; Leningrad heißt seit 1991 wieder Sankt Petersburg."
+    },
+    {
+     "n": "Yugoslavia · until 1991–92",
+     "n_de": "Jugoslawien · bis 1991–92",
+     "w": "Breakup of Yugoslavia",
+     "en": "One country until 1991–92; Czechoslovakia split into Czechia and Slovakia in 1993.",
+     "de": "Ein Staat bis 1991–92; die Tschechoslowakei teilte sich 1993 in Tschechien und Slowakei."
+    },
+    {
+     "n": "Hong Kong · 1997",
+     "w": "Handover of Hong Kong",
+     "en": "British colony until 1997 (Union Jack, colonial police); Macau went to China in 1999.",
+     "de": "Britische Kolonie bis 1997 (Union Jack, Kolonialpolizei); Macau ging 1999 an China."
+    },
+    {
+     "n": "UK decimal money · 1971",
+     "n_de": "UK-Dezimalgeld · 1971",
+     "w": "Decimal Day",
+     "en": "Shillings and pence (s/d) on price tags before February 1971.",
+     "de": "Shilling und Pence (s/d) auf Preisschildern vor Februar 1971."
+    }
    ]
   },
   {
    "id": "tech",
    "icon": "📱",
-   "title": {"en": "Technology in the picture", "de": "Technik im Bild"},
-   "lead": {"en": "The newest device in a photo sets the earliest possible year.", "de": "Das neueste Gerät im Foto bestimmt das frühestmögliche Jahr."},
+   "title": {
+    "en": "Technology in the picture",
+    "de": "Technik im Bild"
+   },
+   "lead": {
+    "en": "The newest device in a photo sets the earliest possible year.",
+    "de": "Das neueste Gerät im Foto bestimmt das frühestmögliche Jahr."
+   },
    "items": [
-    {"n": "Colour photos", "n_de": "Farbfotos", "w": "Kodachrome", "en": "Almost all photos are black and white before ~1940; colour slides (Kodachrome) from 1936, colour snapshots common from the late 1960s.", "de": "Fast alle Fotos sind vor ~1940 schwarzweiß; Farbdias (Kodachrome) ab 1936, Farbschnappschüsse ab den späten 1960ern üblich."},
-    {"n": "TV aerials & dishes", "n_de": "Antennen & Schüsseln", "w": "Satellite dish", "en": "Rooftop TV aerials spread in the 1950s–60s; satellite dishes on balconies from the late 1980s.", "de": "Dachantennen ab den 1950er–60ern; Satellitenschüsseln an Balkonen ab den späten 1980ern."},
-    {"n": "Mobile phones", "n_de": "Handys", "w": "Mobile phone", "en": "Brick phones in the late 1980s, small phones by the late 1990s, smartphones everywhere from 2007–2010.", "de": "Knochen-Handys Ende der 1980er, kleine Handys Ende der 1990er, Smartphones überall ab 2007–2010."},
-    {"n": "Flat screens & LED", "n_de": "Flachbildschirme & LED", "w": "Flat-panel display", "en": "Bulky CRT screens until the mid-2000s; flat screens and LED billboards after that.", "de": "Klobige Röhrenbildschirme bis Mitte der 2000er; danach Flachbildschirme und LED-Werbetafeln."},
-    {"n": "E-scooters", "n_de": "E-Scooter", "w": "Electric kick scooter", "en": "Rental e-scooters on city pavements from 2017–2019.", "de": "Leih-E-Scooter auf Gehwegen ab 2017–2019."}
+    {
+     "n": "Colour photos",
+     "n_de": "Farbfotos",
+     "w": "Kodachrome",
+     "en": "Almost all photos are black and white before ~1940; colour slides (Kodachrome) from 1936, colour snapshots common from the late 1960s.",
+     "de": "Fast alle Fotos sind vor ~1940 schwarzweiß; Farbdias (Kodachrome) ab 1936, Farbschnappschüsse ab den späten 1960ern üblich.",
+     "file": "London , Kodachrome by Chalmers Butterfield edit.jpg"
+    },
+    {
+     "n": "TV aerials & dishes",
+     "n_de": "Antennen & Schüsseln",
+     "w": "Satellite dish",
+     "en": "Rooftop TV aerials spread in the 1950s–60s; satellite dishes on balconies from the late 1980s.",
+     "de": "Dachantennen ab den 1950er–60ern; Satellitenschüsseln an Balkonen ab den späten 1980ern.",
+     "file": "Multiple Antenna.JPG"
+    },
+    {
+     "n": "Mobile phones",
+     "n_de": "Handys",
+     "w": "Mobile phone",
+     "en": "Brick phones in the late 1980s, small phones by the late 1990s, smartphones everywhere from 2007–2010.",
+     "de": "Knochen-Handys Ende der 1980er, kleine Handys Ende der 1990er, Smartphones überall ab 2007–2010."
+    },
+    {
+     "n": "Flat screens & LED",
+     "n_de": "Flachbildschirme & LED",
+     "w": "Flat-panel display",
+     "en": "Bulky CRT screens until the mid-2000s; flat screens and LED billboards after that.",
+     "de": "Klobige Röhrenbildschirme bis Mitte der 2000er; danach Flachbildschirme und LED-Werbetafeln."
+    },
+    {
+     "n": "E-scooters",
+     "n_de": "E-Scooter",
+     "w": "Electric kick scooter",
+     "en": "Rental e-scooters on city pavements from 2017–2019.",
+     "de": "Leih-E-Scooter auf Gehwegen ab 2017–2019."
+    }
    ]
   }
  ]
