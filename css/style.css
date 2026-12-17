@@ -766,3 +766,35 @@ td.num .bar { display: inline-block; width: 80px; vertical-align: middle; margin
 .pltext p { margin: 0; font-size: .86rem; line-height: 1.45; color: var(--mute); }
 .fagrid { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
 .facard .card.pic { aspect-ratio: 16/10; }
+/* map label language toggle */
+.maplang { font: 600 .78rem/1 inherit; padding: 7px 10px; border-radius: 8px; border: 1px solid #0003; background: #fff; color: #222; cursor: pointer; box-shadow: 0 1px 4px #0003; }
+/* zoomable round photo */
+.media.zoomable { touch-action: none; cursor: zoom-in; }
+.media.zoomable.zoomed { cursor: grab; }
+.media.zoomable img { transition: transform .08s linear; will-change: transform; }
+.zoomctl { position: absolute; right: 8px; bottom: 8px; display: flex; gap: 4px; z-index: 2; }
+.zoomctl button { width: 32px; height: 32px; border-radius: 8px; border: 1px solid #fff3; background: #000a; color: #fff; font-size: 1.1rem; cursor: pointer; }
+.zoomctl button:hover { background: #000d; }
+/* third header bar: timeline chapters */
+.top .subnav2 { padding-top: 0; }
+.top .subnav2 a { font-size: .84rem; padding: 4px 12px; }
+.strand { scroll-margin-top: calc(var(--toph, 62px) + 12px); }
+.strahl { cursor: grab; user-select: none; }
+.strahl.dragging { cursor: grabbing; scroll-snap-type: none; }
+.strahl.dragging .card { pointer-events: none; }
+/* report form */
+.repform { display: grid; gap: 12px; }
+.repreasons { border: 0; padding: 0; margin: 0; display: grid; gap: 6px; }
+.repreasons label { display: flex; gap: 8px; align-items: center; cursor: pointer; }
+.repform textarea { width: 100%; font: inherit; background: var(--card); color: var(--ink); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; resize: vertical; }
+/* home: Full round on top, modes in categories */
+.modegroup.featured { margin-top: 28px; }
+h2.grouphead { margin: 0 0 14px; font-size: 1.3rem; }
+h2.grouphead small { color: var(--mute); font-size: .88rem; font-weight: 400; }
+.card.mode.feature { flex-direction: row; min-height: 220px; }
+.card.mode.feature .cover { width: 46%; height: auto; flex: none; }
+.card.mode.feature .body { padding: 22px 24px; justify-content: center; }
+.card.mode.feature h3 { font-size: 1.6rem; margin: 2px 0 8px; }
+.card.mode.feature p { flex: 0; font-size: .98rem; }
+.card.mode.feature .row { align-items: center; gap: 12px; }
+@media (max-width: 600px) { .card.mode.feature { flex-direction: column; } .card.mode.feature .cover { width: auto; height: 140px; } }

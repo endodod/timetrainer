@@ -98,6 +98,16 @@ window.I18N = (function () {
     // sheets, learn
     'Learn gallery': 'Lerngalerie', 'Print': 'Drucken', 'Nothing matches.': 'Keine Treffer.', 'Filter…': 'Filtern…',
     // filters
+    'Must know (Stalin, Churchill, JFK…)': 'Muss man kennen (Stalin, Churchill, JFK…)', 'US presidents': 'US-Präsidenten', 'Must know (D-Day, Berlin Wall, 9/11…)': 'Muss man kennen (D-Day, Mauer, 9/11…)',
+    'Must know': 'Muss man kennen', 'The tells that come up in almost every round': 'Hinweise, die in fast jeder Runde vorkommen', 'People': 'Menschen', 'Faces, clothes and hair date a photo to a few years': 'Gesichter, Kleidung und Haare datieren ein Foto auf wenige Jahre',
+    'Places': 'Orte', 'Pin the country and the city': 'Land und Stadt finden', 'Dating': 'Datieren', 'Get the year from the whole picture': 'Das Jahr aus dem ganzen Bild lesen', 'The real thing': 'Wie im echten Spiel',
+    '⭐ Must-know people': '⭐ Wichtige Personen', '⭐ Must-know events': '⭐ Wichtige Ereignisse', 'Click and drag a strand to move through time.': 'Einen Strang anklicken und ziehen, um durch die Zeit zu gehen.',
+    '🚩 Report picture': '🚩 Bild melden', '🚩 Reported': '🚩 Gemeldet', 'Send report': 'Meldung senden', 'Cancel': 'Abbrechen', 'Which picture?': 'Welches Bild?', 'All of them': 'Alle',
+    "Doesn't fit this game mode": 'Passt nicht zu diesem Modus', "Doesn't show what it should": 'Zeigt nicht, was es soll', 'Wrong year': 'Falsches Jahr', 'Wrong location': 'Falscher Ort', 'Something else': 'Etwas anderes',
+    'Details (optional)': 'Details (optional)', 'e.g. the photo is from 1975, not 1962': 'z. B. das Foto ist von 1975, nicht 1962',
+    'Tell us what is wrong. The picture is hidden for you right away, and a GitHub issue opens with the details filled in so it can be fixed for everyone.': 'Was stimmt nicht? Das Bild wird für dich sofort ausgeblendet, und ein vorausgefülltes GitHub-Issue öffnet sich, damit es für alle korrigiert werden kann.',
+    "Thanks! The picture won't come up again for you.": 'Danke! Das Bild kommt bei dir nicht mehr vor.',
+    'Names in English. Click for local names': 'Namen auf Englisch. Klicken für Landessprache', 'Local names. Click for English names': 'Namen in Landessprache. Klicken für Englisch',
     'All decades': 'Alle Jahrzehnte', 'All eras': 'Alle Epochen', 'All events': 'Alle Ereignisse', 'All gadgets': 'Alle Geräte', 'All styles': 'Alle Frisuren',
     'All vehicles': 'Alle Fahrzeuge', 'Everyone': 'Alle Personen', 'Everything': 'Alles', 'Whole world': 'Ganze Welt', '2000–today': '2000–heute',
     'Europe': 'Europa', 'Americas': 'Amerika', 'Asia & Oceania': 'Asien & Ozeanien', 'Africa & Middle East': 'Afrika & Naher Osten', 'Asia': 'Asien', 'Africa': 'Afrika',

@@ -8,14 +8,12 @@ Picture-based training for **TimeGuessr** (1900–today), made for practising 2v
 |---|---|---|
 | 🌍 Full round | One everyday photo taken in a given year, from real photo archives (see [Photo sources](#photo-sources)): US photos mostly from the Library of Congress, European ones mostly from Europeana's photo archives, the rest of the world from Wikimedia Commons "*year* in *country*" categories. 59 countries and former states (Soviet Union, Yugoslavia, Czechoslovakia, Russian Empire…), 1900 to last year | **Year and place**, like a real TimeGuessr round: drag the time scale and drop a pin. Scored like TimeGuessr, up to 5,000 + 5,000 per round (5 rounds = 50,000). Geotagged photos are scored to the exact spot; US photos to their city (big cities) or state; otherwise anywhere in the country counts as the right place |
 | 🚗 Cars | Photo of a car model (143 everyday models, 1901–2024, incl. Eastern Bloc, Latin America, India) | Launch year (slider) |
-| 👗 Outfits | Thousands of pictures from the Commons *Fashion in 1900 … Fashion in 2025* categories (exact year), or the classic Wikipedia *fashion by decade* set; optional single-decade focus | Year (slider; narrowed to the decade when focusing), from the exact-year set, the classic set or both mixed (default) |
+| 👗 Outfits | Thousands of pictures from the Commons *Fashion in 1900 … Fashion in 2025* categories (exact year), or the classic Wikipedia *fashion by decade* set; optional era focus (1900–1945, 1945–1980, 1980–2000, 2000–today) | Year (slider; narrowed to the decade when focusing), from the exact-year set, the classic set or both mixed (default) |
 | 🔤 Languages | Street signs in 54 languages: Spain vs Latin America, Portugal vs Brazil, Nordic, Baltic, Cyrillic, Central/Eastern Europe, East/South/Southeast Asia, Middle East | Mixed (default), language (4 choices from the same family), or **type the language name**: right variant 1000, right language but wrong variant (e.g. Spain vs Latin America) 700, same family 250; aliases and small typos accepted |
 | 🚘 Plates | Current and historic plates for 60 countries | Mixed (default), country (4 choices from the same region), or **where is it from?** (pin the country on the map; anywhere in the country counts) |
 | 🏙️ Landmarks | 67 towers, bridges and buildings 1902–2019 (Twin Towers, Burj Khalifa, Shard, Pudong, …) | Mixed (default), **where is it?** Drop a pin on a world map (scored by distance), or year completed (slider) |
 | 🏛️ Architecture | **Everyday homes, apartment blocks and streets**: about 60 building types across 11 world regions (North & Latin America, UK, Western/Northern & Southern Europe, Eastern Bloc, Middle East & Africa, South, East & Southeast Asia, Oceania), with pictures from each type's Wikipedia article and Commons categories. Plus 96 famous buildings in 16 styles, picked from city skylines and streets rather than architect showpiece villas (Art Nouveau → Art Deco → Bauhaus → Brutalism → Postmodern → parametric) | **Where is it?** only: famous buildings on the map (pin), everyday types by part of the world (4 choices), or both mixed (default) |
-| 🚋 Public transport | 73 trams, buses, trolleybuses, metros, trains and taxis (Routemaster, Tatra T3, Ikarus, PCC, Shinkansen, TGV, jeepney, …) | **Where does it run?** (map pin; the nearest city it runs in counts), or year introduced (slider), or both mixed (default) |
-| 🪖 Uniforms & helmets | 28 helmets, headgear and camouflage patterns (Pickelhaube, Brodie, Stahlhelm, SSh-40, M1, Flecktarn, CADPAT, MultiCam, EMR, …) | **Which army?** (map pin) or years in use (slider), or both mixed (default) |
-| 🧑‍💼 People | 90 leaders, royals, revolutionaries and icons (Churchill, Stalin, Mao, JFK, de Gaulle, Gandhi, Castro, Thatcher, Mandela, Elvis, …) | **Who is this?** (4 choices), when they were in power (slider), or which country (map pin) |
+| 🧑‍💼 People | 90 leaders, royals, revolutionaries and icons (Churchill, Stalin, Mao, JFK, de Gaulle, Gandhi, Castro, Thatcher, Mandela, Elvis, …) | **Who is this?** (4 choices), when they were in power (slider), or which country (map pin). Focus: *Must know* (Stalin, Churchill, JFK, Gandhi…), *US presidents*, or by kind |
 | 📰 Events | 96 famous, much-photographed events 1906–2023: the Hindenburg, San Francisco 1906, the Blitz, D-Day, the Coronation, the Berlin Wall going up and coming down, Woodstock, Apollo 11, Olympic Games, earthquakes, revolutions, 9/11, COVID lockdowns (`tools/make_events.py`) | **When was it?** (time scale), **where?** (map pin) or **which event is this?** (4 choices). Only Commons photos dated to the event's own years are used, so memorials and anniversaries don't teach the wrong year |
 | 📱 Tech & gadgets | 72 phones, cameras, sound & video, computers & consoles and street tech (Model 500 phone, Brownie, Walkman, VHS, Commodore 64, iPhone, ATM, QR code, e-scooters…) | When it first came out (time scale) or what it is (4 choices) |
 | 💇 Haircuts | 32 hairstyles, moustaches and beards (Gibson Girl updo, flapper bob, finger waves, victory rolls, beehive, Beatles mop-top, afro, Farrah flick, punk mohawk, Jheri curl, mullet, frosted tips, man bun, handlebar and pencil moustaches…). Only photos dated to the style's own era are used, because most Commons photos of retro styles are modern shots of vintage fans | When it was in fashion (time scale; styles that came back, like the undercut, score in both eras) or its name (4 choices) |
@@ -32,7 +30,7 @@ Picture-based training for **TimeGuessr** (1900–today), made for practising 2v
   Outfits are browsable year by year (1900–today); Architecture has a famous-buildings page by style and an everyday-buildings page by region.
 * **Cheat sheets** (all picture-based):
   * *📅 Timeline (Zeitstrahl):* one strand each for cars, hairstyles, clothes and the military (helmet, uniform, main rifle and truck),
-    with 2–4 pictures stacked per decade (1900s → 2020s) and a short note. Scrolling the mouse wheel over a strand moves through time. Each strand ends with an estimate of how
+    with 2–4 pictures stacked per decade (1900s → 2020s) and a short note. Click and drag a strand to move through time; the chapters (cars, hair, clothes, military) sit in a third header bar. Each strand ends with an estimate of how
     many years late a look reaches other regions (e.g. cars +10–20 years in the Eastern Bloc).
   * *🗺️ Map (Karte):* flags, domain endings and languages of 99 countries on a zoomable map, with a searchable list.
     Two modes: each country filled with its flag, or each country coloured by language (a language spoken in several countries
@@ -43,11 +41,16 @@ Picture-based training for **TimeGuessr** (1900–today), made for practising 2v
     and one from the 1950s/60s.
 * **English / Deutsch:** switch the language in the header (the first visit follows the browser's language). The interface, modes,
   questions, results and all cheat sheets are translated; the long round explanations from the data files are still English.
-* **Map guessing:** place questions (Landmarks, Architecture, Public transport, Uniforms, People) are answered by dropping a pin on an OpenStreetMap map
+* **Map guessing:** place questions (Landmarks, Architecture, People, Events, Plates) are answered by dropping a pin on an OpenStreetMap map
   (Leaflet). Within 25 km scores 1000 (for vehicles, armies and people it is a radius that fits the country); the score then falls off with
-  distance (~620 at 500 km, ~140 at 2,000 km). The Landmarks, Architecture and Public transport learn pages show every place on a map.
+  distance (~620 at 500 km, ~140 at 2,000 km). The Landmarks and Architecture learn pages show every place on a map.
 * **Fast rounds:** the next round (question and picture) is prepared while you play the current one, galleries use small
   standard-size thumbnails, and lookups are cached in your browser.
+* **Home page:** Full round on top, then the modes by category: ⭐ Must know (cars, flags, languages, events), 🧑 People (people, outfits, haircuts), 📍 Places, 📅 Dating.
+* **Map labels:** every pin map has a 🌐 button to switch between local names (OpenStreetMap) and English names (Esri street map). Your choice is remembered.
+* **Zoom:** in a Full round, zoom into the photo with the mouse wheel, a pinch or the +/− buttons, and drag to look around.
+* **🚩 Report picture:** after any round, report a picture that doesn't fit the mode, doesn't show the item, or has a wrong year or place. It is hidden for you at once
+  (not in challenge games) and a pre-filled GitHub issue with the label `report` opens, to be reviewed in the repository's Issues tab.
 * **Timer:** optional 60 / 30 / 15 s per round, to practise under ranked pressure.
 * **Weak spots:** items you miss come back more often (stored in your browser).
 * **📌 Missed photos:** every Full round or Era mix photo you score badly on (under 6,000 of 10,000, or 4+ years off in Era mix) goes

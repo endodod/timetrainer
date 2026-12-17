@@ -48,7 +48,7 @@ async function playToEnd(p, hash, answer) {
   await p.goto(BASE);
   const modes = await p.$$eval('.card.mode', as => as.map(a => a.getAttribute('href').split('/').pop()));
   if (modes.length < 10) fail(`home page lists only ${modes.length} modes`);
-  const learn = ['cars', 'outfits', 'plates', 'landmarks', 'architecture', 'houses', 'transport', 'uniforms', 'people', 'events', 'tech', 'hair', 'domains', 'flags', 'languages'];
+  const learn = ['cars', 'outfits', 'plates', 'landmarks', 'architecture', 'houses', 'people', 'events', 'tech', 'hair', 'domains', 'flags', 'languages'];
   const pages = ['#/', '#/sheets/zeitstrahl', '#/sheets/karte', '#/sheets/orte', '#/sheets/eras', '#/stats', '#/mode/review'].concat(modes.map(m => '#/mode/' + m), learn.map(m => '#/learn/' + m));
   for (const h of pages) {
     await check(h, async () => {
@@ -86,8 +86,11 @@ async function playToEnd(p, hash, answer) {
     const thin = await p.$$eval('.strand .era .stack', st => st.filter(s => s.querySelectorAll('.card').length < 2).length);
     if (thin) throw new Error(`${thin} decades have fewer than 2 pictures`);
     const before = await p.$eval('#tl-cars .strahl', el => el.scrollLeft);
-    await p.hover('#tl-cars .strahl'); await p.mouse.wheel(0, 600); await p.waitForTimeout(200);
-    if ((await p.$eval('#tl-cars .strahl', el => el.scrollLeft)) <= before) throw new Error('scrolling over a strand does not move through time');
+    const bx = await (await p.$('#tl-cars .strahl')).boundingBox();
+    await p.mouse.move(bx.x + bx.width * 0.8, bx.y + 60); await p.mouse.down();
+    await p.mouse.move(bx.x + bx.width * 0.3, bx.y + 60, { steps: 8 }); await p.mouse.up(); await p.waitForTimeout(100);
+    if ((await p.$eval('#tl-cars .strahl', el => el.scrollLeft)) <= before) throw new Error('dragging a strand does not move through time');
+    if ((await p.$$eval('#subnav2 a', a => a.length)) < 4) throw new Error('timeline chapters missing from the third bar');
     await p.goto(BASE + '#/sheets/karte');
     const all = await p.$$eval('.wm-row:not([hidden])', r => r.length);
     await p.fill('#wmq', '.de');
@@ -97,6 +100,9 @@ async function playToEnd(p, hash, answer) {
     await p.click('.wm-legend .lchip[data-l="Spanish"]');
     const es = await p.$$eval('.wm-row:not([hidden])', r => r.length);
     if (es < 10) throw new Error(`only ${es} Spanish-speaking countries`);
+    await p.click('.wm-legend .lchip[data-l="Spanish"]'); await p.click('.wm-legend .lchip[data-l="French"]');
+    const fr = await p.$$eval('.wm-row:not([hidden]) .wm-main > b', b => b.map(x => x.textContent));
+    if (!fr.includes('Chad')) throw new Error('French does not list Chad: ' + fr.join(', '));
     await p.goto(BASE + '#/sheets/orte');
     const cities = await p.$$eval('.plcity', c => c.length);
     const lonely = await p.$$eval('.plcity', c => c.filter(x => x.querySelectorAll('.plpics .card').length < 2).length);

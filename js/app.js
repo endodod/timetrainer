@@ -78,6 +78,40 @@
     // --img feeds the blurred backdrop that fills the letterbox around the picture.
     return `<figure class="media" style="--img:url(&quot;${esc(img.src)}&quot;)"><img src="${esc(img.src)}"${img.hi ? ` data-hi="${esc(img.hi)}"` : ''} alt="${esc(alt || 'quiz image')}" loading="eager" decoding="async" fetchpriority="high"></figure>`;
   }
+  /* Zoom into a round's photo: mouse wheel or pinch to zoom, drag to move, double-click (or ⟲) to reset. */
+  function zoomable(fig) {
+    const im = fig && $('img', fig); if (!im) return;
+    let z = 1, x = 0, y = 0; const pts = new Map(); let pinch = null, drag = null;
+    const apply = () => { im.style.transform = z === 1 ? '' : `translate(${x}px, ${y}px) scale(${z})`; fig.classList.toggle('zoomed', z > 1); };
+    const zoomAt = (nz, cx, cy) => {
+      nz = Math.max(1, Math.min(8, nz));
+      const r = fig.getBoundingClientRect(), px = cx - r.left - r.width / 2, py = cy - r.top - r.height / 2;
+      x = px - (px - x) * nz / z; y = py - (py - y) * nz / z; z = nz;
+      if (z === 1) { x = 0; y = 0; }
+      clampPan(); apply();
+    };
+    const clampPan = () => { const r = fig.getBoundingClientRect(), mx = r.width * (z - 1) / 2, my = r.height * (z - 1) / 2; x = Math.max(-mx, Math.min(mx, x)); y = Math.max(-my, Math.min(my, y)); };
+    im.style.transformOrigin = 'center center'; im.draggable = false;
+    fig.classList.add('zoomable');
+    fig.insertAdjacentHTML('beforeend', `<div class="zoomctl"><button type="button" data-z="1.6" aria-label="Zoom in">+</button><button type="button" data-z="0.625" aria-label="Zoom out">−</button><button type="button" data-z="0" aria-label="Reset zoom">⟲</button></div>`);
+    $$('.zoomctl button', fig).forEach(b => b.onclick = e => { e.stopPropagation(); const r = fig.getBoundingClientRect(), f = +b.dataset.z; zoomAt(f ? z * f : 1, r.left + r.width / 2, r.top + r.height / 2); });
+    fig.addEventListener('wheel', e => { e.preventDefault(); zoomAt(z * Math.exp(-e.deltaY * (e.deltaMode === 1 ? 0.05 : 0.0018)), e.clientX, e.clientY); }, { passive: false });
+    fig.addEventListener('dblclick', e => zoomAt(z > 1 ? 1 : 2.5, e.clientX, e.clientY));
+    fig.addEventListener('pointerdown', e => {
+      if (e.target.closest('.zoomctl')) return;
+      pts.set(e.pointerId, [e.clientX, e.clientY]); fig.setPointerCapture(e.pointerId);
+      if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch = { d: Math.hypot(a[0] - b[0], a[1] - b[1]), z }; drag = null; }
+      else if (pts.size === 1) drag = { sx: e.clientX - x, sy: e.clientY - y };
+    });
+    fig.addEventListener('pointermove', e => {
+      if (!pts.has(e.pointerId)) return;
+      pts.set(e.pointerId, [e.clientX, e.clientY]);
+      if (pinch && pts.size === 2) { const [a, b] = [...pts.values()]; zoomAt(pinch.z * Math.hypot(a[0] - b[0], a[1] - b[1]) / pinch.d, (a[0] + b[0]) / 2, (a[1] + b[1]) / 2); }
+      else if (drag && z > 1) { x = e.clientX - drag.sx; y = e.clientY - drag.sy; clampPan(); apply(); }
+    });
+    const up = e => { pts.delete(e.pointerId); if (pts.size < 2) pinch = null; if (!pts.size) drag = null; };
+    fig.addEventListener('pointerup', up); fig.addEventListener('pointercancel', up);
+  }
   // Archive photos show their small, fast thumbnail at once and swap to the sharper version (data-hi) once that has downloaded.
   document.addEventListener('load', e => {
     const im = e.target;
@@ -92,9 +126,26 @@
   const hasMap = () => !!window.L;
   const TILES = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
   const TILE_ATTR = '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors';
+  // English labels everywhere (Esri street map) instead of each country's own language and script (OpenStreetMap).
+  const TILES_EN = 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}';
+  const TILE_ATTR_EN = 'Tiles &copy; Esri, HERE, Garmin, &copy; OpenStreetMap contributors';
   function newMap(el, o = {}) {
     const map = L.map(el, Object.assign({ worldCopyJump: true, minZoom: 1, maxZoom: 17, zoomSnap: 0.5, zoomDelta: 0.5, wheelPxPerZoomLevel: 90 }, o));
-    L.tileLayer(TILES, { maxZoom: 19, attribution: TILE_ATTR }).addTo(map);
+    let en = store.get('tt_map_en', false), layer = null;
+    const setTiles = () => {
+      if (layer) map.removeLayer(layer);
+      layer = (en ? L.tileLayer(TILES_EN, { maxZoom: 19, attribution: TILE_ATTR_EN }) : L.tileLayer(TILES, { maxZoom: 19, attribution: TILE_ATTR })).addTo(map);
+      layer.bringToBack();
+    };
+    setTiles();
+    const Tog = L.Control.extend({ options: { position: 'topright' }, onAdd() {
+      const b = L.DomUtil.create('button', 'maplang'); b.type = 'button';
+      const label = () => { b.textContent = en ? '🌐 EN' : '🌐 Local'; b.title = t(en ? 'Names in English. Click for local names' : 'Local names. Click for English names'); };
+      label(); L.DomEvent.disableClickPropagation(b);
+      b.onclick = () => { en = !en; store.set('tt_map_en', en); setTiles(); label(); };
+      return b;
+    } });
+    new Tog().addTo(map);
     map.setView([28, 12], el.clientWidth < 520 ? 1 : 2);
     return map;
   }
@@ -181,6 +232,14 @@
 
   const mil = D.military.items;
   const PE = D.people, people = PE.items;
+  // "Must know" focus: the faces and events that come up again and again.
+  const MUST_PEOPLE = ['Joseph Stalin', 'Winston Churchill', 'John F. Kennedy', 'Adolf Hitler', 'Franklin D. Roosevelt', 'Mao Zedong', 'Mahatma Gandhi', 'Vladimir Lenin',
+    'Elizabeth II', 'Benito Mussolini', 'Fidel Castro', 'Che Guevara', 'Martin Luther King Jr.', 'Mikhail Gorbachev', 'Richard Nixon', 'Ronald Reagan', 'Barack Obama',
+    'Margaret Thatcher', 'Charles de Gaulle', 'Nelson Mandela', 'Elvis Presley', 'Marilyn Monroe', 'The Beatles', 'Charlie Chaplin', 'Vladimir Putin', 'Donald Trump'];
+  const MUST_EVENTS = ['Titanic sets sail', 'Russian Revolution', 'Wall Street Crash', 'Hindenburg disaster', 'The Blitz', 'Attack on Pearl Harbor', 'D-Day landings',
+    'Hiroshima and Nagasaki', 'Victory celebrations (V-E and V-J Day)', 'Coronation of Elizabeth II', 'Building the Berlin Wall', 'Kennedy assassination', 'March on Washington',
+    'Apollo 11', 'Woodstock', 'Chernobyl disaster', 'Fall of the Berlin Wall', 'Tiananmen Square protests', 'September 11 attacks', 'Hurricane Katrina', 'COVID-19 lockdowns'];
+  const isUSPresident = x => x.k === 'Leader' && x.place && x.place[0] === 'United States';
   /* ---------- public transport ---------- */
   const TR = D.transport, trans = TR.items;
   const KIND_EMOJI = { Tram: '🚋', Bus: '🚌', Trolleybus: '🚎', Metro: '🚇', Train: '🚆', Taxi: '🚕' };
@@ -242,13 +301,17 @@
 
   /* ---------- per-year pictures from Commons (thousands of exactly dated images) ---------- */
   const DEC_FILTERS = [{ id: 'all', label: 'All decades' }].concat(eras.map(e => ({ id: 'd' + e.d, label: `Focus: ${e.d}s` })));
+  // Era focus, as in Cars: a few broad periods instead of single decades.
+  const ERAS = { pre45: [MIN_YEAR, 1944], '45-80': [1945, 1979], '80-00': [1980, 1999], post00: [2000, NOW] };
+  const ERA_FILTERS = [{ id: 'all', label: 'All eras' }, { id: 'pre45', label: '1900–1945' }, { id: '45-80', label: '1945–1980' }, { id: '80-00', label: '1980–2000' }, { id: 'post00', label: '2000–today' }];
   function yearSpan(filter) {
+    if (ERAS[filter]) { const [a, b] = ERAS[filter], t = Math.min(b, NOW - 1); return Array.from({ length: t - a + 1 }, (_, i) => a + i); }
     const d = filter && /^d\d{4}$/.test(filter) ? +filter.slice(1) : null;
     const f = d || MIN_YEAR, t = Math.min(d ? d + 9 : NOW, NOW - 1);
     return Array.from({ length: t - f + 1 }, (_, i) => f + i);
   }
   // Narrow the slider when training one decade, so you practise the exact year, not the decade.
-  function sliderFor(filter) { const d = filter && /^d\d{4}$/.test(filter) ? +filter.slice(1) : null; return d ? { min: Math.max(MIN_YEAR, d - 10), max: Math.min(NOW, d + 19) } : {}; }
+  function sliderFor(filter) { if (ERAS[filter]) return { min: Math.max(MIN_YEAR, ERAS[filter][0] - 10), max: Math.min(NOW, ERAS[filter][1] + 10) }; const d = filter && /^d\d{4}$/.test(filter) ? +filter.slice(1) : null; return d ? { min: Math.max(MIN_YEAR, d - 10), max: Math.min(NOW, d + 19) } : {}; }
   const YEAR_CATS = {
     outfits: y => [`Fashion in ${y}`]
   };
@@ -639,7 +702,7 @@
     outfits: {
       icon: '👗', title: 'Outfits', hue: 330, cover: '1920s in Western fashion', blurb: 'Guess the year from clothes, hair and photo style. Fashion images by decade.',
       types: [{ id: 'mix', label: 'Mixed: both picture sets' }, { id: 'year', label: 'Exact year (thousands of dated Commons pictures)' }, { id: 'articles', label: 'Classic set (Wikipedia fashion articles)' }],
-      filters: DEC_FILTERS,
+      filters: ERA_FILTERS,
       async question(rng, s, weight) {
         let it = null, source = '';
         const type = !s.type || s.type === 'mix' ? (rng() < 0.7 ? 'year' : 'articles') : s.type;
@@ -757,48 +820,16 @@
         return Object.assign(base, { key: 'houses:region:' + h.id, label: `${h.n} (where)`, prompt: `Where are ${noun} like this?`, kind: 'choice', options: opts.map(g => ({ id: g, label: g })), answer: h.g });
       }
     },
-    transport: {
-      icon: '🚋', title: 'Public transport', hue: 150, cover: 'AEC Routemaster',
-      blurb: 'Trams, buses, metros, trains and taxis: when was it introduced, and where in the world does it run? Liveries and models give away both the year and the city.',
-      types: [{ id: 'mix', label: 'Mixed: year & map' }, { id: 'where', label: 'Where does it run? (pin it on the map)' }, { id: 'year', label: 'When was it introduced? (slider)' }],
-      filters: [{ id: 'all', label: 'All vehicles' }].concat(TR.kinds.map(k => ({ id: 'k:' + k, label: `${KIND_EMOJI[k]} ${plural(k)}` }))).concat(TR.regions.map(g => ({ id: 'g:' + g, label: g }))),
-      async question(rng, s, weight) {
-        const type = !s.type || s.type === 'mix' ? (rng() < 0.5 ? 'where' : 'year') : s.type;
-        const kp = type === 'where' ? 'transport:map:' : 'transport:';
-        const x = weightedPick(rng, transFor(s.filter), y => weight(kp + y.w));
-        const img = await itemPic(rng, x, 0.7);
-        if (!img) return null;
-        const base = { key: kp + x.w, label: type === 'where' ? `${x.n} (where)` : x.n, media: figure(img, 'a ' + x.k.toLowerCase()), img, reveal: transExplain(x, img) };
-        if (type === 'where') return Object.assign(base, { prompt: `Where does this ${x.k.toLowerCase()} run?`, kind: 'map', places: x.places, r: x.r });
-        return Object.assign(base, { prompt: `When was this ${x.k.toLowerCase()} introduced?`, kind: 'year', f: x.f, t: x.f });
-      }
-    },
-    uniforms: {
-      icon: '🪖', title: 'Uniforms & helmets', hue: 72, cover: 'Stahlhelm', blurb: 'Helmets, headgear and camouflage date soldiers to the war and give away the army: Pickelhaube, Brodie, Stahlhelm, SSh-40, M1, Flecktarn, CADPAT, MultiCam…',
-      types: [{ id: 'mix', label: 'Mixed: year & map' }, { id: 'year', label: 'When was it in use? (slider)' }, { id: 'where', label: 'Which army? (pin it on the map)' }],
-      filters: [{ id: 'all', label: 'All' }].concat(D.military.kinds.map(k => ({ id: k, label: k }))),
-      async question(rng, s, weight) {
-        const type = !s.type || s.type === 'mix' ? (rng() < 0.5 ? 'where' : 'year') : s.type;
-        const pool = s.filter && s.filter !== 'all' ? mil.filter(x => x.k === s.filter) : mil;
-        const kp = type === 'where' ? 'uniforms:map:' : 'uniforms:';
-        const it = weightedPick(rng, pool, x => weight(kp + (x.w || x.n)));
-        const img = await itemPic(rng, it, 0.65);
-        if (!img) return null;
-        const reveal = `<b>${esc(it.n)}</b> · ${esc(it.army)} · ${range(it.f, it.t)}<br><span class="tell">${esc(it.tell)}</span>${picDesc(img) ? `<p class="thispic"><b>This picture:</b> ${esc(picDesc(img))}</p>` : ''}${why(it.f, it.t == null ? NOW : Math.min(it.t, it.f + 9), ['events', 'photo'], { closed: true, sum: 'When it was introduced:' })}`;
-        const base = { key: kp + (it.w || it.n), label: type === 'where' ? `${it.n} (where)` : it.n, media: figure(img, it.k.toLowerCase()), img, reveal };
-        if (type === 'where') return Object.assign(base, { prompt: `Which army used this ${it.k.toLowerCase()}?`, kind: 'map', places: it.places, r: it.r });
-        return Object.assign(base, { prompt: `When was this ${it.k.toLowerCase()} in use?`, kind: 'year', f: it.f, t: it.t == null ? NOW : it.t });
-      }
-    },
     people: {
       icon: '🧑‍💼', title: 'People', hue: 28, cover: 'Winston Churchill',
       blurb: 'Leaders, royals, revolutionaries and icons: a face on a poster or at a rally dates a photo to a few years and pins the country. Who is it, when were they in power, and where?',
       types: [{ id: 'mix', label: 'Mixed: who, when & where' }, { id: 'who', label: 'Who is this? (4 choices)' }, { id: 'when', label: 'When were they in power? (slider)' }, { id: 'where', label: 'Which country? (pin it on the map)' }],
-      filters: [{ id: 'all', label: 'Everyone' }].concat(PE.kinds.map(k => ({ id: 'k:' + k, label: `${k}s` }))).concat(PE.regions.map(g => ({ id: 'g:' + g, label: g }))),
+      filters: [{ id: 'all', label: 'Everyone' }, { id: 'must', label: 'Must know (Stalin, Churchill, JFK…)' }, { id: 'us', label: 'US presidents' }].concat(PE.kinds.map(k => ({ id: 'k:' + k, label: `${k}s` }))),
       async question(rng, s, weight) {
         const type = !s.type || s.type === 'mix' ? pick(rng, ['who', 'when', 'when', 'where']) : s.type;
         const f = s.filter || 'all';
-        const pool = f.startsWith('k:') ? people.filter(x => x.k === f.slice(2)) : f.startsWith('g:') ? people.filter(x => x.g === f.slice(2)) : people;
+        const pool = f === 'must' ? people.filter(x => MUST_PEOPLE.includes(x.n)) : f === 'us' ? people.filter(isUSPresident)
+          : f.startsWith('k:') ? people.filter(x => x.k === f.slice(2)) : f.startsWith('g:') ? people.filter(x => x.g === f.slice(2)) : people;
         const kp = 'people:' + type + ':';
         const x = weightedPick(rng, pool, y => weight(kp + y.w));
         const img = await itemPic(rng, x, 0.55, ITEM_BAD);
@@ -822,10 +853,10 @@
       icon: '📰', title: 'Events', hue: 230, cover: 'Hindenburg disaster',
       blurb: 'The Hindenburg, the fall of the Berlin Wall, Woodstock, Olympic Games, earthquakes, revolutions: photos taken on the day are common rounds. Recognise the event and you have the year and the place at once.',
       types: [{ id: 'mix', label: 'Mixed: when, where & which' }, { id: 'year', label: 'When was it? (slider)' }, { id: 'where', label: 'Where was it? (pin it on the map)' }, { id: 'which', label: 'Which event is this? (4 choices)' }],
-      filters: [{ id: 'all', label: 'All events' }].concat(EV.kinds.map(k => ({ id: 'k:' + k, label: k }))).concat(EV.regions.map(g => ({ id: 'g:' + g, label: g }))),
+      filters: [{ id: 'all', label: 'All events' }, { id: 'must', label: 'Must know (D-Day, Berlin Wall, 9/11…)' }].concat(EV.kinds.map(k => ({ id: 'k:' + k, label: k }))).concat(EV.regions.map(g => ({ id: 'g:' + g, label: g }))),
       async question(rng, s, weight) {
         const f = s.filter || 'all';
-        const pool = f.startsWith('k:') ? events.filter(x => x.k === f.slice(2)) : f.startsWith('g:') ? events.filter(x => x.g === f.slice(2)) : events;
+        const pool = f === 'must' ? events.filter(x => MUST_EVENTS.includes(x.n)) : f.startsWith('k:') ? events.filter(x => x.k === f.slice(2)) : f.startsWith('g:') ? events.filter(x => x.g === f.slice(2)) : events;
         const type = !s.type || s.type === 'mix' ? pick(rng, ['year', 'year', 'where', 'which']) : s.type;
         const kp = 'events:' + type + ':';
         const x = weightedPick(rng, pool, y => weight(kp + y.w));
@@ -946,7 +977,7 @@
       icon: '🎞️', title: 'Era mix', hue: 40, cover: 'Migrant Mother', noLearn: true, archives: true,
       blurb: 'Everyday photos from one year, from the Library of Congress, European photo archives (Fortepan, Dutch National Archives, Nordic, Baltic, Greek… via Europeana) and Wikimedia Commons: streets, people, fashion, events. Guess the year from one picture, or from four at once.',
       types: [{ id: 'mix', label: 'Mixed: 1 or 4 pictures' }, { id: 'one', label: 'One picture (time scale)' }, { id: 'four', label: 'Four pictures from the same year (time scale)' }],
-      filters: DEC_FILTERS,
+      filters: ERA_FILTERS,
       async question(rng, s, weight) {
         const n = s.type === 'one' ? 1 : s.type === 'four' ? 4 : rng() < 0.5 ? 1 : 4;
         const ys = yearSpan(s.filter);
@@ -962,6 +993,7 @@
   function setNav(id) {
     $$('header nav:not(.subnav) a').forEach(a => a.classList.toggle('on', a.dataset.nav === id));
     if (id !== 'sheets') { const sn = $('#subnav'); if (sn && !sn.hidden) { sn.hidden = true; setTimeout(() => window.dispatchEvent(new Event('resize'))); } }
+    const s2 = $('#subnav2'); if (s2 && !s2.hidden) { s2.hidden = true; s2.innerHTML = ''; } // timeline chapters: only the timeline sets them
   }
 
   /* Cover art for a mode: a Wikimedia photo over the mode's colour (the colour shows while it loads). */
@@ -1009,6 +1041,13 @@
   }
   const grade = p => t(p >= .85 ? 'Ranked-ready' : p >= .65 ? 'Solid round' : p >= .4 ? 'Getting there' : 'Keep training');
 
+  // Home page: Full round on top, then the modes in categories.
+  const HOME_GROUPS = [
+    { icon: '⭐', title: 'Must know', sub: 'The tells that come up in almost every round', ids: ['cars', 'flags', 'languages', 'events'] },
+    { icon: '🧑', title: 'People', sub: 'Faces, clothes and hair date a photo to a few years', ids: ['people', 'outfits', 'hair'] },
+    { icon: '📍', title: 'Places', sub: 'Pin the country and the city', ids: ['landmarks', 'architecture', 'plates', 'domains'] },
+    { icon: '📅', title: 'Dating', sub: 'Get the year from the whole picture', ids: ['era', 'tech'] }
+  ];
   function viewHome() {
     setNav('home');
     const st = stats();
@@ -1031,8 +1070,8 @@
           <p class="lede">${t('Picture-first drills for the tells that win rounds: buildings and streets, cars, trams and buses, clothes, landmarks, signs, plates and flags. Every round ends with a <b>💡 Why this date?</b> breakdown, and the pictures you miss come back more often.')}</p>
           <div class="row">
             <a class="btn primary big" href="#/play/round?type=full&filter=all&n=5">${t('🌍 Full round ▶')}</a>
-            <a class="btn big" href="#/play/architecture?type=mix&filter=all&n=10">${t('Date buildings')}</a>
-            <a class="btn big" href="#/play/landmarks?type=where&filter=all&n=10">${t('📍 Pin landmarks')}</a>
+            <a class="btn big" href="#/play/people?type=mix&filter=must&n=10">${t('⭐ Must-know people')}</a>
+            <a class="btn big" href="#/play/events?type=mix&filter=must&n=10">${t('⭐ Must-know events')}</a>
           </div>
           <div class="row homelinks"><a class="btn sm ghost" href="#/sheets/zeitstrahl">${t('📅 Timeline: cars, hair, clothes & military by decade')}</a><a class="btn sm ghost" href="#/sheets/karte">${t('🗺️ Map: flags, domains & languages')}</a><a class="btn sm ghost" href="#/sheets/orte">${t('🏙️ Places: tell look-alike cities apart')}</a></div>
           <p class="sub small">${t('Playing 2v2? Open a mode, press <b>Challenge link</b> and send it: you both get the same rounds.')}</p>
@@ -1044,8 +1083,11 @@
       <div class="ribbon" aria-hidden="true">${decs.map(d => `<span>${d}</span>`).join('')}</div>
       ${reviewList().length ? pileBar(reviewList()) : ''}
       ${rounds ? `<div class="statline"><div><b>${rounds}</b><span>${t('rounds played')}</span></div><div><b>${avg}</b><span>${t('average points')}</span></div><div><b>${perfect}</b><span>${t('spot on')}</span></div><div><b>${st.games.length}</b><span>${t('games finished')}</span></div><a class="btn sm ghost" href="#/stats">${t('Progress →')}</a></div>` : ''}
-      <section class="modegroup"><div class="grid modes">${Object.keys(MODES).filter(k => !MODES[k].hidden).map(card).join('')}
-      </div></section>`;
+      <section class="modegroup featured"><a class="card mode feature" href="#/mode/round" style="--h:${MODES.round.hue}">${cover(MODES.round)}
+        <div class="body"><p class="eyebrow">${t('The real thing')}</p><h3>${MODES.round.title}</h3><p>${MODES.round.blurb}</p>
+        <div class="row"><span class="btn primary">${t('🌍 Full round ▶')}</span>${st.modes.round ? `<span class="sub small">${t('{n} rounds', { n: st.modes.round.rounds })}</span>` : ''}</div></div></a></section>
+      ${HOME_GROUPS.map(gr => { const ids = gr.ids.filter(k => MODES[k] && !MODES[k].hidden); return ids.length ? `<section class="modegroup"><h2 class="grouphead">${gr.icon} ${t(gr.title)}<small>${t(gr.sub)}</small></h2>
+        <div class="grid modes">${ids.map(card).join('')}</div></section>` : ''; }).join('')}`;
     loadCovers();
   }
 
@@ -1162,6 +1204,8 @@
         if (!qn) continue;
         // No item or picture twice in one game: the same thing asked another way ("Churchill" and "Churchill (when)")
         // counts as a repeat. Once the pool runs dry, start over.
+        // Pictures you reported don't come back (except in challenge games, which must stay the same for both players).
+        if (!g.seed && roundImgs(qn).some(isReported)) continue;
         const ids = seenIds(qn);
         if (ids.some(k => g.seen.has(k))) { if (i < 12) continue; g.seen.clear(); }
         // A picture that fails to download (deleted file, blocked host) would leave an empty frame: pick another round.
@@ -1308,6 +1352,7 @@
       pinMap(g);
       $('#go').onclick = () => { if (g.pin) answer(g.pin); };
     } else if (q.kind === 'full') {
+      zoomable($('.stage figure.media'));
       const yv = $('#yv');
       const tape = g.tape = tapeInit($('#tape'), lo, hi, start, y => { yv.textContent = y; });
       $('#go').onclick = () => { if (g.pin) answer({ year: tape.value, pin: g.pin }); };
@@ -1415,9 +1460,10 @@
     $('#reveal').innerHTML = `<div class="reveal ${cls(pts, g.max)}">
         <p class="eyebrow">${t('The answer')}</p>
         <div class="explain">${q.reveal}</div>${credits}
-        <div class="row"><a class="btn ghost sm" href="#/mode/${g.id}">${t('Quit game')}</a></div></div>`;
+        <div class="row"><a class="btn ghost sm" href="#/mode/${g.id}">${t('Quit game')}</a><button class="btn ghost sm" type="button" id="report">${t('🚩 Report picture')}</button></div></div>`;
     countUp($('#pts'), pts);
     $('#next').onclick = nextRound;
+    $('#report').onclick = () => openReport(g, q);
     $('#why').onclick = () => $('#reveal .reveal').scrollIntoView({ behavior: 'smooth', block: 'start' });
     $('#next').focus({ preventScroll: true });
   }
@@ -1483,6 +1529,38 @@
   function lazy(el, fn) { el._load = fn; lazyObs ? lazyObs.observe(el) : fn(); }
 
   /* Lightbox: every picture in a learn gallery opens big, with its explanation. */
+  /* ---------- reporting a picture ----------
+   * The site has no server: a report hides the picture in this browser and opens a pre-filled GitHub issue
+   * (label "report") that the maintainer reviews in the repository's Issues tab. */
+  const REPORTED = 'tt_reported_v1', REPORT_REPO = 'https://github.com/endodod/timetrainer/issues/new';
+  const imgId = im => im ? (im.file ? normFile(im.file) : im.link || im.src) : '';
+  const isReported = im => store.get(REPORTED, []).includes(imgId(im));
+  const REPORT_REASONS = [['mode', "Doesn't fit this game mode"], ['item', "Doesn't show what it should"], ['year', 'Wrong year'], ['place', 'Wrong location'], ['other', 'Something else']];
+  function openReport(g, q) {
+    const imgs = roundImgs(q);
+    openLB({ title: t('🚩 Report picture'), body: `<form id="repform" class="repform">
+      <p class="sub small">${t('Tell us what is wrong. The picture is hidden for you right away, and a GitHub issue opens with the details filled in so it can be fixed for everyone.')}</p>
+      ${imgs.length > 1 ? `<label class="field"><span>${t('Which picture?')}</span><select name="pic">${imgs.map((im, i) => `<option value="${i}">${t('Picture {i} of {n}', { i: i + 1, n: imgs.length })}</option>`).join('')}<option value="all">${t('All of them')}</option></select></label>` : ''}
+      <fieldset class="repreasons">${REPORT_REASONS.map(([id, l], i) => `<label><input type="radio" name="why" value="${id}"${i ? '' : ' checked'}> ${t(l)}</label>`).join('')}</fieldset>
+      <label class="field"><span>${t('Details (optional)')}</span><textarea name="note" rows="3" placeholder="${esc(t('e.g. the photo is from 1975, not 1962'))}"></textarea></label>
+      <div class="row"><button class="btn primary" type="submit">${t('Send report')}</button><button class="btn ghost" type="button" id="repcancel">${t('Cancel')}</button></div></form>` });
+    $('#repcancel').onclick = closeLB;
+    $('#repform').onsubmit = e => {
+      e.preventDefault();
+      const f = new FormData(e.target), which = f.get('pic'), why = f.get('why'), note = String(f.get('note') || '').trim();
+      const pics = which == null || which === 'all' ? imgs : [imgs[+which]];
+      const list = store.get(REPORTED, []); pics.forEach(im => { const id = imgId(im); if (id && !list.includes(id)) list.push(id); }); store.set(REPORTED, list.slice(-500));
+      const reason = (REPORT_REASONS.find(r => r[0] === why) || REPORT_REASONS[4])[1];
+      const answer = String(q.label || '') + (q.f != null && q.kind !== 'choice' ? ` · year ${q.f === q.t ? q.f : q.f + '–' + q.t}` : '') + (q.place ? ` · place ${q.place}` : '');
+      const body = [`**Mode:** ${g.m.title} (${g.id}, ${g.s.type}${g.s.filter && g.s.filter !== 'all' ? ', focus ' + g.s.filter : ''})`, `**Problem:** ${reason}`, `**Answer shown:** ${answer}`,
+        `**Picture:**`, ...pics.map(im => `- ${im.file ? 'https://commons.wikimedia.org/wiki/' + encodeURIComponent(String(im.file).replace(/ /g, '_')).replace(/%3A/g, ':') : im.link || im.src}`),
+        note ? `**Details:** ${note}` : '', `_Key: ${q.key || ''}_`].filter(Boolean).join('\n');
+      const url = `${REPORT_REPO}?labels=report&title=${encodeURIComponent(`Report: ${reason} · ${g.m.title} · ${String(q.label || '').slice(0, 60)}`)}&body=${encodeURIComponent(body)}`;
+      window.open(url, '_blank', 'noopener');
+      closeLB(); toast(t('Thanks! The picture won\'t come up again for you.'));
+      const b = $('#report'); if (b) { b.disabled = true; b.textContent = t('🚩 Reported'); }
+    };
+  }
   let LB = [];
   const lb = fn => LB.push(fn) - 1;
   function openLB(o) {
@@ -1561,14 +1639,6 @@
         ${D.landmarks.regions.map(g => `<h2 class="dechead">${esc(g)}</h2><div class="grid gallery">${marks.filter(l => l.g === g).sort((a, b) => a.y - b.y).map(l => leadCard(l.w, `<div class="cap"><b>${esc(l.n)}</b><span>${markRange(l)} · ${esc(l.city)}</span><em>${esc(l.tell)}</em></div>`,
           () => ({ title: `${esc(l.n)} <small>${markRange(l)}</small>`, body: `<p class="tell">${esc(l.tell)}</p><p class="sub">${esc(l.city)}. A photo showing it is from ${l.y} or later${l.gone ? ` and before ${l.gone}` : ''}.</p>${why(l.y, l.y, ['build', 'events'])}` }))).join('')}</div>`).join('')}</section>`;
       loadLeads(); fillPlaceMap(marks.map(l => ({ lat: l.lat, lon: l.lon, n: l.n, sub: `${l.city} · ${markRange(l)}` })));
-    } else if (id === 'transport') {
-      app.innerHTML = `<section>${head('Public transport', `<p class="sub">${esc(TR.about)} Click any picture for the explanation.</p>`)}
-        ${placeMap()}
-        <div class="chips">${TR.kinds.map(k => `<a class="chip" href="#tk-${k}" data-jump="tk-${k}">${KIND_EMOJI[k]} ${plural(k)}</a>`).join('')}</div>
-        ${TR.kinds.map(k => `<h2 id="tk-${k}" class="dechead">${KIND_EMOJI[k]} ${plural(k)}</h2><div class="grid gallery">${trans.filter(x => x.k === k).sort((a, b) => a.f - b.f).map(x => leadCard(x.w, `<div class="cap"><b>${esc(x.n)}</b><span>${transRange(x)} · ${esc(x.places.slice(0, 3).map(p => p[0]).join(', '))}${x.places.length > 3 ? '…' : ''}</span><em>${esc(x.tell)}</em></div>`,
-          () => ({ title: `${esc(x.n)} <small>${transRange(x)}</small>`, body: transExplain(x, null) }))).join('')}</div>`).join('')}</section>`;
-      $$('[data-jump]').forEach(a => a.onclick = ev => { ev.preventDefault(); document.getElementById(a.dataset.jump).scrollIntoView({ behavior: 'smooth' }); });
-      loadLeads(); fillPlaceMap([].concat(...trans.map(x => x.places.map(([c, lat, lon]) => ({ lat, lon, n: `${KIND_EMOJI[x.k]} ${x.n}`, sub: `${c} · ${transRange(x)}` })))));
     } else if (id === 'people') {
       app.innerHTML = `<section>${head('People', `<p class="sub">${esc(PE.about)} Click any picture for the explanation.</p>`)}
         <div class="chips">${PE.regions.map((g, i) => `<a class="chip" href="#pg${i}" data-jump="pg${i}">${esc(g)}</a>`).join('')}</div>
@@ -1615,11 +1685,6 @@
         const img = (await hairPics(hairs[+el.dataset.hair]))[0];
         el.querySelector('.ph').outerHTML = img ? `<img src="${esc(thumb(img.src, 330))}" data-full="${esc(img.src)}" alt="" loading="lazy" decoding="async">` : '<div class="ph none">no image</div>';
       }));
-    } else if (id === 'uniforms') {
-      app.innerHTML = `<section>${head('Uniforms & helmets', `<p class="sub">${esc(D.military.about)}</p>`)}
-        ${D.military.kinds.map(k => `<h2 class="dechead">${esc(k)}</h2><div class="grid gallery">${mil.filter(x => x.k === k).sort((a, b) => a.f - b.f).map(x => leadCard(x.w, `<div class="cap"><b>${esc(x.n)}</b><span>${range(x.f, x.t)} · ${esc(x.army)}</span><em>${esc(x.tell)}</em></div>`,
-          () => ({ title: `${esc(x.n)} <small>${range(x.f, x.t)}</small>`, body: `<p class="tell">${esc(x.tell)}</p><p class="sub">${esc(x.army)}</p>${why(x.f, x.t == null ? NOW : Math.min(x.t, x.f + 9), ['events', 'photo'], { sum: 'When it was introduced:' })}` }), (x.cats || [])[0])).join('')}</div>`).join('')}</section>`;
-      loadLeads();
     } else if (id === 'outfits') {
       yearLearn('outfits', 'Fashion year by year', D.outfits.about, e => { const row = outfitRow(e.d); return row.length ? `<p class="tell"><b>👗 Women:</b> ${esc(row[1])}<br><b>🎩 Men:</b> ${esc(row[2])}<br><b>⚡ Quick tell:</b> ${esc(row[3])}</p>` : `<p class="tell">${esc(e.people)}</p>`; }, ['people', 'photo']);
     } else if (id === 'houses') {
@@ -1665,7 +1730,7 @@
   const SHEET_TABS = [['zeitstrahl', '📅 Timeline'], ['karte', '🗺️ Map'], ['orte', '🏙️ Places'], ['fakten', '💡 Facts']];
   const SHEET_DATA = { uniforms: 'military', domains: 'countries' };
   // Which cheat sheet a mode links to.
-  const sheetFor = id => ['languages', 'flags', 'domains', 'plates'].includes(id) ? 'karte' : ['landmarks', 'architecture', 'transport', 'round'].includes(id) ? 'orte' : 'zeitstrahl';
+  const sheetFor = id => ['languages', 'flags', 'domains', 'plates'].includes(id) ? 'karte' : ['landmarks', 'architecture', 'round'].includes(id) ? 'orte' : 'zeitstrahl';
   // The cheat-sheet tabs live in a second bar of the sticky header (shown only on cheat-sheet pages).
   const sheetTabs = on => {
     const sn = $('#subnav'); if (!sn) return '';
@@ -1707,14 +1772,23 @@
     if (!x.file) return leadCard(x.w, inner, fn);
     return `<div class="card pic" tabindex="0" data-lb="${lb(() => Object.assign({ file: x.file }, fn()))}"><img src="${esc(fileThumb(x.file, 400))}" data-full="${esc(fileThumb(x.file, 1280))}" alt="" loading="lazy" decoding="async">${inner}</div>`;
   }
-  // The mouse wheel over a strand moves it through time (sideways) instead of scrolling the page; at either end the page scrolls on.
-  function wheelSideways(el) {
-    el.addEventListener('wheel', e => {
-      if (e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
-      const max = el.scrollWidth - el.clientWidth, d = e.deltaY * (e.deltaMode === 1 ? 32 : 1);
-      if ((d < 0 && el.scrollLeft <= 0) || (d > 0 && el.scrollLeft >= max - 1)) return;
-      e.preventDefault(); el.scrollLeft += d;
-    }, { passive: false });
+  // Click and drag a strand to move through time (touch screens swipe natively). A drag doesn't open the picture under it.
+  function dragSideways(el) {
+    let st = null, moved = false;
+    el.addEventListener('pointerdown', e => {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      st = { x: e.clientX, l: el.scrollLeft }; moved = false;
+    });
+    el.addEventListener('pointermove', e => {
+      if (!st) return;
+      const dx = e.clientX - st.x;
+      if (!moved && Math.abs(dx) > 5) { moved = true; el.classList.add('dragging'); el.setPointerCapture(e.pointerId); }
+      if (moved) { e.preventDefault(); el.scrollLeft = st.l - dx; }
+    });
+    const end = () => { st = null; el.classList.remove('dragging'); };
+    el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
+    el.addEventListener('click', e => { if (moved) { e.stopPropagation(); e.preventDefault(); moved = false; } }, true);
+    el.addEventListener('dragstart', e => e.preventDefault());
   }
   function viewTimeline() {
     setNav('sheets'); LB = [];
@@ -1726,8 +1800,7 @@
     app.innerHTML = `<section class="timeline">
       <p class="eyebrow">${t('Cheat sheets')}</p>${sheetTabs('zeitstrahl')}<h1>📅 ${t('Timeline')}</h1>
       <p class="sub about">${esc(P(TL.about))}</p>
-      <div class="chips">${strands.map(s => `<a class="chip" href="#tl-${s.id}" data-jump="tl-${s.id}">${s.icon} ${esc(P(s.title))}</a>`).join('')}</div>
-      <p class="sub small tl-hint">🖱️ ${t('Scroll over a strand to move through time.')}</p>
+      <p class="sub small tl-hint">🖱️ ${t('Click and drag a strand to move through time.')}</p>
       ${strands.map(s => `<section class="strand s-${s.id}" id="tl-${s.id}">
         <div class="strandhead"><h2>${s.icon} ${esc(P(s.title))}</h2><small class="sub">${esc(P(s.sub || ''))}</small></div>
         <div class="strahl"><div class="strahl-track">${s.eras.map(e => `<div class="era">
@@ -1739,8 +1812,14 @@
         </div></section>`).join('')}
       <p class="sub small">${t('Rough estimate: how many years a look reaches the street later than where it started. In a photo, the newest thing you see still gives the earliest possible year.')}</p>
     </section>`;
+    // The chapters (cars, hair, clothes, military) are a third bar in the sticky header.
+    const s2 = $('#subnav2');
+    if (s2) {
+      s2.innerHTML = strands.map(s => `<a href="#tl-${s.id}" data-jump="tl-${s.id}">${s.icon} ${esc(P(s.title))}</a>`).join('');
+      s2.hidden = false; setTimeout(() => window.dispatchEvent(new Event('resize')));
+    }
     $$('[data-jump]').forEach(a => a.onclick = ev => { ev.preventDefault(); document.getElementById(a.dataset.jump).scrollIntoView({ behavior: 'smooth', block: 'start' }); });
-    $$('.strahl').forEach(wheelSideways);
+    $$('.strahl').forEach(dragSideways);
     loadLeads();
   }
 
@@ -1794,7 +1873,7 @@
       </div></section>`;
     const hay = list.map(c => [c.c, CN(c.c), c.cap[0], ...c.tld, ...(c.langs || []), ...(c.langs || []).map(l => I.LANG_DE[l] || l)].join(' ').toLowerCase());
     const rows = $$('.wm-row');
-    let shapes = [], dots = [], map = null, defs = null, only = null, match = list.map(() => true);
+    let shapes = [], dots = [], map = null, defs = null, only = null, match = list.map(() => true), EXL = {}, exDone = false; const exShape = {}, wmBox = $('#wmlist');
     const popup = c => `<div class="wm-pop"><img src="${esc(flagSrc(c.flag, 160))}" alt=""><b>${esc(CN(c.c))}</b><br><small>${esc(c.cap[0])}</small>
       <p>${c.tld.map(d => `<code>${esc(d)}</code>`).join(' ')}</p><p>${(c.langs || []).map(l => `<span class="dot" style="background:${LC.col(l)}"></span>${esc(LN(l))}`).join('<br>')}</p>
       ${c.ftell ? `<p class="small">🏳️ ${esc(c.ftell)}</p>` : ''}${c.dtell ? `<p class="small">🌐 ${esc(c.dtell)}</p>` : ''}</div>`;
@@ -1812,11 +1891,11 @@
       shapes.forEach((s, i) => {
         if (!s) return;
         const on = match[i] && (!only || (list[i].langs || []).includes(only));
-        s.setStyle({ fillColor: fillOf(i), fillOpacity: on ? 0.9 : 0.15, color: on ? '#1d1a16' : '#1d1a1644', weight: on ? 0.8 : 0.4 });
+        s.setStyle({ fillColor: fillOf(i), fillOpacity: on ? 0.45 : 0.08, color: on ? '#1d1a16' : '#1d1a1644', weight: on ? 0.8 : 0.4 });
       });
-      dots.forEach((d, i) => { if (!d) return; const on = match[i]; d.setStyle({ fillColor: fillOf(i), fillOpacity: on ? 1 : 0.15, opacity: on ? 1 : 0.2 }); });
+      dots.forEach((d, i) => { if (!d) return; const on = match[i]; d.setStyle({ fillColor: fillOf(i), fillOpacity: on ? 0.6 : 0.1, opacity: on ? 0.8 : 0.2 }); });
       const v = $('#wmq').value.trim();
-      extras.forEach(([s, ls, k]) => { const on = only ? ls.includes(only) : !v; s.setStyle({ fillColor: fillFor(ls, 'wmx' + k), fillOpacity: on ? 0.9 : 0.15, color: on ? '#1d1a16' : '#1d1a1644', weight: on ? 0.6 : 0.3 }); });
+      extras.forEach(([s, ls, k]) => { const on = only ? ls.includes(only) : !v; s.setStyle({ fillColor: fillFor(ls, 'wmx' + k), fillOpacity: on ? 0.45 : 0.08, color: on ? '#1d1a16' : '#1d1a1644', weight: on ? 0.6 : 0.3 }); });
     };
     const apply = (fly) => {
       const v = $('#wmq').value.trim().toLowerCase(); let n = 0;
@@ -1824,6 +1903,8 @@
         const show = only ? (c.langs || []).includes(only) : !v || hay[i].includes(v);
         match[i] = show; rows[i].hidden = !show; n += show;
       });
+      // The other countries on the map (no flag/domain data) join the list when a language or search matches them.
+      $$('.wm-row[data-x]').forEach(r => { const ls = EXL[r.dataset.x] || []; const show = only ? ls.includes(only) : !!v && r.dataset.hay.includes(v); r.hidden = !show; n += show; });
       $('#wmn').textContent = t('{n} countries', { n }); $('#wmnone').hidden = n > 0;
       $$('.lchip[data-l]').forEach(b => b.classList.toggle('on', b.dataset.l === only));
       paint();
@@ -1838,6 +1919,8 @@
     root.addEventListener('click', e => {
       const b = e.target.closest('.lchip[data-l]');
       if (b) { only = only === b.dataset.l ? null : b.dataset.l; $('#wmq').value = only ? LN(only) : ''; apply(true); return; }
+      const xr = e.target.closest('.wm-row[data-x]');
+      if (xr) { const sx = exShape[xr.dataset.x]; if (sx && map) { map.flyToBounds(sx.getBounds().pad(0.3), { maxZoom: 6, duration: 0.6 }); setTimeout(() => sx.openTooltip(sx.getBounds().getCenter()), 650); $('.wm-mapwrap').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } return; }
       const r = e.target.closest('.wm-row'); if (!r || !map) return;
       const i = +r.dataset.i, s = shapes[i] || dots[i]; if (!s) return;
       if (shapes[i]) map.flyToBounds(shapes[i].getBounds().pad(0.3), { maxZoom: 6, duration: 0.6 }); else map.flyTo(dots[i].getLatLng(), 7, { duration: 0.6 });
@@ -1846,6 +1929,20 @@
     });
     root.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('.wm-row')) e.target.click(); });
     apply();
+    // The other countries (outline and languages only, from data/world.js) join the list, so a language lists every country that speaks it.
+    loadWorld().then(() => {
+      const box0 = $('#wmlist'); if (!box0 || box0 !== wmBox || exDone) return;
+      exDone = true;
+      const EX = EXL = window.TT_EXTRA || {};
+      const box = $('#wmlist'), known = new Set(list.map(c => c.c));
+      Object.keys(EX).filter(n => !known.has(n)).forEach(name => box.insertAdjacentHTML('beforeend', `<div class="wm-row" data-x="${esc(name)}" data-hay="${esc([name, CN(name), ...EX[name], ...EX[name].map(l => I.LANG_DE[l] || l)].join(' ').toLowerCase())}" tabindex="0" hidden>
+          <img class="wm-flag" src="${esc(flagSrc('Flag of ' + name + '.svg', 80))}" alt="" loading="lazy" decoding="async" onerror="this.style.visibility='hidden'">
+          <div class="wm-main"><b>${esc(CN(name))}</b><div class="wm-langs">${EX[name].map(chip).join('')}</div></div></div>`));
+      $$('.wm-row', box).sort((a, b) => $('b', a).textContent.localeCompare($('b', b).textContent, I.locale)).forEach(r => box.insertBefore(r, $('#wmnone')));
+      LC = langColors(list.concat(Object.keys(EX).map(c => ({ c, langs: EX[c] })))); legend();
+      $$('.wm-langs .lchip[data-l]').forEach(b => b.style.setProperty('--lc', LC.col(b.dataset.l)));
+      apply();
+    });
     if (!hasMap()) return;
     loadWorld().then(W => {
       const el = $('#lmap'); if (!el || !el.isConnected) return;
@@ -1869,7 +1966,7 @@
         stripes('wmx' + k, EX[name]);
         const s = L.polygon(geo.map(poly => poly.map(ring => ring.map(([x, y]) => [y, x]))), { renderer, smoothFactor: 1 }).addTo(map)
           .bindTooltip(`<b>${esc(CN(name))}</b><br>${EX[name].map(LN).map(esc).join(', ')}`, { sticky: true });
-        extras.push([s, EX[name], k]);
+        extras.push([s, EX[name], k]); exShape[name] = s;
       });
       list.forEach((c, i) => {
         stripes('wms' + i, c.langs || []);
