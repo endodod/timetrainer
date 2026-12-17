@@ -674,7 +674,9 @@ td.num .bar { display: inline-block; width: 80px; vertical-align: middle; margin
 .era-note { margin: 0; font-size: .84rem; line-height: 1.45; color: var(--mute); }
 .stack { display: flex; flex-direction: column; gap: 8px; }
 .stack .card.pic .cap { padding: 7px 10px 9px; gap: 1px; }
-.stack .card.pic .cap b { font-size: .84rem; line-height: 1.25; }
+.stack .card.pic .cap b { font-size: .84rem; line-height: 1.25; min-height: 2.5em; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+/* people: crop from the top edge so heads and hair stay in the preview */
+.s-hair .card.pic img, .s-clothes .card.pic img { object-position: 50% 0; }
 .stack .card.pic .cap .kind { color: var(--accent2); font-size: .64rem; text-transform: uppercase; letter-spacing: .07em; }
 .era-dot small { margin-left: 8px; color: var(--dim); font-size: .72rem; background: var(--bg); padding: 0 4px; }
 .tl-hint { margin: 0; }

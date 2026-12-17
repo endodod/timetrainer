@@ -380,16 +380,22 @@
      "de": "Frauen: langes Haar voll und hoch aufgesteckt, unter riesigen Hüten. Männer: kurzes Haar, große Schnurrbärte, immer Hut.",
      "items": [
       {
+       "n": "Centre parting",
+       "w": "Enrico Caruso",
+       "n_de": "Mittelscheitel",
+       "k": "men"
+      },
+      {
        "n": "Gibson Girl updo",
-       "w": "Gibson Girl",
+       "w": "Camille Clifford",
        "n_de": "Gibson-Girl-Hochsteckfrisur",
        "k": "women"
       },
       {
        "n": "Handlebar moustache",
        "w": "Handlebar moustache",
-       "n_de": "Schnurrbart (Lenker)",
-       "k": "men"
+       "n_de": "Zwirbelbart",
+       "k": "beard"
       }
      ]
     },
@@ -400,16 +406,22 @@
      "de": "Männer: Seiten und Nacken rasiert, oben länger und gegelt (Soldaten im Ersten Weltkrieg). Frauen: Haar noch lang, tiefer und lockerer getragen.",
      "items": [
       {
-       "n": "Marcel waves",
-       "w": "Marcelling",
-       "n_de": "Marcel-Wellen",
+       "n": "Slick short hair",
+       "w": "Harold Lloyd",
+       "n_de": "Kurz & glatt gekämmt",
+       "k": "men"
+      },
+      {
+       "n": "Castle bob",
+       "w": "Vernon and Irene Castle",
+       "n_de": "Castle-Bob",
        "k": "women"
       },
       {
        "n": "Toothbrush moustache",
        "w": "Toothbrush moustache",
        "n_de": "Zweifingerbart",
-       "k": "men"
+       "k": "beard"
       }
      ]
     },
@@ -420,16 +432,22 @@
      "de": "Frauen schneiden ab: kinnlanger Bubikopf, oft mit Pony, unter dem Glockenhut. Männer: nach hinten gegelt mit Mittelscheitel.",
      "items": [
       {
+       "n": "Slicked back",
+       "w": "Rudolph Valentino",
+       "n_de": "Streng nach hinten gegelt",
+       "k": "men"
+      },
+      {
        "n": "Bob cut",
        "w": "Bob cut",
        "n_de": "Bubikopf",
        "k": "women"
       },
       {
-       "n": "Eton crop",
-       "w": "Eton crop",
-       "n_de": "Eton-Kurzhaar",
-       "k": "women"
+       "n": "Thin moustache",
+       "w": "Douglas Fairbanks",
+       "n_de": "Schmaler Schnurrbart",
+       "k": "beard"
       }
      ]
     },
@@ -440,16 +458,22 @@
      "de": "Kurzes Haar in flachen, glänzenden S-Wellen eng am Kopf; Hollywood-Glamour. Männer: Seitenscheitel, Bleistiftbart.",
      "items": [
       {
-       "n": "Finger waves",
-       "w": "Finger wave",
-       "n_de": "Fingerwellen",
+       "n": "Side part, oiled",
+       "w": "Cary Grant",
+       "n_de": "Seitenscheitel, pomadisiert",
+       "k": "men"
+      },
+      {
+       "n": "Platinum waves",
+       "w": "Jean Harlow",
+       "n_de": "Platinblonde Wellen",
        "k": "women"
       },
       {
-       "n": "Slicked side part (Clark Gable)",
+       "n": "Pencil moustache",
        "w": "Clark Gable",
-       "n_de": "Gegelter Seitenscheitel (Clark Gable)",
-       "k": "men"
+       "n_de": "Bleistiftbart",
+       "k": "beard"
       }
      ]
     },
@@ -460,16 +484,22 @@
      "de": "Schulterlanges Haar mit großen Rollen oben und an den Seiten, oft unterm Kopftuch. Männer: kurz an den Seiten.",
      "items": [
       {
+       "n": "Short back & sides",
+       "w": "Humphrey Bogart",
+       "n_de": "Kurz an den Seiten",
+       "k": "men"
+      },
+      {
        "n": "Victory rolls",
        "w": "Victory rolls",
        "n_de": "Victory Rolls",
        "k": "women"
       },
       {
-       "n": "Pageboy",
-       "w": "Pageboy",
-       "n_de": "Pagenkopf",
-       "k": "women"
+       "n": "Pencil moustache",
+       "w": "Errol Flynn",
+       "n_de": "Bleistiftbart",
+       "k": "beard"
       }
      ]
     },
@@ -480,15 +510,9 @@
      "de": "Männer: pomadisierte Tolle (Elvis) oder Flattop. Frauen: kurzes, gelocktes, gelegtes Haar oder Pferdeschwanz.",
      "items": [
       {
-       "n": "Pompadour / quiff (Elvis)",
+       "n": "Pompadour / quiff",
        "w": "Elvis Presley",
-       "n_de": "Tolle (Elvis)",
-       "k": "men"
-      },
-      {
-       "n": "Flattop",
-       "w": "Flattop",
-       "n_de": "Flattop",
+       "n_de": "Tolle",
        "k": "men"
       },
       {
@@ -496,6 +520,12 @@
        "w": "Audrey Hepburn",
        "n_de": "Kurzhaar à la Audrey",
        "k": "women"
+      },
+      {
+       "n": "Beatnik goatee",
+       "w": "Beatnik",
+       "n_de": "Beatnik-Spitzbart",
+       "k": "beard"
       }
      ]
     },
@@ -506,16 +536,22 @@
      "de": "Toupiertes, gesprühtes Volumen hoch aufgetürmt; später langes glattes Haar. Männer: Beatles-Pilzkopf, Haare über den Ohren.",
      "items": [
       {
+       "n": "Mop-top",
+       "w": "The Beatles",
+       "n_de": "Pilzkopf",
+       "k": "men"
+      },
+      {
        "n": "Beehive",
        "w": "Beehive (hairstyle)",
        "n_de": "Toupierte Hochfrisur",
        "k": "women"
       },
       {
-       "n": "Mop-top (Beatles)",
-       "w": "Mop-top",
-       "n_de": "Pilzkopf (Beatles)",
-       "k": "men"
+       "n": "Revolutionary beard",
+       "w": "Che Guevara",
+       "n_de": "Revolutionärsbart",
+       "k": "beard"
       }
      ]
     },
@@ -526,20 +562,22 @@
      "de": "Großes Naturhaar, lange glatte Mittelscheitel, gefönte „Farrah“-Locken; Männer mit langem Haar, Koteletten und Schnurrbart.",
      "items": [
       {
-       "n": "Afro",
-       "w": "Afro",
-       "n_de": "Afro"
+       "n": "Long & shaggy",
+       "w": "Shag (haircut)",
+       "n_de": "Lang & zottelig",
+       "k": "men"
       },
       {
        "n": "Feathered hair",
        "w": "Feathered hair",
-       "n_de": "Gefiederte Föhnwelle",
+       "n_de": "Föhnwelle",
        "k": "women"
       },
       {
-       "n": "Shag",
-       "w": "Shag (haircut)",
-       "n_de": "Shag"
+       "n": "Big moustache",
+       "w": "Burt Reynolds",
+       "n_de": "Dicker Schnurrbart",
+       "k": "beard"
       }
      ]
     },
@@ -552,12 +590,20 @@
       {
        "n": "Mullet",
        "w": "Mullet (haircut)",
-       "n_de": "Vokuhila"
+       "n_de": "Vokuhila",
+       "k": "men"
       },
       {
-       "n": "Perm / Jheri curl",
-       "w": "Jheri curl",
-       "n_de": "Dauerwelle / Jheri Curl"
+       "n": "Perm / big hair",
+       "w": "Perm (hairstyle)",
+       "n_de": "Dauerwelle",
+       "k": "women"
+      },
+      {
+       "n": "Magnum moustache",
+       "w": "Tom Selleck",
+       "n_de": "Magnum-Schnauzer",
+       "k": "beard"
       }
      ]
     },
@@ -568,16 +614,22 @@
      "de": "Jungs: Mittelscheitel-„Curtains“, gern mit Undercut. Frauen: gestuftes, glattes Haar, der „Rachel“-Schnitt, Scrunchies.",
      "items": [
       {
-       "n": "\"The Rachel\"",
-       "w": "The Rachel",
-       "n_de": "„The Rachel\"",
+       "n": "Hi-top fade",
+       "w": "Hi-top fade",
+       "n_de": "Hi-Top-Fade",
+       "k": "men"
+      },
+      {
+       "n": "Spice Girls looks",
+       "w": "Spice Girls",
+       "n_de": "Spice-Girls-Looks",
        "k": "women"
       },
       {
        "n": "Goatee",
        "w": "Goatee",
        "n_de": "Ziegenbart",
-       "k": "men"
+       "k": "beard"
       }
      ]
     },
@@ -596,7 +648,14 @@
       {
        "n": "Emo fringe",
        "w": "Emo hair",
-       "n_de": "Emo-Pony"
+       "n_de": "Emo-Pony",
+       "k": "women"
+      },
+      {
+       "n": "Soul patch",
+       "w": "Soul patch",
+       "n_de": "Fliege (Bart)",
+       "k": "beard"
       }
      ]
     },
@@ -608,15 +667,21 @@
      "items": [
       {
        "n": "Man bun",
-       "w": "Bun (hairstyle)",
+       "w": "Man bun",
        "n_de": "Männerdutt",
        "k": "men"
       },
       {
-       "n": "Hipster beard",
+       "n": "Top knot",
+       "w": "Bun (hairstyle)",
+       "n_de": "Dutt",
+       "k": "women"
+      },
+      {
+       "n": "Hipster full beard",
        "w": "Hipster (contemporary subculture)",
-       "n_de": "Hipster-Bart",
-       "k": "men"
+       "n_de": "Hipster-Vollbart",
+       "k": "beard"
       }
      ]
     },
@@ -627,16 +692,22 @@
      "de": "Curtain Bangs und gestufte Butterfly Cuts, 90er-Revivals; Männer mit Textured Crop, Vokuhila und Buzzcut.",
      "items": [
       {
+       "n": "Buzz cut",
+       "w": "Buzz cut",
+       "n_de": "Kurzhaarschnitt",
+       "k": "men"
+      },
+      {
        "n": "Butterfly cut",
        "w": "Butterfly haircut",
        "n_de": "Butterfly Cut",
        "k": "women"
       },
       {
-       "n": "Buzz cut",
-       "w": "Buzz cut",
-       "n_de": "Kurzhaarschnitt",
-       "k": "men"
+       "n": "Full beard",
+       "w": "Beard",
+       "n_de": "Vollbart",
+       "k": "beard"
       }
      ]
     }
@@ -680,8 +751,8 @@
     }
    ],
    "sub": {
-    "en": "Women’s and men’s styles per decade.",
-    "de": "Frauen- und Männerfrisuren pro Jahrzehnt."
+    "en": "Per decade: men’s hair, women’s hair and beards.",
+    "de": "Pro Jahrzehnt: Männerfrisur, Frauenfrisur und Bart."
    }
   },
   {
@@ -701,17 +772,26 @@
       {
        "n": "S-bend silhouette",
        "w": "1900s in Western fashion",
-       "n_de": "S-Linie"
+       "n_de": "S-Linie",
+       "k": "wclothes"
       },
       {
-       "n": "Corset",
-       "w": "Corset",
-       "n_de": "Korsett"
+       "n": "Frock coat",
+       "w": "Frock coat",
+       "n_de": "Gehrock",
+       "k": "mclothes"
+      },
+      {
+       "n": "Picture hat",
+       "w": "Picture hat",
+       "n_de": "Wagenradhut",
+       "k": "wacc"
       },
       {
        "n": "Straw boater",
        "w": "Boater",
-       "n_de": "Kreissäge (Strohhut)"
+       "n_de": "Kreissäge (Strohhut)",
+       "k": "macc"
       }
      ]
     },
@@ -722,19 +802,28 @@
      "de": "Schmale, hoch taillierte Linie, Röcke rutschen in den Kriegsjahren auf Knöchelhöhe. Uniformen überall 1914–18.",
      "items": [
       {
-       "n": "Edwardian style",
-       "w": "1910s in Western fashion",
-       "n_de": "Edwardianischer Stil"
-      },
-      {
        "n": "Hobble skirt",
        "w": "Hobble skirt",
-       "n_de": "Humpelrock"
+       "n_de": "Humpelrock",
+       "k": "wclothes"
       },
       {
-       "n": "Trench coat",
-       "w": "Trench coat",
-       "n_de": "Trenchcoat"
+       "n": "Norfolk jacket",
+       "w": "Norfolk jacket",
+       "n_de": "Norfolk-Jacke",
+       "k": "mclothes"
+      },
+      {
+       "n": "Merry Widow hat",
+       "w": "Merry Widow hat",
+       "n_de": "Merry-Widow-Hut",
+       "k": "wacc"
+      },
+      {
+       "n": "Bowler hat",
+       "w": "Bowler hat",
+       "n_de": "Melone",
+       "k": "macc"
       }
      ]
     },
@@ -745,19 +834,28 @@
      "de": "Gerade Hängerkleider mit tiefer Taille bis zum Knie, Glockenhüte, lange Perlenketten. Männer: weite „Oxford Bags“, Schiebermützen.",
      "items": [
       {
-       "n": "Drop-waist dress",
-       "w": "1920s in Western fashion",
-       "n_de": "Hängerkleid"
+       "n": "Flapper dress",
+       "w": "Flapper",
+       "n_de": "Flapper-Kleid",
+       "k": "wclothes"
       },
       {
-       "n": "Flapper",
-       "w": "Flapper",
-       "n_de": "Flapper"
+       "n": "Plus fours",
+       "w": "Plus fours",
+       "n_de": "Knickerbocker",
+       "k": "mclothes"
       },
       {
        "n": "Cloche hat",
        "w": "Cloche hat",
-       "n_de": "Glockenhut"
+       "n_de": "Glockenhut",
+       "k": "wacc"
+      },
+      {
+       "n": "Flat cap",
+       "w": "Flat cap",
+       "n_de": "Schiebermütze",
+       "k": "macc"
       }
      ]
     },
@@ -770,12 +868,26 @@
       {
        "n": "Bias-cut dress",
        "w": "1930s in fashion",
-       "n_de": "Schrägschnitt-Kleid"
+       "n_de": "Schrägschnitt-Kleid",
+       "k": "wclothes"
+      },
+      {
+       "n": "Double-breasted suit",
+       "w": "Fred Astaire",
+       "n_de": "Zweireiher",
+       "k": "mclothes"
+      },
+      {
+       "n": "Beret",
+       "w": "Beret",
+       "n_de": "Baskenmütze",
+       "k": "wacc"
       },
       {
        "n": "Fedora",
        "w": "Fedora",
-       "n_de": "Fedora"
+       "n_de": "Fedora",
+       "k": "macc"
       }
      ]
     },
@@ -787,18 +899,27 @@
      "items": [
       {
        "n": "Utility suit",
-       "w": "1940s in fashion",
-       "n_de": "Sparkostüm"
+       "w": "Utility clothing",
+       "n_de": "Sparkostüm",
+       "k": "wclothes"
       },
       {
        "n": "Zoot suit",
        "w": "Zoot suit",
-       "n_de": "Zoot Suit"
+       "n_de": "Zoot Suit",
+       "k": "mclothes"
       },
       {
-       "n": "Utility clothing",
-       "w": "Utility clothing",
-       "n_de": "Rationierte Kleidung"
+       "n": "Turban / headscarf",
+       "w": "Turban",
+       "n_de": "Turban / Kopftuch",
+       "k": "wacc"
+      },
+      {
+       "n": "Homburg",
+       "w": "Homburg (hat)",
+       "n_de": "Homburg",
+       "k": "macc"
       }
      ]
     },
@@ -809,19 +930,28 @@
      "de": "Wespentaille und weite Tellerröcke (oder Bleistiftröcke), Handschuhe; Männer in grauem Anzug mit Hut, Teenager in Jeans und Leder.",
      "items": [
       {
-       "n": "Dior New Look",
-       "w": "1945–1960 in Western fashion",
-       "n_de": "Dior New Look"
-      },
-      {
        "n": "Poodle skirt",
        "w": "Poodle skirt",
-       "n_de": "Petticoat-Rock"
+       "n_de": "Tellerrock",
+       "k": "wclothes"
       },
       {
-       "n": "Greaser: jeans & leather",
+       "n": "Jeans & leather jacket",
        "w": "Greaser (subculture)",
-       "n_de": "Halbstarke: Jeans & Leder"
+       "n_de": "Jeans & Lederjacke",
+       "k": "mclothes"
+      },
+      {
+       "n": "Cat-eye glasses",
+       "w": "Cat eye glasses",
+       "n_de": "Katzenaugen-Brille",
+       "k": "wacc"
+      },
+      {
+       "n": "Wayfarer sunglasses",
+       "w": "Ray-Ban Wayfarer",
+       "n_de": "Wayfarer-Sonnenbrille",
+       "k": "macc"
       }
      ]
     },
@@ -832,19 +962,28 @@
      "de": "Miniröcke, Hängerkleider, kräftige Mod-Muster; Männer legen den Hut ab, schmale Anzüge, dann Hippie-Fransen und Blumen.",
      "items": [
       {
-       "n": "Mod / shift dress",
-       "w": "1960s in fashion",
-       "n_de": "Mod / Etuikleid"
-      },
-      {
        "n": "Miniskirt",
        "w": "Miniskirt",
-       "n_de": "Minirock"
+       "n_de": "Minirock",
+       "k": "wclothes"
       },
       {
-       "n": "Mods",
+       "n": "Slim Mod suit",
        "w": "Mod (subculture)",
-       "n_de": "Mods"
+       "n_de": "Schmaler Mod-Anzug",
+       "k": "mclothes"
+      },
+      {
+       "n": "Pillbox hat",
+       "w": "Pillbox hat",
+       "n_de": "Pillbox-Hut",
+       "k": "wacc"
+      },
+      {
+       "n": "Chelsea boots",
+       "w": "Chelsea boot",
+       "n_de": "Chelsea-Boots",
+       "k": "macc"
       }
      ]
     },
@@ -855,19 +994,28 @@
      "de": "Schlaghosen, Plateauschuhe, breite Kragen, Erdtöne (Braun, Orange, Senf), Jeansstoff überall, Disco-Glanz.",
      "items": [
       {
-       "n": "Disco & hippie",
-       "w": "1970s in fashion",
-       "n_de": "Disco & Hippie"
-      },
-      {
-       "n": "Bell-bottoms",
-       "w": "Bell-bottoms",
-       "n_de": "Schlaghose"
+       "n": "Maxi dress & flares",
+       "w": "Maxi dress",
+       "n_de": "Maxikleid & Schlaghose",
+       "k": "wclothes"
       },
       {
        "n": "Leisure suit",
        "w": "Leisure suit",
-       "n_de": "Freizeitanzug"
+       "n_de": "Freizeitanzug",
+       "k": "mclothes"
+      },
+      {
+       "n": "Platform shoes",
+       "w": "Platform shoe",
+       "n_de": "Plateauschuhe",
+       "k": "wacc"
+      },
+      {
+       "n": "Aviator sunglasses",
+       "w": "Aviator sunglasses",
+       "n_de": "Pilotenbrille",
+       "k": "macc"
       }
      ]
     },
@@ -878,19 +1026,28 @@
      "de": "Breite Schultern, Neon und Pastell, Ballonseide-Trainingsanzüge, Stulpen, hoch geschnittene Karottenjeans, Power-Suits.",
      "items": [
       {
-       "n": "Shoulder pads",
+       "n": "Shoulder pads & neon",
        "w": "1980s in fashion",
-       "n_de": "Schulterpolster"
+       "n_de": "Schulterpolster & Neon",
+       "k": "wclothes"
+      },
+      {
+       "n": "Preppy polo",
+       "w": "Preppy",
+       "n_de": "Preppy-Polo",
+       "k": "mclothes"
       },
       {
        "n": "Leg warmers",
        "w": "Leg warmer",
-       "n_de": "Stulpen"
+       "n_de": "Stulpen",
+       "k": "wacc"
       },
       {
-       "n": "Shell suit",
-       "w": "Shell suit",
-       "n_de": "Ballonseide-Trainingsanzug"
+       "n": "Walkman",
+       "w": "Walkman",
+       "n_de": "Walkman",
+       "k": "macc"
       }
      ]
     },
@@ -901,19 +1058,28 @@
      "de": "Weite Jeans, Flanellhemden, übergroße Sportkleidung, Slipdresses, Choker, klobige Turnschuhe; gedeckte, dunklere Farben.",
      "items": [
       {
-       "n": "90s casual",
-       "w": "1990s in fashion",
-       "n_de": "90er-Freizeitlook"
+       "n": "Slip dress",
+       "w": "Slip dress",
+       "n_de": "Slipdress",
+       "k": "wclothes"
       },
       {
        "n": "Grunge flannel",
        "w": "Grunge fashion",
-       "n_de": "Grunge-Flanell"
+       "n_de": "Grunge-Flanell",
+       "k": "mclothes"
       },
       {
-       "n": "Slip dress",
-       "w": "Slip dress",
-       "n_de": "Slipdress"
+       "n": "Choker",
+       "w": "Choker",
+       "n_de": "Choker",
+       "k": "wacc"
+      },
+      {
+       "n": "Baseball cap",
+       "w": "Baseball cap",
+       "n_de": "Baseballkappe",
+       "k": "macc"
       }
      ]
     },
@@ -924,19 +1090,28 @@
      "de": "Hüftjeans und Bootcut, Nicki-Trainingsanzüge, Trucker-Caps, Cargohosen, übereinander getragene Tops.",
      "items": [
       {
-       "n": "Low-rise & logos",
+       "n": "Low-rise & velour",
        "w": "2000s in fashion",
-       "n_de": "Hüfthose & Logos"
-      },
-      {
-       "n": "Low-rise jeans",
-       "w": "Low-rise pants",
-       "n_de": "Hüftjeans"
+       "n_de": "Hüfthose & Velours",
+       "k": "wclothes"
       },
       {
        "n": "Cargo pants",
        "w": "Cargo pants",
-       "n_de": "Cargohose"
+       "n_de": "Cargohose",
+       "k": "mclothes"
+      },
+      {
+       "n": "Ugg boots",
+       "w": "Ugg boots",
+       "n_de": "Ugg-Boots",
+       "k": "wacc"
+      },
+      {
+       "n": "Trucker hat",
+       "w": "Trucker hat",
+       "n_de": "Trucker-Cap",
+       "k": "macc"
       }
      ]
     },
@@ -947,19 +1122,28 @@
      "de": "Skinny Jeans, Athleisure, weiße Sneaker, Steppjacken, Bärte und Smartphones in jeder Hand.",
      "items": [
       {
-       "n": "Slim & athletic",
-       "w": "2010s in fashion",
-       "n_de": "Schmal & sportlich"
-      },
-      {
        "n": "Skinny jeans",
        "w": "Skinny jeans",
-       "n_de": "Röhrenjeans"
+       "n_de": "Röhrenjeans",
+       "k": "wclothes"
       },
       {
-       "n": "Athleisure",
-       "w": "Athleisure",
-       "n_de": "Athleisure"
+       "n": "Hipster look",
+       "w": "Hipster (contemporary subculture)",
+       "n_de": "Hipster-Look",
+       "k": "mclothes"
+      },
+      {
+       "n": "Selfie stick",
+       "w": "Selfie stick",
+       "n_de": "Selfie-Stick",
+       "k": "wacc"
+      },
+      {
+       "n": "Snapback cap",
+       "w": "Snapback (hat)",
+       "n_de": "Snapback-Cap",
+       "k": "macc"
       }
      ]
     },
@@ -972,12 +1156,26 @@
       {
        "n": "Wide-leg & oversized",
        "w": "2020s in fashion",
-       "n_de": "Weit & oversized"
+       "n_de": "Weit & oversized",
+       "k": "wclothes"
       },
       {
-       "n": "Face masks",
+       "n": "Athleisure",
+       "w": "Athleisure",
+       "n_de": "Athleisure",
+       "k": "mclothes"
+      },
+      {
+       "n": "Face mask",
        "w": "Face masks during the COVID-19 pandemic",
-       "n_de": "Masken"
+       "n_de": "Maske",
+       "k": "wacc"
+      },
+      {
+       "n": "Wireless earbuds",
+       "w": "AirPods",
+       "n_de": "Kabellose Ohrhörer",
+       "k": "macc"
       }
      ]
     }
@@ -1021,8 +1219,8 @@
     }
    ],
    "sub": {
-    "en": "The decade’s overall look plus its signature pieces.",
-    "de": "Der Gesamtlook des Jahrzehnts und seine typischen Teile."
+    "en": "Per decade: women’s and men’s clothes, then their typical accessory (hats until the 1950s).",
+    "de": "Pro Jahrzehnt: Frauen- und Männerkleidung, dann ihr typisches Accessoire (Hüte bis in die 1950er)."
    }
   },
   {
@@ -1389,9 +1587,9 @@
      "y": "2020–today",
      "items": [
       {
-       "n": "6B47 helmet",
-       "w": "6B47 Ratnik helmet",
-       "n_de": "6B47-Helm",
+       "n": "Ratnik gear",
+       "w": "Ratnik (program)",
+       "n_de": "Ratnik-Ausrüstung",
        "k": "helmet"
       },
       {

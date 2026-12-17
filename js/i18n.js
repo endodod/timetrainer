@@ -107,7 +107,7 @@ window.I18N = (function () {
     'Delay by region': 'Verzögerung nach Region', 'years behind the trend (estimate)': 'Jahre hinter dem Trend (Schätzung)',
     'Rough estimate: how many years a look reaches the street later than where it started. In a photo, the newest thing you see still gives the earliest possible year.':
       'Grobe Schätzung: wie viele Jahre ein Look später auf der Straße ankommt als dort, wo er begann. Im Foto gibt das Neueste, das du siehst, trotzdem das frühestmögliche Jahr.',
-    'Uniform': 'Uniform', 'Helmet': 'Helm', 'Rifle': 'Gewehr', 'Truck': 'Lkw', 'Scroll over a strand to move through time.': 'Scrolle über einem Strahl, um durch die Zeit zu wandern.',
+    'Uniform': 'Uniform', 'Helmet': 'Helm', 'Rifle': 'Gewehr', 'Truck': 'Lkw', 'Beard': 'Bart', "Women's clothes": 'Frauenkleidung', "Men's clothes": 'Männerkleidung', "Women's accessory": 'Frauen-Accessoire', "Men's accessory": 'Männer-Accessoire', 'Scroll over a strand to move through time.': 'Scrolle über einem Strahl, um durch die Zeit zu wandern.',
     'Old': 'Früher', 'Today': 'Heute', 'Click a picture to see it big.': 'Klicke ein Bild, um es groß zu sehen.',
     '📅 Timeline': '📅 Zeitstrahl', '🗺️ Map': '🗺️ Karte',
     'Jump to': 'Springe zu', 'Show all three': 'Alle drei zeigen',

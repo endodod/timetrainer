@@ -1688,10 +1688,13 @@
 
   /* ---------------- timeline (Zeitstrahl): one classic example per decade for cars, hair and clothes ---------------- */
   const decLabel = d => `${d}${LANG === 'de' ? 'er' : 's'}`;
-  const KIND_L = { helmet: 'Helmet', uniform: 'Uniform', rifle: 'Rifle', truck: 'Truck', women: 'Women', men: 'Men' };
-  // A picture card from a Wikipedia article's lead picture (w) or a fixed Commons file (file), opening the lightbox.
+  const KIND_L = { helmet: 'Helmet', uniform: 'Uniform', rifle: 'Rifle', truck: 'Truck', women: 'Women', men: 'Men', beard: 'Beard',
+    wclothes: "Women's clothes", mclothes: "Men's clothes", wacc: "Women's accessory", macc: "Men's accessory" };
+  // A picture card, opening the lightbox: a local copy (img, see tools/fetch_images.py) with its Commons source (file) as credit,
+  // else a fixed Commons file (file), else the lead picture of a Wikipedia article (w).
   const fileThumb = (f, w) => `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(f.replace(/^File:/, '').replace(/ /g, '_'))}?width=${w}`;
   function picCard(x, inner, fn) {
+    if (x.img) return `<div class="card pic" tabindex="0" data-lb="${lb(() => Object.assign({ file: x.file }, fn()))}"><img src="${esc(x.img)}" data-full="${esc(x.img)}" alt="" loading="lazy" decoding="async">${inner}</div>`;
     if (!x.file) return leadCard(x.w, inner, fn);
     return `<div class="card pic" tabindex="0" data-lb="${lb(() => Object.assign({ file: x.file }, fn()))}"><img src="${esc(fileThumb(x.file, 400))}" data-full="${esc(fileThumb(x.file, 1280))}" alt="" loading="lazy" decoding="async">${inner}</div>`;
   }
@@ -1716,7 +1719,7 @@
       <p class="sub about">${esc(P(TL.about))}</p>
       <div class="chips">${strands.map(s => `<a class="chip" href="#tl-${s.id}" data-jump="tl-${s.id}">${s.icon} ${esc(P(s.title))}</a>`).join('')}</div>
       <p class="sub small tl-hint">🖱️ ${t('Scroll over a strand to move through time.')}</p>
-      ${strands.map(s => `<section class="strand" id="tl-${s.id}">
+      ${strands.map(s => `<section class="strand s-${s.id}" id="tl-${s.id}">
         <div class="strandhead"><h2>${s.icon} ${esc(P(s.title))}</h2><small class="sub">${esc(P(s.sub || ''))}</small></div>
         <div class="strahl"><div class="strahl-track">${s.eras.map(e => `<div class="era">
           <div class="era-dot"><b>${decLabel(e.d)}</b><small>${esc(e.y)}</small></div>
@@ -1892,7 +1895,7 @@
         <div class="plgrid">${g.cities.map(c => { const lbox = when => () => ({ title: `${esc(name(c))} · ${when} <small>${esc(I.countryName(c.c))}</small>`, body: `<p>${esc(P(c))}</p><p class="sub small">${g.icon} ${esc(P(g.title))}</p>` });
           return `<div class="plcity" data-city><div class="plpics">
           ${c.old ? picCard(c.old, `<span class="pltag">${esc(c.old.y || '1950s/60s')}</span>`, lbox(esc(c.old.y || ''))) : ''}
-          ${leadCard(c.w, `<span class="pltag now">${t('Today')}</span>`, lbox(t('Today')))}</div>
+          ${picCard({ img: c.img, file: c.img && c.file, w: c.w }, `<span class="pltag now">${t('Today')}</span>`, lbox(t('Today')))}</div>
           <div class="pltext"><h3>${esc(name(c))} <small>${esc(I.countryName(c.c))}</small></h3><p>${esc(P(c))}</p></div></div>`; }).join('')}</div>
       </section>`).join('')}
       <p class="sub empty" id="plnone" hidden>${t('Nothing matches.')}</p>

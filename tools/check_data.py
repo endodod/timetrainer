@@ -388,7 +388,7 @@ def check_offline(D):
                     need(we, x, ["n"])
                     if not (x.get("w") or x.get("file")):
                         err(f"{we} · {x.get('n')}", "needs an article ('w') or a Commons file ('file')")
-                    if x.get("k") and x["k"] not in ("helmet", "uniform", "rifle", "truck", "women", "men"):
+                    if x.get("k") and x["k"] not in ("helmet", "uniform", "rifle", "truck", "women", "men", "beard", "wclothes", "mclothes", "wacc", "macc"):
                         err(f"{we} · {x.get('n')}", f"unknown kind '{x['k']}'")
             for l in st.get("lag", []):
                 need(f"{w} · delay", l, ["v", "en", "de"])
