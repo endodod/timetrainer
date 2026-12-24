@@ -20,6 +20,7 @@ Picture-based training for **TimeGuessr** (1900–today), made for practising 2v
 | 🌐 Domain endings | Web addresses on shop signs, vans, posters and banners for 95 countries, incl. second-level endings (.co.uk, .com.br, .co.jp, .com.au…) and traps (.co, .me, .tv) | Which country (4 choices), where it is (map pin), or the ending of a given country (4 choices). No network needed: the signs are drawn in the page |
 | 🚦 Traffic | Road signs, markings, stop signs and traffic lights from 39 countries' *Road signs in …* Wikipedia articles (`data/traffic.json`) | Which country (4 choices from the same region) or where (map pin); the answer explains the country's tells (yellow vs white centre lines, ALTO/PARE/ARRÊT, mph, horizontal lights…) |
 | 🏳️ Flags | Today's flags of all 193 UN members plus Vatican City, Palestine, Kosovo, Taiwan and Hong Kong, and 32 old flags that date a photo (Soviet Union, DDR, Yugoslavia, 48-star USA, Canada's Red Ensign, Franco's Spain, Zaire, Rhodesia, the Shah's Iran, British Hong Kong…) | Whose flag (4 choices), where it is flown (map pin), and for old flags when it was in use (time scale) or whose it was |
+| 🏴 Other flags | 180 flags that are not a country's (US states, Canadian provinces, German states, Swiss cantons, Spanish regions, islands, cities, organisations) and the colours of 59 football clubs (`data/otherflags.json`). Clubs are drawn as a flag and a home shirt, because most badges are not free to copy | Whose flag (4 choices) or where it is flown (map pin; look-alikes such as England and Milan are never asked on the map) |
 | 🎞️ Era mix | Everyday photos from one year, from the Library of Congress, about 70 European photo archives via Europeana, and Wikimedia Commons (*Fashion in YEAR* and *YEAR in COUNTRY* categories) | The year (time scale), from one picture or from four pictures of the same year at once |
 
 * **TimeGuessr scoring (Full round):** TimeGuessr doesn't publish its formulas. The site uses the curves a fan project fitted to in-game results
@@ -42,6 +43,8 @@ Picture-based training for **TimeGuessr** (1900–today), made for practising 2v
     spoken in several countries has the same colour everywhere; click a language to colour every country where it is spoken).
     The whole map, names included, is printed into one picture per zoom level by `js/printmap.js`, so zooming never redraws layers.
     Outlines, lakes and cities come from Natural Earth (public domain) and live in `data/world.js` (rebuild with `python3 tools/make_world.py`).
+  * *🏴 Other flags (Andere Flaggen):* the flags and football clubs of the mode with the same name, by region, each with a short tip and, where it helps, the year
+    the flag was introduced. A club's badge is shown only where Commons lists the file as free.
   * *🏙️ Places (Orte):* how to tell look-alike cities apart (Western/Central Europe, Nordic capitals, Southern Europe & Turkey,
     Eastern Europe, Asia, English-speaking cities from London and New York to Sydney and Quebec), each with a photo from today
     and one from the 1950s/60s.

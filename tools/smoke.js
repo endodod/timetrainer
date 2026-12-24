@@ -49,7 +49,7 @@ async function playToEnd(p, hash, answer) {
   const modes = await p.$$eval('.card.mode', as => as.map(a => a.getAttribute('href').split('/').pop()));
   if (modes.length < 10) fail(`home page lists only ${modes.length} modes`);
   const learn = ['cars', 'outfits', 'plates', 'landmarks', 'architecture', 'houses', 'people', 'events', 'tech', 'hair', 'domains', 'flags', 'languages'];
-  const pages = ['#/', '#/sheets/zeitstrahl', '#/sheets/karte', '#/sheets/orte', '#/sheets/kleidung', '#/sheets/autos', '#/sheets/technik', '#/sheets/eras', '#/stats', '#/mode/review'].concat(modes.map(m => '#/mode/' + m), learn.map(m => '#/learn/' + m));
+  const pages = ['#/', '#/sheets/zeitstrahl', '#/sheets/karte', '#/sheets/orte', '#/sheets/kleidung', '#/sheets/autos', '#/sheets/technik', '#/sheets/flaggen', '#/sheets/eras', '#/stats', '#/mode/review'].concat(modes.map(m => '#/mode/' + m), learn.map(m => '#/learn/' + m));
   for (const h of pages) {
     await check(h, async () => {
       await p.goto(BASE + h);
@@ -61,6 +61,17 @@ async function playToEnd(p, hash, answer) {
   await check('play Languages to the end', () => playToEnd(p, '#/play/languages?type=lang&filter=all&n=3', p => p.click('.choice')));
   await check('play Languages (typed) to the end', () => playToEnd(p, '#/play/languages?type=type&filter=all&n=2', async p => { await p.fill('#ta', 'Spanish'); await p.click('#go'); }));
   await check('play Domain endings to the end', () => playToEnd(p, '#/play/domains?type=which&filter=all&n=3', p => p.click('.choice')));
+
+  await check('play Other flags to the end', () => playToEnd(p, '#/play/otherflags?type=which&filter=all&n=5', p => p.click('.choice')));
+  await check('play Other flags (football clubs) to the end', () => playToEnd(p, '#/play/otherflags?type=which&filter=club&n=5', p => p.click('.choice')));
+  await check('cheat sheet: other flags', async () => {
+    await p.goto(BASE + '#/sheets/flaggen');
+    const live = await p.$$eval('.ofcard img', l => l.filter(i => !/^(img\/fixed\/|data:)/.test(i.getAttribute('src'))).map(i => i.getAttribute('src')));
+    if (live.length) throw new Error('no local copy of ' + live.join(', '));
+    await p.fill('#ofq', 'Estelada');
+    const hits = await p.$$eval('.ofcard:not([hidden]) h3', h => h.map(x => x.textContent));
+    if (hits.length !== 1 || !/Catalan/.test(hits[0])) throw new Error('search for Estelada: ' + hits.join(', '));
+  });
 
   await check('missed-photos pile', async () => {
     await p.evaluate(px => localStorage.setItem('tt_review_v1', JSON.stringify([
@@ -164,7 +175,7 @@ async function playToEnd(p, hash, answer) {
   await check('German interface', async () => {
     await p.evaluate(() => localStorage.setItem('tt_lang', 'de'));
     await p.reload();
-    for (const h of ['#/', '#/mode/cars', '#/sheets/zeitstrahl', '#/sheets/karte', '#/sheets/orte', '#/sheets/fakten', '#/sheets/kleidung', '#/sheets/autos', '#/sheets/technik', '#/stats']) {
+    for (const h of ['#/', '#/mode/cars', '#/sheets/zeitstrahl', '#/sheets/karte', '#/sheets/orte', '#/sheets/fakten', '#/sheets/kleidung', '#/sheets/autos', '#/sheets/technik', '#/sheets/flaggen', '#/mode/otherflags', '#/stats']) {
       await p.goto(BASE + h); await p.waitForSelector('main#app > *', { timeout: 5000 });
     }
     await p.goto(BASE + '#/'); await p.reload();
