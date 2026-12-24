@@ -127,6 +127,8 @@ def wanted():
         for x in s['items']:
             if x.get('pics'): files += [f for f, _ in x['pics'] if not f.startswith('@')]
             else: show(x)
+    for s in load('sheets').values():
+        for x in s['clues']['items']: show(x)
     files += [c['flag'] for c in load('countries')['items']] + [x['file'] for x in load('flags')['items']]
     extra = re.search(r'TT_EXTRA\s*=\s*(\{.*?\})\s*;', open(os.path.join(DATA, 'world.js'), encoding='utf-8').read(), re.S)
     odd = dict(re.findall(r"'([^']+)': '([^']+)'", re.search(r'const EXTRA_FLAGS = \{(.*?)\};', app).group(1)))
