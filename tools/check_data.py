@@ -136,6 +136,12 @@ def enough_choices(file, items, group, what, minimum=4):
 
 
 def check_offline(D):
+    # Clue texts come in both languages: a field and its German twin (tell / tell_de).
+    for m in ("cars", "landmarks", "architecture", "houses", "people", "events", "tech", "hair", "plates", "traffic", "flags", "countries", "languages"):
+        for x in D.get(m, {}).get("items", []) + D.get(m, {}).get("styles", []):
+            for k in ("tell", "feat", "ex", "vs", "now", "ftell", "dtell", "uniq"):
+                if x.get(k) and not x.get(k + "_de"):
+                    err(f"{m}.json · {x.get('n') or x.get('c')}", f"'{k}' has no German version ('{k}_de')")
     # ---- cars
     if "cars" in D:
         items = D["cars"]["items"]
