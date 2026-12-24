@@ -627,7 +627,7 @@
       },
       {
        "n": "Goatee",
-       "w": "Goatee",
+       "file": "File:Marco Pantani.jpg",
        "n_de": "Ziegenbart",
        "k": "beard"
       }
@@ -786,12 +786,6 @@
        "w": "Picture hat",
        "n_de": "Wagenradhut",
        "k": "wacc"
-      },
-      {
-       "n": "Straw boater",
-       "w": "Boater",
-       "n_de": "Kreissäge (Strohhut)",
-       "k": "macc"
       }
      ]
     },
@@ -818,6 +812,12 @@
        "w": "Merry Widow hat",
        "n_de": "Merry-Widow-Hut",
        "k": "wacc"
+      },
+      {
+       "n": "Straw boater",
+       "w": "Boater",
+       "n_de": "Kreissäge (Strohhut)",
+       "k": "macc"
       },
       {
        "n": "Bowler hat",

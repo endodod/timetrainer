@@ -1808,6 +1808,13 @@
    "licurl": "",
    "page": "https://commons.wikimedia.org/wiki/File:Connie_Mack,_Philadelphia_Athletics_manager,_by_Paul_Thompson,_1911.jpg"
   },
+  "Corner Booth and Johnston Streets, Annandale, NSW 1955.jpg": {
+   "by": "Unknown author Unknown author",
+   "img": "img/fixed/corner-booth-and-johnston-streets-annandale-nsw-19-845782.webp",
+   "lic": "Public domain",
+   "licurl": "",
+   "page": "https://commons.wikimedia.org/wiki/File:Corner_Booth_and_Johnston_Streets,_Annandale,_NSW_1955.jpg"
+  },
   "Covered Willy's jeep Wings Over Wine Country 2007.JPG": {
    "by": "BrokenSphere",
    "img": "img/fixed/covered-willy-s-jeep-wings-over-wine-country-2007-862ce3.webp",
@@ -2101,13 +2108,6 @@
    "lic": "Public domain",
    "licurl": "",
    "page": "https://commons.wikimedia.org/wiki/File:England_vs_germany_hurst_heads_to_goal.jpg"
-  },
-  "English Country Cottage (2364756846) crop.jpg": {
-   "by": "Mike Powell from United States; cropped by Beyond My Ken ( talk ) 04:31, 18 August 2011 (UTC)",
-   "img": "img/fixed/english-country-cottage-2364756846-crop-6bd67a.webp",
-   "lic": "CC BY-SA 2.0",
-   "licurl": "https://creativecommons.org/licenses/by-sa/2.0",
-   "page": "https://commons.wikimedia.org/wiki/File:English_Country_Cottage_(2364756846)_crop.jpg"
   },
   "Errol Flynn 1936.jpg": {
    "by": "Unknown photographer",
@@ -4538,13 +4538,6 @@
    "licurl": "",
    "page": "https://commons.wikimedia.org/wiki/File:Hindenburg_disaster.jpg"
   },
-  "Hipster, Newtown, hipster beard, retro watch, colourful glasses.jpg": {
-   "by": "Medicating Factors",
-   "img": "img/fixed/hipster-newtown-hipster-beard-retro-watch-colourfu-366106.webp",
-   "lic": "CC BY-SA 4.0",
-   "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
-   "page": "https://commons.wikimedia.org/wiki/File:Hipster,_Newtown,_hipster_beard,_retro_watch,_colourful_glasses.jpg"
-  },
   "Hipster-Man-Beard-Bowtie-Glasses.jpg": {
    "by": "Prince Gosplan",
    "img": "img/fixed/hipster-man-beard-bowtie-glasses-512626.webp",
@@ -4957,6 +4950,13 @@
    "lic": "CC BY-SA 4.0",
    "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
    "page": "https://commons.wikimedia.org/wiki/File:Jugendstil_Prag_Gemeindehaus_1.jpg"
+  },
+  "June Allyson in The Secret Heart trailer.JPG": {
+   "by": "Trailer screenshot",
+   "img": "img/fixed/june-allyson-in-the-secret-heart-trailer-a36b7d.webp",
+   "lic": "Public domain",
+   "licurl": "",
+   "page": "https://commons.wikimedia.org/wiki/File:June_Allyson_in_The_Secret_Heart_trailer.JPG"
   },
   "Kaerntner Strasse um 1965.jpg": {
    "by": "Hans Chr. R.",
@@ -5426,6 +5426,13 @@
    "lic": "Public domain",
    "licurl": "",
    "page": "https://commons.wikimedia.org/wiki/File:Marchers_near_Union_Station_with_buses_and_trolley_tracks.jpg"
+  },
+  "Marco Pantani.jpg": {
+   "by": "Aldo Bolzan Scan Les Meloures at lb.wikipedia",
+   "img": "img/fixed/marco-pantani-242976.webp",
+   "lic": "CC BY-SA 3.0",
+   "licurl": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Marco_Pantani.jpg"
   },
   "Margaret Thatcher stock portrait (cropped).jpg": {
    "by": "derivative work by Begoon",
@@ -6925,13 +6932,6 @@
    "licurl": "",
    "page": "https://commons.wikimedia.org/wiki/File:Sweden_road_sign_A40.svg"
   },
-  "Sydney 1932.jpg": {
-   "by": "E. W. Searle",
-   "img": "img/fixed/sydney-1932-acd320.webp",
-   "lic": "Public domain",
-   "licurl": "",
-   "page": "https://commons.wikimedia.org/wiki/File:Sydney_1932.jpg"
-  },
   "Sydney Harbour Bridge-16 October 2025.jpg": {
    "by": "Servite et contribuere",
    "img": "img/fixed/sydney-harbour-bridge-16-october-2025-4047cb.webp",
@@ -7092,6 +7092,13 @@
    "lic": "CC BY-SA 4.0",
    "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
    "page": "https://commons.wikimedia.org/wiki/File:The_Shard_at_sunset_2017_(cropped).jpg"
+  },
+  "The bon vivant (15088508430).jpg": {
+   "by": "Christopher Michel",
+   "img": "img/fixed/the-bon-vivant-15088508430-2ee4b3.webp",
+   "lic": "CC BY 2.0",
+   "licurl": "https://creativecommons.org/licenses/by/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:The_bon_vivant_(15088508430).jpg"
   },
   "The shell of the G.P.O. on Sackville Street after the Easter Rising (6937669789).jpg": {
    "by": "Keogh Brothers Ltd., photographers [1]",
@@ -8060,7 +8067,6 @@
   "German reunification": "West and East Germans at the Brandenburg Gate in 1989.jpg",
   "Getúlio Vargas": "Getulio Vargas (1930).jpg",
   "GoPro": "GoProHero3BlackEdition.jpg",
-  "Goatee": "Paul Wall.jpg",
   "Golda Meir": "Golda Meir (1964) cropped.jpg",
   "Golden Gate Bridge": "Golden Gate Bridge as seen from Battery East.jpg",
   "Grand Central Terminal": "Image-Grand central Station Outside Night 2.jpg",
@@ -8086,7 +8092,7 @@
   "Hi-top fade": "Bryshere Y. Gray (cropped).jpg",
   "Hindenburg disaster": "Hindenburg disaster.jpg",
   "Hindustan Ambassador": "The Classic Ambassador on an early sunrise.jpg",
-  "Hipster (contemporary subculture)": "Hipster, Newtown, hipster beard, retro watch, colourful glasses.jpg",
+  "Hipster (contemporary subculture)": "The bon vivant (15088508430).jpg",
   "Hirohito": "Hirohito in dress uniform (cropped).jpg",
   "Ho Chi Minh": "Ho Chi Minh - 1946 Portrait (cropped).jpg",
   "Homburg (hat)": "Churchill V sign HU 55521.jpg",
@@ -8492,7 +8498,7 @@
   "hair:Man bun": "Gareth Bale 2015 (9).jpg",
   "hair:Marcel waves": "Francois Marcel 1922.jpg",
   "hair:Mullet": "Mulletman.jpg",
-  "hair:Pageboy": "English Country Cottage (2364756846) crop.jpg",
+  "hair:Pageboy": "June Allyson in The Secret Heart trailer.JPG",
   "hair:Pixie cut": "Mia Farrow - Rosemary's Baby.jpg",
   "hair:The flip": "Lady Bird Johnson, photo portrait, standing at rear of White House, color, crop.jpg",
   "hair:Undercut": "Bundesarchiv Bild 101I-217-0465-32A, Russland, Soldaten auf dem Marsch.jpg",
