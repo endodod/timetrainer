@@ -19,6 +19,7 @@ WP, COMMONS = "https://en.wikipedia.org/w/api.php", "https://commons.wikimedia.o
 UA = "TimeTrainer/1.0 (https://github.com/endodod/timetrainer; picture checker)"
 NOW = time.gmtime().tm_year
 CATS = "--cats" in sys.argv
+PER_ITEM = int(os.environ.get("PER_ITEM", 1))
 PER_MODE = int(os.environ.get("PER_MODE", 84))
 GAP = 0.1  # seconds between two MediaWiki queries
 CACHE = os.path.join(ROOT, "tools", ".cache", "collect")
@@ -176,7 +177,13 @@ def by_item(P, mode, items, key, expect, want=PER_MODE, bad=BAD, ok=lambda x, i:
         pool = [l] if l else []
         if CATS:
             pool = shuf(i for c in (cats(x) if cats else x.get("cats") or [x["w"]]) for i in category(c, 3) if not bad.search(i["file"] + " " + i["desc"]) and ok(x, i))
-        P.first(mode, key(x), expect(x), pool)
+        P.first(mode, key(x), expect(x), pool, PER_ITEM if CATS else 1)
+
+
+def missing(mode, key):
+    """With --cats: the items of a mode without a checked picture yet."""
+    have = {x["id"] for x in load("checked").get(mode, [])} if CATS else set()
+    return [x for x in load(mode)["items"] if x[key] not in have]
 
 
 def c_cars(P):
@@ -189,7 +196,8 @@ def c_landmarks(P):
 
 
 def c_people(P):
-    by_item(P, "people", load("people")["items"], lambda x: x["w"], lambda x: f"{x['n']} ({x['k']}, {x['f']}-{x['t']}): {x['tell']}")
+    by_item(P, "people", load("people")["items"], lambda x: x["w"], lambda x: f"{x['n']} ({x['k']}, {x['f']}-{x['t']}): {x['tell']}",
+            ok=lambda x, i: i["year"] is not None and x["f"] - 1 <= i["year"] <= x["t"] + 1)
 
 
 def c_articles(P, mode, items, expect, bad, key="n", ok=None):
@@ -215,7 +223,7 @@ def c_events(P):
 
 
 def c_hair(P):
-    it = load("hair")["items"]
+    it = missing("hair", "n") if CATS else load("hair")["items"]
     def ok(x, i):
         y, t = i["year"], x.get("t") or NOW
         a = x.get("also")
@@ -237,7 +245,7 @@ def c_architecture(P):
 
 
 def c_plates(P):
-    items = load("plates")["items"]
+    items = missing("plates", "c")
     no = re.compile(r"flag|\bmap\b|coat.of.arms|logo|icon|arrow|police.?car|insignia", re.I)
     gal = {t: shuf(f for f in l if PHOTO.search(f) and not no.search(f))[:3] for t, l in galleries([x["w"] for x in items]).items()}
     im = lookup([f for l in gal.values() for f in l])
@@ -248,7 +256,7 @@ def c_plates(P):
 def c_traffic(P):
     special = {"South Africa": "Road signs in South Africa", "Switzerland": "Road signs in Switzerland"}
     bad = re.compile(r"flag.of|coat.of.arms|\bmap\b|locator|logo|symbol|wiki|emblem|stamp|street.?name|stra[sß]+enschild|diagram|\.svg", re.I)
-    for x in load("traffic")["items"]:
+    for x in missing("traffic", "c"):
         c = category(special.get(x["c"], x["w"]), 4, "sign")
         P.first("traffic", x["c"], f"a road sign, marking or traffic light in {x['c']}. {x['tell']}", shuf(i for i in c if not bad.search(i["file"])), 3)
 
@@ -264,6 +272,12 @@ def c_flags(P):
 
 def c_outfits(P):
     """Dated pictures of the fashion-by-decade articles, spread over the years."""
+    if CATS:  # YEARS=1950-1959,2000-2025: the "Fashion in <year>" categories
+        for a, b in (map(int, p.split("-")) for p in os.environ["YEARS"].split(",")):
+            for y in range(a, b + 1):
+                c = [i for i in category(f"Fashion in {y}", 3) if not BAD.search(i["file"] + " " + i["desc"]) and i["year"] == y]
+                P.first("outfits", str(y), f"clothes of {y} (a photo or fashion picture from {y})", shuf(c), PER_ITEM, y=y)
+        return
     arts = load("outfits")["articles"]
     gal = galleries([a["w"] for a in arts])
     names = {f: a for a in arts for f in gal[a["w"]] if PHOTO.search(f) and not BAD.search(f)}
