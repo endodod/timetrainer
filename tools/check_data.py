@@ -367,6 +367,36 @@ def check_offline(D):
             if isinstance(x.get("t"), int) and x["t"] < 1900:
                 err(w, "flag went out of use before 1900, so it can't date a TimeGuessr photo")
             place(w, x.get("place"))
+    # ---- other flags: states, regions, cities, organisations, football clubs (both languages)
+    if "otherflags" in D:
+        O = D["otherflags"]
+        unique("otherflags.json", O["items"], lambda x: x["n"], "name")
+        unique("otherflags.json", [x for x in O["items"] if x.get("file")], lambda x: x["file"], "flag file")
+        for x in O["items"]:
+            w = f"otherflags.json · {label(x)}"
+            need(w, x, ["n", "en", "de"])
+            member(w, x.get("g"), {g["id"] for g in O["groups"]}, "group")
+            if x.get("c"):
+                member(w, x["c"], {c["c"] for c in D["countries"]["items"]}, "country")
+            if x.get("g") == "club":
+                need(w, x, ["flag", "shirt", "sleeves", "look"])
+                for k in ("flag", "shirt"):
+                    if not re.fullmatch(r"[vhpbcs]:#[0-9a-f]{6}(,#[0-9a-f]{6})*", x.get(k, "")):
+                        err(w, f"{k!r} should be a pattern letter and its colours, like 'v:#ff0000,#ffffff'")
+            elif not re.search(r"\.(svg|png)$", x.get("file", ""), re.I):
+                err(w, f"flag file {x.get('file')!r} should be a .svg or .png on Commons")
+            if "y" in x and not (isinstance(x["y"], int) and 1800 <= x["y"] <= NOW):
+                err(w, f"year {x['y']!r} should be between 1800 and now")
+            if x.get("place"):
+                place(w, x["place"])
+                if not isinstance(x.get("r"), int) or x["r"] <= 0:
+                    err(w, "'r' (radius in km) should be a positive number")
+            elif x.get("g") != "org":
+                err(w, "needs a place for the map question")
+        for g in O["groups"]:
+            for x in [x for x in O["items"] if x["g"] == g["id"]]:
+                if len([y for y in O["items"] if y["g"] == g["id"] and y is not x and not (x.get("look") and y.get("look") == x["look"])]) < 3:
+                    err("otherflags.json", f"{label(x)} has fewer than 3 other flags to choose from")
     # ---- decade explanations and cheat sheets: one entry per decade from 1900 to now
     want = list(range(1900, NOW // 10 * 10 + 1, 10))
     if "eras" in D:
@@ -417,11 +447,21 @@ def check_offline(D):
                 o = c.get("old")
                 if o is not None and not (isinstance(o, dict) and str(o.get("file", "")).startswith("File:") and o.get("y")):
                     err(f"{w} · {c.get('n')}", "old picture needs file ('File:…') and y")
-    # ---- Kleidung and Autos (clothes and cars cheat sheets): every decade in detail, in both languages
+    # ---- Kleidung, Autos and Technik (clothes, cars and technology cheat sheets): every decade in detail, in both languages
     for sid, s in D.get("sheets", {}).items():
         w = f"sheets.json · {sid}"
-        if sid not in [st["id"] for st in D["timeline"]["strands"]]:
-            err(w, "has no timeline strand of the same id (its pictures come from there)")
+        if sid not in [st["id"] for st in D["timeline"]["strands"]]:  # then the sheet brings its own pictures and delays
+            for e in s["eras"]:
+                if len(e.get("items", [])) < 3:
+                    err(f"{w} · {e['d']}s", "needs 3 or more pictures (items), as there is no timeline strand of the same id")
+                for x in e.get("items", []):
+                    need(f"{w} · {e['d']}s", x, ["n", "file"])
+                    if x.get("id") and x["id"] not in {y["n"] for y in D[sid]["items"]}:
+                        err(f"{w} · {e['d']}s", f"unknown item '{x['id']}'")
+            for l in s.get("lag", []) or [{}]:
+                need(f"{w} · delay", l, ["v", "en", "de"])
+                if not (l.get("r", {}).get("en") and l.get("r", {}).get("de")):
+                    err(f"{w} · delay", "region needs en and de")
         texts = [("title", s["title"]), ("about", s["about"]), ("clues", s["clues"]["title"]), ("clues", s["clues"]["lead"])]
         texts += [(f"part {k}", v) for k, v in s["parts"].items()] + [(f"column {k}", v) for k, v in s["table"].items()] + [(x["n"], x) for x in s["clues"]["items"]]
         for e in s["eras"]:
@@ -695,6 +735,7 @@ def check_online(D):
             warn(where, f"Commons category {c!r} could not be checked (Commons busy or rate-limiting)")
     flags = {x["flag"]: f"countries.json · {x['c']}" for x in D.get("countries", {}).get("items", [])}
     flags.update({x["file"]: f"flags.json · {x['n']}" for x in D.get("flags", {}).get("items", [])})
+    flags.update({f: f"otherflags.json · {x['n']}" for x in D.get("otherflags", {}).get("items", []) for f in (x.get("file"), x.get("crest")) if f})
     for f, r in files_status(flags).items():
         if r == "missing":
             err(flags[f], f"flag file {f!r} is missing on Commons")

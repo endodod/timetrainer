@@ -15,11 +15,12 @@ Picture-based training for **TimeGuessr** (1900–today), made for practising 2v
 | 🏛️ Architecture | **Everyday homes, apartment blocks and streets**: about 60 building types across 11 world regions (North & Latin America, UK, Western/Northern & Southern Europe, Eastern Bloc, Middle East & Africa, South, East & Southeast Asia, Oceania), with pictures from each type's Wikipedia article and Commons categories. Plus 96 famous buildings in 16 styles, picked from city skylines and streets rather than architect showpiece villas (Art Nouveau → Art Deco → Bauhaus → Brutalism → Postmodern → parametric) | **Where is it?** only: famous buildings on the map (pin), everyday types by part of the world (4 choices), or both mixed (default) |
 | 🧑‍💼 People | 90 leaders, royals, revolutionaries and icons (Churchill, Stalin, Mao, JFK, de Gaulle, Gandhi, Castro, Thatcher, Mandela, Elvis, …) | **Who is this?** (4 choices), when they were in power (slider), or which country (map pin). Focus: *Must know* (Stalin, Churchill, JFK, Gandhi…), *US presidents*, or by kind |
 | 📰 Events | 96 famous, much-photographed events 1906–2023: the Hindenburg, San Francisco 1906, the Blitz, D-Day, the Coronation, the Berlin Wall going up and coming down, Woodstock, Apollo 11, Olympic Games, earthquakes, revolutions, 9/11, COVID lockdowns (`tools/make_events.py`) | **When was it?** (time scale), **where?** (map pin) or **which event is this?** (4 choices). Only Commons photos dated to the event's own years are used, so memorials and anniversaries don't teach the wrong year |
-| 📱 Tech & gadgets | 72 phones, cameras, sound & video, computers & consoles and street tech (Model 500 phone, Brownie, Walkman, VHS, Commodore 64, iPhone, ATM, QR code, e-scooters…) | When it first came out (time scale) or what it is (4 choices) |
+| 📱 Tech & gadgets | 122 phones, cameras, sound & video, computers & consoles and street tech (Model 500 phone, Brownie, Volksempfänger, Walkman, VHS, Commodore 64, iPhone, ATM, QR code, e-scooters…) | When it first came out (time scale) or what it is (4 choices) |
 | 💇 Haircuts | 32 hairstyles, moustaches and beards (Gibson Girl updo, flapper bob, finger waves, victory rolls, beehive, Beatles mop-top, afro, Farrah flick, punk mohawk, Jheri curl, mullet, frosted tips, man bun, handlebar and pencil moustaches…). Only photos dated to the style's own era are used, because most Commons photos of retro styles are modern shots of vintage fans | When it was in fashion (time scale; styles that came back, like the undercut, score in both eras) or its name (4 choices) |
 | 🌐 Domain endings | Web addresses on shop signs, vans, posters and banners for 95 countries, incl. second-level endings (.co.uk, .com.br, .co.jp, .com.au…) and traps (.co, .me, .tv) | Which country (4 choices), where it is (map pin), or the ending of a given country (4 choices). No network needed: the signs are drawn in the page |
 | 🚦 Traffic | Road signs, markings, stop signs and traffic lights from 39 countries' *Road signs in …* Wikipedia articles (`data/traffic.json`) | Which country (4 choices from the same region) or where (map pin); the answer explains the country's tells (yellow vs white centre lines, ALTO/PARE/ARRÊT, mph, horizontal lights…) |
 | 🏳️ Flags | Today's flags of all 193 UN members plus Vatican City, Palestine, Kosovo, Taiwan and Hong Kong, and 32 old flags that date a photo (Soviet Union, DDR, Yugoslavia, 48-star USA, Canada's Red Ensign, Franco's Spain, Zaire, Rhodesia, the Shah's Iran, British Hong Kong…) | Whose flag (4 choices), where it is flown (map pin), and for old flags when it was in use (time scale) or whose it was |
+| 🏴 Other flags | 180 flags that are not a country's (US states, Canadian provinces, German states, Swiss cantons, Spanish regions, islands, cities, organisations) and the colours of 59 football clubs (`data/otherflags.json`). Clubs are drawn as a flag and a home shirt, because most badges are not free to copy | Whose flag (4 choices) or where it is flown (map pin; look-alikes such as England and Milan are never asked on the map) |
 | 🎞️ Era mix | Everyday photos from one year, from the Library of Congress, about 70 European photo archives via Europeana, and Wikimedia Commons (*Fashion in YEAR* and *YEAR in COUNTRY* categories) | The year (time scale), from one picture or from four pictures of the same year at once |
 
 * **TimeGuessr scoring (Full round):** TimeGuessr doesn't publish its formulas. The site uses the curves a fan project fitted to in-game results
@@ -35,11 +36,15 @@ Picture-based training for **TimeGuessr** (1900–today), made for practising 2v
     many years late a look reaches other regions (e.g. cars +10–20 years in the Eastern Bloc).
   * *👗 Clothes* and *🚗 Cars:* one table with a row per decade, then every decade to fold out in detail (who wears what, body shapes, lights, bumpers, colours,
     typical cars by country and what to confuse it with), with the timeline's pictures and every model from the car gallery.
+  * *📱 Technology:* the same kind of table for phones, TV and music, cameras and photos, and street and office technology, with its own
+    pictures (`items` of each decade in `data/sheets.json`) and every device of the Tech & gadgets mode.
   * *🗺️ Map (Karte):* flags, domain endings and languages of 198 countries on a zoomable map, with a searchable list
     (Enter flies to the country). Two modes: each country filled with its flag, or each country coloured by language (a language
     spoken in several countries has the same colour everywhere; click a language to colour every country where it is spoken).
     The whole map, names included, is printed into one picture per zoom level by `js/printmap.js`, so zooming never redraws layers.
     Outlines, lakes and cities come from Natural Earth (public domain) and live in `data/world.js` (rebuild with `python3 tools/make_world.py`).
+  * *🏴 Other flags (Andere Flaggen):* the flags and football clubs of the mode with the same name, by region, each with a short tip and, where it helps, the year
+    the flag was introduced. A club's badge is shown only where Commons lists the file as free.
   * *🏙️ Places (Orte):* how to tell look-alike cities apart (Western/Central Europe, Nordic capitals, Southern Europe & Turkey,
     Eastern Europe, Asia, English-speaking cities from London and New York to Sydney and Quebec), each with a photo from today
     and one from the 1950s/60s.
@@ -114,6 +119,7 @@ After an answer the site says how to tell the year and the place in that very pi
 (same mode names as in `data/checked.json`), one line per picture: `"<link, file or src of the picture>": ["English", "German"]`.
 Write them only after looking at the picture, and only about what it shows. `python3 tools/build_data.py` turns them into the
 `.js` files the page loads.
+`python3 tools/why_pics.py sheets round 60` makes large sheets of the pictures that have no text yet, and `add` takes the texts over.
 
 Full rounds only play checked photos. `tools/round_pics.py` finds candidates where the collection is thinnest (region and
 decade), puts 20 on a sheet with their answers, and remembers what was kept or rejected, so no photo is looked at twice:
@@ -134,7 +140,7 @@ out, delete its line from `data/checked.json` and rebuild the bundle; `round_pic
 ## Editing content
 
 All content is in `data/*.json` (`cars`, `outfits`, `languages`, `plates`, `landmarks`, `military`, `general`, `architecture`, `eras`, `houses`, `transport`, `timeline`, `places`, …).
-Interface text and its German translation are in `js/i18n.js`; clue texts in the mode files carry their German version next to them (`tell` / `tell_de`, also `feat`, `ex`, `vs`, `now`, `ftell`, `dtell`, `uniq`; the data check asks for both); `timeline.json`, `places.json`, `facts.json` and `sheets.json` (the Clothes and Cars cheat sheets, whose pictures come from the timeline and the car gallery) hold their text in both languages (`en`, `de`), and each country in `countries.json` lists its languages (`langs`, main language first).
+Interface text and its German translation are in `js/i18n.js`; clue texts in the mode files carry their German version next to them (`tell` / `tell_de`, also `feat`, `ex`, `vs`, `now`, `ftell`, `dtell`, `uniq`; the data check asks for both); `timeline.json`, `places.json`, `facts.json` and `sheets.json` (the Clothes, Cars and Technology cheat sheets; the pictures of the first two come from the timeline and the car gallery) hold their text in both languages (`en`, `de`), and each country in `countries.json` lists its languages (`langs`, main language first).
 `houses.json` (everyday buildings), `transport.json`, `military.json`, `people.json` and `hair.json` are generated by `tools/make_houses.py`, `make_transport.py`, `make_military.py`, `make_people.py` and `make_hair.py`: edit those scripts, then run them.
 `python3 tools/check_pics.py` counts the pictures behind every building type, vehicle, uniform and person (and shows which regions and decades are covered); it reads the normal Wikipedia/Commons pages, so it works where the API is rate-limited.
 `eras.json` holds the decade-by-decade tells behind the *Why this date?* explanations.

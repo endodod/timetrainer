@@ -1925,5 +1925,1480 @@
     "de": "Typische Autos"
    }
   }
+ },
+ "tech": {
+  "icon": "📱",
+  "title": {
+   "en": "Technology",
+   "de": "Technik"
+  },
+  "about": {
+   "en": "Phones, TVs, cameras, computers and street technology, decade by decade. The newest device in a photo sets the earliest possible year. Years are for North America and Western Europe unless a country is named.",
+   "de": "Telefone, Fernseher, Kameras, Computer und Straßentechnik, Jahrzehnt für Jahrzehnt. Das neueste Gerät im Foto bestimmt das frühestmögliche Jahr. Die Jahre gelten für Nordamerika und Westeuropa, wenn kein Land genannt ist."
+  },
+  "clues": {
+   "title": {
+    "en": "Quick clues",
+    "de": "Schnelle Hinweise"
+   },
+   "lead": {
+    "en": "The newest device in a photo sets the earliest possible year.",
+    "de": "Das neueste Gerät im Foto bestimmt das frühestmögliche Jahr."
+   },
+   "items": [
+    {
+     "n": "Old devices stay",
+     "n_de": "Alte Geräte bleiben",
+     "en": "Phones, TVs and street furniture are used for 10 to 30 years. Date the newest device in the picture: the photo is from that year or later, never earlier.",
+     "de": "Telefone, Fernseher und Straßentechnik sind 10 bis 30 Jahre in Gebrauch. Datiere das neueste Gerät im Bild: Das Foto ist aus diesem Jahr oder später, nie früher."
+    },
+    {
+     "n": "Colour photos",
+     "n_de": "Farbfotos",
+     "w": "Kodachrome",
+     "en": "Almost all photos are black and white before ~1940; colour slides (Kodachrome) from 1936, colour snapshots common from the late 1960s.",
+     "de": "Fast alle Fotos sind vor ~1940 schwarzweiß; Farbdias (Kodachrome) ab 1936, Farbschnappschüsse ab den späten 1960ern üblich.",
+     "file": "London , Kodachrome by Chalmers Butterfield edit.jpg"
+    },
+    {
+     "n": "TV aerials & dishes",
+     "n_de": "Antennen & Schüsseln",
+     "w": "Satellite dish",
+     "en": "Rooftop TV aerials spread in the 1950s–60s; satellite dishes on balconies from the late 1980s.",
+     "de": "Dachantennen ab den 1950er–60ern; Satellitenschüsseln an Balkonen ab den späten 1980ern.",
+     "file": "Multiple Antenna.JPG"
+    },
+    {
+     "n": "Mobile phones",
+     "n_de": "Handys",
+     "w": "Mobile phone",
+     "en": "Brick phones in the late 1980s, small phones by the late 1990s, first modern smartphones from 2007, everywhere from about 2010–2013.",
+     "de": "Knochen-Handys Ende der 1980er, kleine Handys Ende der 1990er, erste moderne Smartphones ab 2007, überall ab etwa 2010–2013."
+    },
+    {
+     "n": "How people hold the phone",
+     "n_de": "Wie das Handy gehalten wird",
+     "w": "Selfie stick",
+     "en": "Small digital cameras in the crowd: about 2000 to 2013 (sales peaked in 2010). Phones held sideways to film: mostly 2010s. A whole crowd filming upright: likely late 2010s or later (Snapchat, then TikTok). Thick bars above and below the screen: a phone designed before about 2017.",
+     "de": "Kleine Digitalkameras in der Menge: etwa 2000 bis 2013 (Verkaufshoch 2010). Handys beim Filmen quer gehalten: meist 2010er. Eine ganze Menge filmt hochkant: wohl späte 2010er oder danach (Snapchat, dann TikTok). Dicke Balken über und unter dem Bildschirm: ein Handy, das vor etwa 2017 entworfen wurde."
+    },
+    {
+     "n": "Flat screens & LED",
+     "n_de": "Flachbildschirme & LED",
+     "w": "Flat-panel display",
+     "en": "Bulky CRT screens until the mid-2000s; flat screens and LED billboards after that.",
+     "de": "Klobige Röhrenbildschirme bis Mitte der 2000er; danach Flachbildschirme und LED-Werbetafeln."
+    },
+    {
+     "n": "E-scooters",
+     "n_de": "E-Scooter",
+     "w": "Electric kick scooter",
+     "en": "Rental e-scooters on city pavements from 2017–2019.",
+     "de": "Leih-E-Scooter auf Gehwegen ab 2017–2019."
+    },
+    {
+     "n": "The phone in the hand",
+     "n_de": "Das Handy in der Hand",
+     "en": "The shape gives the period, even when the brand is hidden.",
+     "de": "Die Form verrät die Zeit, auch wenn die Marke nicht zu sehen ist.",
+     "rows": [
+      [
+       [
+        "1983+",
+        "ab 1983"
+       ],
+       "Brick with a long aerial (common only among rich people)",
+       "Knochen mit langer Antenne (nur bei Wohlhabenden)"
+      ],
+      [
+       "1996–2000",
+       "Small phone with a stubby aerial",
+       "Kleines Handy mit Stummelantenne"
+      ],
+      [
+       "2000–2010",
+       "Small phone with keys, no aerial; flip phones",
+       "Kleines Tastenhandy ohne Antenne; Klapphandys"
+      ],
+      [
+       "2007–2017",
+       "Glass screen with thick bars above and below, home button",
+       "Glasbildschirm mit dicken Balken oben und unten, runder Knopf"
+      ],
+      [
+       [
+        "2017+",
+        "ab 2017"
+       ],
+       "Screen up to the edge, notch or small hole for the camera",
+       "Bildschirm bis zum Rand, Aussparung oder Loch für die Kamera"
+      ],
+      [
+       [
+        "2019+",
+        "ab 2019"
+       ],
+       "Square block with two or three lenses on the back (iPhone)",
+       "Quadratischer Block mit zwei oder drei Linsen hinten (iPhone)"
+      ]
+     ]
+    },
+    {
+     "n": "The television by its shape",
+     "n_de": "Der Fernseher an der Form",
+     "en": "US dates; Europe followed 5 to 10 years later until the 1960s.",
+     "de": "US-Daten; Europa folgte bis in die 1960er 5 bis 10 Jahre später.",
+     "rows": [
+      [
+       "1946–55",
+       "Small round-cornered screen in a big wooden cabinet",
+       "Kleiner Bildschirm mit runden Ecken im großen Holzschrank"
+      ],
+      [
+       "1955–70",
+       "Slimmer set on thin legs, knobs beside the screen",
+       "Schmaleres Gerät auf dünnen Beinen, Drehknöpfe neben dem Bild"
+      ],
+      [
+       "1970–90",
+       "Colour set in wood look or plastic, push buttons, video recorder below",
+       "Farbgerät in Holzoptik oder Kunststoff, Tasten, darunter ein Videorekorder"
+      ],
+      [
+       "1990–2005",
+       "Large black or silver tube set, very deep",
+       "Großes schwarzes oder silbernes Röhrengerät, sehr tief"
+      ],
+      [
+       [
+        "2005+",
+        "ab 2005"
+       ],
+       "Flat screen; from the end of 2007 ahead of tube sets",
+       "Flachbildschirm; ab Ende 2007 vor den Röhrengeräten"
+      ]
+     ]
+    },
+    {
+     "n": "Phone boxes by country",
+     "n_de": "Telefonzellen nach Land",
+     "en": "A phone box gives the country and the period at once.",
+     "de": "Eine Telefonzelle verrät Land und Zeit zugleich.",
+     "rows": [
+      [
+       [
+        "UK",
+        "Großbritannien"
+       ],
+       "Red with small panes from 1926, the common type (K6) from 1936; plain glass and metal from 1985",
+       "Rot mit kleinen Scheiben ab 1926, der häufige Typ (K6) ab 1936; schlicht aus Glas und Metall ab 1985"
+      ],
+      [
+       [
+        "USA",
+        "USA"
+       ],
+       "Glass and aluminium booth with a folding door from 1954; later mostly open stands",
+       "Glas-Aluminium-Zelle mit Falttür ab 1954; später meist offene Säulen"
+      ],
+      [
+       [
+        "Germany",
+        "Deutschland"
+       ],
+       "Yellow until the mid-1990s, then white, grey and magenta",
+       "Gelb bis Mitte der 1990er, danach Weiß, Grau und Magenta"
+      ],
+      [
+       [
+        "France",
+        "Frankreich"
+       ],
+       "Phones for chip cards from 1984",
+       "Telefone für Chipkarten ab 1984"
+      ],
+      [
+       "Japan",
+       "Green or grey card phones from the 1980s, many still in use",
+       "Grüne oder graue Kartentelefone ab den 1980ern, viele noch in Betrieb"
+      ]
+     ]
+    },
+    {
+     "n": "Street details with a date",
+     "n_de": "Straßendetails mit Datum",
+     "en": "First appearance; most became common years later.",
+     "de": "Erstes Auftreten; verbreitet waren die meisten erst Jahre später.",
+     "rows": [
+      [
+       "1910",
+       "Neon sign (Paris)",
+       "Neonreklame (Paris)"
+      ],
+      [
+       "1935",
+       "Parking meter (Oklahoma City)",
+       "Parkuhr (Oklahoma City)"
+      ],
+      [
+       "1967",
+       "Cash machine (London)",
+       "Geldautomat (London)"
+      ],
+      [
+       "1974",
+       "Barcode on groceries (US)",
+       "Strichcode auf Lebensmitteln (USA)"
+      ],
+      [
+       [
+        "about 1996",
+        "um 1996"
+       ],
+       "Web address on adverts",
+       "Internetadresse auf Werbung"
+      ],
+      [
+       "2007",
+       "Street View car (US)",
+       "Street-View-Auto (USA)"
+      ],
+      [
+       [
+        "about 2010",
+        "um 2010"
+       ],
+       "White LED street lights",
+       "Weiße LED-Straßenlaternen"
+      ],
+      [
+       "2012",
+       "Tesla charging station (US)",
+       "Tesla-Ladestation (USA)"
+      ],
+      [
+       "2017",
+       "Rental e-scooter (US)",
+       "Leih-E-Scooter (USA)"
+      ],
+      [
+       [
+        "2020+",
+        "ab 2020"
+       ],
+       "QR codes on menus and doors everywhere",
+       "Überall QR-Codes auf Speisekarten und Türen"
+      ]
+     ]
+    },
+    {
+     "n": "The look of the photo",
+     "n_de": "Das Aussehen des Fotos",
+     "en": "The camera leaves its own traces.",
+     "de": "Auch die Kamera hinterlässt Spuren.",
+     "rows": [
+      [
+       [
+        "to about 1960",
+        "bis etwa 1960"
+       ],
+       "Black and white print, often with a white wavy edge from the 1930s",
+       "Schwarzweißabzug, ab den 1930ern oft mit weißem Wellenrand"
+      ],
+      [
+       "1963–80",
+       "Square colour print, colours shifted to orange or red",
+       "Quadratischer Farbabzug, Farben orange oder rot verschoben"
+      ],
+      [
+       [
+        "1972+",
+        "ab 1972"
+       ],
+       "Square Polaroid with a thick white lower edge",
+       "Quadratisches Polaroid mit dickem weißem Rand unten"
+      ],
+      [
+       "1985–2005",
+       "Orange date in the corner, hard flash, red eyes",
+       "Oranges Datum in der Ecke, harter Blitz, rote Augen"
+      ],
+      [
+       "2000–2008",
+       "Small digital file, noisy in the dark, bright parts burnt out",
+       "Kleine Digitaldatei, verrauscht im Dunkeln, helle Stellen ausgefressen"
+      ],
+      [
+       [
+        "2017+",
+        "ab 2017"
+       ],
+       "Sharp night pictures and artificial background blur",
+       "Scharfe Nachtbilder und künstlich unscharfer Hintergrund"
+      ]
+     ]
+    }
+   ]
+  },
+  "parts": {
+   "phones": {
+    "en": "Phones",
+    "de": "Telefone"
+   },
+   "screens": {
+    "en": "TV, radio & music",
+    "de": "Fernsehen, Radio & Musik"
+   },
+   "cameras": {
+    "en": "Cameras & photos",
+    "de": "Kameras & Fotos"
+   },
+   "office": {
+    "en": "Office, computers & games",
+    "de": "Büro, Computer & Spiele"
+   },
+   "street": {
+    "en": "On the street",
+    "de": "Auf der Straße"
+   },
+   "mix": {
+    "en": "Don't confuse with",
+    "de": "Nicht verwechseln mit"
+   }
+  },
+  "eras": [
+   {
+    "d": 1900,
+    "y": "1900–1909",
+    "en": "Wires, horns and box cameras; no radio yet.",
+    "de": "Drähte, Schalltrichter und Boxkameras; noch kein Radio.",
+    "items": [
+     {
+      "n": "Gramophone with horn",
+      "n_de": "Grammofon mit Trichter",
+      "file": "File:Gramophone, Monumen Pers Nasional, Surakarta.jpg",
+      "y": "1900s–1920s"
+     },
+     {
+      "id": "Kodak Brownie",
+      "n": "Kodak Brownie",
+      "file": "2014-365-233 The Basic Brownie Camera (14809795240).jpg",
+      "y": "1900"
+     },
+     {
+      "id": "Underwood No. 5 typewriter",
+      "n": "Underwood No. 5 typewriter",
+      "file": "File:Schreibmaschine Seelackenmuseum.jpg",
+      "y": "1900",
+      "n_de": "Schreibmaschine Underwood Nr. 5"
+     },
+     {
+      "n": "Telephone office in Washington state",
+      "n_de": "Telefonvermittlung im US-Staat Washington",
+      "file": "File:Telephone operator, Tekoa, Washington, circa 1900 - DPLA - 7d8d288e2fdaf588a61306c205bb62ea.jpg",
+      "y": "c. 1900"
+     }
+    ],
+    "parts": [
+     {
+      "k": "phones",
+      "en": "Wooden boxes on the wall with a crank, or a candlestick phone: you speak into the top and hold the earpiece to your ear. Mostly shops, offices and wealthy homes.",
+      "de": "Holzkästen mit Kurbel an der Wand oder Kerzenständer-Telefone: Man spricht oben hinein und hält den Hörer ans Ohr. Meist in Läden, Büros und reichen Haushalten."
+     },
+     {
+      "k": "screens",
+      "en": "Gramophone with a big open horn. Short silent films in fairground tents and the first small cinemas.",
+      "de": "Grammofon mit großem offenem Trichter. Kurze Stummfilme in Jahrmarktzelten und den ersten kleinen Kinos."
+     },
+     {
+      "k": "cameras",
+      "en": "Black and white or brownish prints. Large cameras on tripods for professionals, simple box cameras (Kodak Brownie, 1900) for amateurs. People who move blur.",
+      "de": "Schwarzweiße oder bräunliche Abzüge. Große Kameras auf Stativen für Profis, einfache Boxkameras (Kodak Brownie, 1900) für Amateure. Wer sich bewegt, verwischt."
+     },
+     {
+      "k": "office",
+      "en": "Black office typewriters (Underwood No. 5, 1900), ledgers and ornate metal cash registers.",
+      "de": "Schwarze Büroschreibmaschinen (Underwood Nr. 5, 1900), Kontobücher und verzierte Registrierkassen aus Metall."
+     },
+     {
+      "k": "street",
+      "en": "Poles carrying dozens of telephone and telegraph wires. Gas lamps side by side with the first electric street lights and tram wires.",
+      "de": "Masten mit Dutzenden Telefon- und Telegrafendrähten. Gaslaternen neben den ersten elektrischen Straßenlampen und Oberleitungen."
+     },
+     {
+      "k": "mix",
+      "en": "The 1910s, which look almost the same: check hats, skirts and the number of cars.",
+      "de": "Den 1910ern, die fast gleich aussehen: Achte auf Hüte, Röcke und die Zahl der Autos."
+     }
+    ],
+    "short": {
+     "phones": {
+      "en": "Wall phone with crank, candlestick phone",
+      "de": "Wandtelefon mit Kurbel, Kerzenständer-Telefon"
+     },
+     "screens": {
+      "en": "Gramophone with open horn, silent film",
+      "de": "Grammofon mit offenem Trichter, Stummfilm"
+     },
+     "cameras": {
+      "en": "Black and white; box cameras, big tripod cameras",
+      "de": "Schwarzweiß; Boxkameras, große Stativkameras"
+     },
+     "street": {
+      "en": "Poles full of wires, gas lamps, black typewriters",
+      "de": "Masten voller Drähte, Gaslaternen, schwarze Schreibmaschinen"
+     }
+    }
+   },
+   {
+    "d": 1910,
+    "y": "1910–1919",
+    "en": "The camera fits in a pocket; phones and wires spread in the cities.",
+    "de": "Die Kamera passt in die Tasche; Telefone und Drähte breiten sich in den Städten aus.",
+    "items": [
+     {
+      "n": "Telephone operators, 1915",
+      "n_de": "Telefonistinnen, 1915",
+      "file": "File:Telephone operators at Weiss Collection.jpg",
+      "y": "1915"
+     },
+     {
+      "id": "Vest Pocket Kodak",
+      "n": "Vest Pocket Kodak",
+      "file": "Kodak Vest Pocket BW 2015-02-21 14-45-57.jpg",
+      "y": "1912"
+     },
+     {
+      "id": "Speed Graphic press camera",
+      "n": "Speed Graphic press camera",
+      "file": "Graflex speedgraphic medium format, 1.jpg",
+      "y": "1912",
+      "n_de": "Pressekamera Speed Graphic"
+     }
+    ],
+    "parts": [
+     {
+      "k": "phones",
+      "en": "Candlestick phones on desks, wall boxes in shops. Calls are connected by operators at long switchboards.",
+      "de": "Kerzenständer-Telefone auf Schreibtischen, Wandkästen in Läden. Gespräche werden an langen Schaltschränken von Hand vermittelt."
+     },
+     {
+      "k": "screens",
+      "en": "Gramophones, now often with the horn hidden inside a wooden cabinet. Cinemas with bright fronts; the films are still silent.",
+      "de": "Grammofone, der Trichter jetzt oft im Holzschrank versteckt. Kinos mit hellen Fassaden; die Filme sind noch stumm."
+     },
+     {
+      "k": "cameras",
+      "en": "Folding cameras with bellows; the Vest Pocket Kodak (1912) goes to war with the soldiers. Press photographers get the Speed Graphic (1912). Colour exists (Autochrome plates from 1907) but is rare.",
+      "de": "Klappkameras mit Balgen; die Vest Pocket Kodak (1912) zieht mit den Soldaten in den Krieg. Pressefotografen bekommen die Speed Graphic (1912). Farbe gibt es (Autochrome-Platten ab 1907), aber selten."
+     },
+     {
+      "k": "office",
+      "en": "Rows of typists at black typewriters, telephone exchanges full of women.",
+      "de": "Reihen von Schreibkräften an schwarzen Schreibmaschinen, Fernsprechämter voller Frauen."
+     },
+     {
+      "k": "street",
+      "en": "Electric street light becomes normal in city centres. First neon sign shown in Paris in 1910, still very rare. Single petrol pumps at the kerb. First electric traffic lights in the US.",
+      "de": "Elektrisches Straßenlicht wird in Innenstädten normal. Erste Neonreklame 1910 in Paris, noch sehr selten. Einzelne Benzinpumpen am Bordstein. Erste elektrische Ampeln in den USA."
+     },
+     {
+      "k": "mix",
+      "en": "The 1920s: a radio set, an aerial wire or neon signs along a street mean the 1920s or later.",
+      "de": "Den 1920ern: Ein Radio, ein Antennendraht oder Neonreklamen in der Straße bedeuten 1920er oder später."
+     }
+    ],
+    "short": {
+     "phones": {
+      "en": "Candlestick phone, switchboards with operators",
+      "de": "Kerzenständer-Telefon, Vermittlung von Hand"
+     },
+     "screens": {
+      "en": "Gramophone cabinets, silent cinema",
+      "de": "Grammofonschränke, Stummfilmkino"
+     },
+     "cameras": {
+      "en": "Folding pocket cameras; colour very rare",
+      "de": "Klappkameras für die Tasche; Farbe sehr selten"
+     },
+     "street": {
+      "en": "Electric street lamps, single petrol pumps, typists",
+      "de": "Elektrische Laternen, einzelne Benzinpumpen, Schreibkräfte"
+     }
+    }
+   },
+   {
+    "d": 1920,
+    "y": "1920–1929",
+    "en": "Radio arrives, first with headphones or a horn, and neon starts to glow.",
+    "de": "Das Radio kommt, erst mit Kopfhörer oder Trichter, und die ersten Neonreklamen leuchten.",
+    "items": [
+     {
+      "n": "Candlestick phone with dial",
+      "n_de": "Kerzenständer-Telefon mit Wählscheibe",
+      "file": "Western Electric deskstand-Candlestick-telephone-w-subset-kbrose-2022-11-22.jpg",
+      "y": "1920s"
+     },
+     {
+      "n": "Crystal radio with headphones",
+      "n_de": "Detektorradio mit Kopfhörer",
+      "file": "Kristallradio.JPG",
+      "y": "1920s"
+     },
+     {
+      "id": "Leica I",
+      "n": "Leica I",
+      "file": "File:Leica 1 model A (6659021655).jpg",
+      "y": "1925"
+     }
+    ],
+    "parts": [
+     {
+      "k": "phones",
+      "en": "Candlestick phones, now often with a dial. Public phones are mostly indoors; Britain's first red box (K2) follows in 1926.",
+      "de": "Kerzenständer-Telefone, jetzt oft mit Wählscheibe. Öffentliche Telefone stehen meist drinnen; Großbritanniens erste rote Zelle (K2) folgt 1926."
+     },
+     {
+      "k": "screens",
+      "en": "Radio from about 1920: a long box with several dials, with headphones or a separate horn speaker, and a wire aerial on the roof or in the garden. Sound films from 1927.",
+      "de": "Radio ab etwa 1920: ein langer Kasten mit mehreren Drehknöpfen, dazu Kopfhörer oder ein separater Trichterlautsprecher und ein Antennendraht auf dem Dach oder im Garten. Tonfilme ab 1927."
+     },
+     {
+      "k": "cameras",
+      "en": "Folding and box cameras for families. The small Leica (1925) makes quick, unposed street pictures possible. Photo booths from 1925 (New York).",
+      "de": "Klapp- und Boxkameras für Familien. Die kleine Leica (1925) macht schnelle, ungestellte Straßenbilder möglich. Fotoautomaten ab 1925 (New York)."
+     },
+     {
+      "k": "office",
+      "en": "Typewriters and adding machines with a crank.",
+      "de": "Schreibmaschinen und Rechenmaschinen mit Kurbel."
+     },
+     {
+      "k": "street",
+      "en": "Neon spreads through big cities. US petrol pumps with a tall glass cylinder on top. Traffic lights in large cities, some of them on towers in the middle of the road.",
+      "de": "Neon breitet sich in Großstädten aus. US-Zapfsäulen mit hohem Glaszylinder obenauf. Ampeln in Großstädten, manche auf Türmen mitten auf der Straße."
+     },
+     {
+      "k": "mix",
+      "en": "The 1930s: there the radio is a single cabinet with the speaker built in.",
+      "de": "Den 1930ern: Dort ist das Radio ein einziges Gehäuse mit eingebautem Lautsprecher."
+     }
+    ],
+    "short": {
+     "phones": {
+      "en": "Candlestick phone, often with a dial",
+      "de": "Kerzenständer-Telefon, oft mit Wählscheibe"
+     },
+     "screens": {
+      "en": "Radio with headphones or horn, aerial wires; sound film from 1927",
+      "de": "Radio mit Kopfhörer oder Trichter, Antennendrähte; Tonfilm ab 1927"
+     },
+     "cameras": {
+      "en": "Folding cameras, first Leica (1925), photo booths",
+      "de": "Klappkameras, erste Leica (1925), Fotoautomaten"
+     },
+     "street": {
+      "en": "First neon, glass-cylinder petrol pumps, traffic lights",
+      "de": "Erstes Neon, Zapfsäulen mit Glaszylinder, Ampeln"
+     }
+    }
+   },
+   {
+    "d": 1930,
+    "y": "1930–1939",
+    "en": "A radio in the living room, neon on the high street, parking meters at the kerb.",
+    "de": "Ein Radio im Wohnzimmer, Neon in der Einkaufsstraße, Parkuhren am Bordstein.",
+    "items": [
+     {
+      "id": "Volksempfänger radio",
+      "n": "Volksempfänger radio",
+      "file": "File:Volksempfänger.jpg",
+      "y": "1933",
+      "n_de": "Volksempfänger"
+     },
+     {
+      "id": "Model 302 desk telephone",
+      "n": "Model 302 desk telephone",
+      "file": "WesternElectric302.jpg",
+      "y": "1937",
+      "n_de": "Tischtelefon Model 302"
+     },
+     {
+      "id": "Red telephone box (K6)",
+      "n": "Red telephone box (K6)",
+      "file": "Red telephone box, St Paul's Cathedral, London, England, GB, IMG 5182 edit.jpg",
+      "y": "1936",
+      "n_de": "Rote Telefonzelle (K6)"
+     },
+     {
+      "id": "Parking meter",
+      "n": "Parking meter",
+      "file": "File:ParkingMeter.JPG",
+      "y": "1935",
+      "n_de": "Parkuhr"
+     }
+    ],
+    "parts": [
+     {
+      "k": "phones",
+      "en": "One-piece handset on a black desk phone with a dial (US: Model 302, 1937). The well-known British red box (K6) dates from 1936.",
+      "de": "Schwarzes Tischtelefon mit Wählscheibe und Hörer aus einem Stück (USA: Model 302, 1937). Die bekannte rote britische Zelle (K6) stammt von 1936."
+     },
+     {
+      "k": "screens",
+      "en": "Wooden or Bakelite radio with a cloth-covered speaker, often with an arched top. Germany: Volksempfänger from 1933. TV exists (Berlin 1935, London 1936) but hardly anyone has a set.",
+      "de": "Radio aus Holz oder Bakelit mit stoffbespanntem Lautsprecher, oft oben gerundet. Deutschland: Volksempfänger ab 1933. Fernsehen gibt es (Berlin 1935, London 1936), aber kaum jemand hat ein Gerät."
+     },
+     {
+      "k": "cameras",
+      "en": "Twin-lens cameras held at the waist (Rolleiflex, 1929), press cameras with a round flash reflector. Colour slides on Kodachrome from 1936, still rare.",
+      "de": "Zweiäugige Kameras auf Bauchhöhe (Rolleiflex, 1929), Pressekameras mit rundem Blitzreflektor. Farbdias auf Kodachrome ab 1936, noch selten."
+     },
+     {
+      "k": "office",
+      "en": "Typewriters with closed sides, punched-card machines in large offices.",
+      "de": "Schreibmaschinen mit geschlossenen Seiten, Lochkartenmaschinen in großen Büros."
+     },
+     {
+      "k": "street",
+      "en": "Neon on cinemas and bars. First parking meters in Oklahoma City in 1935. US petrol pumps with a clock-like dial replace the glass cylinders.",
+      "de": "Neon an Kinos und Bars. Erste Parkuhren 1935 in Oklahoma City. In den USA lösen Zapfsäulen mit uhrähnlichem Zifferblatt die Glaszylinder ab."
+     },
+     {
+      "k": "mix",
+      "en": "The 1940s, when the same phones and radios stay in use: look for uniforms, war damage and ration queues.",
+      "de": "Den 1940ern, in denen dieselben Telefone und Radios weiterlaufen: Achte auf Uniformen, Kriegsschäden und Schlangen vor Läden."
+     }
+    ],
+    "short": {
+     "phones": {
+      "en": "Black dial phone with one-piece handset; red box K6 (1936)",
+      "de": "Schwarzes Wählscheibentelefon mit Hörer aus einem Stück; rote Zelle K6 (1936)"
+     },
+     "screens": {
+      "en": "Wooden or Bakelite radio with built-in speaker",
+      "de": "Radio aus Holz oder Bakelit mit eingebautem Lautsprecher"
+     },
+     "cameras": {
+      "en": "Waist-level cameras, press flash; first colour slides",
+      "de": "Kameras auf Bauchhöhe, Presseblitz; erste Farbdias"
+     },
+     "street": {
+      "en": "Neon signs, first parking meters (1935), dial petrol pumps",
+      "de": "Neonreklame, erste Parkuhren (1935), Zapfsäulen mit Zifferblatt"
+     }
+    }
+   },
+   {
+    "d": 1940,
+    "y": "1940–1949",
+    "en": "War technology first; TV, LPs and instant photos only after 1945.",
+    "de": "Erst Kriegstechnik; Fernsehen, LP und Sofortbild kommen nach 1945.",
+    "items": [
+     {
+      "id": "Wurlitzer 1015 jukebox",
+      "n": "Wurlitzer 1015 jukebox",
+      "file": "File:Abbaye de Collonges 0039.JPG",
+      "y": "1946",
+      "n_de": "Musikbox Wurlitzer 1015"
+     },
+     {
+      "id": "Polaroid Land Camera Model 95",
+      "n": "Polaroid Land Camera Model 95",
+      "file": "Polaroid Land Camera Model 95 - MIT Museum - DSC03766.JPG",
+      "y": "1948"
+     },
+     {
+      "id": "LP record",
+      "n": "LP record",
+      "file": "12in-Vinyl-LP-Record-Angle.jpg",
+      "y": "1948",
+      "n_de": "Langspielplatte (LP)"
+     }
+    ],
+    "parts": [
+     {
+      "k": "phones",
+      "en": "Heavy black dial phones. Soldiers with field telephones and radios on their backs.",
+      "de": "Schwere schwarze Wählscheibentelefone. Soldaten mit Feldtelefonen und Funkgeräten auf dem Rücken."
+     },
+     {
+      "k": "screens",
+      "en": "Radio is the main medium, with loudspeakers on squares. Jukeboxes glow in US bars (Wurlitzer 1015, 1946). LP record from 1948. After the war the first US homes get a TV: a tiny screen in a big cabinet.",
+      "de": "Das Radio ist das wichtigste Medium, auf Plätzen stehen Lautsprecher. In US-Bars leuchten Musikboxen (Wurlitzer 1015, 1946). Schallplatte als LP ab 1948. Nach dem Krieg bekommen die ersten US-Haushalte Fernseher: winziger Bildschirm im großen Schrank."
+     },
+     {
+      "k": "cameras",
+      "en": "Press photographers with a Speed Graphic and flash. In the US the brick-shaped Argus C3 (1939). First instant camera, Polaroid, in 1948. Most pictures are still black and white.",
+      "de": "Pressefotografen mit Speed Graphic und Blitz. In den USA die ziegelförmige Argus C3 (1939). Erste Sofortbildkamera, Polaroid, 1948. Die meisten Bilder sind noch schwarzweiß."
+     },
+     {
+      "k": "office",
+      "en": "Typewriters everywhere. The first computers fill whole rooms and appear only in press photos.",
+      "de": "Überall Schreibmaschinen. Die ersten Computer füllen ganze Räume und tauchen nur auf Pressefotos auf."
+     },
+     {
+      "k": "street",
+      "en": "Blackout in the war: dark signs and masked headlights in Europe. Neon comes back after 1945, in the US most brightly.",
+      "de": "Verdunkelung im Krieg: dunkle Reklamen und abgedeckte Scheinwerfer in Europa. Nach 1945 kehrt Neon zurück, am hellsten in den USA."
+     },
+     {
+      "k": "mix",
+      "en": "The 1950s: TV aerials on many roofs mean the 1950s or later, in most of Europe the late 1950s or later.",
+      "de": "Den 1950ern: Fernsehantennen auf vielen Dächern bedeuten 1950er oder später, in weiten Teilen Europas späte 1950er oder später."
+     }
+    ],
+    "short": {
+     "phones": {
+      "en": "Heavy black dial phone, army field telephones",
+      "de": "Schweres schwarzes Wählscheibentelefon, Feldtelefone"
+     },
+     "screens": {
+      "en": "Radio, jukebox; LP (1948); first TVs in the US",
+      "de": "Radio, Musikbox; LP (1948); erste Fernseher in den USA"
+     },
+     "cameras": {
+      "en": "Press cameras with flash, Polaroid (1948); mostly black and white",
+      "de": "Pressekameras mit Blitz, Polaroid (1948); meist schwarzweiß"
+     },
+     "street": {
+      "en": "Wartime blackout, later neon; typewriters",
+      "de": "Verdunkelung im Krieg, danach Neon; Schreibmaschinen"
+     }
+    }
+   },
+   {
+    "d": 1950,
+    "y": "1950–1959",
+    "en": "Television moves in, and its aerials change the roofs.",
+    "de": "Der Fernseher zieht ein, und seine Antennen verändern die Dächer.",
+    "items": [
+     {
+      "n": "Family watching TV, 1958",
+      "n_de": "Familie vor dem Fernseher, 1958",
+      "file": "File:Family watching television 1958.jpg",
+      "y": "1958"
+     },
+     {
+      "id": "Model 500 telephone",
+      "n": "Model 500 telephone",
+      "file": "Model500Telephone1951.jpg",
+      "y": "1949",
+      "n_de": "Telefon Model 500"
+     },
+     {
+      "id": "Regency TR-1 transistor radio",
+      "n": "Regency TR-1 transistor radio",
+      "file": "Regency TR-1.jpg",
+      "y": "1954",
+      "n_de": "Transistorradio Regency TR-1"
+     },
+     {
+      "id": "Leica M3",
+      "n": "Leica M3",
+      "file": "Leica M3 mg 3848.jpg",
+      "y": "1954"
+     }
+    ],
+    "parts": [
+     {
+      "k": "phones",
+      "en": "Rounded dial phones (US: Model 500, 1949), from the mid-1950s also in colours. Glass and aluminium phone booths on US streets from 1954.",
+      "de": "Rundliche Wählscheibentelefone (USA: Model 500, 1949), ab Mitte der 1950er auch in Farbe. Telefonzellen aus Glas und Aluminium auf US-Straßen ab 1954."
+     },
+     {
+      "k": "screens",
+      "en": "TV with a small rounded screen in a wooden cabinet: about one US home in ten in 1950, almost nine in ten by 1960; Europe follows years later. Pocket transistor radio from 1954. Jukeboxes with chrome.",
+      "de": "Fernseher mit kleinem, rundlichem Bildschirm im Holzgehäuse: 1950 in etwa jedem zehnten US-Haushalt, 1960 in fast neun von zehn; Europa folgt Jahre später. Taschenradio mit Transistoren ab 1954. Musikboxen mit Chrom."
+     },
+     {
+      "k": "cameras",
+      "en": "Cameras in leather cases round the neck, round flash reflectors. Small black and white prints with a white, often wavy edge. Colour slides for travellers.",
+      "de": "Kameras in Ledertaschen um den Hals, runde Blitzreflektoren. Kleine Schwarzweißabzüge mit weißem, oft gewelltem Rand. Farbdias bei Reisenden."
+     },
+     {
+      "k": "office",
+      "en": "Portable typewriters (Olivetti Lettera 22, 1950). The first successful photocopier comes only in 1959.",
+      "de": "Reiseschreibmaschinen (Olivetti Lettera 22, 1950). Der erste erfolgreiche Fotokopierer kommt erst 1959."
+     },
+     {
+      "k": "street",
+      "en": "Neon at its brightest. Rows of parking meters, first in the US, later in Europe. TV aerials on the roofs.",
+      "de": "Neon auf dem Höhepunkt. Reihen von Parkuhren, erst in den USA, dann in Europa. Fernsehantennen auf den Dächern."
+     },
+     {
+      "k": "mix",
+      "en": "The early 1960s: phones, TVs and signs hardly change, so date the cars and the hair.",
+      "de": "Den frühen 1960ern: Telefone, Fernseher und Reklamen ändern sich kaum, also Autos und Frisuren datieren."
+     }
+    ],
+    "short": {
+     "phones": {
+      "en": "Rounded dial phone; US glass booths from 1954",
+      "de": "Rundliches Wählscheibentelefon; US-Glaszellen ab 1954"
+     },
+     "screens": {
+      "en": "Small rounded TV screen in wood, chrome jukebox, pocket radio",
+      "de": "Kleiner rundlicher Bildschirm im Holzgehäuse, Chrom-Musikbox, Taschenradio"
+     },
+     "cameras": {
+      "en": "Camera in a leather case; small prints with white edges",
+      "de": "Kamera in Ledertasche; kleine Abzüge mit weißem Rand"
+     },
+     "street": {
+      "en": "Neon at its peak, parking meters, TV aerials",
+      "de": "Neon auf dem Höhepunkt, Parkuhren, Fernsehantennen"
+     }
+    }
+   },
+   {
+    "d": 1960,
+    "y": "1960–1969",
+    "en": "Transistor radios outside, TV aerials on every roof, colour snapshots at the end.",
+    "de": "Transistorradios draußen, Antennen auf allen Dächern, gegen Ende Farbfotos.",
+    "items": [
+     {
+      "id": "Kodak Instamatic",
+      "n": "Kodak Instamatic",
+      "file": "2015 04 08 012 Kodak Instamatic 50.jpg",
+      "y": "1963"
+     },
+     {
+      "id": "Push-button telephone (Touch-Tone)",
+      "n": "Push-button telephone (Touch-Tone)",
+      "file": "AT&T push button telephone western electric model 2500 dmg black.jpg",
+      "y": "1963",
+      "n_de": "Tastentelefon (Touch-Tone)"
+     },
+     {
+      "id": "Kodak Carousel slide projector",
+      "n": "Kodak Carousel slide projector",
+      "file": "Kodak Carousel 4400 projector with 140-slide tray.jpg",
+      "y": "1961",
+      "n_de": "Diaprojektor Kodak Carousel"
+     },
+     {
+      "id": "IBM System/360",
+      "n": "IBM System/360",
+      "file": "IBM System 360 model 30 profile.agr.jpg",
+      "y": "1964"
+     }
+    ],
+    "parts": [
+     {
+      "k": "phones",
+      "en": "Dial phones everywhere; push buttons start in the US in 1963, the slim Trimline in 1965.",
+      "de": "Überall Wählscheiben; Tastentelefone starten 1963 in den USA, das schmale Trimline 1965."
+     },
+     {
+      "k": "screens",
+      "en": "Black and white TV on thin legs. Colour TV: US from 1954, Japan 1960, West Germany, France and Britain 1967. Portable radios on beaches, record players in suitcases. Compact cassette from 1963.",
+      "de": "Schwarzweißfernseher auf dünnen Beinen. Farbfernsehen: USA ab 1954, Japan 1960, Westdeutschland, Frankreich und Großbritannien 1967. Kofferradios am Strand, Plattenspieler im Koffer. Kompaktkassette ab 1963."
+     },
+     {
+      "k": "cameras",
+      "en": "Kodak Instamatic (1963) with little flashcubes (from 1965): square prints with a white border. SLR cameras for the press. Home movies on Super 8 (1965). Slide evenings.",
+      "de": "Kodak Instamatic (1963) mit kleinen Blitzwürfeln (ab 1965): quadratische Abzüge mit weißem Rand. Spiegelreflexkameras bei der Presse. Schmalfilm auf Super 8 (1965). Dia-Abende."
+     },
+     {
+      "k": "office",
+      "en": "Electric typewriters (IBM Selectric, 1961), photocopiers, computers as rows of cabinets with tape reels.",
+      "de": "Elektrische Schreibmaschinen (IBM Selectric, 1961), Kopierer, Computer als Schrankreihen mit Tonbandspulen."
+     },
+     {
+      "k": "street",
+      "en": "Forests of TV aerials in Western Europe. Illuminated plastic signs begin to replace neon. First cash machine in London in 1967.",
+      "de": "Antennenwälder in Westeuropa. Leuchtkästen aus Kunststoff verdrängen langsam das Neon. Erster Geldautomat 1967 in London."
+     },
+     {
+      "k": "mix",
+      "en": "The 1970s: there most snapshots are in colour, and gadgets turn orange, brown and white plastic.",
+      "de": "Den 1970ern: Dort sind die meisten Schnappschüsse farbig, und Geräte sind aus orangem, braunem und weißem Kunststoff."
+     }
+    ],
+    "short": {
+     "phones": {
+      "en": "Dial phone; push buttons from 1963 (US)",
+      "de": "Wählscheibe; Tasten ab 1963 (USA)"
+     },
+     "screens": {
+      "en": "Black and white TV on legs, transistor radio, record player",
+      "de": "Schwarzweißfernseher auf Beinen, Transistorradio, Plattenspieler"
+     },
+     "cameras": {
+      "en": "Instamatic with flashcube, square prints, Super 8",
+      "de": "Instamatic mit Blitzwürfel, quadratische Abzüge, Super 8"
+     },
+     "street": {
+      "en": "Aerials on every roof, plastic light signs, tape-reel computers",
+      "de": "Antennen auf allen Dächern, Leuchtkästen, Computer mit Bandspulen"
+     }
+    }
+   },
+   {
+    "d": 1970,
+    "y": "1970–1979",
+    "en": "Colour everywhere: photos, TV pictures and plastic cases.",
+    "de": "Farbe überall: Fotos, Fernsehbilder und Kunststoffgehäuse.",
+    "items": [
+     {
+      "id": "Polaroid SX-70",
+      "n": "Polaroid SX-70",
+      "file": "Polaroid SX-70 (4462345243).jpg",
+      "y": "1972"
+     },
+     {
+      "id": "HP-35 pocket calculator",
+      "n": "HP-35 pocket calculator",
+      "file": "HP-35 Red Dot.jpg",
+      "y": "1972",
+      "n_de": "Taschenrechner HP-35"
+     },
+     {
+      "id": "Atari 2600",
+      "n": "Atari 2600",
+      "file": "Atari-2600-Wood-4Sw-Set.png",
+      "y": "1977"
+     },
+     {
+      "id": "Sony Trinitron TV",
+      "n": "Sony Trinitron TV",
+      "file": "Trinitron KV-1320UB front.jpg",
+      "y": "1968",
+      "n_de": "Fernseher Sony Trinitron"
+     }
+    ],
+    "parts": [
+     {
+      "k": "phones",
+      "en": "Phones in orange, green or beige; push buttons spread. West Germany's yellow plastic phone box comes in 1978.",
+      "de": "Telefone in Orange, Grün oder Beige; Tasten breiten sich aus. Die gelbe Kunststoffzelle der Bundespost kommt 1978."
+     },
+     {
+      "k": "screens",
+      "en": "Colour TV: in more than half of US homes from 1972; Italy starts only in 1977. Stereo towers, cassette recorders, 8-track tapes in US cars. Video recorders (VHS, 1976) are still rare.",
+      "de": "Farbfernseher: in den USA ab 1972 in mehr als der Hälfte der Haushalte; Italien startet erst 1977. Stereotürme, Kassettenrekorder, 8-Spur-Kassetten in US-Autos. Videorekorder (VHS, 1976) sind noch selten."
+     },
+     {
+      "k": "cameras",
+      "en": "Colour snapshots, today often faded to orange or red. Folding Polaroid SX-70 (1972): square picture, thick white lower edge. SLR on a wide strap round the neck.",
+      "de": "Farbfotos, heute oft orange oder rot verblasst. Klappbare Polaroid SX-70 (1972): quadratisches Bild, dicker weißer Rand unten. Spiegelreflex am breiten Gurt um den Hals."
+     },
+     {
+      "k": "office",
+      "en": "Pocket calculators with red digits (from 1972). Arcade games: Pong (1972), Space Invaders (1978). First home computers in 1977.",
+      "de": "Taschenrechner mit roten Ziffern (ab 1972). Spielautomaten: Pong (1972), Space Invaders (1978). Erste Heimcomputer 1977."
+     },
+     {
+      "k": "street",
+      "en": "Barcodes on packages from 1974 in the US, in Europe mostly from the 1980s. Cash machines are still rare.",
+      "de": "Strichcodes auf Packungen in den USA ab 1974, in Europa meist ab den 1980ern. Geldautomaten sind noch selten."
+     },
+     {
+      "k": "mix",
+      "en": "The early 1980s: a Walkman, home computers or a video shop mean 1979 or later.",
+      "de": "Den frühen 1980ern: Walkman, Heimcomputer oder Videothek bedeuten 1979 oder später."
+     }
+    ],
+    "short": {
+     "phones": {
+      "en": "Coloured phones, more push buttons; yellow box in West Germany (1978)",
+      "de": "Bunte Telefone, mehr Tasten; gelbe Zelle in Westdeutschland (1978)"
+     },
+     "screens": {
+      "en": "Colour TV, stereo tower, cassette recorder",
+      "de": "Farbfernseher, Stereoturm, Kassettenrekorder"
+     },
+     "cameras": {
+      "en": "Colour prints, now faded; Polaroid SX-70, SLR",
+      "de": "Farbabzüge, heute verblasst; Polaroid SX-70, Spiegelreflex"
+     },
+     "street": {
+      "en": "Pocket calculators, first arcade games, first barcodes (US)",
+      "de": "Taschenrechner, erste Spielautomaten, erste Strichcodes (USA)"
+     }
+    }
+   },
+   {
+    "d": 1980,
+    "y": "1980–1989",
+    "en": "Portable music, home computers and video; the mobile phone is still a brick.",
+    "de": "Musik zum Mitnehmen, Heimcomputer und Video; das Handy ist noch ein Knochen.",
+    "items": [
+     {
+      "id": "Boombox",
+      "n": "Boombox",
+      "file": "Sharp GF-9494 (22W) Ghetto Blaster (edited).jpg",
+      "y": "1966; peak 1980s",
+      "n_de": "Ghettoblaster"
+     },
+     {
+      "id": "Motorola DynaTAC 8000X",
+      "n": "Motorola DynaTAC 8000X",
+      "file": "2007Computex e21Forum-MartinCooper.jpg",
+      "y": "1983"
+     },
+     {
+      "id": "Commodore 64",
+      "n": "Commodore 64",
+      "file": "Commodore-64-Computer-FL.jpg",
+      "y": "1982"
+     },
+     {
+      "id": "Camcorder",
+      "n": "Camcorder",
+      "file": "File:Sony Handycam Video8 kasettipesä.png",
+      "y": "1983"
+     }
+    ],
+    "parts": [
+     {
+      "k": "phones",
+      "en": "Push-button and cordless phones at home. The first handheld mobile (Motorola DynaTAC, 1983) is huge and very expensive. Card phones appear in many countries.",
+      "de": "Tasten- und schnurlose Telefone zu Hause. Das erste Handy (Motorola DynaTAC, 1983) ist riesig und sehr teuer. In vielen Ländern gibt es Kartentelefone."
+     },
+     {
+      "k": "screens",
+      "en": "Walkman with foam headphones (1979), boomboxes on the shoulder, CDs (1982). Video recorder under a big tube TV, video shops on the high street.",
+      "de": "Walkman mit Schaumstoff-Kopfhörern (1979), Ghettoblaster auf der Schulter, CDs (1982). Videorekorder unter dem großen Röhrenfernseher, Videotheken in der Einkaufsstraße."
+     },
+     {
+      "k": "cameras",
+      "en": "Black plastic compact cameras with a built-in flash. Camcorders on the shoulder (from 1983). Disposable cameras from 1986.",
+      "de": "Schwarze Kompaktkameras aus Kunststoff mit eingebautem Blitz. Camcorder auf der Schulter (ab 1983). Einwegkameras ab 1986."
+     },
+     {
+      "k": "office",
+      "en": "Beige PCs with green or amber text (IBM PC, 1981), the C64 (1982) in teenagers' rooms, the Macintosh (1984). Fax machines spread in offices.",
+      "de": "Beige PCs mit grüner oder bernsteinfarbener Schrift (IBM PC, 1981), der C64 (1982) im Jugendzimmer, der Macintosh (1984). Faxgeräte ziehen in Büros ein."
+     },
+     {
+      "k": "street",
+      "en": "Cash machines become normal. Arcades full of game cabinets. Huge satellite dishes in US gardens; small ones on European balconies only from about 1989.",
+      "de": "Geldautomaten werden normal. Spielhallen voller Automaten. Riesige Satellitenschüsseln in US-Gärten; kleine an europäischen Balkonen erst ab etwa 1989."
+     },
+     {
+      "k": "mix",
+      "en": "The early 1990s: many small satellite dishes, a Game Boy (1989) or CDs instead of LPs in the shops point to about 1990 or later.",
+      "de": "Den frühen 1990ern: Viele kleine Satellitenschüsseln, ein Game Boy (1989) oder CDs statt LPs im Laden sprechen für etwa 1990 oder später."
+     }
+    ],
+    "short": {
+     "phones": {
+      "en": "Push-button and cordless phones; brick mobile (rare)",
+      "de": "Tasten- und schnurlose Telefone; Knochen-Handy (selten)"
+     },
+     "screens": {
+      "en": "Walkman, boombox, video recorder, first CDs",
+      "de": "Walkman, Ghettoblaster, Videorekorder, erste CDs"
+     },
+     "cameras": {
+      "en": "Plastic compacts with flash, shoulder camcorder",
+      "de": "Kompaktkameras aus Kunststoff mit Blitz, Schulter-Camcorder"
+     },
+     "street": {
+      "en": "Beige home computers, arcades, cash machines",
+      "de": "Beige Heimcomputer, Spielhallen, Geldautomaten"
+     }
+    }
+   },
+   {
+    "d": 1990,
+    "y": "1990–1999",
+    "en": "Dishes on the balcony, beige PCs on the desk, phones with a stub aerial.",
+    "de": "Schüsseln am Balkon, beige PCs auf dem Tisch, Handys mit Stummelantenne.",
+    "items": [
+     {
+      "id": "Motorola StarTAC",
+      "n": "Motorola StarTAC",
+      "file": "Motorola StarTAC Flip Phone.jpg",
+      "y": "1996"
+     },
+     {
+      "id": "Game Boy",
+      "n": "Game Boy",
+      "file": "Game-Boy-FL.png",
+      "y": "1989"
+     },
+     {
+      "id": "Disposable camera (QuickSnap)",
+      "n": "Disposable camera (QuickSnap)",
+      "file": "File:Fujifilm QuickSnap Flash.jpg",
+      "y": "1986",
+      "n_de": "Einwegkamera (QuickSnap)"
+     },
+     {
+      "id": "iMac G3",
+      "n": "iMac G3",
+      "file": "IMac G3 Bondi Blue, three-quarters view.png",
+      "y": "1998"
+     }
+    ],
+    "parts": [
+     {
+      "k": "phones",
+      "en": "Early: pagers and large mobiles for business people. From about 1997 small phones with a stubby aerial for everyone, first in Western Europe and Japan. Phone boxes and phone cards are still in daily use.",
+      "de": "Anfangs Pager und große Handys für Geschäftsleute. Ab etwa 1997 kleine Handys mit Stummelantenne für alle, zuerst in Westeuropa und Japan. Telefonzellen und Telefonkarten sind noch Alltag."
+     },
+     {
+      "k": "screens",
+      "en": "Large black tube TVs with a video recorder, portable CD players, stereo sets with CD. DVD from 1996, common only after 2000.",
+      "de": "Große schwarze Röhrenfernseher mit Videorekorder, tragbare CD-Player, Stereoanlagen mit CD. DVD ab 1996, verbreitet erst nach 2000."
+     },
+     {
+      "k": "cameras",
+      "en": "Rounded plastic compact cameras, often with an orange date in the corner of the picture (check that it was set correctly). Small camcorders held in one hand.",
+      "de": "Rundliche Kompaktkameras aus Kunststoff, oft mit orangem Datum in der Bildecke (es kann falsch eingestellt sein). Kleine Camcorder in einer Hand."
+     },
+     {
+      "k": "office",
+      "en": "Beige PC with a deep tube monitor and a mouse, black ThinkPad laptops (1992), Game Boy, PlayStation (1994). Coloured iMac from 1998.",
+      "de": "Beiger PC mit tiefem Röhrenmonitor und Maus, schwarze ThinkPad-Laptops (1992), Game Boy, PlayStation (1994). Bunter iMac ab 1998."
+     },
+     {
+      "k": "street",
+      "en": "Satellite dishes on whole apartment blocks. Internet cafés from 1994. Web addresses (www) on adverts, vans and shop windows from about 1996.",
+      "de": "Satellitenschüsseln an ganzen Wohnblocks. Internetcafés ab 1994. Internetadressen (www) auf Plakaten, Lieferwagen und Schaufenstern ab etwa 1996."
+     },
+     {
+      "k": "mix",
+      "en": "The early 2000s: a digital camera, a phone without an aerial or a flat monitor point to 2000 or later.",
+      "de": "Den frühen 2000ern: Digitalkamera, Handy ohne Antenne oder flacher Monitor sprechen für 2000 oder später."
+     }
+    ],
+    "short": {
+     "phones": {
+      "en": "Pagers, then small mobiles with a stubby aerial",
+      "de": "Pager, dann kleine Handys mit Stummelantenne"
+     },
+     "screens": {
+      "en": "Big black tube TV, video recorder, portable CD player",
+      "de": "Großer schwarzer Röhrenfernseher, Videorekorder, tragbarer CD-Player"
+     },
+     "cameras": {
+      "en": "Plastic compacts, orange date in the corner",
+      "de": "Kompaktkameras aus Kunststoff, oranges Datum in der Ecke"
+     },
+     "street": {
+      "en": "Beige PCs, satellite dishes, internet cafés, www on adverts",
+      "de": "Beige PCs, Satellitenschüsseln, Internetcafés, www auf Werbung"
+     }
+    }
+   },
+   {
+    "d": 2000,
+    "y": "2000–2009",
+    "en": "Digital cameras in the crowd, flip phones in the hand, flat screens at the end.",
+    "de": "Digitalkameras in der Menge, Klapphandys in der Hand, am Ende Flachbildschirme.",
+    "items": [
+     {
+      "id": "Nokia 3310",
+      "n": "Nokia 3310",
+      "file": "File:Nokia 3310 grey all sides.jpg",
+      "y": "2000"
+     },
+     {
+      "id": "Motorola Razr V3",
+      "n": "Motorola Razr V3",
+      "file": "Motorola Razr V3 montage closed open.png",
+      "y": "2004"
+     },
+     {
+      "id": "iPod",
+      "n": "iPod",
+      "file": "File:Ipod 5th Generation white.jpg",
+      "y": "2001"
+     },
+     {
+      "id": "Canon EOS 300D",
+      "n": "Canon EOS 300D",
+      "file": "Eos 300d v sst.jpg",
+      "y": "2003"
+     }
+    ],
+    "parts": [
+     {
+      "k": "phones",
+      "en": "Small phones with keys: candy bars (Nokia 3310, 2000) and flip phones (Razr V3, 2004). BlackBerrys in offices. The iPhone (2007) is still rare before 2010.",
+      "de": "Kleine Tastenhandys: Barren (Nokia 3310, 2000) und Klapphandys (Razr V3, 2004). BlackBerrys in Büros. Das iPhone (2007) ist vor 2010 noch selten."
+     },
+     {
+      "k": "screens",
+      "en": "Silver TVs. Flat screens spread from the middle of the decade; at the end of 2007 LCD sets outsold tube TVs worldwide for the first time. iPod (2001) and white earphones with a cable.",
+      "de": "Silberne Fernseher. Flachbildschirme ab Mitte des Jahrzehnts; Ende 2007 verkaufen sich weltweit erstmals mehr LCD- als Röhrengeräte. iPod (2001) und weiße Ohrhörer mit Kabel."
+     },
+     {
+      "k": "cameras",
+      "en": "Small silver digital cameras held at arm's length, with the lit screen on the back. Affordable digital SLRs from 2003. Early phone photos are small and blurry.",
+      "de": "Kleine silberne Digitalkameras am ausgestreckten Arm, hinten leuchtet der Bildschirm. Bezahlbare digitale Spiegelreflex ab 2003. Frühe Handyfotos sind klein und unscharf."
+     },
+     {
+      "k": "office",
+      "en": "Black or silver PCs, flat monitors, laptops in cafés. Consoles: PlayStation 2 (2000), Nintendo DS (2004), Wii (2006).",
+      "de": "Schwarze oder silberne PCs, flache Monitore, Laptops im Café. Konsolen: PlayStation 2 (2000), Nintendo DS (2004), Wii (2006)."
+     },
+     {
+      "k": "street",
+      "en": "Large LED screens at stadiums and squares. Satnavs stuck to windscreens. Phone boxes disappear. Street View cars from 2007.",
+      "de": "Große LED-Bildschirme in Stadien und auf Plätzen. Navis an der Windschutzscheibe. Telefonzellen verschwinden. Street-View-Autos ab 2007."
+     },
+     {
+      "k": "mix",
+      "en": "The 2010s: many people looking down at glass screens means about 2011 or later.",
+      "de": "Den 2010ern: Viele Menschen, die auf Glasbildschirme schauen, bedeuten etwa 2011 oder später."
+     }
+    ],
+    "short": {
+     "phones": {
+      "en": "Key phones: candy bar and flip; iPhone (2007) rare",
+      "de": "Tastenhandys: Barren und Klapphandy; iPhone (2007) selten"
+     },
+     "screens": {
+      "en": "Silver tube TV, then flat screen; iPod with white cable",
+      "de": "Silberner Röhrenfernseher, dann Flachbild; iPod mit weißem Kabel"
+     },
+     "cameras": {
+      "en": "Silver digital cameras at arm's length",
+      "de": "Silberne Digitalkameras am ausgestreckten Arm"
+     },
+     "street": {
+      "en": "Flat monitors, laptops, big LED screens, satnavs",
+      "de": "Flache Monitore, Laptops, große LED-Wände, Navis"
+     }
+    }
+   },
+   {
+    "d": 2010,
+    "y": "2010–2019",
+    "en": "The smartphone replaces camera, map, music player and phone box.",
+    "de": "Das Smartphone ersetzt Kamera, Stadtplan, Musikplayer und Telefonzelle.",
+    "items": [
+     {
+      "id": "iPad",
+      "n": "iPad",
+      "file": "IPad-WiFi-1stGen.jpg",
+      "y": "2010"
+     },
+     {
+      "id": "DJI Phantom drone",
+      "n": "DJI Phantom drone",
+      "file": "Spying quadcopter (cropped).jpg",
+      "y": "2013",
+      "n_de": "Drohne DJI Phantom"
+     },
+     {
+      "id": "Apple Watch",
+      "n": "Apple Watch",
+      "file": "Apple Watch Series 10.jpg",
+      "y": "2015"
+     },
+     {
+      "id": "Rental e-scooters",
+      "n": "Rental e-scooters",
+      "file": "File:Beam e-scooters in Forster, New South Wales.jpg",
+      "y": "2017",
+      "n_de": "Leih-E-Scooter"
+     }
+    ],
+    "parts": [
+     {
+      "k": "phones",
+      "en": "Smartphones in every hand. Up to about 2017 with a thick edge and a round home button (iPhone), then screen to the edge with a notch (iPhone X, 2017). Two or three lenses on the back from about 2016 to 2019.",
+      "de": "Smartphones in jeder Hand. Bis etwa 2017 mit dickem Rand und rundem Knopf (iPhone), dann Bildschirm bis zum Rand mit Aussparung (iPhone X, 2017). Zwei oder drei Linsen hinten ab etwa 2016 bis 2019."
+     },
+     {
+      "k": "screens",
+      "en": "Large thin flat TVs. Big headphones over the ears, small Bluetooth speakers. Wireless earbuds from 2016.",
+      "de": "Große, dünne Flachfernseher. Große Kopfhörer über den Ohren, kleine Bluetooth-Lautsprecher. Kabellose Ohrstöpsel ab 2016."
+     },
+     {
+      "k": "cameras",
+      "en": "Phones instead of cameras; compact cameras fade out after 2012. Selfie sticks: 2014 to about 2016 above all. Tablets held up at events. Drone pictures from about 2013.",
+      "de": "Handys statt Kameras; Kompaktkameras verschwinden nach 2012. Selfie-Sticks: vor allem 2014 bis etwa 2016. Tablets, die bei Veranstaltungen hochgehalten werden. Drohnenbilder ab etwa 2013."
+     },
+     {
+      "k": "office",
+      "en": "Thin metal laptops, iPads (2010) as tills in cafés. Smartwatches (Apple Watch, 2015).",
+      "de": "Dünne Metall-Laptops, iPads (2010) als Kasse im Café. Smartwatches (Apple Watch, 2015)."
+     },
+     {
+      "k": "street",
+      "en": "White LED street lights replace orange ones. Charging posts for electric cars, digital advertising screens at bus stops. Rental e-scooters only from 2017 to 2019.",
+      "de": "Weiße LED-Laternen ersetzen orange. Ladesäulen für Elektroautos, digitale Werbebildschirme an Haltestellen. Leih-E-Scooter erst ab 2017 bis 2019."
+     },
+     {
+      "k": "mix",
+      "en": "The 2020s: face masks, QR codes on every table and foldable phones point to 2020 or later.",
+      "de": "Den 2020ern: Masken, QR-Codes auf jedem Tisch und faltbare Handys sprechen für 2020 oder später."
+     }
+    ],
+    "short": {
+     "phones": {
+      "en": "Smartphones everywhere; home button until about 2017",
+      "de": "Überall Smartphones; runder Knopf bis etwa 2017"
+     },
+     "screens": {
+      "en": "Large flat TV, big headphones; wireless earbuds from 2016",
+      "de": "Großer Flachfernseher, große Kopfhörer; kabellose Stöpsel ab 2016"
+     },
+     "cameras": {
+      "en": "Phones instead of cameras, selfie sticks (2014–16), drones",
+      "de": "Handys statt Kameras, Selfie-Sticks (2014–16), Drohnen"
+     },
+     "street": {
+      "en": "White LED lamps, charging posts; e-scooters from 2017",
+      "de": "Weiße LED-Laternen, Ladesäulen; E-Scooter ab 2017"
+     }
+    }
+   },
+   {
+    "d": 2020,
+    "y": "2020–",
+    "en": "Large camera bumps, wireless earbuds and QR codes on every door.",
+    "de": "Große Kamerabuckel, kabellose Ohrstöpsel und QR-Codes an jeder Tür.",
+    "items": [
+     {
+      "id": "Samsung Galaxy Z Flip",
+      "n": "Samsung Galaxy Z Flip",
+      "file": "Samsung Galaxy Z Flip fold cr.jpg",
+      "y": "2020"
+     },
+     {
+      "id": "AirPods",
+      "n": "AirPods",
+      "file": "File:AirPods (2).jpg",
+      "y": "2016"
+     },
+     {
+      "id": "QR code",
+      "n": "QR code",
+      "file": "File:QR Code Damaged.jpg",
+      "y": "1994; 2020+",
+      "n_de": "QR-Code"
+     },
+     {
+      "id": "PlayStation 5",
+      "n": "PlayStation 5",
+      "file": "Black and white Playstation 5 base edition with controller.png",
+      "y": "2020"
+     }
+    ],
+    "parts": [
+     {
+      "k": "phones",
+      "en": "Phones that are all screen, with a large block of lenses on the back. Folding phones (Galaxy Z Flip, 2020). Home buttons are almost gone.",
+      "de": "Handys, die nur aus Bildschirm bestehen, hinten ein großer Block mit Linsen. Faltbare Handys (Galaxy Z Flip, 2020). Der runde Knopf ist fast verschwunden."
+     },
+     {
+      "k": "screens",
+      "en": "Very large, almost frameless TVs. Wireless earbuds in many ears; cables have become rare.",
+      "de": "Sehr große, fast rahmenlose Fernseher. Kabellose Stöpsel in vielen Ohren; Kabel sind selten geworden."
+     },
+     {
+      "k": "cameras",
+      "en": "Sharp phone pictures even at night, filmed upright. Many drone views. Retro trend: young people with instant or old digital cameras.",
+      "de": "Scharfe Handybilder sogar bei Nacht, gefilmt wird hochkant. Viele Drohnenbilder. Retro-Trend: junge Leute mit Sofortbild- oder alten Digitalkameras."
+     },
+     {
+      "k": "office",
+      "en": "Video calls at home, PlayStation 5 (2020), Steam Deck (2022).",
+      "de": "Videoanrufe zu Hause, PlayStation 5 (2020), Steam Deck (2022)."
+     },
+     {
+      "k": "street",
+      "en": "QR codes on menus, posters and doors since the pandemic. Rows of charging posts, parcel lockers, self-checkouts, parked e-scooters. Plastic screens at tills: 2020 to about 2022.",
+      "de": "QR-Codes auf Speisekarten, Plakaten und Türen seit der Pandemie. Reihen von Ladesäulen, Paketstationen, Selbstbedienungskassen, abgestellte E-Scooter. Plexiglas an Kassen: 2020 bis etwa 2022."
+     },
+     {
+      "k": "mix",
+      "en": "The late 2010s: without masks, folding phones or many QR codes the two are hard to separate. Look at the cars.",
+      "de": "Den späten 2010ern: Ohne Masken, Falthandys oder viele QR-Codes sind beide kaum zu trennen. Achte auf die Autos."
+     }
+    ],
+    "short": {
+     "phones": {
+      "en": "All-screen phones with a big lens block; folding phones",
+      "de": "Handys nur aus Bildschirm mit großem Linsenblock; Falthandys"
+     },
+     "screens": {
+      "en": "Huge frameless TVs, wireless earbuds",
+      "de": "Riesige rahmenlose Fernseher, kabellose Ohrstöpsel"
+     },
+     "cameras": {
+      "en": "Upright video, sharp night pictures, drones",
+      "de": "Videos im Hochformat, scharfe Nachtbilder, Drohnen"
+     },
+     "street": {
+      "en": "QR codes, charging posts, parcel lockers, e-scooters",
+      "de": "QR-Codes, Ladesäulen, Paketstationen, E-Scooter"
+     }
+    }
+   }
+  ],
+  "table": {
+   "phones": {
+    "en": "Phones",
+    "de": "Telefone"
+   },
+   "screens": {
+    "en": "TV, radio & music",
+    "de": "Fernsehen, Radio & Musik"
+   },
+   "cameras": {
+    "en": "Cameras & photos",
+    "de": "Kameras & Fotos"
+   },
+   "street": {
+    "en": "Street, office & games",
+    "de": "Straße, Büro & Spiele"
+   }
+  },
+  "lag": [
+   {
+    "r": {
+     "en": "USA",
+     "de": "USA"
+    },
+    "v": "±0",
+    "en": "Phones, TV, home computers and card payment arrive here first or among the first.",
+    "de": "Telefon, Fernsehen, Heimcomputer und Kartenzahlung kommen hier zuerst oder mit als Erstes an."
+   },
+   {
+    "r": {
+     "en": "Japan",
+     "de": "Japan"
+    },
+    "v": "±0–5",
+    "en": "Often ahead with small electronics from the 1970s; camera phones and QR codes were normal here years before Europe.",
+    "de": "Bei kleiner Elektronik ab den 1970ern oft voraus; Kamerahandys und QR-Codes waren hier Jahre vor Europa normal."
+   },
+   {
+    "r": {
+     "en": "Western Europe",
+     "de": "Westeuropa"
+    },
+    "v": "+3–10",
+    "en": "TV and colour TV come 5 to 10 years after the US; mobile phones and text messages at the same time or earlier.",
+    "de": "Fernsehen und Farbfernsehen kommen 5 bis 10 Jahre nach den USA; Handys und SMS gleichzeitig oder früher."
+   },
+   {
+    "r": {
+     "en": "Eastern Bloc (to 1990)",
+     "de": "Ostblock (bis 1990)"
+    },
+    "v": "+5–15",
+    "en": "Own brands with older designs. Home phones are scarce, home computers and video recorders rare.",
+    "de": "Eigene Marken mit älteren Formen. Telefonanschlüsse sind knapp, Heimcomputer und Videorekorder selten."
+   },
+   {
+    "r": {
+     "en": "Latin America, Africa, South Asia",
+     "de": "Lateinamerika, Afrika, Südasien"
+    },
+    "v": "+5–20",
+    "en": "Tube TVs and key phones stay longer. Many homes skipped the landline and went straight to a mobile phone in the 2000s.",
+    "de": "Röhrenfernseher und Tastenhandys bleiben länger. Viele Haushalte übersprangen den Festnetzanschluss und bekamen in den 2000ern gleich ein Handy."
+   }
+  ]
  }
 }

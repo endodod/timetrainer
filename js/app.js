@@ -522,6 +522,33 @@
   const flagReveal = x => `<b>${esc(x.c)}</b><br><span class="tell">${esc(x.ftell || '')}</span>${x.tld.length ? `<p class="sub">Domain ending: ${tldList(x)}</p>` : ''}`;
   const oldFlagReveal = x => `<b>${esc(x.n)}</b> · flag in use ${x.f}–${x.t}<br><span class="tell">${esc(x.tell)}</span>
     <p class="sub">In a photo this flag means ${x.f < MIN_YEAR ? `${x.t} or earlier` : `${x.f}–${x.t}`}.</p>${why(Math.max(x.f, MIN_YEAR), x.t, ['events', 'photo'], { closed: true, sum: 'Its time:' })}`;
+  // Flags of states, regions, cities, organisations and football clubs (data/otherflags.json). Club badges are mostly not free to
+  // copy, so a club is drawn in its colours: a flag and the home shirt. "look" marks flags that can't be told apart from the picture.
+  const OF = D.otherflags, ofItems = OF.items;
+  const ofName = x => LANG === 'de' && x.n_de ? x.n_de : x.n;
+  const clubPic = x => {
+    // Pattern of a w × h field at (x0, y0): v = upright stripes, h = hoops, p = plain, b = band across the chest, c = band down the middle, s = sash.
+    const field = (spec, x0, y0, w, h) => {
+      const [k, list] = spec.split(':'), c = list.split(','), n = c.length;
+      const box = (f, a, b, ww, hh) => `<rect x="${x0 + a}" y="${y0 + b}" width="${ww}" height="${hh}" fill="${f}"/>`;
+      if (k === 'v') return c.map((f, i) => box(f, w * i / n, 0, w / n + .5, h)).join('');
+      if (k === 'h') return c.map((f, i) => box(f, 0, h * i / n, w, h / n + .5)).join('');
+      const base = box(c[0], 0, 0, w, h);
+      return k === 'b' ? base + box(c[1], 0, h * .34, w, h * .2) : k === 'c' ? base + box(c[1], w * .3, 0, w * .4, h)
+        : k === 's' ? base + `<path d="M${x0 + w} ${y0}h${-w * .24}L${x0} ${y0 + h * .82}V${y0 + h}h${w * .16}L${x0 + w} ${y0 + h * .2}z" fill="${c[1]}"/>` : base;
+    };
+    const line = 'fill="none" stroke="#0006" stroke-width="2" stroke-linejoin="round"';
+    const body = 'M222 48L240 40Q255 54 270 40L288 48V168H222Z', arm = 'M222 48L196 78L212 96L222 86Z', arm2 = 'M288 48L314 78L298 96L288 86Z';
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 200" width="660" height="400"><rect width="330" height="200" fill="#8f9a96"/>
+      <rect x="16" y="20" width="5" height="170" rx="2" fill="#3b3631"/><g>${field(x.flag, 21, 26, 156, 104)}</g><rect x="21" y="26" width="156" height="104" ${line}/>
+      <clipPath id="b"><path d="${body}"/></clipPath><g clip-path="url(#b)">${field(x.shirt, 222, 40, 66, 128)}</g><path d="${arm}${arm2}" fill="${x.sleeves}"/><path d="${body}${arm}${arm2}" ${line}/></svg>`;
+    return { src: 'data:image/svg+xml,' + encodeURIComponent(svg) };
+  };
+  const ofImg = (x, w) => x.file ? flagImg(x.file, w) : clubPic(x);
+  const ofWhere = x => x.c && x.c !== x.n ? I.countryName(x.c) : '';
+  const ofSince = x => x.y ? t('since {y}', { y: x.y }) : '';
+  const crestImg = x => x.crest ? `<img class="crest" src="${esc(flagImg(x.crest, 250).src)}" alt="" loading="lazy" decoding="async">` : '';
+  const otherFlagReveal = x => `<b>${esc(ofName(x))}</b>${[ofWhere(x), ofSince(x)].filter(Boolean).map(v => ' · ' + esc(v)).join('')}<br>${crestImg(x)}<span class="tell">${esc(I.pick(x))}</span>`;
   // Three other countries for a 4-choice question: same region first, never one that shares the shown ending.
   function otherCountries(rng, x, list, ok = () => true) {
     let others = list.filter(o => o !== x && o.g === x.g && ok(o));
@@ -994,6 +1021,28 @@
         return Object.assign(base, { prompt: 'Whose flag is this?', kind: 'choice', options: opts.map(o => ({ id: o.c, label: o.c })), answer: x.c });
       }
     },
+    otherflags: {
+      icon: '🏴', title: 'Other flags', hue: 265, cover: 'Flag of California', noLearn: true,
+      blurb: 'Not countries, but just as useful: US states, provinces, regions, islands, cities, organisations and football clubs. Whose flag or colours are these?',
+      types: [{ id: 'mix', label: 'Mixed: choices & map' }, { id: 'which', label: 'Whose flag is this? (4 choices)' }, { id: 'where', label: 'Where is it flown? (pin it on the map)' }],
+      filters: [{ id: 'all', label: 'Everything' }, { id: 'noclubs', label: 'Without football clubs' }].concat(OF.groups.map(g => ({ id: g.id, label: I.pick(g.title) }))),
+      async question(rng, s, weight) {
+        const f = s.filter || 'all', inFocus = x => f === 'all' || (f === 'noclubs' ? x.g !== 'club' : x.g === f);
+        // Organisations have no place, and flags that look the same (England and Milan) can't be pinned from the picture.
+        const pinnable = ofItems.filter(x => inFocus(x) && x.place && !x.look);
+        let type = !s.type || s.type === 'mix' ? pick(rng, ['which', 'which', 'where']) : s.type;
+        if (!pinnable.length) type = 'which';
+        const kp = 'otherflags:' + type + ':';
+        const x = weightedPick(rng, type === 'where' ? pinnable : ofItems.filter(inFocus), y => weight(kp + y.n));
+        const img = ofImg(x), club = x.g === 'club';
+        const base = { key: kp + x.n, label: ofName(x) + (type === 'where' ? ' (where)' : ''), media: flagMedia(img), reveal: otherFlagReveal(x) };
+        if (!club) base.img = img; // a drawn club flag has no source to credit
+        if (type === 'where') return Object.assign(base, { prompt: club ? 'Where does this football club play? Pin the city' : 'Where is this flag flown? Pin the place', kind: 'map', place: x.place[0], lat: x.place[1], lon: x.place[2], r: x.r });
+        const apart = ofItems.filter(y => y !== x && !(x.look && y.look === x.look) && ofName(y) !== ofName(x));
+        const opts = shuffle(rng, [x, ...shuffle(rng, apart.filter(y => y.g === x.g)).slice(0, 3)]);
+        return Object.assign(base, { prompt: club ? 'Which football club has these colours?' : 'Whose flag is this?', kind: 'choice', options: opts.map(o => ({ id: o.n, label: ofName(o) })), answer: x.n });
+      }
+    },
     traffic: {
       icon: '🚦', title: 'Traffic', hue: 4, cover: 'Stop sign', noLearn: true,
       blurb: 'Road signs, road markings, stop signs and traffic lights: yellow or white centre lines, ALTO or PARE, mph or km/h. Which country is it?',
@@ -1072,6 +1121,7 @@
     "Ranch-style house": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/24/HouseII2007.jpg/500px-HouseII2007.jpg",
     "Stahlhelm": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a6/Duitse_militaire_Stahlhelm_M.35%2C_grijsgroen_met_rijkswapen%2C_leren_binnenhelm_en_kinriem_met_gesp_050551.JPG/500px-Duitse_militaire_Stahlhelm_M.35%2C_grijsgroen_met_rijkswapen%2C_leren_binnenhelm_en_kinriem_met_gesp_050551.JPG",
     "Flag of Brazil": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_Brazil.svg?width=500",
+    "Flag of California": "https://commons.wikimedia.org/wiki/Special:FilePath/Flag_of_California.svg?width=500",
     "LaserDisc": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d3/LaserDisc.jpg/500px-LaserDisc.jpg",
     "Times Square": "https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/New_york_times_square-terabass.jpg/500px-New_york_times_square-terabass.jpg"
   };
@@ -1102,7 +1152,7 @@
     { icon: '⭐', title: 'Must know', sub: 'The tells that come up in almost every round', ids: ['cars', 'flags', 'languages', 'events'] },
     { icon: '🌟', title: 'Famous', sub: 'Faces and landmarks that give away the year and the place', ids: ['people', 'landmarks'] },
     { icon: '📅', title: 'Dating', sub: 'Get the year from clothes, hair, gadgets and the whole picture', ids: ['era', 'outfits', 'hair', 'tech'] },
-    { icon: '📍', title: 'Places', sub: 'Pin the country and the city', ids: ['traffic', 'architecture', 'plates', 'domains'] }
+    { icon: '📍', title: 'Places', sub: 'Pin the country and the city', ids: ['traffic', 'architecture', 'plates', 'domains', 'otherflags'] }
   ];
   function viewHome() {
     setNav('home');
@@ -1129,7 +1179,7 @@
             <a class="btn big" href="#/play/people?type=mix&filter=must&n=10">${t('⭐ Must-know people')}</a>
             <a class="btn big" href="#/play/events?type=mix&filter=must&n=10">${t('⭐ Must-know events')}</a>
           </div>
-          <div class="row homelinks"><a class="btn sm ghost" href="#/sheets/zeitstrahl">${t('📅 Timeline: cars, hair, clothes & military by decade')}</a><a class="btn sm ghost" href="#/sheets/kleidung">${t('👗 Clothes: decade by decade')}</a><a class="btn sm ghost" href="#/sheets/autos">${t('🚗 Cars: decade by decade')}</a><a class="btn sm ghost" href="#/sheets/karte">${t('🗺️ Map: flags, domains & languages')}</a><a class="btn sm ghost" href="#/sheets/orte">${t('🏙️ Places: tell look-alike cities apart')}</a></div>
+          <div class="row homelinks"><a class="btn sm ghost" href="#/sheets/zeitstrahl">${t('📅 Timeline: cars, hair, clothes & military by decade')}</a><a class="btn sm ghost" href="#/sheets/kleidung">${t('👗 Clothes: decade by decade')}</a><a class="btn sm ghost" href="#/sheets/autos">${t('🚗 Cars: decade by decade')}</a><a class="btn sm ghost" href="#/sheets/technik">${t('📱 Technology: decade by decade')}</a><a class="btn sm ghost" href="#/sheets/karte">${t('🗺️ Map: flags, domains & languages')}</a><a class="btn sm ghost" href="#/sheets/flaggen">${t('🏴 Other flags: states, regions, cities & clubs')}</a><a class="btn sm ghost" href="#/sheets/orte">${t('🏙️ Places: tell look-alike cities apart')}</a></div>
           <p class="sub small">${t('Playing 2v2? Open a mode, press <b>Challenge link</b> and send it: you both get the same rounds.')}</p>
         </div>
         <div class="hero-art" aria-hidden="true">
@@ -1191,10 +1241,10 @@
             ${Object.keys(ms.miss).length ? `<p class="sub small">${t('Weak spots: ')}${Object.entries(ms.miss).sort((a, b) => b[1] - a[1]).slice(0, 4).map(([k]) => esc(ms.labels[k] || k)).join(', ')}</p>` : ''}</div>` : ''}
           <div class="panel links"><h3>${t('Study')}</h3>
             ${!m.noLearn ? `<a href="#/learn/${id}">${t('🖼️ Learn gallery')}<small>${t('Every picture with its tells')}</small></a>` : ''}
-            <a href="#/sheets/${sheetFor(id)}">${t({ kleidung: '👗 Clothes: decade by decade', autos: '🚗 Cars: decade by decade', fakten: '💡 Facts: roads, plates, flags & more', karte: '🗺️ Map: flags, domains & languages', orte: '🏙️ Places: tell look-alike cities apart', zeitstrahl: '📅 Timeline: cars, hair, clothes & military by decade' }[sheetFor(id)])}<small>${t('📋 Cheat sheet')}</small></a>
+            <a href="#/sheets/${sheetFor(id)}">${t({ kleidung: '👗 Clothes: decade by decade', autos: '🚗 Cars: decade by decade', technik: '📱 Technology: decade by decade', fakten: '💡 Facts: roads, plates, flags & more', karte: '🗺️ Map: flags, domains & languages', flaggen: '🏴 Other flags: states, regions, cities & clubs', orte: '🏙️ Places: tell look-alike cities apart', zeitstrahl: '📅 Timeline: cars, hair, clothes & military by decade' }[sheetFor(id)])}<small>${t('📋 Cheat sheet')}</small></a>
             ${id === 'architecture' ? `<a href="#/learn/houses">${t('🏠 Everyday buildings')}<small>${t('Homes, apartments and streets by region')}</small></a>` : ''}
           </div>
-          ${(D[SHEET_DATA[id] || id] || {}).about ? `<p class="sub small about">${esc((D[SHEET_DATA[id] || id] || {}).about)}</p>` : ''}
+          ${(D[SHEET_DATA[id] || id] || {}).about ? `<p class="sub small about">${esc(I.pick((D[SHEET_DATA[id] || id] || {}).about))}</p>` : ''}
         </aside>
       </div>`;
     loadCovers();
@@ -1673,6 +1723,9 @@
   // A card with a local picture opens it at once; the sharper original (data-big) replaces it there when it has loaded.
   const localCard = (pic, inner, fn) => `<div class="card pic" tabindex="0" data-lb="${lb(() => Object.assign({ file: pic.file }, fn()))}"><img src="${esc(pic.src)}" data-full="${esc(fileThumb(pic.file, 1280))}" data-big="${esc(fileThumb(pic.file, 1280))}" alt="" loading="lazy" decoding="async">${inner}</div>`;
   const leadCard = (w, inner, fn, cat) => Wiki.localLead(w, cat) ? localCard(Wiki.localLead(w, cat), inner, fn) : `<div class="card pic" data-w="${esc(w || '')}"${cat ? ` data-cat="${esc(cat)}"` : ''} data-lb="${lb(fn)}" tabindex="0"><div class="ph"></div>${inner}</div>`;
+  // A device of the Tech mode, in its learn gallery and on the Technology cheat sheet.
+  const techCard = x => leadCard(x.nolead ? '' : x.w, `<div class="cap"><b>${esc(x.n)}</b><span>${x.f}</span><em>${esc(x.tell)}</em></div>`,
+    () => ({ title: `${esc(x.n)} <small>${x.f}</small>`, body: `<p class="tell">${esc(x.tell)}</p>${why(x.f, x.f, ['tech', 'street'], { sum: 'Its time:' })}` }), x.nolead ? catsOf(x)[0] : '');
   const loadLeads = () => $$('.pic[data-w]').forEach(el => lazy(el, async () => {
     let img = el.dataset.w ? await Wiki.lead(el.dataset.w) : null;
     if (!img && el.dataset.cat) img = (await Wiki.category(el.dataset.cat, { pages: 1 }))[0] || null;
@@ -1747,8 +1800,7 @@
     } else if (id === 'tech') {
       app.innerHTML = `<section>${head('Tech & gadgets', `<p class="sub">${esc(TE.about)} Click any picture for the explanation.</p>`)}
         <div class="chips">${TE.kinds.map((k, i) => `<a class="chip" href="#tg${i}" data-jump="tg${i}">${esc(k)}</a>`).join('')}</div>
-        ${TE.kinds.map((k, i) => `<h2 id="tg${i}" class="dechead">${esc(k)}</h2><div class="grid gallery">${techs.filter(x => x.k === k).sort((a, b) => a.f - b.f).map(x => leadCard(x.nolead ? '' : x.w, `<div class="cap"><b>${esc(x.n)}</b><span>${x.f}</span><em>${esc(x.tell)}</em></div>`,
-          () => ({ title: `${esc(x.n)} <small>${x.f}</small>`, body: `<p class="tell">${esc(x.tell)}</p>${why(x.f, x.f, ['tech', 'street'], { sum: 'Its time:' })}` }), x.nolead ? catsOf(x)[0] : '')).join('')}</div>`).join('')}</section>`;
+        ${TE.kinds.map((k, i) => `<h2 id="tg${i}" class="dechead">${esc(k)}</h2><div class="grid gallery">${techs.filter(x => x.k === k).sort((a, b) => a.f - b.f).map(techCard).join('')}</div>`).join('')}</section>`;
       $$('[data-jump]').forEach(a => a.onclick = ev => { ev.preventDefault(); document.getElementById(a.dataset.jump).scrollIntoView({ behavior: 'smooth' }); });
       loadLeads();
     } else if (id === 'domains') {
@@ -1820,10 +1872,10 @@
   }
 
   /* ---------------- cheat sheets: the Zeitstrahl (timeline) and the Karte (map) ---------------- */
-  const SHEET_TABS = [['zeitstrahl', '📅 Timeline'], ['kleidung', '👗 Clothes'], ['autos', '🚗 Cars'], ['karte', '🗺️ Map'], ['orte', '🏙️ Places'], ['fakten', '💡 Facts']];
+  const SHEET_TABS = [['zeitstrahl', '📅 Timeline'], ['kleidung', '👗 Clothes'], ['autos', '🚗 Cars'], ['technik', '📱 Technology'], ['karte', '🗺️ Map'], ['flaggen', '🏴 Other flags'], ['orte', '🏙️ Places'], ['fakten', '💡 Facts']];
   const SHEET_DATA = { uniforms: 'military', domains: 'countries' };
   // Which cheat sheet a mode links to.
-  const sheetFor = id => id === 'traffic' ? 'fakten' : id === 'cars' ? 'autos' : id === 'outfits' ? 'kleidung' : ['languages', 'flags', 'domains', 'plates'].includes(id) ? 'karte' : ['landmarks', 'architecture', 'round'].includes(id) ? 'orte' : 'zeitstrahl';
+  const sheetFor = id => id === 'otherflags' ? 'flaggen' : id === 'traffic' ? 'fakten' : id === 'cars' ? 'autos' : id === 'outfits' ? 'kleidung' : id === 'tech' ? 'technik' : ['languages', 'flags', 'domains', 'plates'].includes(id) ? 'karte' : ['landmarks', 'architecture', 'round'].includes(id) ? 'orte' : 'zeitstrahl';
   // The cheat-sheet tabs live in a second bar of the sticky header (shown only on cheat-sheet pages).
   const sheetTabs = on => {
     const sn = $('#subnav'); if (!sn) return '';
@@ -1832,7 +1884,7 @@
     return '';
   };
   // Old links (#/sheets/eras, #/sheets/languages) land on the matching new sheet.
-  function viewSheets(id) { return ['karte', 'map', 'languages'].includes(id) ? viewWorldMap() : ['orte', 'places'].includes(id) ? viewPlaces() : ['fakten', 'facts'].includes(id) ? viewFacts() : ['kleidung', 'clothes', 'outfits'].includes(id) ? viewDecadeSheet('clothes', 'kleidung') : ['autos', 'cars'].includes(id) ? viewDecadeSheet('cars', 'autos') : viewTimeline(); }
+  function viewSheets(id) { return ['karte', 'map', 'languages'].includes(id) ? viewWorldMap() : ['flaggen', 'otherflags'].includes(id) ? viewOtherFlags() : ['orte', 'places'].includes(id) ? viewPlaces() : ['fakten', 'facts'].includes(id) ? viewFacts() : ['kleidung', 'clothes', 'outfits'].includes(id) ? viewDecadeSheet('clothes', 'kleidung') : ['autos', 'cars'].includes(id) ? viewDecadeSheet('cars', 'autos') : ['technik', 'tech', 'technology'].includes(id) ? viewDecadeSheet('tech', 'technik') : viewTimeline(); }
 
   /* ---------------- progress ---------------- */
   function viewStats() {
@@ -2171,6 +2223,36 @@
     loadLeads();
   }
 
+  /* Other flags (data/otherflags.json): states, regions, cities, organisations and football clubs. */
+  function viewOtherFlags() {
+    setNav('sheets'); LB = [];
+    const P = I.pick;
+    app.innerHTML = `<section class="places otherflags">
+      <p class="eyebrow">${t('Cheat sheets')}</p>${sheetTabs('flaggen')}<h1>🏴 ${esc(P(OF.title))}</h1>
+      <p class="sub about">${esc(P(OF.about))}</p>
+      <div class="row"><a class="btn sm" href="#/mode/otherflags">${t('Train ▶')}</a></div>
+      <div class="chips">${OF.groups.map(g => `<a class="chip" href="#of-${g.id}" data-jump="of-${g.id}">${g.icon} ${esc(P(g.title))}</a>`).join('')}</div>
+      <div class="sheettools"><input class="search" id="ofq" type="search" placeholder="${esc(t('Filter… (e.g. Spain, lion, green)'))}" autocomplete="off"></div>
+      ${OF.groups.map(g => `<section class="plgroup" id="of-${g.id}" data-g>
+        <h2>${g.icon} ${esc(P(g.title))}</h2>
+        <p class="pllead">🔎 ${esc(P(g.lead))}</p>
+        <div class="ofgrid">${ofItems.filter(x => x.g === g.id).map(x => `<div class="ofcard" data-of><div class="ofpic"><img src="${esc(ofImg(x, 330).src)}" alt="" loading="lazy" decoding="async"></div>
+          <div class="pltext">${crestImg(x)}<h3>${esc(ofName(x))} <small>${[ofWhere(x), ofSince(x)].filter(Boolean).map(esc).join(' · ')}</small></h3><p>${esc(P(x))}</p></div></div>`).join('')}</div>
+      </section>`).join('')}
+      <p class="sub empty" id="ofnone" hidden>${t('Nothing matches.')}</p>
+    </section>`;
+    $$('[data-jump]').forEach(a => a.onclick = ev => { ev.preventDefault(); document.getElementById(a.dataset.jump).scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+    $('#ofq').oninput = e => {
+      const v = e.target.value.trim().toLowerCase(); let any = false;
+      $$('[data-g]').forEach(gr => {
+        const whole = !v || $('h2', gr).textContent.toLowerCase().includes(v); let n = 0;
+        $$('[data-of]', gr).forEach(c => { const show = whole || c.textContent.toLowerCase().includes(v); c.hidden = !show; n += show; });
+        gr.hidden = !n; any = any || n > 0;
+      });
+      $('#ofnone').hidden = any;
+    };
+  }
+
   /* Simple drawings for the Facts sheet where no clean, comparable photos exist: roads from above, kerbs, traffic lights. */
   const DIAG = (() => {
     const sv = b => `<svg viewBox="0 0 160 100" xmlns="http://www.w3.org/2000/svg" role="img">${b}</svg>`;
@@ -2201,7 +2283,7 @@
     };
   })();
   const flagOf = c => { const k = D.countries.items.find(x => x.c === c); return flagImg(k ? k.flag : EXTRA_FLAGS[c] || `Flag of ${c}.svg`, 80).src; };
-  // One tile of the Facts sheet or of the quick clues on the Clothes and Cars sheets; s is its section (icon, title).
+  // One tile of the Facts sheet or of the quick clues on the Clothes, Cars and Technology sheets; s is its section (icon, title).
   function factTile(x, s) {
     const P = I.pick, name = x => LANG === 'de' && x.n_de ? x.n_de : x.n;
     const lbox = () => ({ title: esc(name(x)), body: `<p>${esc(P(x))}</p><p class="sub small">${s.icon} ${esc(P(s.title))}</p>` });
@@ -2253,12 +2335,13 @@
     loadLeads();
   }
 
-  /* Clothes and Cars cheat sheets (data/sheets.json): quick clues, then every decade in detail.
-   * The pictures are the timeline's; the Cars sheet adds the other models of the decade from the car gallery. */
+  /* Clothes, Cars and Technology cheat sheets (data/sheets.json): quick clues, then every decade in detail.
+   * The pictures are the timeline's (Technology has its own, in each era's items); Cars and Technology add
+   * the decade's other models from the mode's gallery. */
   function viewDecadeSheet(id, tab) {
     setNav('sheets'); LB = [];
     const S = D.sheets[id], P = I.pick, clues = Object.assign({ icon: S.icon }, S.clues);
-    const strand = D.timeline.strands.find(s => s.id === id);
+    const strand = D.timeline.strands.find(s => s.id === id) || S;
     const name = x => LANG === 'de' && x.n_de ? x.n_de : x.n;
     const cols = Object.keys(S.table);
     const thumbPic = e => { const x = strand.eras.find(y => y.d === e.d).items[0]; return picCard(x, '', () => ({ title: `${decLabel(e.d)} · ${esc(name(x))}`, body: `<p>${esc(P(e))}</p>` })); };
@@ -2266,7 +2349,8 @@
       const te = strand.eras.find(x => x.d === e.d), title = n => `${decLabel(e.d)} · ${esc(n)}`;
       const main = te.items.map(x => picCard(x, `<div class="cap">${x.k ? `<small class="kind">${t(KIND_L[x.k] || x.k)}</small>` : ''}<b>${esc(name(x))}</b>${x.y ? `<small>${esc(x.y)}</small>` : ''}</div>`,
         () => ({ title: title(name(x)), body: `<p>${esc(P(te))}</p>` })));
-      const more = id !== 'cars' ? [] : cars.filter(c => decade(c.f) === e.d && !te.items.some(x => x.w === c.w)).sort((a, b) => a.f - b.f)
+      const more = id === 'tech' ? techs.filter(x => decade(x.f) === e.d && !te.items.some(y => y.id === x.n)).sort((a, b) => a.f - b.f).map(techCard)
+        : id !== 'cars' ? [] : cars.filter(c => decade(c.f) === e.d && !te.items.some(x => x.w === c.w)).sort((a, b) => a.f - b.f)
         .map(c => leadCard(c.nolead ? '' : c.w, `<div class="cap"><b>${esc(c.n)}</b><small>${range(c.f, c.t)} · ${esc(c.r)}</small></div>`,
           () => ({ title: `${esc(c.n)} <small>${range(c.f, c.t)}</small>`, body: `<p class="tell">${esc(c.tell)}</p>` }), c.nolead ? catsOf(c)[0] : ''));
       return [main.join(''), more.join('')];
@@ -2286,7 +2370,7 @@
         <summary><h3>${decLabel(e.d)}</h3><span>${esc(P(e))}</span></summary>
         <div class="dspics">${main}</div>
         <div class="dsparts">${e.parts.map(p => `<div class="dspart${p.k === 'mix' ? ' mix' : ''}"><h4>${esc(P(S.parts[p.k]))}</h4><p>${esc(P(p))}</p></div>`).join('')}</div>
-        ${more ? `<h4 class="dsmore">${t('More cars from these years')}</h4><div class="dspics">${more}</div>` : ''}
+        ${more ? `<h4 class="dsmore">${t(id === 'tech' ? 'More devices from these years' : 'More cars from these years')}</h4><div class="dspics">${more}</div>` : ''}
         <button type="button" class="btn sm ghost dsup">▲ ${t('Back to the table')}</button></details>`; }).join('')}
       <section class="plgroup" id="ds-clues">
         <h2>💡 ${esc(P(S.clues.title))}</h2><p class="pllead">${esc(P(S.clues.lead))}</p>
