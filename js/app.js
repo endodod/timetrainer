@@ -372,7 +372,8 @@
    * Items that have some come up more often and only use those; everything else is still looked up live. */
   const checked = D.checked || {};
   const checkedFor = (mode, id) => (checked[mode] || []).filter(x => x.id === id && !Wiki.blocked(x.img)).map(x => x.img);
-  const checkedBoost = (mode, id) => checkedFor(mode, id).length ? 4 : 1;
+  // While Wikipedia doesn't answer, practically only the items with a checked picture are asked.
+  const checkedBoost = (mode, id) => checkedFor(mode, id).length ? 4 : Wiki.health.fails >= 2 ? 1e-6 : 1;
   const checkedOr = (rng, mode, id, live) => { const list = checkedFor(mode, id); return list.length ? pick(rng, list) : live(); };
   // Modes without items (Full round, Era mix, Outfits): a checked picture for most rounds, when one matches the focus.
   function checkedRound(rng, mode, ok) {
@@ -456,6 +457,7 @@
   // An article's lead image, unless it is a logo, wordmark or flag (it would give the answer away): then a photo from the article.
   const NOT_PHOTO = /\.svg|logo|wordmark|flag[ _]of|coat[ _]of[ _]arms|emblem|icon|map[ _]|diagram|manual|advert|screenshot|schematic|circuit|patent|drawing/i;
   const BUILD_BAD = /interior|plan\b|floor.?plan|drawing|sketch|diagram|elevation|section|model|detail|plaque|sign\b|map\b/i;
+  // share 0 for gadgets: a phone's or camera's Commons category mostly holds photos taken WITH it (butterflies, town halls).
   async function photoOf(rng, x, share) {
     const img = await itemPic(rng, x, share, NOT_PHOTO);
     if (img && !NOT_PHOTO.test(img.file + ' ' + img.src)) return img;
@@ -903,7 +905,7 @@
         const type = !s.type || s.type === 'mix' ? pick(rng, ['year', 'year', 'name']) : s.type;
         const kp = 'tech:' + type + ':';
         const x = weightedPick(rng, pool, y => weight(kp + y.n) * checkedBoost('tech', y.n));
-        const img = await checkedOr(rng, 'tech', x.n, () => photoOf(rng, x, 0.7));
+        const img = await checkedOr(rng, 'tech', x.n, () => photoOf(rng, x, 0));
         if (!img) return null;
         const reveal = `<b>${esc(x.n)}</b> · first on sale ${x.f} · ${esc(x.k)}<br><span class="tell">${esc(x.tell)}</span>
           ${why(x.f, x.f, ['tech', 'street'], { closed: true, sum: 'Its time:' })}`;
@@ -1242,7 +1244,7 @@
     const prev = g.making || Promise.resolve();
     const job = prev.then(async () => {
       Wiki.health.fails = 0; Sources.health.fails = 0;
-      const down = () => g.m.archives ? Wiki.health.fails >= 2 && Sources.health.fails >= 3 : Wiki.health.fails >= 2;
+      const down = () => g.m.archives ? Wiki.health.fails >= 2 && Sources.health.fails >= 3 : Wiki.health.fails >= ((checked[g.id] || []).length ? 4 : 2); // checked pictures need no lookup, so go on with those
       for (let i = 0; i < 16 && !down(); i++) {
         if (game !== g) return null;
         let qn = null;

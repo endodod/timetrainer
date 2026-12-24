@@ -19,7 +19,7 @@ WP, COMMONS = "https://en.wikipedia.org/w/api.php", "https://commons.wikimedia.o
 UA = "TimeTrainer/1.0 (https://github.com/endodod/timetrainer; picture checker)"
 NOW = time.gmtime().tm_year
 CATS = "--cats" in sys.argv
-PER_MODE = 84
+PER_MODE = int(os.environ.get("PER_MODE", 84))
 GAP = 0.1  # seconds between two MediaWiki queries
 CACHE = os.path.join(ROOT, "tools", ".cache", "collect")
 load = lambda n: json.load(open(os.path.join(ROOT, "data", n + ".json"), encoding="utf-8"))
@@ -101,15 +101,13 @@ II = dict(iiprop="url|extmetadata", iiurlwidth=960, iiextmetadatafilter="ImageDe
 _cats = {}
 
 
-def category(cat, sub=0):
+def category(cat, sub=0, words=""):
     if (cat, sub) in _cats: return _cats[cat, sub]
-    one = lambda c: files(api(COMMONS, generator="categorymembers", gcmtitle="Category:" + c, gcmtype="file", gcmlimit=50, prop="imageinfo|coordinates", colimit="max", **II))
-    out = one(cat)
-    if sub and len(out) < 12:
-        subs = [c["title"][9:] for c in api(COMMONS, list="categorymembers", cmtitle="Category:" + cat, cmtype="subcat", cmlimit=50).get("categorymembers", [])]
-        subs = [t for t in subs if not re.search(r"by |stubs|templates|maintenance|people|interiors|details|drawings|plans", t, re.I)]
-        rnd.shuffle(subs)
-        for c in subs[:sub]: out = out + one(c)
+    common = dict(prop="imageinfo|coordinates", colimit="max", **II)
+    if sub:  # the category and everything below it in one query
+        out = files(api(COMMONS, generator="search", gsrsearch=f'deepcat:"{cat}" filetype:bitmap {words}', gsrnamespace=6, gsrlimit=50, gsrsort="random", **common))
+    else:
+        out = files(api(COMMONS, generator="categorymembers", gcmtitle="Category:" + cat, gcmtype="file", gcmlimit=50, **common))
     _cats[cat, sub] = out = [x for x in out if PHOTO.search(x["file"])]
     return out
 
@@ -168,7 +166,10 @@ def shuf(l):
 
 def by_item(P, mode, items, key, expect, want=PER_MODE, bad=BAD, ok=lambda x, i: True, cats=None):
     """The article's lead picture (50 per query); --cats takes pictures from the item's Commons categories instead (a query each)."""
-    ld = leads([x["w"] for x in items if x.get("w") and not x.get("nolead")])
+    if CATS:  # a second pass: only the items without a checked picture
+        have = {x["id"] for l in load("checked").values() for x in l if "id" in x}
+        items = [x for x in items if re.sub(r"^[bh]:", "", key(x)) not in have]
+    ld = {} if CATS else leads([x["w"] for x in items if x.get("w") and not x.get("nolead")])
     for x in spread(items, want):
         l = ld.get(x.get("w")) if not x.get("nolead") else None
         l = l if l and not bad.search(l["file"]) else None
@@ -191,14 +192,26 @@ def c_people(P):
     by_item(P, "people", load("people")["items"], lambda x: x["w"], lambda x: f"{x['n']} ({x['k']}, {x['f']}-{x['t']}): {x['tell']}")
 
 
+def c_articles(P, mode, items, expect, bad, key="n", ok=None):
+    """--cats for things whose Commons category also holds photos taken WITH them: pictures from the article that carry its name."""
+    word = lambda x: [w.lower() for w in re.findall(r"[A-Za-z0-9-]{3,}", x["n"]) if w.lower() not in ("the", "and", "first", "original", "phone", "camera")][:2]
+    gal = {t: shuf(f for f in l if PHOTO.search(f) and not bad.search(f)) for t, l in galleries([x["w"] for x in items]).items()}
+    pick = {x["n"]: [f for f in gal[x["w"]] if ok or any(w in f.lower() for w in word(x))][:3] for x in items}
+    im = lookup([f for l in pick.values() for f in l])
+    for x in items: P.first(mode, x[key], expect(x), [im[f] for f in pick[x["n"]] if f in im and (not ok or ok(x, im[f]))], 1)
+
+
 def c_tech(P):
-    by_item(P, "tech", load("tech")["items"], lambda x: x["n"], lambda x: f"{x['n']} ({x['f']}): {x['tell']}",
-            bad=re.compile(r"\.svg|logo|wordmark|flag[ _]of|emblem|icon|map[ _]|diagram|manual|advert|screenshot|schematic|circuit|patent|drawing", re.I))
+    it, expect = load("tech")["items"], lambda x: f"{x['n']} ({x['f']}): {x['tell']}"
+    bad = re.compile(r"\.svg|logo|wordmark|flag[ _]of|emblem|icon|map[ _]|diagram|manual|advert|screenshot|schematic|circuit|patent|drawing", re.I)
+    if CATS: c_articles(P, "tech", it, expect, bad)
+    else: by_item(P, "tech", it, lambda x: x["n"], expect, bad=bad)
 
 
 def c_events(P):
-    by_item(P, "events", load("events")["items"], lambda x: x["w"], lambda x: f"{x['n']} ({x['f']}-{x['t']}, {x['place'][0]}): {x['tell']}", bad=EVENT_BAD,
-            ok=lambda x, i: i["year"] is not None and x["f"] <= i["year"] <= x["t"] + 1)
+    it, expect = load("events")["items"], lambda x: f"{x['n']} ({x['f']}-{x['t']}, {x['place'][0]}): {x['tell']}"
+    if CATS: c_articles(P, "events", it, expect, EVENT_BAD, "w", lambda x, i: i["year"] is not None and x["f"] <= i["year"] <= x["t"])
+    else: by_item(P, "events", it, lambda x: x["w"], expect, bad=EVENT_BAD)
 
 
 def c_hair(P):
@@ -211,7 +224,7 @@ def c_hair(P):
     for x in it:
         l = [dict(ld[w], year=y) for w, y in x.get("leads", []) if w in ld]
         pool = [i for c in x.get("cats") or [] for i in category(c, 4) if not BAD.search(i["file"] + " " + i["desc"]) and ok(x, i)]
-        P.first("hair", x["n"], f"{x['n']} ({x['f']}-{x.get('t') or 'today'}): {x['tell']}", l + shuf(pool), 3)
+        P.first("hair", x["n"], f"{x['n']} ({x['f']}-{x.get('t') or 'today'}): {x['tell']}", l + shuf(pool), int(os.environ.get("PER_ITEM", 3)))
 
 
 def c_architecture(P):
@@ -234,10 +247,10 @@ def c_plates(P):
 
 def c_traffic(P):
     special = {"South Africa": "Road signs in South Africa", "Switzerland": "Road signs in Switzerland"}
-    bad = re.compile(r"flag.of|coat.of.arms|\bmap\b|locator|logo|symbol|wiki|emblem", re.I)
+    bad = re.compile(r"flag.of|coat.of.arms|\bmap\b|locator|logo|symbol|wiki|emblem|stamp|street.?name|stra[sß]+enschild|diagram|\.svg", re.I)
     for x in load("traffic")["items"]:
-        c = category(special.get(x["c"], x["w"]), 4)
-        P.first("traffic", x["c"], f"a road sign, marking or traffic light in {x['c']}. {x['tell']}", shuf(i for i in c if not bad.search(i["file"])), 2)
+        c = category(special.get(x["c"], x["w"]), 4, "sign")
+        P.first("traffic", x["c"], f"a road sign, marking or traffic light in {x['c']}. {x['tell']}", shuf(i for i in c if not bad.search(i["file"])), 3)
 
 
 def c_flags(P):
@@ -250,9 +263,18 @@ def c_flags(P):
 
 
 def c_outfits(P):
-    for y in spread(list(range(1900, NOW)), PER_MODE):
-        c = [i for i in category(f"Fashion in {y}", 3) if not BAD.search(i["file"] + " " + i["desc"]) and (i["year"] in (None, y))]
-        P.first("outfits", str(y), f"clothes of {y} (a photo or fashion picture from {y})", shuf(c), 1, y=y)
+    """Dated pictures of the fashion-by-decade articles, spread over the years."""
+    arts = load("outfits")["articles"]
+    gal = galleries([a["w"] for a in arts])
+    names = {f: a for a in arts for f in gal[a["w"]] if PHOTO.search(f) and not BAD.search(f)}
+    dated = [(i["year"], i) for f, i in lookup(names).items() if f in names and i["year"] and names[f]["f"] <= i["year"] <= names[f]["t"] and i["year"] >= 1900]
+    rnd.shuffle(dated)
+    per = {}
+    for y, i in dated: per.setdefault(y, []).append(i)
+    for turn in range(3):  # one picture of every year first, then a second and a third
+        for y in sorted(per):
+            if len(P.out.get("outfits", [])) < PER_MODE and turn < len(per[y]):
+                P.add("outfits", str(y), f"clothes of {y} (a photo or fashion picture from {y})", per[y][turn], y=y)
 
 
 def loc(y, us=False):
@@ -305,16 +327,16 @@ COUNTRIES = ["the United Kingdom", "Japan", "France", "Brazil", "India", "Italy"
 def dated(P, mode, shift):
     for n, y in enumerate(spread(list(range(1900 + shift, NOW)), PER_MODE)):
         done = 0
-        for src in (["loc", "eu", "cat"][(n + shift) % 3], "cat", "eu", "loc"):
+        for src in (["loc", "eu", "cat"][(n + shift) % 3], "eu", "loc") if mode == "round" else ("cat", "eu") if y >= 1990 else ("eu", "loc") if y >= 1950 else (["loc", "eu"][n % 2], "eu", "loc"):
             if src == "loc":
                 l = [(i, None) for i in loc(y, mode == "round") if mode != "round" or i["state"]]
             elif src == "eu":
                 l = [(i, i["country"]) for i in eu(y, n)]
             else:
                 l = []
-                for k in range(4):
+                for k in range(2):
                     c = COUNTRIES[(n + 5 * k + shift) % len(COUNTRIES)]
-                    l = [(i, c.replace("the ", "")) for i in category(f"{y} in {c}", 3) if not ERA_BAD.search(i["file"] + " " + i["desc"]) and i["year"] == y]
+                    l = [(i, c.replace("the ", "")) for i in category(f"{y} in {c}", 1) if not ERA_BAD.search(i["file"] + " " + i["desc"]) and i["year"] == y]
                     if l: break
             for i, c in shuf(l):
                 where = i.get("place") or c or ""
@@ -330,8 +352,23 @@ def c_round(P): dated(P, "round", 1)
 MODES = ["cars", "outfits", "plates", "landmarks", "architecture", "people", "events", "tech", "hair", "flags", "traffic", "round", "era"]
 
 
+def scaled(src):
+    """Files under 960 px come back as the original, which Wikimedia often refuses to serve: ask for the 500 px version."""
+    m = re.match(r"https://upload\.wikimedia\.org/wikipedia/(commons|en)/(\w/\w\w)/([^/?]+)", src)
+    return f"https://upload.wikimedia.org/wikipedia/{m[1]}/thumb/{m[2]}/{m[3]}/500px-{m[3]}" if m else src
+
+
 def picture(src):
-    r = get(src.replace("/960px-", "/500px-"), gap=0.25) or get(src, gap=0.25)
+    r = None
+    for u in dict.fromkeys((src.replace("/960px-", "/500px-"), src)):
+        for _ in range(4):  # wait as long as the server asks, unless it asks for minutes
+            try: r = S.get(u, timeout=30)
+            except requests.RequestException: break
+            wait = int(r.headers.get("retry-after") or 0)
+            time.sleep(0.3 if r.ok or wait > 20 else wait + 1)
+            if r.ok or wait > 20 or r.status_code != 429: break
+        if r is None: continue
+        if r.ok: break  # a refused picture is left out
     try:
         im = Image.open(io.BytesIO(r.content)); im = im.convert("RGBA") if im.mode in ("P", "LA", "RGBA") else im.convert("RGB")
         if im.mode == "RGBA":
@@ -347,6 +384,7 @@ def sheets(out, mode, rows):
         if re.match(mode + r"_\d+\.jpg$", old): os.remove(os.path.join(out, old))
     good = []
     for r in rows:
+        r["im"]["src"] = scaled(r["im"]["src"])
         im = picture(r["im"]["src"])
         if im is None or max(im.size) < 200: print(f"  {mode}: does not load: {r['im']['src']}", file=sys.stderr); continue
         good.append((r, im))

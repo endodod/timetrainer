@@ -44,9 +44,10 @@ def main():
     tables = places() if mode == "round" else None
     for n in sorted(want):
         r = rows[n]; m, im = mode, r["im"]
+        if "utm_source" in im["src"]: im["src"] = im["src"].split("?")[0]
         if mode == "round": e = {"y": r["y"], "pl": place_of(r, tables), "img": im}
         elif mode == "era": e = {"y": r["y"], "img": im}
-        elif mode == "outfits": e = {"f": r["y"], "t": r["y"], "source": f"Commons: Fashion in {r['y']}", "img": im}
+        elif mode == "outfits": e = {"f": r["y"], "t": r["y"], "source": "Wikipedia fashion articles", "img": im}
         else:
             key = r["key"]
             if mode == "architecture": m, key = ("architecture" if key[0] == "b" else "houses"), key[2:]
