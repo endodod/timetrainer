@@ -412,6 +412,14 @@ def check_offline(D):
             if not (isinstance(x.get("langs"), list) and x["langs"] and all(isinstance(l, str) and l for l in x["langs"])):
                 err(f"countries.json · {x.get('c')}", "langs should be a non-empty list of language names (main language first)")
 
+    # ---- reported pictures that are never shown
+    if "blocked" in D:
+        unique("blocked.json", D["blocked"].get("items", []), lambda x: str(x.get("file")).replace("_", " "), "file")
+        for x in D["blocked"].get("items", []):
+            need(f"blocked.json · {x.get('file')}", x, ["file", "why"])
+            if not re.match(r"File:|https://", str(x.get("file"))):
+                err(f"blocked.json · {x.get('file')}", "file should be 'File:…' or the photo's https:// link")
+
     # ---- the bundle the site actually loads
     try:
         with open(os.path.join(DATA, "bundle.js"), encoding="utf-8") as f:

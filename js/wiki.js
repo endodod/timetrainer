@@ -218,6 +218,13 @@
     return pendingCat[k];
   }
 
+  /* ---------- reported pictures (data/blocked.json) ----------
+   * Filtered on the way out rather than before caching, so pictures already cached in a browser disappear too. */
+  const picId = f => String(f || '').replace(/^File:/, '').replace(/_/g, ' ');
+  const BLOCKED = new Set((((window.TT_DATA || {}).blocked || {}).items || []).map(x => picId(x.file)));
+  const blocked = im => !!im && (BLOCKED.has(picId(im.file)) || (!!im.link && BLOCKED.has(picId(im.link))));
+  const allowed = list => (list || []).filter(im => !blocked(im));
+
   function fileUrl(file) {
     if (!file) return null;
     const f = file.startsWith('File:') ? file : 'File:' + file;
@@ -226,5 +233,10 @@
   function clearCache() { cache = { lead: {}, gallery: {} }; catCache = {}; try { localStorage.removeItem(KEY); localStorage.removeItem(CAT_KEY); } catch (e) { } }
   function cacheSize() { return Object.keys(cache.lead).length + Object.keys(cache.gallery).length + Object.keys(catCache).length; }
 
-  window.Wiki = { lead, gallery, category, fileUrl, clearCache, cacheSize, health };
+  window.Wiki = {
+    lead: title => lead(title).then(im => blocked(im) ? null : im),
+    gallery: (title, opts) => gallery(title, opts).then(allowed),
+    category: (cat, opts) => category(cat, opts).then(allowed),
+    blocked, fileUrl, clearCache, cacheSize, health
+  };
 })();

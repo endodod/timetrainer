@@ -1,0 +1,8 @@
+{
+ "about": "Pictures the site never shows, in any mode or cheat sheet. Add one here to resolve a report: 'file' is the Commons file name (or the catalogue link for Library of Congress / Europeana photos), 'issue' the GitHub issue.",
+ "items": [
+  {"file": "File:Women's March Chicago January 21, 2017 (31633360093).jpg", "issue": 3, "why": "People: a protest march, not Donald Trump"},
+  {"file": "File:Truman Seal - Flickr - The Central Intelligence Agency.jpg", "issue": 4, "why": "People: a seal, not Harry S. Truman"},
+  {"file": "File:By jeep to Mt Pinatubo - panoramio (49).jpg", "issue": 5, "why": "Cars: doesn't show the Toyota Land Cruiser (J40)"}
+ ]
+}
