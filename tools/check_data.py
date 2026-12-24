@@ -411,6 +411,22 @@ def check_offline(D):
                 o = c.get("old")
                 if o is not None and not (isinstance(o, dict) and str(o.get("file", "")).startswith("File:") and o.get("y")):
                     err(f"{w} · {c.get('n')}", "old picture needs file ('File:…') and y")
+    # ---- Kleidung and Autos (clothes and cars cheat sheets): every decade in detail, in both languages
+    for sid, s in D.get("sheets", {}).items():
+        w = f"sheets.json · {sid}"
+        if sid not in [st["id"] for st in D["timeline"]["strands"]]:
+            err(w, "has no timeline strand of the same id (its pictures come from there)")
+        texts = [("title", s["title"]), ("about", s["about"]), ("clues", s["clues"]["title"]), ("clues", s["clues"]["lead"])]
+        texts += [(f"part {k}", v) for k, v in s["parts"].items()] + [(x["n"], x) for x in s["clues"]["items"]]
+        for e in s["eras"]:
+            texts += [(f"{e['d']}s", e)] + [(f"{e['d']}s · {p['k']}", p) for p in e["parts"]]
+            for p in e["parts"]:
+                if p["k"] not in s["parts"]:
+                    err(f"{w} · {e['d']}s", f"unknown part '{p['k']}'")
+        for where, x in texts:
+            need(f"{w} · {where}", x, ["en", "de"])
+        if [e["d"] for e in s["eras"]] != want:
+            err(w, f"decades should be {want[0]}…{want[-1]} in order")
     if "countries" in D:
         for x in D["countries"]["items"]:
             if not (isinstance(x.get("langs"), list) and x["langs"] and all(isinstance(l, str) and l for l in x["langs"])):
@@ -447,6 +463,20 @@ def check_offline(D):
             need(f"blocked.json · {x.get('file')}", x, ["file", "why"])
             if not re.match(r"File:|https://", str(x.get("file"))):
                 err(f"blocked.json · {x.get('file')}", "file should be 'File:…' or the photo's https:// link")
+
+    # ---- local copies of the fixed pictures (tools/fetch_images.py): every file the site is told about exists
+    try:
+        with open(os.path.join(DATA, "local.js"), encoding="utf-8") as f:
+            local = json.loads(f.read().split("window.TT_LOCAL = ", 1)[1].rstrip().rstrip(";"))
+        for n, p in local["files"].items():
+            if not os.path.exists(os.path.join(ROOT, p)):
+                err("data/local.js", f"{p} ({n}) is missing: run python3 tools/fetch_images.py")
+        for kind in ("leads", "cats"):
+            for t, n in local[kind].items():
+                if n not in local["files"]:
+                    err("data/local.js", f"{t!r} points to {n!r}, which has no local copy")
+    except (FileNotFoundError, IndexError, ValueError, KeyError) as e:
+        err("data/local.js", f"cannot be read ({e!r}): run python3 tools/fetch_images.py")
 
     # ---- the bundle the site actually loads
     try:

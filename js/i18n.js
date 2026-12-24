@@ -12,6 +12,7 @@ window.I18N = (function () {
     // header, footer
     'Train': 'Training', 'Cheat sheets': 'Spickzettel', 'Progress': 'Fortschritt', 'Timeline': 'Zeitstrahl', 'Map': 'Karte',
     'unofficial fan training tool, not affiliated with TimeGuessr.': 'inoffizielles Fan-Trainingstool, nicht mit TimeGuessr verbunden.',
+    'Sources of the menu and cheat-sheet pictures': 'Quellen der Menü- und Spickzettel-Bilder',
     'Pictures load live from Wikimedia Commons, the Library of Congress and Europeana photo archives (click a picture\'s credit for its source and licence). Maps © OpenStreetMap contributors.':
       'Bilder werden live von Wikimedia Commons, der Library of Congress und Europeana-Fotoarchiven geladen (Klick auf die Bildquelle zeigt Herkunft und Lizenz). Karten © OpenStreetMap-Mitwirkende.',
     'Many Full round photos come from': 'Viele Fotos der Ganzen Runde stammen von',
@@ -125,6 +126,7 @@ window.I18N = (function () {
       'Grobe Schätzung: wie viele Jahre ein Look später auf der Straße ankommt als dort, wo er begann. Im Foto gibt das Neueste, das du siehst, trotzdem das frühestmögliche Jahr.',
     'Uniform': 'Uniform', 'Helmet': 'Helm', 'Rifle': 'Gewehr', 'Truck': 'Lkw', 'Beard': 'Bart', "Women's clothes": 'Frauenkleidung', "Men's clothes": 'Männerkleidung', "Women's accessory": 'Frauen-Accessoire', "Men's accessory": 'Männer-Accessoire', 'Scroll over a strand to move through time.': 'Scrolle über einem Strahl, um durch die Zeit zu wandern.',
     'Old': 'Früher', 'Today': 'Heute', 'Click a picture to see it big.': 'Klicke ein Bild, um es groß zu sehen.',
+    '👗 Clothes': '👗 Kleidung', '🚗 Cars': '🚗 Autos', '👗 Clothes: decade by decade': '👗 Kleidung: Jahrzehnt für Jahrzehnt', '🚗 Cars: decade by decade': '🚗 Autos: Jahrzehnt für Jahrzehnt', 'More detail ▶': 'Mehr Details ▶', 'More cars from these years': 'Weitere Autos aus diesen Jahren',
     '📅 Timeline': '📅 Zeitstrahl', '🗺️ Map': '🗺️ Karte',
     'Jump to': 'Springe zu', 'Show all three': 'Alle drei zeigen',
     // map

@@ -1,8 +1,8 @@
 {
  "title": "Facts",
  "about": {
-  "en": "The quick facts that settle a guess: which side people drive on, what licence plates look like, when famous buildings appeared, when flags, borders, clothes and technology changed, and who hosted or won the big sports events.",
-  "de": "Die schnellen Fakten, die einen Tipp entscheiden: auf welcher Seite gefahren wird, wie Kennzeichen aussehen, wann berühmte Bauwerke entstanden, wann sich Flaggen, Grenzen, Kleidung und Technik änderten und wer die großen Sportereignisse ausrichtete oder gewann."
+  "en": "The quick facts that settle a guess: which side people drive on, what licence plates look like, when famous buildings appeared, when flags, borders and technology changed, and who hosted or won the big sports events.",
+  "de": "Die schnellen Fakten, die einen Tipp entscheiden: auf welcher Seite gefahren wird, wie Kennzeichen aussehen, wann berühmte Bauwerke entstanden, wann sich Flaggen, Grenzen und Technik änderten und wer die großen Sportereignisse ausrichtete oder gewann."
  },
  "sections": [
   {
@@ -523,204 +523,6 @@
    ]
   },
   {
-   "id": "people",
-   "icon": "🧍",
-   "title": {
-    "en": "People & clothes",
-    "de": "Menschen & Kleidung"
-   },
-   "lead": {
-    "en": "No car or shop sign in the picture? Hats, hems, trouser legs and phones still give you the decade. The years are for Western Europe and North America; elsewhere fashions can arrive years later or differ.",
-    "de": "Kein Auto oder Ladenschild im Bild? Hüte, Rocksäume, Hosenbeine und Handys verraten trotzdem das Jahrzehnt. Die Jahre gelten für Westeuropa und Nordamerika; anderswo kommen Moden oft Jahre später an oder sehen anders aus."
-   },
-   "src": {
-    "en": "Idea and several of these clues: the TimeGuessr time guide by dursus on Reddit",
-    "de": "Idee und mehrere dieser Hinweise: der TimeGuessr-Zeitguide von dursus auf Reddit",
-    "url": "https://www.reddit.com/r/timeguessr/comments/1t19jlf/timeguessr_ultimate_time_guide_or_how_to_date_an/"
-   },
-   "items": [
-    {
-     "n": "Date the young people",
-     "n_de": "Die Jungen datieren das Bild",
-     "w": "1960s in fashion",
-     "en": "Older people often keep the look of their youth: hats, suits and set hair stay on the street for years. In a mixed crowd, go by the most modern-looking young person.",
-     "de": "Ältere behalten oft den Stil ihrer Jugend: Hüte, Anzüge und gelegte Haare bleiben noch jahrelang im Straßenbild. In einer gemischten Menge zählt die am modernsten gekleidete junge Person."
-    },
-    {
-     "n": "Men's hats",
-     "n_de": "Männerhüte",
-     "w": "Fedora",
-     "en": "Nearly every man in a hat: before about 1950. A mix of hats and bare heads: 1950s to early 1960s. Almost none: late 1960s or later. The fade was gradual; the story that Kennedy ended it by going bareheaded in 1961 is a myth. Hot cities can mislead: a 1942 crowd in Rio is almost hatless.",
-     "de": "Fast jeder Mann mit Hut: vor etwa 1950. Hüte und bloße Köpfe gemischt: 1950er bis frühe 1960er. Fast keine mehr: ab den späten 1960ern. Der Hut verschwand langsam; dass Kennedy ihn 1961 ohne Hut abgeschafft habe, ist ein Mythos. Heiße Städte täuschen: In Rio ist eine Menge schon 1942 fast hutlos."
-    },
-    {
-     "n": "Women's hats",
-     "n_de": "Damenhüte",
-     "en": "Size and brim move quickly between 1907 and 1940.",
-     "de": "Größe und Krempe ändern sich zwischen 1907 und 1940 schnell.",
-     "rows": [
-      [
-       "1907–14",
-       "Huge, wide brim, flowers and feathers (Merry Widow hat, peak to about 1911)",
-       "Riesig, breite Krempe, Blumen und Federn (Merry-Widow-Hut, Höhepunkt bis etwa 1911)"
-      ],
-      [
-       "c. 1920–24",
-       "Bell shape, but still with a clear brim",
-       "Glockenform, aber noch mit deutlicher Krempe"
-      ],
-      [
-       "c. 1925–33",
-       "Tight cloche down to the eyebrows, little or no brim",
-       "Enger Glockenhut bis zu den Augenbrauen, kaum oder keine Krempe"
-      ],
-      [
-       "c. 1934–40",
-       "Brims and higher crowns return; small hats sit tilted on top of the head",
-       "Krempen und höhere Köpfe kehren zurück; kleine Hüte sitzen schräg oben auf dem Kopf"
-      ]
-     ]
-    },
-    {
-     "n": "Where is the waist?",
-     "n_de": "Wo sitzt die Taille?",
-     "en": "The waistline of women's dresses is one of the best clues from the 1910s to the 1960s.",
-     "de": "Die Taille der Damenkleider ist von den 1910ern bis in die 1960er einer der besten Hinweise.",
-     "rows": [
-      [
-       "c. 1910–14",
-       "High, narrow skirt to the ankle",
-       "Hoch, schmaler Rock bis zum Knöchel"
-      ],
-      [
-       "c. 1922–29",
-       "Dropped to the hips, straight shape",
-       "Auf die Hüfte gerutscht, gerade Form"
-      ],
-      [
-       "1930s",
-       "Back in its natural place, longer skirt",
-       "Wieder an der natürlichen Stelle, längerer Rock"
-      ],
-      [
-       "1947–57",
-       "Tightly cinched, very full skirt or slim pencil skirt",
-       "Eng geschnürt, sehr weiter Rock oder schmaler Bleistiftrock"
-      ],
-      [
-       "c. 1964–69",
-       "No waist at all: short, straight shift dress",
-       "Gar keine Taille: kurzes, gerades Hängerkleid"
-      ]
-     ]
-    },
-    {
-     "n": "Trouser legs",
-     "n_de": "Hosenbeine",
-     "en": "Works even in a blurry crowd or from behind.",
-     "de": "Funktioniert sogar in einer unscharfen Menge oder von hinten.",
-     "rows": [
-      [
-       "1930s–40s",
-       "Wide, pleated, very high waist",
-       "Weit, mit Bundfalten, sehr hoher Bund"
-      ],
-      [
-       "1960s",
-       "Slim and tapered, short jackets",
-       "Schmal und eng zulaufend, kurze Jacken"
-      ],
-      [
-       "1970s",
-       "Flared, tight at the thigh",
-       "Schlaghose, am Oberschenkel eng"
-      ],
-      [
-       "1980s",
-       "Straight or tapered, high waist",
-       "Gerade oder nach unten enger, hoher Bund"
-      ],
-      [
-       "1990s",
-       "Loose and baggy",
-       "Locker und weit"
-      ],
-      [
-       "2000s",
-       "Low-rise, bootcut",
-       "Tiefer Bund, Bootcut"
-      ],
-      [
-       "c. 2008–18",
-       "Skinny",
-       "Hauteng (Skinny)"
-      ],
-      [
-       "2020s",
-       "Straight or wide again, high waist",
-       "Wieder gerade oder weit, hoher Bund"
-      ]
-     ]
-    },
-    {
-     "n": "Beards & moustaches",
-     "n_de": "Bärte & Schnurrbärte",
-     "w": "Handlebar moustache",
-     "en": "Big moustaches and older men with full beards: before the First World War. Then the smooth shave wins (razors and gas masks in the war helped); small moustaches last into the 1940s. Many long-haired or bearded young men: late 1960s or later. Not a rule for the Middle East, North Africa or South Asia.",
-     "de": "Große Schnurrbärte und ältere Männer mit Vollbart: vor dem Ersten Weltkrieg. Danach setzt sich die Glattrasur durch (Rasierer und Gasmasken im Krieg halfen mit); kleine Schnurrbärte halten sich bis in die 1940er. Viele junge Männer mit langem Haar oder Bart: ab den späten 1960ern. Gilt nicht für Nahost, Nordafrika und Südasien."
-    },
-    {
-     "n": "Set or loose hair",
-     "n_de": "Gelegtes oder offenes Haar",
-     "w": "Victory rolls",
-     "en": "From the 1920s to the early 1960s women's hair is usually waved, rolled or curled. Long, straight, loose hair on young women points to the late 1960s or 1970s. After the big perms of the 1980s, a straight middle parting suggests the 1990s.",
-     "de": "Von den 1920ern bis in die frühen 1960er ist Frauenhaar meist gewellt, gerollt oder gelockt. Langes, glattes, offenes Haar bei jungen Frauen spricht für die späten 1960er oder 1970er. Nach den großen Dauerwellen der 1980er deutet glattes Haar mit Mittelscheitel auf die 1990er."
-    },
-    {
-     "n": "Boys in short trousers",
-     "n_de": "Jungen in kurzen Hosen",
-     "w": "Knickerbockers (clothing)",
-     "en": "Schoolboys with bare knees or knee-length trousers and long socks: before about 1950. In the US boys wore knickerbockers, buckled below the knee, until the 1930s; in Britain and much of Europe shorts stayed normal through the 1940s, even in winter.",
-     "de": "Schuljungen mit nackten Knien oder knielangen Hosen und langen Strümpfen: vor etwa 1950. In den USA trugen Jungen bis in die 1930er Knickerbocker, die unter dem Knie schließen; in Großbritannien und weiten Teilen Europas blieben kurze Hosen die ganzen 1940er üblich, auch im Winter."
-    },
-    {
-     "n": "American teens of the 1940s",
-     "n_de": "US-Jugend der 1940er",
-     "w": "Zoot suit",
-     "en": "Girls in rolled white ankle socks and two-tone saddle shoes: 1940s to mid-1950s. Boys in very wide, high trousers. The extreme version is the zoot suit with its long, padded jacket: late 1930s to mid-1940s (riots in Los Angeles in 1943).",
-     "de": "Mädchen mit umgeschlagenen weißen Söckchen und zweifarbigen Saddle Shoes: 1940er bis Mitte der 1950er. Jungen in sehr weiten, hohen Hosen. Die Extremform ist der Zoot Suit mit langer, gepolsterter Jacke: späte 1930er bis Mitte der 1940er (Unruhen in Los Angeles 1943)."
-    },
-    {
-     "n": "Early or late 1990s?",
-     "n_de": "Frühe oder späte 1990er?",
-     "w": "Grunge fashion",
-     "en": "Windbreakers and prints in bright purple, turquoise and yellow: late 1980s to about 1993. Flannel shirts, plain T-shirts, long basketball shorts and calmer colours: mid to late 1990s.",
-     "de": "Windjacken und Muster in kräftigem Lila, Türkis und Gelb: späte 1980er bis etwa 1993. Flanellhemden, schlichte T-Shirts, lange Basketballshorts und ruhigere Farben: Mitte bis Ende der 1990er."
-    },
-    {
-     "n": "How people hold the phone",
-     "n_de": "Wie das Handy gehalten wird",
-     "w": "Selfie stick",
-     "en": "Small digital cameras in the crowd: about 2000 to 2013 (sales peaked in 2010). Phones held sideways to film: mostly 2010s. A whole crowd filming upright: likely late 2010s or later (Snapchat, then TikTok). Thick bars above and below the screen: a phone designed before about 2017.",
-     "de": "Kleine Digitalkameras in der Menge: etwa 2000 bis 2013 (Verkaufshoch 2010). Handys beim Filmen quer gehalten: meist 2010er. Eine ganze Menge filmt hochkant: wohl späte 2010er oder danach (Snapchat, dann TikTok). Dicke Balken über und unter dem Bildschirm: ein Handy, das vor etwa 2017 entworfen wurde."
-    },
-    {
-     "n": "Leggings & joggers as streetwear",
-     "n_de": "Leggings & Jogginghosen im Alltag",
-     "w": "Athleisure",
-     "en": "Sportswear worn as normal clothes spreads from the mid-2010s and becomes even more common after the 2020 lockdowns. With skinny jeans around: 2010s. With wide trousers around: 2020s.",
-     "de": "Sportkleidung als Alltagskleidung verbreitet sich ab Mitte der 2010er und wird nach den Lockdowns 2020 noch üblicher. Daneben Skinny Jeans: 2010er. Daneben weite Hosen: 2020er."
-    },
-    {
-     "n": "Cars that look too old",
-     "n_de": "Autos, die zu alt aussehen",
-     "w": "Citroën Traction Avant",
-     "en": "Bulging separate mudguards, a long bonnet and a tall grille mean a design from the mid to late 1930s, but in Europe such cars were still sold new in the 1950s (Fiat 1100 E until 1953, Citroën Traction Avant until 1957). If the clothes look newer than the cars, trust the clothes.",
-     "de": "Bauchige freistehende Kotflügel, lange Haube und hoher Grill stehen für einen Entwurf aus der Mitte oder dem Ende der 1930er; in Europa gab es solche Autos aber noch in den 1950ern neu (Fiat 1100 E bis 1953, Citroën Traction Avant bis 1957). Wirkt die Kleidung neuer als die Autos, gilt die Kleidung."
-    }
-   ]
-  },
-  {
    "id": "tech",
    "icon": "📱",
    "title": {
@@ -754,6 +556,13 @@
      "w": "Mobile phone",
      "en": "Brick phones in the late 1980s, small phones by the late 1990s, first modern smartphones from 2007, everywhere from about 2010–2013.",
      "de": "Knochen-Handys Ende der 1980er, kleine Handys Ende der 1990er, erste moderne Smartphones ab 2007, überall ab etwa 2010–2013."
+    },
+    {
+     "n": "How people hold the phone",
+     "n_de": "Wie das Handy gehalten wird",
+     "w": "Selfie stick",
+     "en": "Small digital cameras in the crowd: about 2000 to 2013 (sales peaked in 2010). Phones held sideways to film: mostly 2010s. A whole crowd filming upright: likely late 2010s or later (Snapchat, then TikTok). Thick bars above and below the screen: a phone designed before about 2017.",
+     "de": "Kleine Digitalkameras in der Menge: etwa 2000 bis 2013 (Verkaufshoch 2010). Handys beim Filmen quer gehalten: meist 2010er. Eine ganze Menge filmt hochkant: wohl späte 2010er oder danach (Snapchat, dann TikTok). Dicke Balken über und unter dem Bildschirm: ein Handy, das vor etwa 2017 entworfen wurde."
     },
     {
      "n": "Flat screens & LED",
@@ -1274,7 +1083,7 @@
      "n_de": "Olympia-Fotos datieren",
      "en": "The five rings flew at the Games for the first time in Antwerp 1920. Olympic flame since Amsterdam 1928, torch relay since Berlin 1936, mascots since Grenoble 1968.",
      "de": "Die fünf Ringe wehten erstmals 1920 in Antwerpen bei den Spielen. Olympisches Feuer seit Amsterdam 1928, Fackellauf seit Berlin 1936, Maskottchen seit Grenoble 1968.",
-     "file": "Vasque Olympique Jardin Tuileries - Paris I (FR75) - 2024-07-27 - 25.jpg"
+     "file": "Olympic-flag-Victoria.jpg"
     },
     {
      "n": "World Cup trophy",

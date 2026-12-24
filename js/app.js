@@ -473,8 +473,8 @@
   const TRAFFIC_BAD = /Flag_of|Flag of|Coat_of_arms|Coat of arms|map|Map|locator|Locator|Commons-logo|Question_book|Symbol_|Wiki|Ambox|Edit-clear|Emblem/;
   const trafficCat = x => ({ 'South Africa': 'Road signs in South Africa', Switzerland: 'Road signs in Switzerland' })[x.c] || x.w;
   const plateCountry = p => countries.find(x => x.c === (PLATE_ALIAS[p.c] || p.c)) || null;
-  // Flags load as PNG renders of the Commons SVG files: no API call needed.
-  const flagImg = (file, w = 640) => ({ src: `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(file.replace(/ /g, '_'))}?width=${w}`, file: 'File:' + file });
+  // Flags come from img/fixed/, or else as PNG renders of the Commons SVG files: no API call needed.
+  const flagImg = (file, w = 640) => Wiki.localFile(file) || ({ src: `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(file.replace(/ /g, '_'))}?width=${w}`, file: 'File:' + file });
   const flagMedia = img => `<figure class="media flagmedia"><img src="${esc(img.src)}" alt="a flag" loading="eager" decoding="async"></figure>`;
   const BUSINESSES = ['Hotel Central', 'Pizzeria Roma', 'Studio Nova', 'Auto Service', 'City Dental', 'Bike Rental', 'Sushi Bar', 'Garden Café', 'Fit Gym', 'Photo Lab', 'Pet Shop', 'Tattoo Studio', 'Music Store', 'Book Corner', 'Kebab House', 'Flower Shop', 'Bakery 24', 'Taxi Express', 'Sun Travel', 'Smile Clinic', 'Green Market', 'Blue Hostel', 'Golden Wok', 'Moto Parts'];
   const SIGN_KINDS = ['shop', 'van', 'poster', 'banner'];
@@ -1013,9 +1013,17 @@
 
   /* Cover art for a mode: a Wikimedia photo over the mode's colour (the colour shows while it loads). */
   function cover(m) {
-    return `<div class="cover"${m.cover ? ` data-cover="${esc(m.cover)}"` : ''}><span class="cv-icon">${m.icon}</span></div>`;
+    return `<div ${coverAttrs('cover', m.cover)}><span class="cv-icon">${m.icon}</span></div>`;
+  }
+  // Covers with a copy in img/fixed/ are there at once; the others are filled in by loadCovers.
+  function coverAttrs(cls, title) {
+    const m = /\/thumb\/\w\/\w\w\/([^/]+)\/|Special:FilePath\/([^?]+)/.exec(COVER_SRC[title] || '');
+    const pic = !title ? null : m ? Wiki.localFile(decodeURIComponent(m[1] || m[2])) : Wiki.localLead(title);
+    // Absolute address: inside a CSS variable a relative one would be looked up next to the style sheet.
+    return pic ? `class="${cls} has-img" style="--cv:url(&quot;${esc(new URL(pic.src, document.baseURI).href)}&quot;)"` : `class="${cls}"${title ? ` data-cover="${esc(title)}"` : ''}`;
   }
   // Cover pictures as direct Commons thumbnails, so the home page needs no API lookups; anything missing falls back to the article's lead image.
+  // tools/fetch_images.py copies them into img/fixed/.
   const COVER_SRC = {
     "AEC Routemaster": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/RM8_AEC_Routemaster.jpg/500px-RM8_AEC_Routemaster.jpg",
     "Winston Churchill": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/Sir_Winston_Churchill_-_19086236948_%28restored%29.jpg/500px-Sir_Winston_Churchill_-_19086236948_%28restored%29.jpg",
@@ -1088,11 +1096,11 @@
             <a class="btn big" href="#/play/people?type=mix&filter=must&n=10">${t('⭐ Must-know people')}</a>
             <a class="btn big" href="#/play/events?type=mix&filter=must&n=10">${t('⭐ Must-know events')}</a>
           </div>
-          <div class="row homelinks"><a class="btn sm ghost" href="#/sheets/zeitstrahl">${t('📅 Timeline: cars, hair, clothes & military by decade')}</a><a class="btn sm ghost" href="#/sheets/karte">${t('🗺️ Map: flags, domains & languages')}</a><a class="btn sm ghost" href="#/sheets/orte">${t('🏙️ Places: tell look-alike cities apart')}</a></div>
+          <div class="row homelinks"><a class="btn sm ghost" href="#/sheets/zeitstrahl">${t('📅 Timeline: cars, hair, clothes & military by decade')}</a><a class="btn sm ghost" href="#/sheets/kleidung">${t('👗 Clothes: decade by decade')}</a><a class="btn sm ghost" href="#/sheets/autos">${t('🚗 Cars: decade by decade')}</a><a class="btn sm ghost" href="#/sheets/karte">${t('🗺️ Map: flags, domains & languages')}</a><a class="btn sm ghost" href="#/sheets/orte">${t('🏙️ Places: tell look-alike cities apart')}</a></div>
           <p class="sub small">${t('Playing 2v2? Open a mode, press <b>Challenge link</b> and send it: you both get the same rounds.')}</p>
         </div>
         <div class="hero-art" aria-hidden="true">
-          <div class="film">${['Migrant Mother', 'Ford Model T', '1920s in Western fashion', 'Golden Gate Bridge', 'Fagus Factory', 'Times Square'].map((t, i) => `<div class="frame f${i}" data-cover="${esc(t)}"><span>${['1936', '1925', '1920s', '1937', '1913', 'today'][i]}</span></div>`).join('')}</div>
+          <div class="film">${['Migrant Mother', 'Ford Model T', '1920s in Western fashion', 'Golden Gate Bridge', 'Fagus Factory', 'Times Square'].map((t, i) => `<div ${coverAttrs('frame f' + i, t)}><span>${['1936', '1925', '1920s', '1937', '1913', 'today'][i]}</span></div>`).join('')}</div>
         </div>
       </section>
       <div class="ribbon" aria-hidden="true">${decs.map(d => `<span>${d}</span>`).join('')}</div>
@@ -1150,7 +1158,7 @@
             ${Object.keys(ms.miss).length ? `<p class="sub small">${t('Weak spots: ')}${Object.entries(ms.miss).sort((a, b) => b[1] - a[1]).slice(0, 4).map(([k]) => esc(ms.labels[k] || k)).join(', ')}</p>` : ''}</div>` : ''}
           <div class="panel links"><h3>${t('Study')}</h3>
             ${!m.noLearn ? `<a href="#/learn/${id}">${t('🖼️ Learn gallery')}<small>${t('Every picture with its tells')}</small></a>` : ''}
-            <a href="#/sheets/${sheetFor(id)}">${t({ fakten: '💡 Facts: roads, plates, flags & more', karte: '🗺️ Map: flags, domains & languages', orte: '🏙️ Places: tell look-alike cities apart', zeitstrahl: '📅 Timeline: cars, hair, clothes & military by decade' }[sheetFor(id)])}<small>${t('📋 Cheat sheet')}</small></a>
+            <a href="#/sheets/${sheetFor(id)}">${t({ kleidung: '👗 Clothes: decade by decade', autos: '🚗 Cars: decade by decade', fakten: '💡 Facts: roads, plates, flags & more', karte: '🗺️ Map: flags, domains & languages', orte: '🏙️ Places: tell look-alike cities apart', zeitstrahl: '📅 Timeline: cars, hair, clothes & military by decade' }[sheetFor(id)])}<small>${t('📋 Cheat sheet')}</small></a>
             ${id === 'architecture' ? `<a href="#/learn/houses">${t('🏠 Everyday buildings')}<small>${t('Homes, apartments and streets by region')}</small></a>` : ''}
           </div>
           ${(D[SHEET_DATA[id] || id] || {}).about ? `<p class="sub small about">${esc((D[SHEET_DATA[id] || id] || {}).about)}</p>` : ''}
@@ -1613,18 +1621,21 @@
     el.onclick = e => { if (e.target === el || e.target.closest('.lbx')) closeLB(); };
     document.body.appendChild(el); document.body.classList.add('noscroll');
     $('.lbx', el).focus();
+    if (o.hi && o.hi !== o.src) { const pre = new Image(); pre.onload = () => { const im = $('.lbimg img', el); if (im && pre.naturalWidth > im.naturalWidth) im.src = o.hi; }; pre.src = o.hi; }
   }
   function closeLB() { const l = $('.lightbox'); if (l) l.remove(); document.body.classList.remove('noscroll'); }
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLB(); });
   app.addEventListener('click', e => {
     const c = e.target.closest('[data-lb]'); if (!c || !LB[+c.dataset.lb]) return;
     e.preventDefault(); const im = c.querySelector('img');
-    openLB(Object.assign({ src: im && (im.dataset.full || im.src) }, LB[+c.dataset.lb]()));
+    openLB(Object.assign(im && im.dataset.big ? { src: im.src, hi: im.dataset.big } : { src: im && (im.dataset.full || im.src) }, LB[+c.dataset.lb]()));
     if (!im && c.dataset.w) Wiki.lead(c.dataset.w).then(img => { // card image not loaded yet
       const box = $('.lightbox .lbbox'); if (img && box && !$('.lbimg', box)) box.insertAdjacentHTML('afterbegin', `<div class="lbimg"><img src="${esc(img.src)}" alt=""></div>`);
     });
   });
-  const leadCard = (w, inner, fn, cat) => `<div class="card pic" data-w="${esc(w || '')}"${cat ? ` data-cat="${esc(cat)}"` : ''} data-lb="${lb(fn)}" tabindex="0"><div class="ph"></div>${inner}</div>`;
+  // A card with a local picture opens it at once; the sharper original (data-big) replaces it there when it has loaded.
+  const localCard = (pic, inner, fn) => `<div class="card pic" tabindex="0" data-lb="${lb(() => Object.assign({ file: pic.file }, fn()))}"><img src="${esc(pic.src)}" data-full="${esc(fileThumb(pic.file, 1280))}" data-big="${esc(fileThumb(pic.file, 1280))}" alt="" loading="lazy" decoding="async">${inner}</div>`;
+  const leadCard = (w, inner, fn, cat) => Wiki.localLead(w, cat) ? localCard(Wiki.localLead(w, cat), inner, fn) : `<div class="card pic" data-w="${esc(w || '')}"${cat ? ` data-cat="${esc(cat)}"` : ''} data-lb="${lb(fn)}" tabindex="0"><div class="ph"></div>${inner}</div>`;
   const loadLeads = () => $$('.pic[data-w]').forEach(el => lazy(el, async () => {
     let img = el.dataset.w ? await Wiki.lead(el.dataset.w) : null;
     if (!img && el.dataset.cat) img = (await Wiki.category(el.dataset.cat, { pages: 1 }))[0] || null;
@@ -1717,8 +1728,11 @@
         ${CO.regions.map((g, i) => `<h2 id="fg${i}" class="dechead">${esc(g)}</h2><div class="grid gallery">${countries.filter(x => x.g === g).map(x => card(flagImg(x.flag, 330), x.c, x.tld[0] || '', x.ftell)).join('')}</div>`).join('')}</section>`;
       $$('[data-jump]').forEach(a => a.onclick = ev => { ev.preventDefault(); document.getElementById(a.dataset.jump).scrollIntoView({ behavior: 'smooth' }); });
     } else if (id === 'hair') {
-      const card = (x, i) => `<div class="card pic" data-hair="${i}" data-lb="${lb(() => ({ title: `${esc(x.n)} <small>${hairSpan(x)}</small>`, body: `<p class="tell">${esc(x.tell)}</p>${why(x.f, x.t == null ? NOW : x.t, ['people', 'photo'], { sum: 'Its time:' })}` }))}" tabindex="0"><div class="ph"></div>
-        <div class="cap"><b>${esc(x.n)}</b><span>${hairSpan(x)}</span><em>${esc(x.tell)}</em></div></div>`;
+      const card = (x, i) => {
+        const cap = `<div class="cap"><b>${esc(x.n)}</b><span>${hairSpan(x)}</span><em>${esc(x.tell)}</em></div>`, info = () => ({ title: `${esc(x.n)} <small>${hairSpan(x)}</small>`, body: `<p class="tell">${esc(x.tell)}</p>${why(x.f, x.t == null ? NOW : x.t, ['people', 'photo'], { sum: 'Its time:' })}` });
+        const pic = Wiki.localLead('hair:' + x.n) || Wiki.localLead(((x.leads || []).slice(-1)[0] || [])[0]); // the last lead is the one hairPics puts first
+        return pic ? localCard(pic, cap, info) : `<div class="card pic" data-hair="${i}" data-lb="${lb(info)}" tabindex="0"><div class="ph"></div>${cap}</div>`;
+      };
       app.innerHTML = `<section>${head('Haircuts', `<p class="sub">${esc(HA.about)} Click any picture for the explanation.</p>`)}
         <div class="chips">${HA.kinds.map((k, i) => `<a class="chip" href="#hk${i}" data-jump="hk${i}">${esc(k)}</a>`).join('')}</div>
         ${HA.kinds.map((k, i) => `<h2 id="hk${i}" class="dechead">${esc(k)}</h2><div class="grid gallery">${hairs.map((x, j) => [x, j]).filter(([x]) => x.k === k).sort((a, b) => a[0].f - b[0].f).map(([x, j]) => card(x, j)).join('')}</div>`).join('')}</section>`;
@@ -1769,10 +1783,10 @@
   }
 
   /* ---------------- cheat sheets: the Zeitstrahl (timeline) and the Karte (map) ---------------- */
-  const SHEET_TABS = [['zeitstrahl', '📅 Timeline'], ['karte', '🗺️ Map'], ['orte', '🏙️ Places'], ['fakten', '💡 Facts']];
+  const SHEET_TABS = [['zeitstrahl', '📅 Timeline'], ['kleidung', '👗 Clothes'], ['autos', '🚗 Cars'], ['karte', '🗺️ Map'], ['orte', '🏙️ Places'], ['fakten', '💡 Facts']];
   const SHEET_DATA = { uniforms: 'military', domains: 'countries' };
   // Which cheat sheet a mode links to.
-  const sheetFor = id => id === 'traffic' ? 'fakten' : ['languages', 'flags', 'domains', 'plates'].includes(id) ? 'karte' : ['landmarks', 'architecture', 'round'].includes(id) ? 'orte' : 'zeitstrahl';
+  const sheetFor = id => id === 'traffic' ? 'fakten' : id === 'cars' ? 'autos' : id === 'outfits' ? 'kleidung' : ['languages', 'flags', 'domains', 'plates'].includes(id) ? 'karte' : ['landmarks', 'architecture', 'round'].includes(id) ? 'orte' : 'zeitstrahl';
   // The cheat-sheet tabs live in a second bar of the sticky header (shown only on cheat-sheet pages).
   const sheetTabs = on => {
     const sn = $('#subnav'); if (!sn) return '';
@@ -1781,7 +1795,7 @@
     return '';
   };
   // Old links (#/sheets/eras, #/sheets/languages) land on the matching new sheet.
-  function viewSheets(id) { return ['karte', 'map', 'languages'].includes(id) ? viewWorldMap() : ['orte', 'places'].includes(id) ? viewPlaces() : ['fakten', 'facts'].includes(id) ? viewFacts() : viewTimeline(); }
+  function viewSheets(id) { return ['karte', 'map', 'languages'].includes(id) ? viewWorldMap() : ['orte', 'places'].includes(id) ? viewPlaces() : ['fakten', 'facts'].includes(id) ? viewFacts() : ['kleidung', 'clothes', 'outfits'].includes(id) ? viewDecadeSheet('clothes', 'kleidung') : ['autos', 'cars'].includes(id) ? viewDecadeSheet('cars', 'autos') : viewTimeline(); }
 
   /* ---------------- progress ---------------- */
   function viewStats() {
@@ -1806,12 +1820,12 @@
   const decLabel = d => `${d}${LANG === 'de' ? 'er' : 's'}`;
   const KIND_L = { helmet: 'Helmet', uniform: 'Uniform', rifle: 'Rifle', truck: 'Truck', women: 'Women', men: 'Men', beard: 'Beard',
     wclothes: "Women's clothes", mclothes: "Men's clothes", wacc: "Women's accessory", macc: "Men's accessory" };
-  // A picture card, opening the lightbox: a local copy (img, see tools/fetch_images.py) with its Commons source (file) as credit,
-  // else a fixed Commons file (file), else the lead picture of a Wikipedia article (w).
+  // A picture card, opening the lightbox: a fixed Commons file (file), else the lead picture of a Wikipedia article (w).
+  // Both come from img/fixed/ when there is a copy (tools/fetch_images.py).
   const fileThumb = (f, w) => `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(f.replace(/^File:/, '').replace(/ /g, '_'))}?width=${w}`;
   function picCard(x, inner, fn) {
-    if (x.img) return `<div class="card pic" tabindex="0" data-lb="${lb(() => Object.assign({ file: x.file }, fn()))}"><img src="${esc(x.img)}" data-full="${esc(x.img)}" alt="" loading="lazy" decoding="async">${inner}</div>`;
     if (!x.file) return leadCard(x.w, inner, fn, x.cat);
+    if (Wiki.localFile(x.file)) return localCard(Wiki.localFile(x.file), inner, fn);
     return `<div class="card pic" tabindex="0" data-lb="${lb(() => Object.assign({ file: x.file }, fn()))}"><img src="${esc(fileThumb(x.file, 400))}" data-full="${esc(fileThumb(x.file, 1280))}" alt="" loading="lazy" decoding="async">${inner}</div>`;
   }
   // Click and drag a strand to move through time (touch screens swipe natively). A drag doesn't open the picture under it.
@@ -1832,6 +1846,10 @@
     el.addEventListener('click', e => { if (moved) { e.stopPropagation(); e.preventDefault(); moved = false; } }, true);
     el.addEventListener('dragstart', e => e.preventDefault());
   }
+  // How many years later a look reaches other regions, for one strand of the timeline.
+  const lagBox = s => { const P = I.pick; return `<div class="lagbox"><h3>⏳ ${t('Delay by region')} <small>${t('years behind the trend (estimate)')}</small></h3>
+          <ul class="lag">${s.lag.map(l => `<li><span class="lag-r">${esc(P(l.r))}</span><b class="lag-v${/^±/.test(l.v) ? ' zero' : ''}">${esc(l.v)}</b><span class="lag-n">${esc(P(l))}</span></li>`).join('')}</ul>
+        </div>`; };
   function viewTimeline() {
     setNav('sheets'); LB = [];
     const TL = D.timeline, P = I.pick;
@@ -1844,14 +1862,12 @@
       <p class="sub about">${esc(P(TL.about))}</p>
       <p class="sub small tl-hint">🖱️ ${t('Click and drag a strand to move through time.')}</p>
       ${strands.map(s => `<section class="strand s-${s.id}" id="tl-${s.id}">
-        <div class="strandhead"><h2>${s.icon} ${esc(P(s.title))}</h2><small class="sub">${esc(P(s.sub || ''))}</small></div>
+        <div class="strandhead"><h2>${s.icon} ${esc(P(s.title))}</h2><small class="sub">${esc(P(s.sub || ''))}</small>${D.sheets[s.id] ? `<a class="btn sm ghost" href="#/sheets/${s.id === 'cars' ? 'autos' : 'kleidung'}">${t('More detail ▶')}</a>` : ''}</div>
         <div class="strahl"><div class="strahl-track">${s.eras.map(e => `<div class="era">
           <div class="era-dot"><b>${decLabel(e.d)}</b><small>${esc(e.y)}</small></div>
           <div class="stack">${(e.items || [e]).map(x => card(s, e, x)).join('')}</div>
           <p class="era-note">${esc(P(e))}</p></div>`).join('')}</div></div>
-        <div class="lagbox"><h3>⏳ ${t('Delay by region')} <small>${t('years behind the trend (estimate)')}</small></h3>
-          <ul class="lag">${s.lag.map(l => `<li><span class="lag-r">${esc(P(l.r))}</span><b class="lag-v${/^±/.test(l.v) ? ' zero' : ''}">${esc(l.v)}</b><span class="lag-n">${esc(P(l))}</span></li>`).join('')}</ul>
-        </div></section>`).join('')}
+        ${lagBox(s)}</section>`).join('')}
       <p class="sub small">${t('Rough estimate: how many years a look reaches the street later than where it started. In a photo, the newest thing you see still gives the earliest possible year.')}</p>
     </section>`;
     // The chapters (cars, hair, clothes, military) are a third bar in the sticky header.
@@ -1921,6 +1937,8 @@
       : `<p class="sub small">${t('No example words for this language yet.')}</p>`;
     return `<h3>🗣️ ${esc(LN(l))} <small>${t('{n} countries', { n })}</small></h3>${rows}`;
   }
+  // Map countries whose flag file is not called 'Flag of <name>.svg' (Saint Martin officially flies the French flag).
+  const EXTRA_FLAGS = { 'Macao S.A.R': 'Flag of Macau.svg', 'Saint Martin': 'Flag of France.svg' };
   function viewWorldMap() {
     setNav('sheets');
     const list = countries.slice().sort((a, b) => I.countryName(a.c).localeCompare(I.countryName(b.c), I.locale));
@@ -2017,7 +2035,7 @@
       const EX = EXL = window.TT_EXTRA || {};
       const box = $('#wmlist'), known = new Set(list.map(c => c.c));
       Object.keys(EX).filter(n => !known.has(n)).forEach(name => box.insertAdjacentHTML('beforeend', `<div class="wm-row" data-x="${esc(name)}" data-hay="${esc([name, CN(name), ...EX[name], ...EX[name].map(l => I.LANG_DE[l] || l)].join(' ').toLowerCase())}" tabindex="0" hidden>
-          <img class="wm-flag" src="${esc(flagSrc('Flag of ' + name + '.svg', 80))}" alt="" loading="lazy" decoding="async" onerror="this.style.visibility='hidden'">
+          <img class="wm-flag" src="${esc(flagSrc(EXTRA_FLAGS[name] || 'Flag of ' + name + '.svg', 80))}" alt="" loading="lazy" decoding="async" onerror="this.style.visibility='hidden'">
           <div class="wm-main"><b>${esc(CN(name))}</b><div class="wm-langs">${EX[name].map(chip).join('')}</div></div></div>`));
       $$('.wm-row', box).sort((a, b) => $('b', a).textContent.localeCompare($('b', b).textContent, I.locale)).forEach(r => box.insertBefore(r, $('#wmnone')));
       LC = langColors(list.concat(Object.keys(EX).map(c => ({ c, langs: EX[c] })))); legend();
@@ -2084,7 +2102,7 @@
         <div class="plgrid">${g.cities.map(c => { const lbox = when => () => ({ title: `${esc(name(c))} · ${when} <small>${esc(I.countryName(c.c))}</small>`, body: `<p>${esc(P(c))}</p><p class="sub small">${g.icon} ${esc(P(g.title))}</p>` });
           return `<div class="plcity" data-city><div class="plpics">
           ${c.old ? picCard(c.old, `<span class="pltag">${esc(c.old.y || '1950s/60s')}</span>`, lbox(esc(c.old.y || ''))) : ''}
-          ${picCard({ img: c.img, file: c.img && c.file, w: c.w }, `<span class="pltag now">${t('Today')}</span>`, lbox(t('Today')))}</div>
+          ${picCard({ w: c.w }, `<span class="pltag now">${t('Today')}</span>`, lbox(t('Today')))}</div>
           <div class="pltext"><h3>${esc(name(c))} <small>${esc(I.countryName(c.c))}</small></h3><p>${esc(P(c))}</p></div></div>`; }).join('')}</div>
       </section>`).join('')}
       <p class="sub empty" id="plnone" hidden>${t('Nothing matches.')}</p>
@@ -2132,10 +2150,22 @@
       'tl-redamber': sky('<rect x="72" y="40" width="6" height="60" fill="#555"/>' + head(65, 6, 'ra'))
     };
   })();
+  // One tile of the Facts sheet or of the quick clues on the Clothes and Cars sheets; s is its section (icon, title).
+  function factTile(x, s) {
+    const P = I.pick, name = x => LANG === 'de' && x.n_de ? x.n_de : x.n;
+    const lbox = () => ({ title: esc(name(x)), body: `<p>${esc(P(x))}</p><p class="sub small">${s.icon} ${esc(P(s.title))}</p>` });
+    // Several pictures (e.g. every country's stop sign): a wide tile with a captioned strip.
+    if (x.pics) return `<div class="plcity facard wide" data-city><div class="fapics">${x.pics.map(([f, c]) => f[0] === '@' ? `<div class="card pic diag">${DIAG[f.slice(1)] || ''}<small class="facap">${esc(c)}</small></div>` : picCard({ file: 'File:' + f }, `<small class="facap">${esc(c)}</small>`, () => ({ title: `${esc(name(x))} · ${esc(c)}`, body: `<p>${esc(P(x))}</p>` }))).join('')}</div>
+    <div class="pltext"><h3>${esc(name(x))}</h3><p>${esc(P(x))}</p></div></div>`;
+    // A list of years (hosts, winners, hemlines): a wide tile with a compact table. Row: [year, English, German if different]; the year can be [English, German] too.
+    if (x.rows) return `<div class="plcity facard wide" data-city><div class="pltext"><h3>${esc(name(x))}</h3><p>${esc(P(x))}</p>
+    <ul class="farows">${x.rows.map(([y, en, de]) => `<li><b>${esc([].concat(y)[LANG === 'de' && Array.isArray(y) ? 1 : 0])}</b> <span>${esc(LANG === 'de' && de ? de : en)}</span></li>`).join('')}</ul></div></div>`;
+    return `<div class="plcity facard" data-city>${x.w || x.file || x.cat ? picCard({ file: x.file, w: x.w, cat: x.cat }, '', lbox) : ''}
+    <div class="pltext"><h3>${esc(name(x))}</h3><p>${esc(P(x))}</p></div></div>`; 
+  }
   function viewFacts() {
     setNav('sheets'); LB = [];
     const F = D.facts, P = I.pick;
-    const name = x => LANG === 'de' && x.n_de ? x.n_de : x.n;
     app.innerHTML = `<section class="places facts">
       <p class="eyebrow">${t('Cheat sheets')}</p>${sheetTabs('fakten')}<h1>💡 ${t('Facts')}</h1>
       <p class="sub about">${esc(P(F.about))}</p>
@@ -2144,17 +2174,7 @@
       ${F.sections.map(s => `<section class="plgroup" id="fa-${s.id}" data-g>
         <h2>${s.icon} ${esc(P(s.title))}</h2>
         <p class="pllead">💡 ${esc(P(s.lead))}</p>
-        ${s.src ? `<p class="sub small"><a href="${esc(s.src.url)}" target="_blank" rel="noopener">${esc(P(s.src))} ↗</a></p>` : ''}
-        <div class="plgrid fagrid">${s.items.map(x => {
-          const lbox = () => ({ title: esc(name(x)), body: `<p>${esc(P(x))}</p><p class="sub small">${s.icon} ${esc(P(s.title))}</p>` });
-          // Several pictures (e.g. every country's stop sign): a wide tile with a captioned strip.
-          if (x.pics) return `<div class="plcity facard wide" data-city><div class="fapics">${x.pics.map(([f, c]) => f[0] === '@' ? `<div class="card pic diag">${DIAG[f.slice(1)] || ''}<small class="facap">${esc(c)}</small></div>` : picCard({ file: 'File:' + f }, `<small class="facap">${esc(c)}</small>`, () => ({ title: `${esc(name(x))} · ${esc(c)}`, body: `<p>${esc(P(x))}</p>` }))).join('')}</div>
-          <div class="pltext"><h3>${esc(name(x))}</h3><p>${esc(P(x))}</p></div></div>`;
-          // A list of years (hosts, winners): a wide tile with a compact table. Row: [year, English, German if different].
-          if (x.rows) return `<div class="plcity facard wide" data-city><div class="pltext"><h3>${esc(name(x))}</h3><p>${esc(P(x))}</p>
-          <ul class="farows">${x.rows.map(([y, en, de]) => `<li><b>${esc(y)}</b> <span>${esc(LANG === 'de' && de ? de : en)}</span></li>`).join('')}</ul></div></div>`;
-          return `<div class="plcity facard" data-city>${x.w || x.file || x.img || x.cat ? picCard({ img: x.img, file: x.file, w: x.w, cat: x.cat }, '', lbox) : ''}
-          <div class="pltext"><h3>${esc(name(x))}</h3><p>${esc(P(x))}</p></div></div>`; }).join('')}</div>
+        <div class="plgrid fagrid">${s.items.map(x => factTile(x, s)).join('')}</div>
       </section>`).join('')}
       <p class="sub empty" id="fanone" hidden>${t('Nothing matches.')}</p>
     </section>`;
@@ -2168,6 +2188,55 @@
         gr.hidden = !n; any = any || n > 0;
       });
       $('#fanone').hidden = any;
+    };
+    loadLeads();
+  }
+
+  /* Clothes and Cars cheat sheets (data/sheets.json): quick clues, then every decade in detail.
+   * The pictures are the timeline's; the Cars sheet adds the other models of the decade from the car gallery. */
+  function viewDecadeSheet(id, tab) {
+    setNav('sheets'); LB = [];
+    const S = D.sheets[id], P = I.pick, clues = Object.assign({ icon: S.icon }, S.clues);
+    const strand = D.timeline.strands.find(s => s.id === id);
+    const name = x => LANG === 'de' && x.n_de ? x.n_de : x.n;
+    const pics = e => {
+      const te = strand.eras.find(x => x.d === e.d), title = n => `${decLabel(e.d)} · ${esc(n)}`;
+      const main = te.items.map(x => picCard(x, `<div class="cap">${x.k ? `<small class="kind">${t(KIND_L[x.k] || x.k)}</small>` : ''}<b>${esc(name(x))}</b>${x.y ? `<small>${esc(x.y)}</small>` : ''}</div>`,
+        () => ({ title: title(name(x)), body: `<p>${esc(P(te))}</p>` })));
+      const more = id !== 'cars' ? [] : cars.filter(c => decade(c.f) === e.d && !te.items.some(x => x.w === c.w)).sort((a, b) => a.f - b.f)
+        .map(c => leadCard(c.nolead ? '' : c.w, `<div class="cap"><b>${esc(c.n)}</b><small>${range(c.f, c.t)} · ${esc(c.r)}</small></div>`,
+          () => ({ title: `${esc(c.n)} <small>${range(c.f, c.t)}</small>`, body: `<p class="tell">${esc(c.tell)}</p>` }), c.nolead ? catsOf(c)[0] : ''));
+      return [main.join(''), more.join('')];
+    };
+    app.innerHTML = `<section class="places facts decsheet">
+      <p class="eyebrow">${t('Cheat sheets')}</p>${sheetTabs(tab)}<h1>${S.icon} ${esc(P(S.title))}</h1>
+      <p class="sub about">${esc(P(S.about))}</p>
+      ${S.src ? `<p class="sub small"><a href="${esc(S.src.url)}" target="_blank" rel="noopener">${esc(P(S.src))} ↗</a></p>` : ''}
+      <div class="chips"><a class="chip" href="#ds-clues" data-jump="ds-clues">💡 ${esc(P(S.clues.title))}</a>${S.eras.map(e => `<a class="chip" href="#ds-${e.d}" data-jump="ds-${e.d}">${decLabel(e.d)}</a>`).join('')}<a class="chip" href="#ds-lag" data-jump="ds-lag">⏳ ${t('Delay by region')}</a></div>
+      <div class="sheettools"><input class="search" id="dsq" type="search" placeholder="${esc(t('Filter…'))}" autocomplete="off"></div>
+      <section class="plgroup" id="ds-clues" data-g>
+        <h2>💡 ${esc(P(S.clues.title))}</h2><p class="pllead">${esc(P(S.clues.lead))}</p>
+        <div class="plgrid fagrid">${S.clues.items.map(x => factTile(x, clues)).join('')}</div></section>
+      ${S.eras.map(e => { const [main, more] = pics(e); return `<section class="plgroup" id="ds-${e.d}" data-g>
+        <h2>${decLabel(e.d)}</h2><p class="pllead">${esc(P(e))}</p>
+        <div class="dspics">${main}</div>
+        <div class="dsparts">${e.parts.map(p => `<div class="dspart${p.k === 'mix' ? ' mix' : ''}" data-city><h3>${esc(P(S.parts[p.k]))}</h3><p>${esc(P(p))}</p></div>`).join('')}</div>
+        ${more ? `<h3 class="dsmore">${t('More cars from these years')}</h3><div class="dspics">${more}</div>` : ''}</section>`; }).join('')}
+      <section class="plgroup" id="ds-lag">${lagBox(strand)}</section>
+      <p class="sub empty" id="dsnone" hidden>${t('Nothing matches.')}</p>
+    </section>`;
+    $$('[data-jump]').forEach(a => a.onclick = ev => { ev.preventDefault(); document.getElementById(a.dataset.jump).scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+    $('#dsq').oninput = e => {
+      const v = e.target.value.trim().toLowerCase(); let any = false;
+      $$('[data-g]').forEach(gr => {
+        const whole = !v || $('h2', gr).textContent.toLowerCase().includes(v) || $('.pllead', gr).textContent.toLowerCase().includes(v);
+        // A match in the pictures' names keeps the whole decade.
+        const inPics = [...gr.querySelectorAll('.dspics .cap')].some(c => c.textContent.toLowerCase().includes(v));
+        let n = 0;
+        $$('[data-city]', gr).forEach(c => { const show = whole || inPics || c.textContent.toLowerCase().includes(v); c.hidden = !show; n += show; });
+        gr.hidden = !n; any = any || n > 0;
+      });
+      $('#dsnone').hidden = any;
     };
     loadLeads();
   }
