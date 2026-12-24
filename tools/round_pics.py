@@ -52,7 +52,7 @@ def commons(city, a, b):
         if len(years) != 1 or told and not told & years: continue
         y = years.pop()
         if y < 1990 and not told and re.search(r"\d\d:\d\d", date): continue
-        im = {"src": ii["thumburl"], "file": title, "desc": desc, "year": y, "source": "Wikimedia Commons"}
+        im = {"src": ii["thumburl"].split("?")[0], "file": title, "desc": desc, "year": y, "source": "Wikimedia Commons"}
         co = (p.get("coordinates") or [None])[0]
         if co:
             if km(co["lat"], co["lon"], city["lat"], city["lon"]) > 60: continue
@@ -80,7 +80,7 @@ def pastvu(city, a, b):
         # An exact year, a real photo, and big enough.
         if p.get("type") != 1 or p.get("year") != p.get("year2") or not p.get("geo") or max(p.get("w", 0), p.get("h", 0)) < 1000: continue
         yield {"src": "https://img.pastvu.com/d/" + p["file"], "link": f"https://pastvu.com/p/{p['cid']}", "desc": cc.strip(p.get("title")), "year": p["year"],
-               "source": "PastVu" + (f" · {cc.strip(p['author'])[:60]}" if p.get("author") else ""), "lat": p["geo"][0], "lon": p["geo"][1]}
+               "source": "PastVu" + (f" · {cc.strip(p['author'])[:60]}" if p.get("author") and not re.search("неизвест|unknown", p["author"], re.I) else ""), "lat": p["geo"][0], "lon": p["geo"][1]}
 
 
 # (function, first year, last year): PastVu has the better street scenes up to 2000, Wikimedia Commons covers the years after it.
