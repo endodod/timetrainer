@@ -24,7 +24,26 @@ def source(name="ne_50m_admin_0_countries"):
         with urllib.request.urlopen(req, timeout=120) as r, open(path, "wb") as f:
             f.write(r.read())
     with open(path, encoding="utf-8") as f:
-        return json.load(f)
+        data = json.load(f)
+    if name == "ne_50m_admin_0_countries":
+        crimea_to_ukraine(data)
+    return data
+
+
+def crimea_to_ukraine(data):
+    """Natural Earth draws Crimea as Russia; here it is part of Ukraine, without a border across the isthmus."""
+    geo = {ft["properties"]["ADMIN"]: ft["geometry"]["coordinates"] for ft in data["features"]
+           if ft["properties"]["ADMIN"] in ("Russia", "Ukraine")}
+    crimea = next(p for p in geo["Russia"] if all(32 < x < 37 and 44 < y < 46.5 for x, y in p[0]))
+    geo["Russia"].remove(crimea)
+    main, cr = geo["Ukraine"][0][0], crimea[0][:-1]
+    shared = [i for i, p in enumerate(main) if p in cr]
+    a, b = shared[0], shared[-1]
+    # The two outlines run along the shared border in opposite directions: swap that stretch for Crimea's coast.
+    i, j = cr.index(main[a]), cr.index(main[b])
+    assert shared == list(range(a, b + 1)) and (i - j) % len(cr) == b - a, "the Crimea outline has changed"
+    coast = [cr[(i + k) % len(cr)] for k in range((j - i) % len(cr) + 1)]
+    main[a:b + 1] = coast
 
 
 def rdp(pts, tol):
