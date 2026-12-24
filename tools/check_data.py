@@ -333,16 +333,20 @@ def check_offline(D):
             w = f"countries.json · {label(x)}"
             need(w, x, ["c", "flag", "ftell"])
             member(w, x.get("g"), set(C["regions"]), "region")
-            if not x.get("tld") or not all(isinstance(t, str) and t.startswith(".") for t in x["tld"]):
+            # Only a country left out of the Domain endings mode may have none (Kosovo has no country domain).
+            if not isinstance(x.get("tld"), list) or not (x["tld"] or x.get("nodom")) or not all(isinstance(t, str) and t.startswith(".") for t in x["tld"]):
                 err(w, f"domain endings {x.get('tld')!r} should be a list like ['.de']")
             place(w, x.get("cap"))
             if not isinstance(x.get("r"), int) or x["r"] <= 0:
                 err(w, "'r' (radius in km) should be a positive number")
             if not re.search(r"\.(svg|png)$", x.get("flag", ""), re.I):
                 err(w, f"flag file {x.get('flag')!r} should be a .svg or .png on Commons")
+            if "twin" in x and next((y.get("twin") for y in C["items"] if y["c"] == x["twin"]), None) != x["c"]:
+                err(w, f"twin {x['twin']!r} should be a country that names this one as its twin")
         tlds = {}
         for x in C["items"]:
-            tlds.setdefault(x["tld"][0], []).append(x["c"])
+            if x["tld"]:
+                tlds.setdefault(x["tld"][0], []).append(x["c"])
         for t, cs in tlds.items():
             if len(cs) > 1:
                 err("countries.json", f"{t} is the main ending of {', '.join(cs)}")

@@ -145,7 +145,7 @@ p("Eva Perón", "Eva Perón", I, 1946, 1952, "Argentina", "Blonde hair in a bun,
 p("Augusto Pinochet", "Augusto Pinochet", L, 1973, 1990, "Chile", "Dark glasses, cap and cape, grey moustache")
 p("Getúlio Vargas", "Getúlio Vargas", L, 1930, 1954, "Brazil", "Short and round with a smile and cigar")
 p("Luiz Inácio Lula da Silva", "Luiz Inácio Lula da Silva", L, 2003, 2010, "Brazil", "Grey beard, missing finger; president 2003–2010 and again from 2023", also=[2023, None])
-p("Pope John Paul II", "Pope John Paul II", L, 1978, 2005, "Vatican", "White cassock, kissing the ground; 'popemobile' from 1981")
+p("Pope John Paul II", "Pope John Paul II", L, 1978, 2005, "Vatican", "White cassock, kissing the ground; 'popemobile' from 1979")
 p("Pope Francis", "Pope Francis", L, 2013, 2025, "Vatican", "Simple white cassock, glasses, warm smile")
 
 DATA = {

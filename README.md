@@ -19,7 +19,7 @@ Picture-based training for **TimeGuessr** (1900–today), made for practising 2v
 | 💇 Haircuts | 32 hairstyles, moustaches and beards (Gibson Girl updo, flapper bob, finger waves, victory rolls, beehive, Beatles mop-top, afro, Farrah flick, punk mohawk, Jheri curl, mullet, frosted tips, man bun, handlebar and pencil moustaches…). Only photos dated to the style's own era are used, because most Commons photos of retro styles are modern shots of vintage fans | When it was in fashion (time scale; styles that came back, like the undercut, score in both eras) or its name (4 choices) |
 | 🌐 Domain endings | Web addresses on shop signs, vans, posters and banners for 95 countries, incl. second-level endings (.co.uk, .com.br, .co.jp, .com.au…) and traps (.co, .me, .tv) | Which country (4 choices), where it is (map pin), or the ending of a given country (4 choices). No network needed: the signs are drawn in the page |
 | 🚦 Traffic | Road signs, markings, stop signs and traffic lights from 39 countries' *Road signs in …* Wikipedia articles (`data/traffic.json`) | Which country (4 choices from the same region) or where (map pin); the answer explains the country's tells (yellow vs white centre lines, ALTO/PARE/ARRÊT, mph, horizontal lights…) |
-| 🏳️ Flags | Today's flags of 95 countries plus 32 old flags that date a photo (Soviet Union, DDR, Yugoslavia, 48-star USA, Canada's Red Ensign, Franco's Spain, Zaire, Rhodesia, the Shah's Iran, British Hong Kong…) | Whose flag (4 choices), where it is flown (map pin), and for old flags when it was in use (time scale) or whose it was |
+| 🏳️ Flags | Today's flags of all 193 UN members plus Vatican City, Palestine, Kosovo, Taiwan and Hong Kong, and 32 old flags that date a photo (Soviet Union, DDR, Yugoslavia, 48-star USA, Canada's Red Ensign, Franco's Spain, Zaire, Rhodesia, the Shah's Iran, British Hong Kong…) | Whose flag (4 choices), where it is flown (map pin), and for old flags when it was in use (time scale) or whose it was |
 | 🎞️ Era mix | Everyday photos from one year, from the Library of Congress, about 70 European photo archives via Europeana, and Wikimedia Commons (*Fashion in YEAR* and *YEAR in COUNTRY* categories) | The year (time scale), from one picture or from four pictures of the same year at once |
 
 * **TimeGuessr scoring (Full round):** TimeGuessr doesn't publish its formulas. The site uses the curves a fan project fitted to in-game results
@@ -33,7 +33,7 @@ Picture-based training for **TimeGuessr** (1900–today), made for practising 2v
   * *📅 Timeline (Zeitstrahl):* one strand each for cars, hairstyles, clothes and the military (helmet, uniform, main rifle and truck),
     with 2–4 pictures stacked per decade (1900s → 2020s) and a short note. Click and drag a strand to move through time; the chapters (cars, hair, clothes, military) sit in a third header bar. Each strand ends with an estimate of how
     many years late a look reaches other regions (e.g. cars +10–20 years in the Eastern Bloc).
-  * *🗺️ Map (Karte):* flags, domain endings and languages of 99 countries on a zoomable map, with a searchable list.
+  * *🗺️ Map (Karte):* flags, domain endings and languages of 198 countries on a zoomable map, with a searchable list.
     Two modes: each country filled with its flag, or each country coloured by language (a language spoken in several countries
     has the same colour everywhere; click a language to colour every country where it is spoken). Country outlines come from
     Natural Earth and live in `data/world.js` (rebuild with `python3 tools/make_world.py`).

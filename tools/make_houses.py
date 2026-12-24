@@ -25,7 +25,7 @@ NEW = [
     # North America
     dict(id="nyctenement", n="Brick tenement walk-up", k="Apartments", f=1880, t=1930, g="North America",
          feat="Five- or six-storey brick blocks with zig-zag fire escapes on the front, decorative cornices, shops at street level; New York, Boston, Chicago",
-         ex="Built for immigrant workers before elevators were common; the 1901 Tenement Act added air shafts and fire escapes, and the type stopped by the 1930s.",
+         ex="Built for immigrant workers before elevators were common; fire escapes were required from 1867, air shafts from 1879, and the 1901 Tenement House Act demanded courtyards, light and toilets. The type stopped by the 1930s.",
          vs="Pre-war apartment houses are taller with lifts and doormen; 1960s blocks are plain with no cornice"),
     dict(id="gardenapt", n="Garden apartments", k="Apartments", w="Garden apartment", f=1935, t=1965, g="North America",
          feat="Two- or three-storey brick blocks set around lawns and courtyards, no shops, separate entrances, parking behind",

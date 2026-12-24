@@ -1,6 +1,6 @@
 {
   "title": "Architecture",
-  "about": "The style of the newest building in a picture is a floor for the year: a glass curtain wall can't be from 1930, a Deconstructivist titanium blob can't be from 1980. Learn each style's tells and its time window, then date the building. Old styles survive in photos for a century, so look for the NEWEST building.",
+  "about": "The style of the newest building in a picture is a floor for the year: a sleek all-glass office tower is hardly ever from before 1950, a Deconstructivist titanium blob can't be from 1980. Learn each style's tells and its time window, then date the building. Old styles survive in photos for a century, so look for the NEWEST building.",
   "eras": [
     {"id": "pre45", "label": "1900–1945 styles", "f": 1900, "t": 1945},
     {"id": "postwar", "label": "1945–1980 styles", "f": 1945, "t": 1980},
@@ -118,7 +118,7 @@
     {"n": "Los Angeles City Hall", "w": "Los Angeles City Hall", "lat": 34.0536, "lon": -118.243, "y": 1928, "city": "Los Angeles", "s": "deco", "tell": "White stepped tower with a pyramid top"},
     {"n": "Marine Building", "w": "Marine Building", "lat": 49.2875, "lon": -123.1169, "y": 1930, "city": "Vancouver", "s": "deco", "tell": "Stepped tower with sea-life terracotta reliefs"},
     {"n": "Edificio Kavanagh", "w": "Kavanagh Building", "lat": -34.5954, "lon": -58.3747, "y": 1936, "city": "Buenos Aires", "s": "deco", "tell": "Stepped concrete skyscraper, tallest in Latin America in 1936"},
-    {"n": "Park Hotel Shanghai", "w": "Park Hotel Shanghai", "lat": 31.2337, "lon": 121.4716, "y": 1934, "city": "Shanghai", "s": "deco", "tell": "Dark brown brick stepped tower, tallest in Asia until the 1950s"},
+    {"n": "Park Hotel Shanghai", "w": "Park Hotel Shanghai", "lat": 31.2337, "lon": 121.4716, "y": 1934, "city": "Shanghai", "s": "deco", "tell": "Dark brown brick stepped tower, tallest in Asia until 1963"},
     {"n": "Battersea Power Station", "w": "Battersea Power Station", "lat": 51.4817, "lon": -0.1447, "y": 1935, "city": "London", "s": "deco", "tell": "Brick 'cathedral of power'; the fourth chimney came in 1955"},
 
     {"n": "Miami Beach Art Deco District", "w": "Miami Beach Architectural District", "lat": 25.7858, "lon": -80.1342, "y": 1938, "city": "Miami Beach", "s": "streamline", "tell": "Pastel hotels with rounded corners, eyebrow ledges and neon"},
@@ -128,15 +128,15 @@
     {"n": "Palace of Culture and Science", "w": "Palace of Culture and Science", "lat": 52.2317, "lon": 21.0064, "y": 1955, "city": "Warsaw", "s": "monument", "tell": "Stalin's 'gift' to Poland, Polish Renaissance parapets"},
     {"n": "Latvian Academy of Sciences", "w": "Latvian Academy of Sciences", "lat": 56.9433, "lon": 24.1219, "y": 1961, "city": "Riga", "s": "monument", "tell": "Late Stalinist tower finished after the style was officially banned"},
     {"n": "Karl-Marx-Allee", "w": "Karl-Marx-Allee", "lat": 52.5177, "lon": 13.4352, "y": 1953, "city": "East Berlin", "s": "monument", "tell": "Monumental tiled workers' palaces along a 90 m wide avenue (1952–60)"},
-    {"n": "Palazzo della Civiltà Italiana", "w": "Palazzo della Civiltà Italiana", "lat": 41.8367, "lon": 12.4653, "y": 1940, "city": "Rome (EUR)", "s": "monument", "tell": "'Square Colosseum': grid of arches in white travertine"},
+    {"n": "Palazzo della Civiltà Italiana", "w": "Palazzo della Civiltà Italiana", "lat": 41.8367, "lon": 12.4653, "y": 1940, "city": "Rome (EUR)", "s": "monument", "tell": "'Square Colosseum': grid of arches in white travertine (inaugurated 1940, finished 1943)"},
     {"n": "Tempelhof Airport", "w": "Berlin Tempelhof Airport", "lat": 52.4736, "lon": 13.4017, "y": 1941, "city": "Berlin", "s": "monument", "tell": "Endless curved stone terminal with heavy square pillars"},
     {"n": "Palace of the Parliament", "w": "Palace of the Parliament", "lat": 44.4275, "lon": 26.0875, "y": 1997, "city": "Bucharest", "s": "monument", "tell": "Ceaușescu's gigantic late-socialist classicism, built 1984–1997: style older than the building!"},
 
-    {"n": "Lever House", "w": "Lever House", "lat": 40.7597, "lon": -73.9728, "y": 1952, "city": "New York", "s": "intl", "tell": "Green glass slab over a low podium: first glass curtain-wall office tower"},
+    {"n": "Lever House", "w": "Lever House", "lat": 40.7597, "lon": -73.9728, "y": 1952, "city": "New York", "s": "intl", "tell": "Green glass slab over a low podium: one of the first glass curtain-wall office towers"},
     {"n": "UN Headquarters", "w": "Headquarters of the United Nations", "lat": 40.7494, "lon": -73.9681, "y": 1952, "city": "New York", "s": "intl", "tell": "Glass slab with stone end walls on the East River"},
     {"n": "860–880 Lake Shore Drive", "w": "860–880 Lake Shore Drive", "lat": 41.8986, "lon": -87.6186, "y": 1951, "city": "Chicago", "s": "intl", "tell": "Black steel and glass twin towers (Mies van der Rohe)"},
     {"n": "Seagram Building", "w": "Seagram Building", "lat": 40.7586, "lon": -73.9722, "y": 1958, "city": "New York", "s": "intl", "tell": "Bronze-coloured glass box set back behind a plaza"},
-    {"n": "Pirelli Tower", "w": "Pirelli Tower", "lat": 45.4847, "lon": 9.2014, "y": 1958, "city": "Milan", "s": "intl", "tell": "Slim tapered glass slab, Italy's first skyscraper"},
+    {"n": "Pirelli Tower", "w": "Pirelli Tower", "lat": 45.4847, "lon": 9.2014, "y": 1958, "city": "Milan", "s": "intl", "tell": "Slim tapered glass slab, Italy's tallest building until 1995"},
     {"n": "National Congress of Brazil", "w": "National Congress Palace", "lat": -15.7997, "lon": -47.8642, "y": 1960, "city": "Brasília", "s": "intl", "tell": "Twin towers with a bowl and a dome (Niemeyer)"},
     {"n": "Berliner Philharmonie", "w": "Berliner Philharmonie", "lat": 52.51, "lon": 13.37, "y": 1963, "city": "West Berlin", "s": "intl", "tell": "Tent-like yellow concert hall (gold cladding added 1978–81)"},
     {"n": "Sydney Opera House", "w": "Sydney Opera House", "lat": -33.8568, "lon": 151.2151, "y": 1973, "city": "Sydney", "s": "intl", "tell": "White shell sails; nothing there before 1959 construction"},
@@ -155,8 +155,8 @@
     {"n": "Trellick Tower", "w": "Trellick Tower", "lat": 51.5236, "lon": -0.2056, "y": 1972, "city": "London", "s": "brutal", "tell": "Separate service tower linked by bridges every three floors"},
     {"n": "Nakagin Capsule Tower", "w": "Nakagin Capsule Tower", "lat": 35.6656, "lon": 139.7634, "y": 1972, "city": "Tokyo", "s": "brutal", "tell": "Metabolist pods with round windows; demolished 2022"},
     {"n": "J. Edgar Hoover Building", "w": "J. Edgar Hoover Building", "lat": 38.8952, "lon": -77.025, "y": 1975, "city": "Washington, D.C.", "s": "brutal", "tell": "Massive raw-concrete FBI headquarters"},
-    {"n": "Western City Gate", "w": "Western City Gate", "lat": 44.8203, "lon": 20.4047, "y": 1977, "city": "Belgrade", "s": "brutal", "tell": "Two concrete towers joined by a bridge with a round restaurant"},
-    {"n": "Barbican Estate", "w": "Barbican Estate", "lat": 51.5192, "lon": -0.0939, "y": 1982, "city": "London", "s": "brutal", "tell": "Hammered concrete towers with balconies and lakes (built 1965–1982)"},
+    {"n": "Western City Gate", "w": "Western City Gate", "lat": 44.8203, "lon": 20.4047, "y": 1979, "city": "Belgrade", "s": "brutal", "tell": "Two concrete towers joined by a bridge with a round restaurant"},
+    {"n": "Barbican Estate", "w": "Barbican Estate", "lat": 51.5192, "lon": -0.0939, "y": 1982, "city": "London", "s": "brutal", "tell": "Hammered concrete towers with balconies and lakes (flats 1965–76, arts centre 1982)"},
     {"n": "Royal National Theatre", "w": "Royal National Theatre", "lat": 51.5071, "lon": -0.1141, "y": 1976, "city": "London", "s": "brutal", "tell": "Concrete terraces and fly towers on the South Bank"},
 
     {"n": "Khrushchyovka", "w": "Khrushchyovka", "y": 1956, "yt": 1985, "city": "former USSR", "s": "panel", "tell": "Five storeys, no lift, small windows, low ceilings: 1956–1985"},
@@ -193,8 +193,8 @@
     {"n": "Elbphilharmonie", "w": "Elbphilharmonie", "lat": 53.5414, "lon": 9.9842, "y": 2017, "city": "Hamburg", "s": "neofut", "tell": "Wavy glass top on an old brick warehouse"},
     {"n": "Museum of the Future", "w": "Museum of the Future", "lat": 25.2191, "lon": 55.2821, "y": 2022, "city": "Dubai", "s": "neofut", "tell": "Torus of steel with Arabic calligraphy windows"},
 
-    {"n": "Bosco Verticale", "w": "Bosco Verticale", "lat": 45.4858, "lon": 9.1903, "y": 2014, "city": "Milan", "s": "green", "tell": "Towers with 900 trees on the balconies"},
-    {"n": "One Central Park", "w": "One Central Park", "lat": -33.8843, "lon": 151.2003, "y": 2014, "city": "Sydney", "s": "green", "tell": "Hanging gardens and a cantilevered heliostat mirror"},
+    {"n": "Bosco Verticale", "w": "Bosco Verticale", "lat": 45.4858, "lon": 9.1903, "y": 2014, "city": "Milan", "s": "green", "tell": "Towers with about 800 trees on the balconies"},
+    {"n": "One Central Park", "w": "One Central Park", "lat": -33.8843, "lon": 151.2003, "y": 2013, "city": "Sydney", "s": "green", "tell": "Hanging gardens and a cantilevered heliostat mirror"},
     {"n": "Shanghai Tower", "w": "Shanghai Tower", "lat": 31.2355, "lon": 121.501, "y": 2015, "city": "Shanghai", "s": "green", "tell": "Twisting glass supertall, 632 m"},
     {"n": "432 Park Avenue", "w": "432 Park Avenue", "lat": 40.7617, "lon": -73.9719, "y": 2015, "city": "New York", "s": "green", "tell": "Pencil-thin white concrete grid of square windows"},
     {"n": "Apple Park", "w": "Apple Park", "lat": 37.3349, "lon": -122.009, "y": 2017, "city": "Cupertino", "s": "green", "tell": "Ring-shaped glass 'spaceship' campus"},
