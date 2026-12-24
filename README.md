@@ -70,7 +70,9 @@ cd timetrainer && python3 -m http.server 8000
 
 then open <http://localhost:8000>. It also works on GitHub Pages.
 
-Images are loaded live from Wikipedia / Wikimedia Commons, the Library of Congress and Europeana the first time you open a mode, then cached in
+The pictures that are always the same (home page and mode covers, cheat sheets, flags and most learn-gallery cards) are stored in
+[`img/fixed/`](img/fixed/) and appear at once; author, licence and source of each are in [`CREDITS.md`](img/fixed/CREDITS.md).
+The quiz pictures are loaded live from Wikipedia / Wikimedia Commons, the Library of Congress and Europeana the first time you open a mode, then cached in
 your browser. If nothing loads, check that an ad/privacy blocker isn't blocking `wikipedia.org`, `loc.gov` or `europeana.eu`.
 
 ## Photo sources
@@ -110,6 +112,17 @@ python3 tools/check_data.py
 ```bash
 python3 tools/build_data.py
 ```
+
+After adding or changing a cheat-sheet picture, cover, flag or learn-gallery item, copy the new pictures into `img/fixed/`
+(needs Pillow; until then the new picture simply loads live):
+
+```bash
+python3 tools/fetch_images.py --sheet
+```
+
+It also updates `data/local.js` (which picture has a copy), `img/fixed/sources.json` and `CREDITS.md`, removes copies no longer used, and with
+`--sheet` writes contact sheets to `tools/.cache/` to look through. Wikimedia limits how fast it answers, so a full run takes a while; it can be
+stopped and started again.
 
 Map coordinates for landmarks and buildings (`lat`, `lon`) come from each item's Wikipedia article. After adding items, refresh them with:
 

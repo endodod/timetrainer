@@ -12,6 +12,7 @@ window.I18N = (function () {
     // header, footer
     'Train': 'Training', 'Cheat sheets': 'Spickzettel', 'Progress': 'Fortschritt', 'Timeline': 'Zeitstrahl', 'Map': 'Karte',
     'unofficial fan training tool, not affiliated with TimeGuessr.': 'inoffizielles Fan-Trainingstool, nicht mit TimeGuessr verbunden.',
+    'Sources of the menu and cheat-sheet pictures': 'Quellen der Menü- und Spickzettel-Bilder',
     'Pictures load live from Wikimedia Commons, the Library of Congress and Europeana photo archives (click a picture\'s credit for its source and licence). Maps © OpenStreetMap contributors.':
       'Bilder werden live von Wikimedia Commons, der Library of Congress und Europeana-Fotoarchiven geladen (Klick auf die Bildquelle zeigt Herkunft und Lizenz). Karten © OpenStreetMap-Mitwirkende.',
     'Language': 'Sprache',
