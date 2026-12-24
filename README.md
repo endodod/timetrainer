@@ -35,10 +35,11 @@ Picture-based training for **TimeGuessr** (1900–today), made for practising 2v
     many years late a look reaches other regions (e.g. cars +10–20 years in the Eastern Bloc).
   * *👗 Clothes* and *🚗 Cars:* quick dating clues, then every decade in detail (who wears what, body shapes, lights, bumpers, colours,
     typical cars by country and what to confuse it with), with the timeline's pictures and every model from the car gallery.
-  * *🗺️ Map (Karte):* flags, domain endings and languages of 198 countries on a zoomable map, with a searchable list.
-    Two modes: each country filled with its flag, or each country coloured by language (a language spoken in several countries
-    has the same colour everywhere; click a language to colour every country where it is spoken). Country outlines come from
-    Natural Earth and live in `data/world.js` (rebuild with `python3 tools/make_world.py`).
+  * *🗺️ Map (Karte):* flags, domain endings and languages of 198 countries on a zoomable map, with a searchable list
+    (Enter flies to the country). Two modes: each country filled with its flag, or each country coloured by language (a language
+    spoken in several countries has the same colour everywhere; click a language to colour every country where it is spoken).
+    The whole map, names included, is printed into one picture per zoom level by `js/printmap.js`, so zooming never redraws layers.
+    Outlines, lakes and cities come from Natural Earth (public domain) and live in `data/world.js` (rebuild with `python3 tools/make_world.py`).
   * *🏙️ Places (Orte):* how to tell look-alike cities apart (Western/Central Europe, Nordic capitals, Southern Europe & Turkey,
     Eastern Europe, Asia, English-speaking cities from London and New York to Sydney and Quebec), each with a photo from today
     and one from the 1950s/60s.

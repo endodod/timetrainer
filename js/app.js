@@ -131,6 +131,7 @@
   const TILE_ATTR_EN = 'Tiles &copy; Esri, HERE, Garmin, &copy; OpenStreetMap contributors';
   function newMap(el, o = {}) {
     const map = L.map(el, Object.assign({ worldCopyJump: true, minZoom: 1, maxZoom: 17, zoomSnap: 0.5, zoomDelta: 0.5, wheelPxPerZoomLevel: 90 }, o));
+    if (o.plain) return map; // brings its own picture (js/printmap.js)
     let en = store.get('tt_map_en', false), layer = null;
     const setTiles = () => {
       if (layer) map.removeLayer(layer);
@@ -1904,7 +1905,6 @@
     s.onload = () => res(window.TT_WORLD || null); s.onerror = () => { worldReq = null; res(null); };
     document.head.appendChild(s);
   }));
-  const SVGNS = 'http://www.w3.org/2000/svg';
   /* Quick facts about a language for the map cheat sheet: script, letters that give it away, everyday words and sign words.
    * From data/languages.json where it has the language, otherwise from this short list. */
   const LANG_FACTS = {
@@ -1953,12 +1953,13 @@
       <p class="eyebrow">${t('Cheat sheets')}</p>${sheetTabs('karte')}<h1>🗺️ ${t('Map')}</h1>
       <p class="sub about">${t('Flags, domain endings and languages of {n} countries. Search by country, domain ending or language.', { n: list.length })}</p>
       <div class="wm-modes" role="tablist">
-        <button type="button" class="on" aria-selected="true">🗣️ ${t('Countries by language')}</button>
-        <button type="button" disabled title="${esc(t('Work in progress'))}">🏳️ ${t('Flags in the country')} · 🚧 ${t('in progress')}</button>
+        <button type="button" role="tab" data-mode="langs">🗣️ ${t('Countries by language')}</button>
+        <button type="button" role="tab" data-mode="flags">🏳️ ${t('Flags in the country')}</button>
       </div>
       <div class="wm-legend" id="wmlegend"><h3>${t('Languages shared by several countries')}</h3>
         <div class="lchips" id="wmchips"></div>
         <p class="sub small">${t('Every language spoken in two or more countries has its own colour; countries with several of them are striped. Grey: a language of only one country. Click a language to show every country where it is spoken.')}</p></div>
+      <p class="sub small" id="wmflaghint" hidden>${t('Every country is filled with its flag; small ones show a little flag that grows as you zoom in. Search a country to fly to it, or click one for details.')}</p>
       <div class="wm-tools"><input class="search" id="wmq" type="search" placeholder="${esc(t('Search: country, .de, Spanish…'))}" autocomplete="off"><span class="pill" id="wmn"></span><button class="btn sm ghost" id="wmclear">${t('Clear')}</button></div>
       <div class="wm-body">
         <div class="wm-list" id="wmlist">${list.map((c, i) => `<div class="wm-row" data-i="${i}" tabindex="0">
@@ -1972,38 +1973,58 @@
       </div></section>`;
     const hay = list.map(c => [c.c, CN(c.c), c.cap[0], ...c.tld, ...(c.langs || []), ...(c.langs || []).map(l => I.LANG_DE[l] || l)].join(' ').toLowerCase());
     const rows = $$('.wm-row');
-    let shapes = [], dots = [], map = null, defs = null, only = null, match = list.map(() => true), EXL = {}, exDone = false; const exShape = {}, wmBox = $('#wmlist');
+    let map = null, pm = null, only = null, mode = store.get('tt_map_mode', 'langs') === 'flags' ? 'flags' : 'langs', match = list.map(() => true), EXL = {}, exDone = false; const wmBox = $('#wmlist');
+    const idx = new Map(list.map((c, i) => [c.c, i])), flagImgs = {};
     const popup = c => `<div class="wm-pop"><img src="${esc(flagSrc(c.flag, 160))}" alt=""><b>${esc(CN(c.c))}</b><br><small>${esc(c.cap[0])}</small>
       <p>${c.tld.map(d => `<code>${esc(d)}</code>`).join(' ')}</p><p>${(c.langs || []).map(l => `<span class="dot" style="background:${LC.col(l)}"></span>${esc(LN(l))}`).join('<br>')}</p>
       ${c.ftell ? `<p class="small">🏳️ ${esc(c.ftell)}</p>` : ''}${c.dtell ? `<p class="small">🌐 ${esc(c.dtell)}</p>` : ''}</div>`;
     const legend = () => { $('#wmchips').innerHTML = LC.shared.map(l => `<span class="lwrap">${chip(l)}<small class="lcount">${LC.n[l]}</small></span>`).join('') + `<span class="lchip solo" style="--lc:${LANG_SOLO}">${t('only in one country')}</span>`; };
     legend();
-    // Colour of a country: its shared language, or stripes of all of them; grey if none is shared; with a language picked, only where it is spoken.
-    const fillFor = (ls, id) => {
-      if (only) return ls.includes(only) ? LC.col(only) : '#3a3129';
+    const exFlag = name => EXTRA_FLAGS[name] || 'Flag of ' + name + '.svg';
+    // A country's full name finds only that country ("Russia", not everywhere Russian is spoken).
+    const named = (c, v) => c.toLowerCase() === v || CN(c).toLowerCase() === v;
+    const exact = v => !!v && (list.some(c => named(c.c, v)) || Object.keys(EXL).some(n => named(n, v)));
+    const exMatch = (name, v) => only ? EXL[name].includes(only) : !v || (exact(v) ? named(name, v) : exHay(name).includes(v));
+    const exHay = name => [name, CN(name), ...EXL[name], ...EXL[name].map(l => I.LANG_DE[l] || l)].join(' ').toLowerCase();
+    // How a country is printed: its flag, or the colours of its shared languages (striped if several, grey if none);
+    // with a language picked, that language's colour where it is spoken.
+    const styleOf = id => {
+      const i = idx.get(id), ls = i != null ? list[i].langs || [] : EXL[id] || [];
+      const on = i != null ? match[i] : exMatch(id, $('#wmq') ? $('#wmq').value.trim().toLowerCase() : '');
+      if (mode === 'flags') return { on, img: flagImgs[id] };
       const sh = ls.filter(LC.has);
-      return sh.length > 1 ? `url(#${id})` : sh.length ? LC.col(sh[0]) : LANG_SOLO;
+      return { on, colors: only ? [on ? LC.col(only) : '#3a3129'] : sh.length ? sh.map(LC.col) : [LANG_SOLO] };
     };
-    const fillOf = i => fillFor(list[i].langs || [], 'wms' + i);
-    let extras = [];
-    const paint = () => {
-      shapes.forEach((s, i) => {
-        if (!s) return;
-        const on = match[i] && (!only || (list[i].langs || []).includes(only));
-        s.setStyle({ fillColor: fillOf(i), fillOpacity: on ? 0.45 : 0.08, color: on ? '#1d1a16' : '#1d1a1644', weight: on ? 0.8 : 0.4 });
-      });
-      dots.forEach((d, i) => { if (!d) return; const on = match[i]; d.setStyle({ fillColor: fillOf(i), fillOpacity: on ? 0.6 : 0.1, opacity: on ? 0.8 : 0.2 }); });
-      const v = $('#wmq').value.trim();
-      extras.forEach(([s, ls, k]) => { const on = only ? ls.includes(only) : !v; s.setStyle({ fillColor: fillFor(ls, 'wmx' + k), fillOpacity: on ? 0.45 : 0.08, color: on ? '#1d1a16' : '#1d1a1644', weight: on ? 0.6 : 0.3 }); });
+    // Flag pictures load the first time the flag map is opened; the map is printed again once they are there.
+    const loadFlags = () => {
+      const all = list.map(c => [c.c, c.flag]).concat(Object.keys(EXL).map(n => [n, exFlag(n)])).filter(([id]) => !flagImgs[id]);
+      return Promise.all(all.map(([id, f]) => new Promise(res => { const im = flagImgs[id] = new Image(); im.onload = im.onerror = res; im.src = flagSrc(f, 640); })));
     };
+    const setMode = m => {
+      mode = m; store.set('tt_map_mode', m);
+      $$('.wm-modes button').forEach(b => { const on = b.dataset.mode === m; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
+      $('#wmlegend').hidden = m === 'flags'; $('#wmflaghint').hidden = m !== 'flags';
+      if (!pm) return;
+      if (m === 'flags') loadFlags().then(() => { if (pm && mode === 'flags') pm.relayout(); }); else pm.relayout();
+    };
+    const paint = () => { if (pm) pm.repaint(); };
+    // Fly to a country and open its details.
+    const visit = id => {
+      if (!pm || !pm.bounds(id)) return;
+      const b = pm.bounds(id), c = b.getCenter(), top = Math.min(b.getNorth(), Math.max(62, c.lat)); // the details open above the country, not over its flag (in the far north there is no room)
+      map.closePopup(); map.stop(); map.once('moveend', () => details(id, [top, c.lng]));
+      map.flyToBounds(b.pad(0.1), { maxZoom: 7, duration: 0.6, paddingTopLeft: [0, Math.min(230, map.getSize().y * 0.45)] });
+      $('.wm-mapwrap').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    };
+    const details = (id, ll) => L.popup({ maxWidth: 260 }).setLatLng(ll).setContent(popup(idx.has(id) ? list[idx.get(id)] : { c: id, flag: exFlag(id), cap: [''], tld: [], langs: EXL[id] })).openOn(map);
     const apply = (fly) => {
-      const v = $('#wmq').value.trim().toLowerCase(); let n = 0;
+      const v = $('#wmq').value.trim().toLowerCase(); let n = 0; const full = exact(v);
       list.forEach((c, i) => {
-        const show = only ? (c.langs || []).includes(only) : !v || hay[i].includes(v);
+        const show = only ? (c.langs || []).includes(only) : !v || (full ? named(c.c, v) : hay[i].includes(v));
         match[i] = show; rows[i].hidden = !show; n += show;
       });
       // The other countries on the map (no flag/domain data) join the list when a language or search matches them.
-      $$('.wm-row[data-x]').forEach(r => { const ls = EXL[r.dataset.x] || []; const show = only ? ls.includes(only) : !!v && r.dataset.hay.includes(v); r.hidden = !show; n += show; });
+      $$('.wm-row[data-x]').forEach(r => { const show = !!(only || v) && exMatch(r.dataset.x, v); r.hidden = !show; n += show; });
       $('#wmn').textContent = t('{n} countries', { n }); $('#wmnone').hidden = n > 0;
       // Quick facts and example words for the language picked (or typed in full).
       const lname = only || LC.shared.concat(Object.keys(LC.n)).find(l => l.toLowerCase() === v || LN(l).toLowerCase() === v);
@@ -2011,34 +2032,30 @@
       $$('.lchip[data-l]').forEach(b => b.classList.toggle('on', b.dataset.l === only));
       paint();
       if (map && fly && (v || only)) {
-        const ls = shapes.filter((s, i) => s && match[i]);
-        if (ls.length) map.flyToBounds(L.featureGroup(ls).getBounds().pad(0.15), { maxZoom: 5, duration: 0.6 });
+        const bs = list.filter((c, i) => match[i]).map(c => c.c).concat($$('.wm-row[data-x]:not([hidden])').map(r => only ? '' : r.dataset.x)).map(pm.bounds).filter(Boolean);
+        if (bs.length) map.flyToBounds(bs.reduce((a, b) => a.extend(b), L.latLngBounds(bs[0].getSouthWest(), bs[0].getNorthEast())).pad(0.15), { maxZoom: bs.length > 1 ? 5 : 7, duration: 0.6 });
       }
     };
     $('#wmq').oninput = () => { only = null; apply(true); };
+    $('#wmq').onkeydown = e => { if (e.key !== 'Enter') return; const v = e.target.value.trim().toLowerCase(), found = $$('.wm-row:not([hidden])'), r = found.find(x => $('.wm-main', x).textContent.trim().toLowerCase().startsWith(v)) || found[0]; if (r && v) visit(r.dataset.x || list[+r.dataset.i].c); };
+    $$('.wm-modes button').forEach(b => b.onclick = () => setMode(b.dataset.mode));
     $('#wmclear').onclick = () => { only = null; $('#wmq').value = ''; apply(); if (map) map.flyTo([30, 15], 2, { duration: 0.6 }); };
     const root = $('.worldmap');
     root.addEventListener('click', e => {
       const b = e.target.closest('.lchip[data-l]');
-      if (b) { only = only === b.dataset.l ? null : b.dataset.l; $('#wmq').value = only ? LN(only) : ''; apply(true); return; }
-      const xr = e.target.closest('.wm-row[data-x]');
-      if (xr) { const sx = exShape[xr.dataset.x]; if (sx && map) { map.flyToBounds(sx.getBounds().pad(0.3), { maxZoom: 6, duration: 0.6 }); setTimeout(() => sx.openTooltip(sx.getBounds().getCenter()), 650); $('.wm-mapwrap').scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } return; }
-      const r = e.target.closest('.wm-row'); if (!r || !map) return;
-      const i = +r.dataset.i, s = shapes[i] || dots[i]; if (!s) return;
-      if (shapes[i]) map.flyToBounds(shapes[i].getBounds().pad(0.3), { maxZoom: 6, duration: 0.6 }); else map.flyTo(dots[i].getLatLng(), 7, { duration: 0.6 });
-      setTimeout(() => s.openPopup(shapes[i] ? shapes[i].getBounds().getCenter() : undefined), 650);
-      $('.wm-mapwrap').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      if (b) { if (mode === 'flags') setMode('langs'); only = only === b.dataset.l ? null : b.dataset.l; $('#wmq').value = only ? LN(only) : ''; apply(true); return; }
+      const r = e.target.closest('.wm-row'); if (r) visit(r.dataset.x || list[+r.dataset.i].c);
     });
     root.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.matches('.wm-row')) e.target.click(); });
-    apply();
+    setMode(mode); apply();
     // The other countries (outline and languages only, from data/world.js) join the list, so a language lists every country that speaks it.
     loadWorld().then(() => {
       const box0 = $('#wmlist'); if (!box0 || box0 !== wmBox || exDone) return;
       exDone = true;
       const EX = EXL = window.TT_EXTRA || {};
       const box = $('#wmlist'), known = new Set(list.map(c => c.c));
-      Object.keys(EX).filter(n => !known.has(n)).forEach(name => box.insertAdjacentHTML('beforeend', `<div class="wm-row" data-x="${esc(name)}" data-hay="${esc([name, CN(name), ...EX[name], ...EX[name].map(l => I.LANG_DE[l] || l)].join(' ').toLowerCase())}" tabindex="0" hidden>
-          <img class="wm-flag" src="${esc(flagSrc(EXTRA_FLAGS[name] || 'Flag of ' + name + '.svg', 80))}" alt="" loading="lazy" decoding="async" onerror="this.style.visibility='hidden'">
+      Object.keys(EX).filter(n => !known.has(n)).forEach(name => box.insertAdjacentHTML('beforeend', `<div class="wm-row" data-x="${esc(name)}" tabindex="0" hidden>
+          <img class="wm-flag" src="${esc(flagSrc(exFlag(name), 80))}" alt="" loading="lazy" decoding="async" onerror="this.style.visibility='hidden'">
           <div class="wm-main"><b>${esc(CN(name))}</b><div class="wm-langs">${EX[name].map(chip).join('')}</div></div></div>`));
       $$('.wm-row', box).sort((a, b) => $('b', a).textContent.localeCompare($('b', b).textContent, I.locale)).forEach(r => box.insertBefore(r, $('#wmnone')));
       LC = langColors(list.concat(Object.keys(EX).map(c => ({ c, langs: EX[c] })))); legend();
@@ -2049,43 +2066,40 @@
     loadWorld().then(W => {
       const el = $('#lmap'); if (!el || !el.isConnected) return;
       el.innerHTML = '';
-      map = learnMap = newMap(el, { minZoom: 2, worldCopyJump: false, maxBounds: [[-75, -200], [85, 220]] });
-      const renderer = L.svg({ padding: 1 }).addTo(map); // generous padding: no uncoloured edges while zooming
-      defs = document.createElementNS(SVGNS, 'defs'); renderer._container.insertBefore(defs, renderer._container.firstChild);
-      const EX = window.TT_EXTRA || {};
-      LC = langColors(list.concat(Object.keys(EX).map(c => ({ c, langs: EX[c] })))); legend();
-      $$('.wm-langs .lchip[data-l]').forEach(b => b.style.setProperty('--lc', LC.col(b.dataset.l)));
-      const stripes = (id, all) => { // diagonal stripes, one per shared language
-        const ls = all.filter(LC.has); if (ls.length < 2) return;
-        const w = 7, pat = document.createElementNS(SVGNS, 'pattern');
-        pat.setAttribute('id', id); pat.setAttribute('patternUnits', 'userSpaceOnUse');
-        pat.setAttribute('width', w * ls.length); pat.setAttribute('height', w * ls.length); pat.setAttribute('patternTransform', 'rotate(45)');
-        ls.forEach((l, k) => { const r = document.createElementNS(SVGNS, 'rect'); r.setAttribute('x', k * w); r.setAttribute('width', w); r.setAttribute('height', w * ls.length); r.setAttribute('fill', LC.col(l)); pat.appendChild(r); });
-        defs.appendChild(pat);
-      };
-      Object.keys(EX).forEach((name, k) => {
-        const geo = W && W[name]; if (!geo || !geo.length) return;
-        stripes('wmx' + k, EX[name]);
-        const s = L.polygon(geo.map(poly => poly.map(ring => ring.map(([x, y]) => [y, x]))), { renderer, smoothFactor: 1 }).addTo(map)
-          .bindTooltip(`<b>${esc(CN(name))}</b><br>${EX[name].map(LN).map(esc).join(', ')}`, { sticky: true });
-        extras.push([s, EX[name], k]); exShape[name] = s;
-      });
-      list.forEach((c, i) => {
-        stripes('wms' + i, c.langs || []);
-        const geo = W && W[c.c] && W[c.c].length ? W[c.c] : null;
-        const tip = `<b>${esc(CN(c.c))}</b>${c.tld.length ? ` · ${esc(c.tld.join(' '))}` : ''}<br>${(c.langs || []).map(LN).map(esc).join(', ')}`;
-        if (geo) {
-          const latlngs = geo.map(poly => poly.map(ring => ring.map(([x, y]) => [y, x])));
-          const s = shapes[i] = L.polygon(latlngs, { renderer, smoothFactor: 1 }).addTo(map).bindTooltip(tip, { sticky: true }).bindPopup(popup(c), { maxWidth: 260 });
-          s.on('click', () => { rows[i].scrollIntoView({ block: 'nearest', behavior: 'smooth' }); rows[i].classList.add('flash'); setTimeout(() => rows[i].classList.remove('flash'), 1200); });
-          // Small countries (Malta, Singapore, Hong Kong, Tuvalu…) also get a dot, so they can be found zoomed out.
-          const bb = s.getBounds();
-          if (bb.getNorth() - bb.getSouth() < 1.2 && bb.getEast() - bb.getWest() < 1.2)
-            dots[i] = L.circleMarker([c.cap[1], c.cap[2]], { renderer, radius: 5, color: '#1d1a16', weight: 1.5 }).addTo(map).bindTooltip(tip).bindPopup(popup(c), { maxWidth: 260 });
-        } else dots[i] = L.circleMarker([c.cap[1], c.cap[2]], { renderer, radius: 6, color: '#1d1a16', weight: 1.5 }).addTo(map).bindTooltip(tip).bindPopup(popup(c), { maxWidth: 260 });
-      });
+      map = learnMap = newMap(el, { plain: true, minZoom: 2, maxZoom: 8, worldCopyJump: false, maxBounds: [[-75, -200], [85, 220]] });
+      map.attributionControl.addAttribution(`${t('Map data')}: <a href="https://www.naturalearthdata.com" target="_blank" rel="noopener">Natural Earth</a>`);
       map.setView([30, 15], 2);
-      setTimeout(() => { map.invalidateSize(); apply(); }, 60);
+      const P = window.TT_PRINT || {}, polys = c => (W && W[c]) || [];
+      const tiny = geo => { const pts = geo.flat(2); return ![0, 1].some(k => Math.max(...pts.map(p => p[k])) - Math.min(...pts.map(p => p[k])) >= 1.2); };
+      const spot = c => (P.spots || {})[c];
+      const shapes = list.map(c => {
+        const geo = polys(c.c), small = tiny(geo); // small countries (Malta, Singapore, Tuvalu…) get a marker, so they can be found zoomed out
+        return { id: c.c, name: CN(c.c), polys: geo, small, at: small || !spot(c.c) ? [c.cap[2], c.cap[1]] : spot(c.c) };
+      }).concat(Object.keys(EXL).filter(n => polys(n).length).map(n => ({ id: n, name: CN(n), polys: polys(n), small: tiny(polys(n)), minor: true, at: spot(n) })));
+      pm = PrintMap(map, {
+        shapes, lakes: P.lakes, land: P.land,
+        cities: (P.cities || []).map(([en, de, lon, lat, z, cap]) => ({ name: (LANG === 'de' && de) || en, at: [lon, lat], z, cap }))
+      }, styleOf);
+      const tipOf = id => {
+        const c = idx.has(id) ? list[idx.get(id)] : { tld: [], langs: EXL[id] };
+        return `<b>${esc(CN(id))}</b>${c.tld.length ? ` · ${esc(c.tld.join(' '))}` : ''}<br>${(c.langs || []).map(LN).map(esc).join(', ')}`;
+      };
+      const tip = L.tooltip({ sticky: true, direction: 'right', offset: [12, 0] }); let over = null;
+      const leave = () => { over = null; map.closeTooltip(tip); el.style.cursor = ''; };
+      map.on('mousemove', e => {
+        const id = pm.at(e.latlng); if (!id) return leave();
+        if (id !== over) { over = id; tip.setContent(tipOf(id)); el.style.cursor = 'pointer'; }
+        tip.setLatLng(e.latlng); if (!map.hasLayer(tip)) map.openTooltip(tip);
+      });
+      map.on('mouseout zoomstart dragstart', leave);
+      map.on('click', e => {
+        const id = pm.at(e.latlng); if (!id) return;
+        leave(); details(id, e.latlng);
+        const r = idx.has(id) ? rows[idx.get(id)] : $$('.wm-row[data-x]').find(x => x.dataset.x === id);
+        if (r && !r.hidden) { r.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); r.classList.add('flash'); setTimeout(() => r.classList.remove('flash'), 1200); }
+      });
+      setMode(mode);
+      setTimeout(() => { if (el.isConnected) { map.invalidateSize(); apply(); } }, 60);
     });
   }
 
@@ -2153,6 +2167,7 @@
       'tl-redamber': sky('<rect x="72" y="40" width="6" height="60" fill="#555"/>' + head(65, 6, 'ra'))
     };
   })();
+  const flagOf = c => { const k = D.countries.items.find(x => x.c === c); return flagImg(k ? k.flag : EXTRA_FLAGS[c] || `Flag of ${c}.svg`, 80).src; };
   // One tile of the Facts sheet or of the quick clues on the Clothes and Cars sheets; s is its section (icon, title).
   function factTile(x, s) {
     const P = I.pick, name = x => LANG === 'de' && x.n_de ? x.n_de : x.n;
@@ -2163,6 +2178,9 @@
     // A list of years (hosts, winners, hemlines): a wide tile with a compact table. Row: [year, English, German if different]; the year can be [English, German] too.
     if (x.rows) return `<div class="plcity facard wide" data-city><div class="pltext"><h3>${esc(name(x))}</h3><p>${esc(P(x))}</p>
     <ul class="farows">${x.rows.map(([y, en, de]) => `<li><b>${esc([].concat(y)[LANG === 'de' && Array.isArray(y) ? 1 : 0])}</b> <span>${esc(LANG === 'de' && de ? de : en)}</span></li>`).join('')}</ul></div></div>`;
+    // Countries in groups (languages, colonies): flag, name, year or languages, short note. A row's "c" picks the flag, "n" another name.
+    if (x.lists) return `<div class="plcity facard wide" data-city><div class="pltext"><h3>${esc(name(x))}</h3><p>${esc(P(x))}</p>
+    ${x.lists.map(g => `<div data-list>${g.t ? `<h4>${esc(P(g.t))}</h4>` : ''}<ul class="faland${g.rows[0].l ? ' langs' : ''}">${g.rows.map(r => `<li><img src="${esc(flagOf(r.c))}" alt="" loading="lazy" decoding="async" onerror="this.style.visibility='hidden'"><div><span>${esc(r.n ? name(r) : I.countryName(r.c))}</span>${r.y || r.l ? ` <b>${esc(r.y || r.l.map(I.langName).join(' · '))}</b>` : ''}${r.en ? `<small>${esc(P(r))}</small>` : ''}</div></li>`).join('')}</ul></div>`).join('')}</div></div>`;
     return `<div class="plcity facard" data-city>${x.w || x.file || x.cat ? picCard({ file: x.file, w: x.w, cat: x.cat }, '', lbox) : ''}
     <div class="pltext"><h3>${esc(name(x))}</h3><p>${esc(P(x))}</p></div></div>`; 
   }
@@ -2187,7 +2205,14 @@
       $$('[data-g]').forEach(gr => {
         const whole = !v || $('.pllead', gr).textContent.toLowerCase().includes(v) || $('h2', gr).textContent.toLowerCase().includes(v);
         let n = 0;
-        $$('[data-city]', gr).forEach(c => { const show = whole || c.textContent.toLowerCase().includes(v); c.hidden = !show; n += show; });
+        $$('[data-city]', gr).forEach(c => { const show = whole || c.textContent.toLowerCase().includes(v); c.hidden = !show; n += show;
+          // In a country list, keep only the rows that match, unless the card's own title or text matches.
+          const all = whole || $$('h3, .pltext > p', c).some(e => e.textContent.toLowerCase().includes(v));
+          $$('[data-list]', c).forEach(l => {
+            const head = $('h4', l), group = all || (head && head.textContent.toLowerCase().includes(v)); let k = 0;
+            $$('li', l).forEach(r => { r.hidden = !(group || r.textContent.toLowerCase().includes(v)); k += !r.hidden; });
+            l.hidden = !k;
+          }); });
         gr.hidden = !n; any = any || n > 0;
       });
       $('#fanone').hidden = any;
