@@ -5,11 +5,12 @@
     python3 tools/round_pics.py collect 120            # new batch: candidates for the emptiest spots + contact sheets
     python3 tools/round_pics.py collect 60 --region Asia --from 1950 --to 1989
     python3 tools/round_pics.py keep b003 2,5,9-12     # keep these numbers, remember the rest as rejected
+    python3 tools/round_pics.py drop PastVu            # take out every photo of a source
 
 1. "collect" searches for street, market, traffic and shop scenes in about 130 cities, starting where the collection is
    thinnest. A photo only becomes a candidate with one certain year, a known place, at least 1000 px and a title
    that doesn't point to a drawing, an interior, a portrait and so on. Photos looked at before never come back.
-2. Look at the sheets in tools/.cache/round/<batch>/ (12 photos each, answer under every photo). Keep a photo only if
+2. Look at the sheets in tools/.cache/round/<batch>/ (20 photos each, answer under every photo). Keep a photo only if
    it has a visible clue for the YEAR (cars, clothes, shop fronts, street furniture, tech) and one for the PLACE
    (signs, plates, architecture, landmark, landscape with people), is sharp, and doesn't print the answer.
 3. "keep" writes data/checked.json, notes the rejected ones in tools/round_seen.txt and rebuilds the bundle.
@@ -31,16 +32,19 @@ DEJAVU = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"  # has Cyrillic, Gree
 BAD = re.compile(r"statue|monument\b|memorial|grave|tomb|cemetery|signature|stamp|coin|banknote|medal|plaque|\bbust\b|mural|graffiti|painting|drawing|caricature|cartoon|poster|\bmaps?\b|diagram|logo|\bflag\b|coat.of.arms|interior|museum|portrait|\bplan\b|sketch|postcard|engraving|lithograph|newspaper|document|aerial|satellite|panorama|\bfood\b|\bdish\b|plant\b|flower|insect|bird\b|specimen|screenshot|render|crop|logo|locomotive|aircraft|airport|\bship\b|stadium|concert|conference|sculpture|sunset|night|view from|skyline|unidentified|scan of|book|magazine|church|cathedral|certificate|embassy|summit|close.?up|\bdoor\b|\bsign\b|house number", re.I)
 VAGUE = re.compile(r"circa|\bca?\.|between|before|after|unknown|early|late|\d0s|\?|century|/19|/20", re.I)
 FREE = re.compile(r"public domain|\bPD\b|CC|no restrictions|attribution|GFDL|FAL|OGL|GODL", re.I)
+# Titles that promise a street scene: looked at first.
+GOOD = re.compile(r"street|\bst\b|avenue|\bave\b|road|square|market|boulevard|corner|traffic|\bbus|tram|taxi|shop|store|crowd|parade|people|station|rue\b|place\b|marché|stra(ss|ß)e|platz|markt|straat|gade|gata|vej|\bplein|calle|avenida|plaza|mercado|\brua\b|praça|via\b|piazza|corso|ulic|utca|улиц|площад|проспект|рынок|трамва|автобус|троллейбус|такси|перекр|базар|люди|магазин", re.I)
 ident = lambda im: cc.norm(im.get("file")) or im.get("link")
 
 
 def commons(city, a, b):
     """50 random hits per lookup from the city's categories for streets, markets and road traffic. Wikimedia only allows
     about 10 lookups a minute from a cloud machine, so every lookup has to bring in several photos."""
-    where = 'deepcat:"%s in %s"' % (random.choice(["Streets", "Streets", "Streets", "Markets", "Road transport"]), city["q"])
+    year = f" {random.randint(a, b)}" if b < 2010 and random.random() < .8 else ""  # few files are that old: ask for one year
+    where = 'deepcat:"%s in %s"' % (random.choice(["Streets", "Streets", "Streets", "Markets", "Road transport"]), city["q"]) + year
     q = cc.api(cc.COMMONS, generator="search", gsrnamespace=6, gsrlimit=50, gsrsort="random", gsrsearch="filetype:bitmap filew:>999 " + where,
                prop="imageinfo|coordinates", colimit="max", iiprop="url|size|extmetadata", iiurlwidth=960, iiextmetadatafilter="ImageDescription|DateTimeOriginal|LicenseShortName|Artist")
-    for p in q.get("pages", []) if q else []:
+    for p in q.get("pages", []) if isinstance(q, dict) else []:
         ii = (p.get("imageinfo") or [{}])[0]; em = ii.get("extmetadata") or {}
         val = lambda k: cc.strip((em.get(k) or {}).get("value"))
         title, date, desc = p["title"], val("DateTimeOriginal"), val("ImageDescription")
@@ -75,7 +79,8 @@ def pastvu(city, a, b):
     spot = [city["lat"] + random.uniform(-.03, .03), city["lon"] + random.uniform(-.04, .04)]
     rows = call("photo.giveNearestPhotos", geo=spot, distance=15000, year=a, year2=b, limit=30).get("photos", [])
     rows = [r for r in rows if r.get("dir") != "aero" and not BAD.search(r.get("title", "")) and not PV_BAD.search(r.get("title", ""))]
-    for r in random.sample(rows, min(len(rows), 9)):
+    random.shuffle(rows)
+    for r in sorted(rows, key=lambda r: not GOOD.search(r.get("title", "")))[:9]:
         p = call("photo.giveForPage", cid=r["cid"]).get("photo") or {}
         # An exact year, a real photo, and big enough.
         if p.get("type") != 1 or p.get("year") != p.get("year2") or not p.get("geo") or max(p.get("w", 0), p.get("h", 0)) < 1000: continue
@@ -135,6 +140,7 @@ def collect(want, region, a, b, seconds):
         hits = [im for src, f, t in SOURCES if lo <= t and hi >= f for im in src(c, max(lo, f), min(hi, t))]
         hits = [im for im in hits if ident(im) not in old and a <= im["year"] <= b]
         random.shuffle(hits)
+        hits.sort(key=lambda im: not GOOD.search((im.get("file") or "") + " " + im["desc"]))
         return g, c, [(im, pic) for im in hits[:7] for pic in [cc.picture(im["src"])] if pic]
 
     with cf.ThreadPoolExecutor(4) as ex:
@@ -152,19 +158,35 @@ def collect(want, region, a, b, seconds):
                 print(f"  {g}, {spot[1][0]}-{spot[1][1]}, {c['n']}: {k} new, {len(got)} so far", file=sys.stderr)
     got = got[:want]
     os.makedirs(OUT, exist_ok=True)
-    name = f"b{1 + max([int(d[1:]) for d in os.listdir(OUT) if re.fullmatch(r'b[0-9]+', d)] or [0]):03d}"
-    d = os.path.join(OUT, name); os.makedirs(d)
+    nr = 1
+    while True:  # two collectors may finish at the same time
+        name = f"b{nr:03d}"; d = os.path.join(OUT, name)
+        try: os.mkdir(d); break
+        except FileExistsError: nr += 1
     json.dump([r for r, _ in got], open(os.path.join(d, "batch.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    big, small = ImageFont.load_default(22), ImageFont.truetype(DEJAVU, 13) if os.path.exists(DEJAVU) else ImageFont.load_default(15)
-    for s in range(0, len(got), 12):
-        sh = Image.new("RGB", (1560, 1230), "#222"); dr = ImageDraw.Draw(sh)
-        for k, (r, pic) in enumerate(got[s:s + 12]):
-            pic.thumbnail((384, 330)); x, y = k % 4 * 390, k // 4 * 410
-            sh.paste(pic, (x + (390 - pic.width) // 2, y + 28))
-            dr.text((x + 6, y + 1), f"#{s + k + 1}  {r['y']}  {r['pl']['n']}"[:36], fill="#ff0", font=big)
-            dr.multiline_text((x + 6, y + 362), "\n".join(textwrap.wrap(cc.norm(r["img"].get("file")) or r["img"]["desc"], 50)[:2]), fill="#bbb", font=small)
-        sh.save(os.path.join(d, f"sheet_{s // 12 + 1:02d}.jpg"), quality=82)
+    big, small = ImageFont.load_default(18), ImageFont.truetype(DEJAVU, 13) if os.path.exists(DEJAVU) else ImageFont.load_default(15)
+    for s in range(0, len(got), 20):
+        sh = Image.new("RGB", (1560, 1240), "#222"); dr = ImageDraw.Draw(sh)
+        for k, (r, pic) in enumerate(got[s:s + 20]):
+            pic.thumbnail((308, 262)); x, y = k % 5 * 312, k // 5 * 310
+            sh.paste(pic, (x + (312 - pic.width) // 2, y + 24))
+            dr.text((x + 4, y + 1), f"#{s + k + 1} {r['y']} {r['pl']['n']}"[:30], fill="#ff0", font=big)
+            dr.text((x + 4, y + 288), (cc.norm(r["img"].get("file")) or r["img"]["desc"])[:44], fill="#bbb", font=small)
+        sh.save(os.path.join(d, f"sheet_{s // 20 + 1:02d}.jpg"), quality=82)
     print(f"{name}: {len(got)} candidates from {tries} lookups, sheets in {os.path.relpath(d, ROOT)}/")
+
+
+def save(D):
+    with open(PATH, "w", encoding="utf-8") as f:
+        f.write("{\n" + ",\n".join(f'"{m}": [\n' + ",\n".join(json.dumps(x, ensure_ascii=False) for x in l) + "\n]" for m, l in D.items()) + "\n}\n")
+    subprocess.run([sys.executable, os.path.join(ROOT, "tools", "build_data.py")], check=True, stdout=subprocess.DEVNULL)
+
+
+def drop(source):
+    """Take out every photo of one source, in every mode."""
+    D = checked(); n = sum(map(len, D.values()))
+    D = {m: [x for x in l if not x["img"].get("source", "").lower().startswith(source.lower())] for m, l in D.items()}
+    save(D); print(f"removed {n - sum(map(len, D.values()))} photos; Full round now has {len(D.get('round', []))}")
 
 
 def keep(name, spec):
@@ -174,13 +196,11 @@ def keep(name, spec):
     if want - set(range(1, len(rows) + 1)): sys.exit(f"{name} only has numbers 1 to {len(rows)}")
     D = checked(); have = D.setdefault("round", []); known = {ident(x["img"]) for x in have}
     have += [r for i, r in enumerate(rows, 1) if i in want and ident(r["img"]) not in known]
-    with open(PATH, "w", encoding="utf-8") as f:
-        f.write("{\n" + ",\n".join(f'"{m}": [\n' + ",\n".join(json.dumps(x, ensure_ascii=False) for x in l) + "\n]" for m, l in D.items()) + "\n}\n")
     done = set(open(SEEN, encoding="utf-8").read().split("\n")) if os.path.exists(SEEN) else set()
     done |= {ident(r["img"]) for i, r in enumerate(rows, 1) if i not in want}
     open(SEEN, "w", encoding="utf-8").write("\n".join(sorted(done - {""})) + "\n")
     shutil.rmtree(os.path.join(OUT, name))  # the sheets were only for looking: no copies stay behind
-    subprocess.run([sys.executable, os.path.join(ROOT, "tools", "build_data.py")], check=True, stdout=subprocess.DEVNULL)
+    save(D)
     print(f"kept {len(want)} of {len(rows)}; Full round now has {len(have)} checked photos")
 
 
@@ -190,8 +210,10 @@ if __name__ == "__main__":
     sp.add_parser("status")
     c = sp.add_parser("collect"); c.add_argument("n", type=int); c.add_argument("--region"); c.add_argument("--from", dest="a", type=int, default=1900); c.add_argument("--to", dest="b", type=int, default=cc.NOW - 1); c.add_argument("--seconds", type=int, default=90, help="stop looking after this time")
     k = sp.add_parser("keep"); k.add_argument("batch"); k.add_argument("numbers", help="2,5,9-12 or none")
+    r = sp.add_parser("drop"); r.add_argument("source", help="for example PastVu")
     v = ap.parse_args()
     random.seed()
     if v.cmd == "status": status()
     elif v.cmd == "collect": collect(v.n, v.region, v.a, v.b, v.seconds)
+    elif v.cmd == "drop": drop(v.source)
     else: keep(v.batch, v.numbers)
