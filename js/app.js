@@ -1645,13 +1645,13 @@
   app.addEventListener('click', e => {
     const c = e.target.closest('[data-lb]'); if (!c || !LB[+c.dataset.lb]) return;
     e.preventDefault(); const im = c.querySelector('img');
-    openLB(Object.assign(im && im.dataset.hi ? { src: im.src, hi: im.dataset.hi } : { src: im && (im.dataset.full || im.src) }, LB[+c.dataset.lb]()));
+    openLB(Object.assign(im && im.dataset.big ? { src: im.src, hi: im.dataset.big } : { src: im && (im.dataset.full || im.src) }, LB[+c.dataset.lb]()));
     if (!im && c.dataset.w) Wiki.lead(c.dataset.w).then(img => { // card image not loaded yet
       const box = $('.lightbox .lbbox'); if (img && box && !$('.lbimg', box)) box.insertAdjacentHTML('afterbegin', `<div class="lbimg"><img src="${esc(img.src)}" alt=""></div>`);
     });
   });
-  // A card with a local picture opens it at once; the sharper original (data-hi) replaces it when it has loaded.
-  const localCard = (pic, inner, fn) => `<div class="card pic" tabindex="0" data-lb="${lb(() => Object.assign({ file: pic.file }, fn()))}"><img src="${esc(pic.src)}" data-full="${esc(fileThumb(pic.file, 1280))}" data-hi="${esc(fileThumb(pic.file, 1280))}" alt="" loading="lazy" decoding="async">${inner}</div>`;
+  // A card with a local picture opens it at once; the sharper original (data-big) replaces it there when it has loaded.
+  const localCard = (pic, inner, fn) => `<div class="card pic" tabindex="0" data-lb="${lb(() => Object.assign({ file: pic.file }, fn()))}"><img src="${esc(pic.src)}" data-full="${esc(fileThumb(pic.file, 1280))}" data-big="${esc(fileThumb(pic.file, 1280))}" alt="" loading="lazy" decoding="async">${inner}</div>`;
   const leadCard = (w, inner, fn, cat) => Wiki.localLead(w, cat) ? localCard(Wiki.localLead(w, cat), inner, fn) : `<div class="card pic" data-w="${esc(w || '')}"${cat ? ` data-cat="${esc(cat)}"` : ''} data-lb="${lb(fn)}" tabindex="0"><div class="ph"></div>${inner}</div>`;
   const loadLeads = () => $$('.pic[data-w]').forEach(el => lazy(el, async () => {
     let img = el.dataset.w ? await Wiki.lead(el.dataset.w) : null;
@@ -1747,7 +1747,7 @@
     } else if (id === 'hair') {
       const card = (x, i) => {
         const cap = `<div class="cap"><b>${esc(x.n)}</b><span>${hairSpan(x)}</span><em>${esc(x.tell)}</em></div>`, info = () => ({ title: `${esc(x.n)} <small>${hairSpan(x)}</small>`, body: `<p class="tell">${esc(x.tell)}</p>${why(x.f, x.t == null ? NOW : x.t, ['people', 'photo'], { sum: 'Its time:' })}` });
-        const pic = Wiki.localLead(((x.leads || []).slice(-1)[0] || [])[0]); // the last lead is the one hairPics puts first
+        const pic = Wiki.localLead('hair:' + x.n) || Wiki.localLead(((x.leads || []).slice(-1)[0] || [])[0]); // the last lead is the one hairPics puts first
         return pic ? localCard(pic, cap, info) : `<div class="card pic" data-hair="${i}" data-lb="${lb(info)}" tabindex="0"><div class="ph"></div>${cap}</div>`;
       };
       app.innerHTML = `<section>${head('Haircuts', `<p class="sub">${esc(HA.about)} Click any picture for the explanation.</p>`)}
@@ -1952,6 +1952,8 @@
       : `<p class="sub small">${t('No example words for this language yet.')}</p>`;
     return `<h3>🗣️ ${esc(LN(l))} <small>${t('{n} countries', { n })}</small></h3>${rows}`;
   }
+  // Map countries whose flag file is not called 'Flag of <name>.svg' (Saint Martin officially flies the French flag).
+  const EXTRA_FLAGS = { 'Macao S.A.R': 'Flag of Macau.svg', 'Saint Martin': 'Flag of France.svg' };
   function viewWorldMap() {
     setNav('sheets');
     const list = countries.slice().sort((a, b) => I.countryName(a.c).localeCompare(I.countryName(b.c), I.locale));
@@ -2048,7 +2050,7 @@
       const EX = EXL = window.TT_EXTRA || {};
       const box = $('#wmlist'), known = new Set(list.map(c => c.c));
       Object.keys(EX).filter(n => !known.has(n)).forEach(name => box.insertAdjacentHTML('beforeend', `<div class="wm-row" data-x="${esc(name)}" data-hay="${esc([name, CN(name), ...EX[name], ...EX[name].map(l => I.LANG_DE[l] || l)].join(' ').toLowerCase())}" tabindex="0" hidden>
-          <img class="wm-flag" src="${esc(flagSrc('Flag of ' + name + '.svg', 80))}" alt="" loading="lazy" decoding="async" onerror="this.style.visibility='hidden'">
+          <img class="wm-flag" src="${esc(flagSrc(EXTRA_FLAGS[name] || 'Flag of ' + name + '.svg', 80))}" alt="" loading="lazy" decoding="async" onerror="this.style.visibility='hidden'">
           <div class="wm-main"><b>${esc(CN(name))}</b><div class="wm-langs">${EX[name].map(chip).join('')}</div></div></div>`));
       $$('.wm-row', box).sort((a, b) => $('b', a).textContent.localeCompare($('b', b).textContent, I.locale)).forEach(r => box.insertBefore(r, $('#wmnone')));
       LC = langColors(list.concat(Object.keys(EX).map(c => ({ c, langs: EX[c] })))); legend();

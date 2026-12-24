@@ -12,6 +12,9 @@ What to fetch comes from data/*.json, data/world.js and the covers in js/app.js.
     img/fixed/CREDITS.md      the same as a readable table
     data/local.js             the lookup table the site uses
 
+Where an article's lead picture is wrong for its card (a map, a chart, the wrong decade), tools/fixed_picks.json names the
+picture to use instead: {article: Commons file}, {"Category:…": Commons file} or, for a haircut, {"hair:name": Commons file}.
+
 Pictures are looked up by their Commons file name or Wikipedia article. After you change a picture in the data, the site
 loads the new one live until this script has run again, so it never shows an outdated copy. Files that are not on
 Commons (non-free pictures hosted on Wikipedia itself) are never copied; those stay live too.
@@ -29,6 +32,7 @@ WP, COMMONS = 'https://en.wikipedia.org/w/api.php', 'https://commons.wikimedia.o
 UA = {'User-Agent': 'TimeTrainer/1.0 (https://github.com/endodod/timetrainer) python-urllib'}  # Wikimedia answers faster when it knows which project asks
 FETCH_W = 960              # a thumbnail width Wikimedia keeps ready
 MAX_W, MAX_H = 640, 900    # size of the local copies
+PICKS = json.load(open(os.path.join(ROOT, 'tools', 'fixed_picks.json'), encoding='utf-8'))
 # The same filters as js/wiki.js, so the local picture is the one the site would pick.
 LOGO_LEAD = re.compile(r'\.svg$|logo|wordmark|icon|coat.of.arms|flag.of|seal.of|map', re.I)
 SKIP = re.compile(r'flag|map|coat.of.arms|wappen|logo|icon|symbol|commons-|wiki|edit-|question|portal|padlock|ambox|crystal|nuvola|loudspeaker|locat|emblem|signature|disambig|text-x|stub|blank|arrow', re.I)
@@ -106,7 +110,8 @@ def wanted():
 
     app = open(os.path.join(ROOT, 'js', 'app.js'), encoding='utf-8').read()
     urls = dict(re.findall(r'"([^"]+)":\s*"([^"]+)"', re.search(r'const COVER_SRC = \{(.*?)\n  \};', app, re.S).group(1)))
-    for t in re.findall(r"cover: '([^']+)'", app):
+    film = re.search(r'class="film">\$\{\[(.*?)\]', app).group(1)  # the strip of photos at the top of the home page
+    for t in re.findall(r"cover: '([^']+)'", app) + re.findall(r"'([^']+)'", film):
         if t in urls:  # …/thumb/a/ab/NAME/500px-NAME or …/Special:FilePath/NAME?width=500
             m = re.search(r'/thumb/\w/\w\w/([^/]+)/|Special:FilePath/([^?]+)', urls[t])
             files.append(urllib.parse.unquote(m.group(1) or m.group(2)))
@@ -124,14 +129,16 @@ def wanted():
             else: show(x)
     files += [c['flag'] for c in load('countries')['items']] + [x['file'] for x in load('flags')['items']]
     extra = re.search(r'TT_EXTRA\s*=\s*(\{.*?\})\s*;', open(os.path.join(DATA, 'world.js'), encoding='utf-8').read(), re.S)
-    files += [f'Flag of {name}.svg' for name in json.loads(extra.group(1))]
+    odd = dict(re.findall(r"'([^']+)': '([^']+)'", re.search(r'const EXTRA_FLAGS = \{(.*?)\};', app).group(1)))
+    files += [odd.get(name, f'Flag of {name}.svg') for name in json.loads(extra.group(1))]
     for mode in ('cars', 'landmarks', 'people', 'events', 'tech', 'architecture'):
         for x in load(mode)['items']:
             cats = x.get('cats') or ([x['w']] if x.get('w') else [])
             cat = cats[0] if cats and mode in ('cars', 'events', 'tech') else None
             cards.append((None, cat) if x.get('nolead') else (x['w'], cat if mode == 'events' else None))
     for x in load('hair')['items']:
-        if x.get('leads'): cards.append((x['leads'][-1][0], None))
+        if 'hair:' + x['n'] in PICKS: cards.append(('hair:' + x['n'], None))
+        elif x.get('leads'): cards.append((x['leads'][-1][0], None))
     return sorted({norm(f) for f in files}), sorted(set(cards), key=str)
 
 
@@ -233,13 +240,13 @@ def main():
     files = [f for f in files if f not in bad]
     known = {} if '--refresh' in sys.argv else man['leads']
     titles = sorted({w for w, _ in cards if w})
-    leads = {t: known[t] for t in titles if t in known}
+    leads = {t: norm(PICKS[t]) if t in PICKS else known[t] for t in titles if t in PICKS or t in known}
     leads.update(find_leads([t for t in titles if t not in leads]))
     leads = {t: f for t, f in leads.items() if f not in bad}
     cats, problems = {}, []
     for w, c in cards:
         if w in leads: continue
-        f = man['cats'].get(c)
+        f = PICKS.get(f'Category:{c}') or man['cats'].get(c)
         if (not f or f in bad) and c: f = find_cat(c, bad)
         if f: cats[c] = f
         else: problems.append(f'{w or c}: no lead picture')
