@@ -218,6 +218,16 @@
     return pendingCat[k];
   }
 
+  /* ---------- local copies of the pictures the site always shows ----------
+   * data/local.js (made by tools/fetch_images.py) lists the Commons files with a copy in img/fixed/ and the article or
+   * category each one stands for. Both return { src, file } or null, in which case the picture loads live. */
+  const local = window.TT_LOCAL || { files: {}, leads: {}, cats: {} };
+  function localFile(file) {
+    let n = String(file || '').replace(/^File:/, '').replace(/_/g, ' ').trim(); n = n.charAt(0).toUpperCase() + n.slice(1);
+    return local.files[n] ? { src: local.files[n], file: 'File:' + n } : null;
+  }
+  const localLead = (title, cat) => localFile(local.leads[title] || local.cats[cat]);
+
   function fileUrl(file) {
     if (!file) return null;
     const f = file.startsWith('File:') ? file : 'File:' + file;
@@ -226,5 +236,5 @@
   function clearCache() { cache = { lead: {}, gallery: {} }; catCache = {}; try { localStorage.removeItem(KEY); localStorage.removeItem(CAT_KEY); } catch (e) { } }
   function cacheSize() { return Object.keys(cache.lead).length + Object.keys(cache.gallery).length + Object.keys(catCache).length; }
 
-  window.Wiki = { lead, gallery, category, fileUrl, clearCache, cacheSize, health };
+  window.Wiki = { lead, gallery, category, localFile, localLead, fileUrl, clearCache, cacheSize, health };
 })();

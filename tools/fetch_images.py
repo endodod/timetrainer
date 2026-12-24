@@ -1,192 +1,240 @@
 #!/usr/bin/env python3
-"""Download every cheat-sheet picture (timeline + places) into img/sheets/ so the cheat sheets don't depend on
-Wikipedia at view time.
+"""Download every picture the site always shows (mode covers, cheat sheets, flags, learn-gallery cards) into
+img/fixed/, so those pages don't have to wait for Wikimedia.
 
-    python3 tools/fetch_images.py            # fetch what is missing or changed, update the data files, write CREDITS.md
-    python3 tools/fetch_images.py --sheet    # also write a contact sheet (tools/.cache/contact-*.jpg) to review the pictures
+    python3 tools/fetch_images.py              # fetch what is missing, drop what is no longer used
+    python3 tools/fetch_images.py --refresh    # also look up again which picture leads each Wikipedia article
+    python3 tools/fetch_images.py --sheet      # also write contact sheets (tools/.cache/contact-*.jpg) to look through
 
-Each picture comes from the item's fixed Commons file ('file') or, if there is none, from the lead picture of its
-Wikipedia article ('w'). The item then gets 'img' (local path) and 'file' (the source on Commons, shown as credit).
-Then run tools/build_data.py.
+What to fetch comes from data/*.json, data/world.js and the covers in js/app.js. It writes:
+    img/fixed/*.webp          the pictures, scaled down
+    img/fixed/sources.json    where each one comes from: Commons file, page, author, licence
+    img/fixed/CREDITS.md      the same as a readable table
+    data/local.js             the lookup table the site uses
+
+Pictures are looked up by their Commons file name or Wikipedia article. After you change a picture in the data, the site
+loads the new one live until this script has run again, so it never shows an outdated copy. Files that are not on
+Commons (non-free pictures hosted on Wikipedia itself) are never copied; those stay live too.
+Needs Pillow and access to wikipedia.org and wikimedia.org.
 """
-import hashlib, io, json, os, re, sys, time, urllib.parse, urllib.request
-from PIL import Image, ImageDraw
+import hashlib, html, io, json, os, re, sys, time, urllib.error, urllib.parse, urllib.request
+from PIL import Image, ImageDraw, ImageOps
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DATA, OUT = os.path.join(ROOT, 'data'), os.path.join(ROOT, 'img', 'sheets')
+DATA, OUT = os.path.join(ROOT, 'data'), os.path.join(ROOT, 'img', 'fixed')
 CACHE = os.path.join(ROOT, 'tools', '.cache')
-LEADS = os.path.join(CACHE, 'leads.json')
-UA = {'User-Agent': 'TimeTrainer-images/1.0 (study tool; static site build)'}
-MAXW, MAXH = 640, 900
+MANIFEST = os.path.join(OUT, 'sources.json')
+WP, COMMONS = 'https://en.wikipedia.org/w/api.php', 'https://commons.wikimedia.org/w/api.php'
+UA = {'User-Agent': 'TimeTrainer/1.0 (personal study tool; python urllib)'}
+FETCH_W = 960              # a thumbnail width Wikimedia keeps ready
+MAX_W, MAX_H = 640, 900    # size of the local copies
+# The same filters as js/wiki.js, so the local picture is the one the site would pick.
+LOGO_LEAD = re.compile(r'\.svg$|logo|wordmark|icon|coat.of.arms|flag.of|seal.of|map', re.I)
+SKIP = re.compile(r'flag|map|coat.of.arms|wappen|logo|icon|symbol|commons-|wiki|edit-|question|portal|padlock|ambox|crystal|nuvola|loudspeaker|locat|emblem|signature|disambig|text-x|stub|blank|arrow', re.I)
 
-os.makedirs(OUT, exist_ok=True); os.makedirs(CACHE, exist_ok=True)
-leads = json.load(open(LEADS)) if os.path.exists(LEADS) else {}
-manifest_p = os.path.join(OUT, 'sources.json')
-manifest = json.load(open(manifest_p)) if os.path.exists(manifest_p) else {}
+
+def norm(name):
+    """Commons file name without 'File:', with spaces: 'File:a_b.jpg' -> 'A b.jpg'."""
+    n = re.sub(r'^(File|Image):', '', name).replace('_', ' ').strip()
+    return n[:1].upper() + n[1:]
 
 
-def get(url, tries=6):
+def get(url, tries=7):
+    delay = 4
     for i in range(tries):
         try:
-            return urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=40).read()
+            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60) as r:
+                return r.read()
         except urllib.error.HTTPError as e:
-            if e.code in (404, 400): raise
-            time.sleep(5 + 8 * i)
-        except Exception:
-            time.sleep(5)
-    raise RuntimeError('gave up: ' + url)
+            if e.code not in (429, 500, 502, 503, 504) or i == tries - 1: raise
+            wait = e.headers.get('retry-after') or ''
+            time.sleep(min(int(wait) if wait.isdigit() else delay, 120))
+        except (urllib.error.URLError, TimeoutError, ConnectionError):
+            if i == tries - 1: raise
+            time.sleep(delay)
+        delay = min(delay * 2, 60)
 
 
-def raw_lead(title, hops=3):
-    """The infobox picture (else the first picture) of an article, read from its wikitext."""
-    try:
-        text = get('https://en.wikipedia.org/w/index.php?action=raw&title=' + urllib.parse.quote(title.replace(' ', '_')), tries=4).decode('utf-8', 'replace')
-    except urllib.error.HTTPError:
-        return {'st': 'MISSING'}
-    except RuntimeError:
-        return {'st': 'ERR'}
-    m = re.match(r'\s*#REDIRECT\s*\[\[([^\]|#]+)', text, re.I)
-    if m and hops: return raw_lead(m.group(1).strip(), hops - 1)
-    f = None
-    m = re.search(r'^\s*\|\s*(?:image|image_name|photo|picture|img|image1)\s*=\s*(?:\[\[)?(?:File:|Image:)?([^\n|\]{}<]+?\.(?:jpe?g|png|gif|tiff?|webp|svg))', text, re.I | re.M)
-    if m: f = m.group(1)
-    else:
-        m = re.search(r'\[\[(?:File|Image):([^|\]]+?\.(?:jpe?g|png|gif|tiff?|webp))', text, re.I)
-        if m: f = m.group(1)
-    if not f: return {'st': 'NOIMG', 'title': title}
-    f = urllib.parse.unquote(f.strip()).replace('_', ' ')
-    return {'st': 'OK', 'title': title, 'file': f, 'w': 0, 'src': file_url(f)}
+def api(base, **params):
+    q = urllib.parse.urlencode(dict(params, action='query', format='json', formatversion='2'))
+    d = json.loads(get(base + '?' + q))
+    time.sleep(0.5)
+    return d.get('query', {})
 
 
-def lead(title):
-    """(file name, url of the original, width) of the article's lead picture."""
-    r = leads.get(title)
-    if not r or r.get('st') == 'ERR':
-        r = raw_lead(title)
-        leads[title] = r
-        json.dump(leads, open(LEADS, 'w'), ensure_ascii=False, indent=0)
-        time.sleep(1)
-    if r.get('st') != 'OK': return None
-    return r['file'], r['src'].split('?')[0], r.get('w') or 0
+def by_title(base, titles, **params):
+    """{title: page} for any number of titles, following renames and redirects."""
+    out = {}
+    for i in range(0, len(titles), 50):
+        chunk = titles[i:i + 50]
+        q = api(base, titles='|'.join(chunk), redirects=1, **params)
+        name = {t: t for t in chunk}
+        for step in ('normalized', 'redirects'):
+            for n in q.get(step, []):
+                for k, v in name.items():
+                    if v == n['from']: name[k] = n['to']
+        pages = {p['title']: p for p in q.get('pages', [])}
+        for t in chunk: out[t] = pages.get(name[t], {})
+    return out
 
 
-def file_url(name):
-    fn = name.replace(' ', '_'); h = hashlib.md5(fn.encode()).hexdigest()
-    return f'https://upload.wikimedia.org/wikipedia/commons/{h[0]}/{h[:2]}/{urllib.parse.quote(fn)}'
+# ---------------------------------------------------------------- what the site always shows
+def wanted():
+    """(files, cards): fixed Commons files, and cards that show an article's lead picture as (article, fallback category)."""
+    load = lambda n: json.load(open(os.path.join(DATA, n + '.json'), encoding='utf-8'))
+    files, cards = [], []
 
+    def show(x):
+        if x.get('file'): files.append(x['file'])
+        elif x.get('w') or x.get('cat'): cards.append((x.get('w'), x.get('cat')))
 
-def thumb_url(orig, width):
-    """960px thumbnail of an upload.wikimedia.org original (a standard size the servers keep ready)."""
-    if width and width <= 960 and not orig.lower().endswith(('.svg', '.tif', '.tiff', '.webp')): return orig
-    m = re.match(r'(https://upload\.wikimedia\.org/wikipedia/[^/]+)/(\w)/(\w\w)/(.+)$', orig)
-    if not m: return orig
-    base, a, b, name = m.groups()
-    t = f'{base}/thumb/{a}/{b}/{name}/960px-{name}'
-    if name.lower().endswith('.svg'): t += '.png'
-    if name.lower().endswith(('.tif', '.tiff')): t = f'{base}/thumb/{a}/{b}/{name}/lossy-page1-960px-{name}.jpg'
-    return t
-
-
-def save(raw, path):
-    im = Image.open(io.BytesIO(raw))
-    if im.mode in ('RGBA', 'LA', 'P'):
-        im = im.convert('RGBA'); bg = Image.new('RGB', im.size, (255, 255, 255)); bg.paste(im, mask=im.split()[-1]); im = bg
-    im = im.convert('RGB'); im.thumbnail((MAXW, MAXH), Image.LANCZOS)
-    im.save(path, 'JPEG', quality=80, optimize=True, progressive=True)
-
-
-def slug(s): return re.sub(r'[^a-z0-9]+', '-', s.lower()).strip('-')
-
-
-def jobs():
-    tl = json.load(open(os.path.join(DATA, 'timeline.json')))
-    pl = json.load(open(os.path.join(DATA, 'places.json')))
-    out = []
-    for s in tl['strands']:
+    app = open(os.path.join(ROOT, 'js', 'app.js'), encoding='utf-8').read()
+    urls = dict(re.findall(r'"([^"]+)":\s*"([^"]+)"', re.search(r'const COVER_SRC = \{(.*?)\n  \};', app, re.S).group(1)))
+    for t in re.findall(r"cover: '([^']+)'", app):
+        if t in urls:  # …/thumb/a/ab/NAME/500px-NAME or …/Special:FilePath/NAME?width=500
+            m = re.search(r'/thumb/\w/\w\w/([^/]+)/|Special:FilePath/([^?]+)', urls[t])
+            files.append(urllib.parse.unquote(m.group(1) or m.group(2)))
+        else: cards.append((t, None))
+    for s in load('timeline')['strands']:
         for e in s['eras']:
-            for i, x in enumerate(e.get('items') or []):
-                out.append((f"tl-{s['id']}-{e['d']}-{i + 1}", x, None if x.get('w') else x.get('file'), x.get('w')))
-    for g in pl['groups']:
+            for x in e.get('items') or [e]: show(x)
+    for g in load('places')['groups']:
         for c in g['cities']:
-            out.append((f"pl-{slug(c['n'])}-now", c, None, c['w']))
-            if c.get('old'): out.append((f"pl-{slug(c['n'])}-old", c['old'], c['old']['file'], None))
-    return tl, pl, out
+            cards.append((c['w'], None))
+            if c.get('old'): show(c['old'])
+    for s in load('facts')['sections']:
+        for x in s['items']:
+            if x.get('pics'): files += [f for f, _ in x['pics'] if not f.startswith('@')]
+            else: show(x)
+    files += [c['flag'] for c in load('countries')['items']] + [x['file'] for x in load('flags')['items']]
+    extra = re.search(r'TT_EXTRA\s*=\s*(\{.*?\})\s*;', open(os.path.join(DATA, 'world.js'), encoding='utf-8').read(), re.S)
+    files += [f'Flag of {name}.svg' for name in json.loads(extra.group(1))]
+    for mode in ('cars', 'landmarks', 'people', 'events', 'tech', 'architecture'):
+        for x in load(mode)['items']:
+            cats = x.get('cats') or ([x['w']] if x.get('w') else [])
+            cat = cats[0] if cats and mode in ('cars', 'events', 'tech') else None
+            cards.append((None, cat) if x.get('nolead') else (x['w'], cat if mode == 'events' else None))
+    for x in load('hair')['items']:
+        if x.get('leads'): cards.append((x['leads'][-1][0], None))
+    return sorted({norm(f) for f in files}), sorted(set(cards), key=str)
+
+
+def find_leads(titles):
+    """{article: Commons file of its lead picture}; for articles led by a logo, their first real photo."""
+    out = {}
+    for t, p in by_title(WP, titles, prop='pageimages', piprop='name', pilimit=50).items():
+        f = p.get('pageimage')
+        if f and LOGO_LEAD.search(f):
+            pics = api(WP, titles=p['title'], prop='images', imlimit=500).get('pages', [{}])[0].get('images', [])
+            f = next((i['title'] for i in sorted(pics, key=lambda i: i['title'].lower())
+                      if re.search(r'\.(jpe?g|png)$', i['title'], re.I) and not SKIP.search(i['title']) and not LOGO_LEAD.search(i['title'])), None)
+        if f: out[t] = norm(f)
+    return out
+
+
+def find_cat(cat):
+    """The first photo in a Commons category."""
+    q = api(COMMONS, list='categorymembers', cmtitle='Category:' + cat, cmtype='file', cmlimit=50)
+    return next((norm(m['title']) for m in q.get('categorymembers', []) if re.search(r'\.(jpe?g|png)$', m['title'], re.I)), None)
+
+
+# ---------------------------------------------------------------- download
+def save(raw, path, flag):
+    im = ImageOps.exif_transpose(Image.open(io.BytesIO(raw)))
+    icc = im.info.get('icc_profile') if im.mode == 'RGB' else None
+    im = im.convert('RGBA' if 'A' in im.getbands() or 'transparency' in im.info else 'RGB')
+    if im.mode == 'RGBA' and not flag:  # signs and drawings on a clear background: the site is dark, so put them on white
+        bg = Image.new('RGB', im.size, 'white'); bg.paste(im, mask=im.getchannel('A')); im = bg
+    im.thumbnail((MAX_W, MAX_H), Image.LANCZOS)
+    im.save(path, 'WEBP', quality=80, method=6, **({'icc_profile': icc} if icc else {}))
+
+
+def text(em, key):
+    return re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', (em.get(key) or {}).get('value') or ''))).strip()
+
+
+def file_info(names):
+    """{name: {url, page, by, lic, licurl}} for the names that exist on Commons."""
+    out = {}
+    pages = by_title(COMMONS, ['File:' + n for n in names], prop='imageinfo', iiprop='url|extmetadata', iiurlwidth=FETCH_W,
+                     iiextmetadatafilter='Artist|Credit|LicenseShortName|LicenseUrl')
+    for n in names:
+        ii = (pages['File:' + n].get('imageinfo') or [None])[0]
+        if not ii: continue
+        em = ii.get('extmetadata') or {}
+        out[n] = {'url': ii.get('thumburl') or ii['url'], 'page': ii['descriptionurl'], 'by': (text(em, 'Artist') or text(em, 'Credit') or 'unknown')[:200],
+                  'lic': text(em, 'LicenseShortName') or 'see source page', 'licurl': text(em, 'LicenseUrl')}
+    return out
+
+
+def dump(path, obj):
+    with open(path, 'w', encoding='utf-8') as f: f.write(json.dumps(obj, ensure_ascii=False, indent=1, sort_keys=True) + '\n')
+
+
+def write_tables(man):
+    dump(MANIFEST, man)
+    table = {'files': {n: r['img'] for n, r in man['files'].items()}, 'leads': man['leads'], 'cats': man['cats']}
+    with open(os.path.join(DATA, 'local.js'), 'w', encoding='utf-8') as f:
+        f.write('// Generated by tools/fetch_images.py: pictures with a copy in img/fixed/ (sources in img/fixed/sources.json).\n'
+                'window.TT_LOCAL = ' + json.dumps(table, ensure_ascii=False, sort_keys=True, separators=(',', ':')) + ';\n')
+    cell = lambda s: re.sub(r'([|\[\]<>*_`])', r'\\\1', s)
+    lines = ['# Picture credits', '', 'The pictures in this folder are scaled-down copies of files from Wikimedia Commons.',
+             'Click a source file for the original, its author and its full licence.', '', '| Picture | Source file | Author | Licence |', '|---|---|---|---|']
+    for n, r in sorted(man['files'].items()):
+        lic = f"[{cell(r['lic'])}]({r['licurl']})" if r['licurl'].startswith('http') else cell(r['lic'])
+        lines.append(f"| {os.path.basename(r['img'])} | [{cell(n)}]({r['page'].replace('(', '%28').replace(')', '%29')}) | {cell(r['by'])} | {lic} |")
+    with open(os.path.join(OUT, 'CREDITS.md'), 'w', encoding='utf-8') as f: f.write('\n'.join(lines) + '\n')
 
 
 def main():
-    tl, pl, todo = jobs()
-    used, failed = set(), []
-    for name, x, fixed, w in todo:
-        if fixed:
-            f = fixed.replace('File:', '').replace('_', ' '); src, width = file_url(f), 0
-        else:
-            r = lead(w) if w else None
-            if not r: failed.append(f'{name}: no lead picture for "{w}"'); x.pop('img', None); continue
-            f, src, width = r; f = f.replace('_', ' ')
-        path = f'img/sheets/{name}.jpg'; used.add(name + '.jpg')
-        if manifest.get(name) != f or not os.path.exists(os.path.join(ROOT, path)):
-            try:
-                save(get(thumb_url(src, width)), os.path.join(ROOT, path))
-                manifest[name] = f; print('got', name, '←', f[:70], flush=True); time.sleep(0.7)
-            except Exception as e:
-                try:
-                    try: raw = get(src, tries=3)
-                    except urllib.error.HTTPError: raw = get(src.replace('/wikipedia/commons/', '/wikipedia/en/'), tries=3)
-                    save(raw, os.path.join(ROOT, path)); manifest[name] = f; print('got (original)', name, flush=True)
-                except Exception as e2:
-                    failed.append(f'{name}: {f} ({e2})'); x.pop('img', None); continue
-        x['img'] = path; x['file'] = 'File:' + f
-        json.dump(manifest, open(manifest_p, 'w'), ensure_ascii=False, indent=0, sort_keys=True)
+    os.makedirs(OUT, exist_ok=True)
+    man = json.load(open(MANIFEST, encoding='utf-8')) if os.path.exists(MANIFEST) else {'files': {}, 'leads': {}, 'cats': {}}
+    files, cards = wanted()
+    known = {} if '--refresh' in sys.argv else man['leads']
+    titles = sorted({w for w, _ in cards if w})
+    leads = {t: known[t] for t in titles if t in known}
+    leads.update(find_leads([t for t in titles if t not in leads]))
+    cats, problems = {}, []
+    for w, c in cards:
+        if w in leads: continue
+        f = man['cats'].get(c) or (find_cat(c) if c else None)
+        if f: cats[c] = f
+        else: problems.append(f'{w or c}: no lead picture')
+    need = sorted(set(files) | set(leads.values()) | set(cats.values()))
+    have = {n: r for n, r in man['files'].items() if n in need and os.path.exists(os.path.join(ROOT, r['img']))}
+    todo = [n for n in need if n not in have]
+    print(f'{len(need)} pictures, {len(todo)} to fetch', flush=True)
+    info = file_info(todo)
+    for i, n in enumerate(todo, 1):
+        r = info.get(n)
+        if not r: problems.append(f'{n}: not on Commons, stays live'); continue
+        stem = re.sub(r'[^a-z0-9]+', '-', os.path.splitext(n)[0].lower()).strip('-')[:50]
+        r['img'] = f"img/fixed/{stem}-{hashlib.md5(n.encode()).hexdigest()[:6]}.webp".replace('/-', '/')
+        try: save(get(r.pop('url')), os.path.join(ROOT, r['img']), 'flag' in n.lower() and n.lower().endswith('.svg'))
+        except Exception as e: problems.append(f'{n}: {e}'); continue
+        have[n] = r
+        if i % 50 == 0: print(f'  {i}/{len(todo)}', flush=True)
+        time.sleep(0.3)
+    keep = lambda d: {k: f for k, f in d.items() if f in have}
+    write_tables({'files': have, 'leads': keep(leads), 'cats': keep(cats)})
+    used = {os.path.basename(r['img']) for r in have.values()}
     for fn in os.listdir(OUT):  # pictures no longer used
-        if fn.endswith('.jpg') and fn not in used:
-            os.unlink(os.path.join(OUT, fn)); manifest.pop(fn[:-4], None)
-    json.dump(manifest, open(manifest_p, 'w'), ensure_ascii=False, indent=0, sort_keys=True)
-    for p, d in (('timeline.json', tl), ('places.json', pl)):
-        open(os.path.join(DATA, p), 'w', encoding='utf-8').write(json.dumps(d, ensure_ascii=False, indent=1) + '\n')
-    credits()
-    if '--sheet' in sys.argv: contact(todo)
-    print(f'{len(used)} pictures, {len(failed)} failed'); [print('  ✗', f) for f in failed]
+        if fn.endswith('.webp') and fn not in used: os.unlink(os.path.join(OUT, fn))
+    if '--sheet' in sys.argv: contact(have)
+    size = sum(os.path.getsize(os.path.join(OUT, f)) for f in used)
+    print(f'{len(have)} pictures in img/fixed ({size / 1e6:.1f} MB), {len(problems)} not copied')
+    for p in problems: print('  ✗', p)
 
 
-def credits():
-    """CREDITS.md: author and licence of every picture, from Commons."""
-    meta_p = os.path.join(CACHE, 'credits.json')
-    meta = json.load(open(meta_p)) if os.path.exists(meta_p) else {}
-    files = sorted(set(manifest.values()))
-    need = [f for f in files if f not in meta]
-    for i in range(0, len(need), 40):
-        q = urllib.parse.urlencode({'action': 'query', 'format': 'json', 'prop': 'imageinfo', 'iiprop': 'extmetadata',
-                                    'iiextmetadatafilter': 'Artist|LicenseShortName', 'titles': '|'.join('File:' + f for f in need[i:i + 40])})
-        try:
-            j = json.loads(get('https://commons.wikimedia.org/w/api.php?' + q, tries=3))
-        except Exception:
-            break
-        norm = {n['to']: n['from'] for n in j['query'].get('normalized', [])}
-        for p in j['query']['pages'].values():
-            em = ((p.get('imageinfo') or [{}])[0]).get('extmetadata', {})
-            strip = lambda s: re.sub(r'<[^>]+>', '', s or '').strip()
-            t = norm.get(p['title'], p['title'])[5:]
-            meta[t.replace('_', ' ')] = {'by': strip(em.get('Artist', {}).get('value')) or '?', 'lic': em.get('LicenseShortName', {}).get('value', '?')}
-        json.dump(meta, open(meta_p, 'w'), ensure_ascii=False, indent=0)
-        time.sleep(1)
-    lines = ['# Picture credits', '', 'The cheat-sheet pictures in this folder are scaled-down copies of files from Wikimedia Commons / Wikipedia.',
-             'Click a file name for the original, its full licence and author.', '', '| Picture | Source file | Author | Licence |', '|---|---|---|---|']
-    for name, f in sorted(manifest.items()):
-        m = meta.get(f, {'by': '?', 'lic': '?'})
-        url = 'https://commons.wikimedia.org/wiki/File:' + urllib.parse.quote(f.replace(' ', '_'))
-        cell = lambda s: s.replace('|', '/').replace('\n', ' ')[:120]
-        lines.append(f'| {name}.jpg | [{cell(f)}]({url}) | {cell(m["by"])} | {cell(m["lic"])} |')
-    open(os.path.join(OUT, 'CREDITS.md'), 'w', encoding='utf-8').write('\n'.join(lines) + '\n')
-
-
-def contact(todo, per=40):
-    """Numbered grids of all pictures to look through quickly."""
-    tiles = [(n, os.path.join(OUT, n + '.jpg')) for n, *_ in todo if os.path.exists(os.path.join(OUT, n + '.jpg'))]
-    for k in range(0, len(tiles), per):
-        sheet = Image.new('RGB', (8 * 200, 5 * 230), (30, 30, 30)); d = ImageDraw.Draw(sheet)
-        for i, (n, p) in enumerate(tiles[k:k + per]):
-            im = Image.open(p); im.thumbnail((196, 200)); x, y = (i % 8) * 200, (i // 8) * 230
-            sheet.paste(im, (x + 2, y + 2)); d.text((x + 3, y + 206), n[:32], fill=(255, 220, 120))
+def contact(have, per=60):
+    """Labelled grids of all pictures to look through quickly."""
+    os.makedirs(CACHE, exist_ok=True)
+    rows = sorted(have.items())
+    for k in range(0, len(rows), per):
+        sheet = Image.new('RGB', (10 * 160, 6 * 180), (30, 30, 30)); d = ImageDraw.Draw(sheet)
+        for i, (n, r) in enumerate(rows[k:k + per]):
+            im = Image.open(os.path.join(ROOT, r['img'])).convert('RGB'); im.thumbnail((156, 156)); x, y = (i % 10) * 160, (i // 10) * 180
+            sheet.paste(im, (x + 2, y + 2)); d.text((x + 3, y + 162), n[:25].encode('latin-1', 'replace').decode('latin-1'), fill=(255, 220, 120))
         sheet.save(os.path.join(CACHE, f'contact-{k // per + 1}.jpg'), quality=85)
 
 

@@ -458,8 +458,8 @@
   const TRAFFIC_BAD = /Flag_of|Flag of|Coat_of_arms|Coat of arms|map|Map|locator|Locator|Commons-logo|Question_book|Symbol_|Wiki|Ambox|Edit-clear|Emblem/;
   const trafficCat = x => ({ 'South Africa': 'Road signs in South Africa', Switzerland: 'Road signs in Switzerland' })[x.c] || x.w;
   const plateCountry = p => countries.find(x => x.c === (PLATE_ALIAS[p.c] || p.c)) || null;
-  // Flags load as PNG renders of the Commons SVG files: no API call needed.
-  const flagImg = (file, w = 640) => ({ src: `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(file.replace(/ /g, '_'))}?width=${w}`, file: 'File:' + file });
+  // Flags come from img/fixed/, or else as PNG renders of the Commons SVG files: no API call needed.
+  const flagImg = (file, w = 640) => Wiki.localFile(file) || ({ src: `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(file.replace(/ /g, '_'))}?width=${w}`, file: 'File:' + file });
   const flagMedia = img => `<figure class="media flagmedia"><img src="${esc(img.src)}" alt="a flag" loading="eager" decoding="async"></figure>`;
   const BUSINESSES = ['Hotel Central', 'Pizzeria Roma', 'Studio Nova', 'Auto Service', 'City Dental', 'Bike Rental', 'Sushi Bar', 'Garden Café', 'Fit Gym', 'Photo Lab', 'Pet Shop', 'Tattoo Studio', 'Music Store', 'Book Corner', 'Kebab House', 'Flower Shop', 'Bakery 24', 'Taxi Express', 'Sun Travel', 'Smile Clinic', 'Green Market', 'Blue Hostel', 'Golden Wok', 'Moto Parts'];
   const SIGN_KINDS = ['shop', 'van', 'poster', 'banner'];
@@ -1025,9 +1025,17 @@
 
   /* Cover art for a mode: a Wikimedia photo over the mode's colour (the colour shows while it loads). */
   function cover(m) {
-    return `<div class="cover"${m.cover ? ` data-cover="${esc(m.cover)}"` : ''}><span class="cv-icon">${m.icon}</span></div>`;
+    return `<div ${coverAttrs('cover', m.cover)}><span class="cv-icon">${m.icon}</span></div>`;
+  }
+  // Covers with a copy in img/fixed/ are there at once; the others are filled in by loadCovers.
+  function coverAttrs(cls, title) {
+    const m = /\/thumb\/\w\/\w\w\/([^/]+)\/|Special:FilePath\/([^?]+)/.exec(COVER_SRC[title] || '');
+    const pic = !title ? null : m ? Wiki.localFile(decodeURIComponent(m[1] || m[2])) : Wiki.localLead(title);
+    // Absolute address: inside a CSS variable a relative one would be looked up next to the style sheet.
+    return pic ? `class="${cls} has-img" style="--cv:url(&quot;${esc(new URL(pic.src, document.baseURI).href)}&quot;)"` : `class="${cls}"${title ? ` data-cover="${esc(title)}"` : ''}`;
   }
   // Cover pictures as direct Commons thumbnails, so the home page needs no API lookups; anything missing falls back to the article's lead image.
+  // tools/fetch_images.py copies them into img/fixed/.
   const COVER_SRC = {
     "AEC Routemaster": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9d/RM8_AEC_Routemaster.jpg/500px-RM8_AEC_Routemaster.jpg",
     "Winston Churchill": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/Sir_Winston_Churchill_-_19086236948_%28restored%29.jpg/500px-Sir_Winston_Churchill_-_19086236948_%28restored%29.jpg",
@@ -1104,7 +1112,7 @@
           <p class="sub small">${t('Playing 2v2? Open a mode, press <b>Challenge link</b> and send it: you both get the same rounds.')}</p>
         </div>
         <div class="hero-art" aria-hidden="true">
-          <div class="film">${['Migrant Mother', 'Ford Model T', '1920s in Western fashion', 'Golden Gate Bridge', 'Fagus Factory', 'Times Square'].map((t, i) => `<div class="frame f${i}" data-cover="${esc(t)}"><span>${['1936', '1925', '1920s', '1937', '1913', 'today'][i]}</span></div>`).join('')}</div>
+          <div class="film">${['Migrant Mother', 'Ford Model T', '1920s in Western fashion', 'Golden Gate Bridge', 'Fagus Factory', 'Times Square'].map((t, i) => `<div ${coverAttrs('frame f' + i, t)}><span>${['1936', '1925', '1920s', '1937', '1913', 'today'][i]}</span></div>`).join('')}</div>
         </div>
       </section>
       <div class="ribbon" aria-hidden="true">${decs.map(d => `<span>${d}</span>`).join('')}</div>
@@ -1624,18 +1632,21 @@
     el.onclick = e => { if (e.target === el || e.target.closest('.lbx')) closeLB(); };
     document.body.appendChild(el); document.body.classList.add('noscroll');
     $('.lbx', el).focus();
+    if (o.hi && o.hi !== o.src) { const pre = new Image(); pre.onload = () => { const im = $('.lbimg img', el); if (im && pre.naturalWidth > im.naturalWidth) im.src = o.hi; }; pre.src = o.hi; }
   }
   function closeLB() { const l = $('.lightbox'); if (l) l.remove(); document.body.classList.remove('noscroll'); }
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLB(); });
   app.addEventListener('click', e => {
     const c = e.target.closest('[data-lb]'); if (!c || !LB[+c.dataset.lb]) return;
     e.preventDefault(); const im = c.querySelector('img');
-    openLB(Object.assign({ src: im && (im.dataset.full || im.src) }, LB[+c.dataset.lb]()));
+    openLB(Object.assign(im && im.dataset.hi ? { src: im.src, hi: im.dataset.hi } : { src: im && (im.dataset.full || im.src) }, LB[+c.dataset.lb]()));
     if (!im && c.dataset.w) Wiki.lead(c.dataset.w).then(img => { // card image not loaded yet
       const box = $('.lightbox .lbbox'); if (img && box && !$('.lbimg', box)) box.insertAdjacentHTML('afterbegin', `<div class="lbimg"><img src="${esc(img.src)}" alt=""></div>`);
     });
   });
-  const leadCard = (w, inner, fn, cat) => `<div class="card pic" data-w="${esc(w || '')}"${cat ? ` data-cat="${esc(cat)}"` : ''} data-lb="${lb(fn)}" tabindex="0"><div class="ph"></div>${inner}</div>`;
+  // A card with a local picture opens it at once; the sharper original (data-hi) replaces it when it has loaded.
+  const localCard = (pic, inner, fn) => `<div class="card pic" tabindex="0" data-lb="${lb(() => Object.assign({ file: pic.file }, fn()))}"><img src="${esc(pic.src)}" data-full="${esc(fileThumb(pic.file, 1280))}" data-hi="${esc(fileThumb(pic.file, 1280))}" alt="" loading="lazy" decoding="async">${inner}</div>`;
+  const leadCard = (w, inner, fn, cat) => Wiki.localLead(w, cat) ? localCard(Wiki.localLead(w, cat), inner, fn) : `<div class="card pic" data-w="${esc(w || '')}"${cat ? ` data-cat="${esc(cat)}"` : ''} data-lb="${lb(fn)}" tabindex="0"><div class="ph"></div>${inner}</div>`;
   const loadLeads = () => $$('.pic[data-w]').forEach(el => lazy(el, async () => {
     let img = el.dataset.w ? await Wiki.lead(el.dataset.w) : null;
     if (!img && el.dataset.cat) img = (await Wiki.category(el.dataset.cat, { pages: 1 }))[0] || null;
@@ -1728,8 +1739,11 @@
         ${CO.regions.map((g, i) => `<h2 id="fg${i}" class="dechead">${esc(g)}</h2><div class="grid gallery">${countries.filter(x => x.g === g).map(x => card(flagImg(x.flag, 330), x.c, x.tld[0], x.ftell)).join('')}</div>`).join('')}</section>`;
       $$('[data-jump]').forEach(a => a.onclick = ev => { ev.preventDefault(); document.getElementById(a.dataset.jump).scrollIntoView({ behavior: 'smooth' }); });
     } else if (id === 'hair') {
-      const card = (x, i) => `<div class="card pic" data-hair="${i}" data-lb="${lb(() => ({ title: `${esc(x.n)} <small>${hairSpan(x)}</small>`, body: `<p class="tell">${esc(x.tell)}</p>${why(x.f, x.t == null ? NOW : x.t, ['people', 'photo'], { sum: 'Its time:' })}` }))}" tabindex="0"><div class="ph"></div>
-        <div class="cap"><b>${esc(x.n)}</b><span>${hairSpan(x)}</span><em>${esc(x.tell)}</em></div></div>`;
+      const card = (x, i) => {
+        const cap = `<div class="cap"><b>${esc(x.n)}</b><span>${hairSpan(x)}</span><em>${esc(x.tell)}</em></div>`, info = () => ({ title: `${esc(x.n)} <small>${hairSpan(x)}</small>`, body: `<p class="tell">${esc(x.tell)}</p>${why(x.f, x.t == null ? NOW : x.t, ['people', 'photo'], { sum: 'Its time:' })}` });
+        const pic = Wiki.localLead(((x.leads || []).slice(-1)[0] || [])[0]); // the last lead is the one hairPics puts first
+        return pic ? localCard(pic, cap, info) : `<div class="card pic" data-hair="${i}" data-lb="${lb(info)}" tabindex="0"><div class="ph"></div>${cap}</div>`;
+      };
       app.innerHTML = `<section>${head('Haircuts', `<p class="sub">${esc(HA.about)} Click any picture for the explanation.</p>`)}
         <div class="chips">${HA.kinds.map((k, i) => `<a class="chip" href="#hk${i}" data-jump="hk${i}">${esc(k)}</a>`).join('')}</div>
         ${HA.kinds.map((k, i) => `<h2 id="hk${i}" class="dechead">${esc(k)}</h2><div class="grid gallery">${hairs.map((x, j) => [x, j]).filter(([x]) => x.k === k).sort((a, b) => a[0].f - b[0].f).map(([x, j]) => card(x, j)).join('')}</div>`).join('')}</section>`;
@@ -1817,12 +1831,12 @@
   const decLabel = d => `${d}${LANG === 'de' ? 'er' : 's'}`;
   const KIND_L = { helmet: 'Helmet', uniform: 'Uniform', rifle: 'Rifle', truck: 'Truck', women: 'Women', men: 'Men', beard: 'Beard',
     wclothes: "Women's clothes", mclothes: "Men's clothes", wacc: "Women's accessory", macc: "Men's accessory" };
-  // A picture card, opening the lightbox: a local copy (img, see tools/fetch_images.py) with its Commons source (file) as credit,
-  // else a fixed Commons file (file), else the lead picture of a Wikipedia article (w).
+  // A picture card, opening the lightbox: a fixed Commons file (file), else the lead picture of a Wikipedia article (w).
+  // Both come from img/fixed/ when there is a copy (tools/fetch_images.py).
   const fileThumb = (f, w) => `https://commons.wikimedia.org/wiki/Special:FilePath/${encodeURIComponent(f.replace(/^File:/, '').replace(/ /g, '_'))}?width=${w}`;
   function picCard(x, inner, fn) {
-    if (x.img) return `<div class="card pic" tabindex="0" data-lb="${lb(() => Object.assign({ file: x.file }, fn()))}"><img src="${esc(x.img)}" data-full="${esc(x.img)}" alt="" loading="lazy" decoding="async">${inner}</div>`;
     if (!x.file) return leadCard(x.w, inner, fn, x.cat);
+    if (Wiki.localFile(x.file)) return localCard(Wiki.localFile(x.file), inner, fn);
     return `<div class="card pic" tabindex="0" data-lb="${lb(() => Object.assign({ file: x.file }, fn()))}"><img src="${esc(fileThumb(x.file, 400))}" data-full="${esc(fileThumb(x.file, 1280))}" alt="" loading="lazy" decoding="async">${inner}</div>`;
   }
   // Click and drag a strand to move through time (touch screens swipe natively). A drag doesn't open the picture under it.
@@ -2095,7 +2109,7 @@
         <div class="plgrid">${g.cities.map(c => { const lbox = when => () => ({ title: `${esc(name(c))} · ${when} <small>${esc(I.countryName(c.c))}</small>`, body: `<p>${esc(P(c))}</p><p class="sub small">${g.icon} ${esc(P(g.title))}</p>` });
           return `<div class="plcity" data-city><div class="plpics">
           ${c.old ? picCard(c.old, `<span class="pltag">${esc(c.old.y || '1950s/60s')}</span>`, lbox(esc(c.old.y || ''))) : ''}
-          ${picCard({ img: c.img, file: c.img && c.file, w: c.w }, `<span class="pltag now">${t('Today')}</span>`, lbox(t('Today')))}</div>
+          ${picCard({ w: c.w }, `<span class="pltag now">${t('Today')}</span>`, lbox(t('Today')))}</div>
           <div class="pltext"><h3>${esc(name(c))} <small>${esc(I.countryName(c.c))}</small></h3><p>${esc(P(c))}</p></div></div>`; }).join('')}</div>
       </section>`).join('')}
       <p class="sub empty" id="plnone" hidden>${t('Nothing matches.')}</p>
@@ -2159,7 +2173,7 @@
           // Several pictures (e.g. every country's stop sign): a wide tile with a captioned strip.
           if (x.pics) return `<div class="plcity facard wide" data-city><div class="fapics">${x.pics.map(([f, c]) => f[0] === '@' ? `<div class="card pic diag">${DIAG[f.slice(1)] || ''}<small class="facap">${esc(c)}</small></div>` : picCard({ file: 'File:' + f }, `<small class="facap">${esc(c)}</small>`, () => ({ title: `${esc(name(x))} · ${esc(c)}`, body: `<p>${esc(P(x))}</p>` }))).join('')}</div>
           <div class="pltext"><h3>${esc(name(x))}</h3><p>${esc(P(x))}</p></div></div>`;
-          return `<div class="plcity facard" data-city>${x.w || x.file || x.img || x.cat ? picCard({ img: x.img, file: x.file, w: x.w, cat: x.cat }, '', lbox) : ''}
+          return `<div class="plcity facard" data-city>${x.w || x.file || x.cat ? picCard({ file: x.file, w: x.w, cat: x.cat }, '', lbox) : ''}
           <div class="pltext"><h3>${esc(name(x))}</h3><p>${esc(P(x))}</p></div></div>`; }).join('')}</div>
       </section>`).join('')}
       <p class="sub empty" id="fanone" hidden>${t('Nothing matches.')}</p>

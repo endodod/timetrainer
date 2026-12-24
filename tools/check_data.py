@@ -412,6 +412,20 @@ def check_offline(D):
             if not (isinstance(x.get("langs"), list) and x["langs"] and all(isinstance(l, str) and l for l in x["langs"])):
                 err(f"countries.json · {x.get('c')}", "langs should be a non-empty list of language names (main language first)")
 
+    # ---- local copies of the fixed pictures (tools/fetch_images.py): every file the site is told about exists
+    try:
+        with open(os.path.join(DATA, "local.js"), encoding="utf-8") as f:
+            local = json.loads(f.read().split("window.TT_LOCAL = ", 1)[1].rstrip().rstrip(";"))
+        for n, p in local["files"].items():
+            if not os.path.exists(os.path.join(ROOT, p)):
+                err("data/local.js", f"{p} ({n}) is missing: run python3 tools/fetch_images.py")
+        for kind in ("leads", "cats"):
+            for t, n in local[kind].items():
+                if n not in local["files"]:
+                    err("data/local.js", f"{t!r} points to {n!r}, which has no local copy")
+    except (FileNotFoundError, IndexError, ValueError, KeyError) as e:
+        err("data/local.js", f"cannot be read ({e!r}): run python3 tools/fetch_images.py")
+
     # ---- the bundle the site actually loads
     try:
         with open(os.path.join(DATA, "bundle.js"), encoding="utf-8") as f:
