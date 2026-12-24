@@ -13,8 +13,8 @@ window.I18N = (function () {
     'Train': 'Training', 'Cheat sheets': 'Spickzettel', 'Progress': 'Fortschritt', 'Timeline': 'Zeitstrahl', 'Map': 'Karte',
     'unofficial fan training tool, not affiliated with TimeGuessr.': 'inoffizielles Fan-Trainingstool, nicht mit TimeGuessr verbunden.',
     'Sources of the menu and cheat-sheet pictures': 'Quellen der Menü- und Spickzettel-Bilder',
-    'Pictures load live from Wikimedia Commons, the Library of Congress and Europeana photo archives (click a picture\'s credit for its source and licence). Maps © OpenStreetMap contributors.':
-      'Bilder werden live von Wikimedia Commons, der Library of Congress und Europeana-Fotoarchiven geladen (Klick auf die Bildquelle zeigt Herkunft und Lizenz). Karten © OpenStreetMap-Mitwirkende.',
+    'Pictures load live from Wikimedia Commons, the Library of Congress and Europeana photo archives (click a picture\'s credit for its source and licence). Maps © OpenStreetMap contributors; cheat-sheet map: Natural Earth.':
+      'Bilder werden live von Wikimedia Commons, der Library of Congress und Europeana-Fotoarchiven geladen (Klick auf die Bildquelle zeigt Herkunft und Lizenz). Karten © OpenStreetMap-Mitwirkende; Spickzettel-Karte: Natural Earth.',
     'Many Full round photos come from': 'Viele Fotos der Ganzen Runde stammen von',
     'They load directly from PastVu, keep its watermark and link to their PastVu page. The rights stay with their owners.':
       'Sie werden direkt von PastVu geladen, behalten das Wasserzeichen und verlinken auf ihre PastVu-Seite. Die Rechte bleiben bei den Inhabern.',
@@ -138,7 +138,8 @@ window.I18N = (function () {
     'Flags, domain endings and languages of {n} countries. Search by country, domain ending or language.': 'Flaggen, Domainendungen und Sprachen von {n} Ländern. Suche nach Land, Domainendung oder Sprache.',
     'Flags in the country': 'Flaggen im Land', 'Countries by language': 'Länder nach Sprache', 'Loading the map…': 'Karte wird geladen…',
     'Every language spoken in two or more countries has its own colour; countries with several of them are striped. Grey: a language of only one country. Click a language to show every country where it is spoken.': 'Jede Sprache, die in mindestens zwei Ländern gesprochen wird, hat ihre eigene Farbe; Länder mit mehreren davon sind gestreift. Grau: Sprache nur eines Landes. Klicke eine Sprache, um alle Länder zu zeigen, in denen sie gesprochen wird.',
-    'only in one country': 'nur in einem Land', 'Work in progress': 'In Arbeit', 'in progress': 'in Arbeit',
+    'only in one country': 'nur in einem Land', 'Map data': 'Kartendaten',
+    'Every country is filled with its flag; small ones show a little flag that grows as you zoom in. Search a country to fly to it, or click one for details.': 'Jedes Land ist mit seiner Flagge gefüllt; kleine Länder zeigen eine kleine Flagge, die beim Hineinzoomen wächst. Suche ein Land, um hinzufliegen, oder klicke eines für Details an.',
     '{n} countries': '{n} Länder', 'Clear': 'Löschen', 'Marker colour = main language. Click a language to show only its countries.':
       'Markierungsfarbe = Hauptsprache. Klicke eine Sprache, um nur ihre Länder zu zeigen.'
   };
