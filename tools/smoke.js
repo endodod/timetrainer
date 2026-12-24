@@ -129,11 +129,15 @@ async function playToEnd(p, hash, answer) {
       await p.goto(BASE + '#/sheets/' + s);
       await p.waitForSelector('#ds-2020');
       const n = await p.$$eval('.dsparts', d => d.filter(x => x.children.length >= 5).length);
-      const bare = await p.$$eval('.pllead + .dspics', d => d.filter(x => x.children.length < 3).length);
+      const rows = await p.$$eval('.dstable tbody tr', r => r.filter(x => x.querySelectorAll('td').length === 4 && [...x.children].every(c => c.textContent.trim())).length);
+      if (rows !== 13) throw new Error(`${s}: ${rows} full table rows`);
+      await p.click('.dstable tr[data-d="1950"] button');
+      if ((await p.$$eval('.dsera[open]', d => d.map(x => x.id))).join() !== 'ds-1950') throw new Error(`${s}: the 1950s row does not open its details`);
+      const bare = await p.$$eval('summary + .dspics', d => d.filter(x => x.children.length < 3).length);
       if (n !== 13 || bare) throw new Error(`${s}: ${n} detailed decades, ${bare} without pictures`);
     }
     await p.fill('#dsq', 'Trabant');
-    const trab = await p.$$eval('.plgroup[data-g]:not([hidden]) h2', h => h.map(x => x.textContent));
+    const trab = await p.$$eval('.dstable tbody tr:not([hidden]) button', h => h.map(x => x.textContent));
     if (!trab.includes('1960s') || trab.includes('1920s')) throw new Error('cars sheet search for Trabant: ' + trab.join(', '));
   });
 

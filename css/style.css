@@ -837,14 +837,49 @@ h2.grouphead small { color: var(--mute); font-size: .88rem; font-weight: 400; }
 .faland small { display: block; color: var(--mute); }
 @media (max-width: 600px) { .farows { grid-template-columns: 1fr 1fr; gap: 0 12px; } .farows li { flex-wrap: wrap; gap: 0 8px; } .farows b { flex-shrink: 1; } }
 
-/* Clothes and Cars cheat sheets: a strip of pictures, then the decade in detail */
-.decsheet .plgroup { scroll-margin-top: calc(var(--toph, 62px) + 12px); }
+/* Clothes and Cars cheat sheets: one table with a row per decade, then each decade folded up with pictures and details */
+.decsheet .plgroup, .dsera, .dstable { scroll-margin-top: calc(var(--toph, 62px) + 12px); }
 .dspics { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin-bottom: 12px; }
 .dspics .card.pic img, .dspics .card.pic .ph { aspect-ratio: 4/3; }
 .dsparts { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
 .dspart { background: var(--card); border: 1px solid var(--line); border-radius: var(--r-sm); padding: 12px 14px; }
 .dspart[hidden] { display: none; }
-.dspart h3 { margin: 0 0 4px; font-size: .95rem; }
+.dspart h4 { margin: 0 0 4px; font-size: .95rem; }
 .dspart p { margin: 0; color: var(--mute); font-size: .9rem; line-height: 1.5; }
 .dspart.mix { border-left: 3px solid var(--accent); }
 .dsmore { margin: 14px 0 8px; font-size: .95rem; color: var(--mute); }
+.decsheet .sheettools { margin-bottom: 8px; }
+.dshint { margin: 0 0 8px; }
+.dstable { border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--card); }
+.dstable table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: .9rem; line-height: 1.4; }
+.dstable th, .dstable td { padding: 10px 12px; text-align: left; vertical-align: top; border-top: 1px solid var(--line); }
+.dstable thead th { position: sticky; top: var(--toph, 62px); z-index: 2; border-top: 0; background: var(--card2); color: var(--accent2); font-size: .82rem; }
+.dstable thead th:first-child { border-top-left-radius: var(--r-sm); }
+.dstable thead th:last-child { border-top-right-radius: var(--r-sm); }
+.dstable tbody th { width: 112px; }
+.dstable tbody tr { cursor: pointer; }
+.dstable tbody tr:hover > * { background: var(--card2); }
+.dstable tbody button { display: block; margin: 0 0 6px; padding: 0; border: 0; background: none; color: var(--accent); font: 700 1.05rem var(--display); cursor: pointer; }
+.dstable tbody button::after { content: " ▸"; font-size: .8em; }
+.dstable .card.pic { width: 88px; border-radius: 6px; }
+.dstable .card.pic:hover { transform: none; }
+.dstable .card.pic img, .dstable .card.pic .ph { aspect-ratio: 4/3; }
+.dshead { margin: 28px 0 10px; }
+.dsera { border: 1px solid var(--line); border-radius: var(--r-sm); margin-bottom: 8px; padding: 0 14px; }
+.dsera > summary { display: flex; gap: 14px; align-items: baseline; padding: 11px 0; cursor: pointer; list-style: none; }
+.dsera > summary::-webkit-details-marker { display: none; }
+.dsera > summary::after { content: "▾"; margin-left: auto; color: var(--mute); }
+.dsera[open] > summary::after { content: "▴"; }
+.dsera > summary h3 { flex: none; margin: 0; color: var(--accent); }
+.dsera > summary span { color: var(--mute); font-size: .9rem; }
+.dsup { margin: 12px 0 14px; }
+/* Phone: the table scrolls sideways under a fixed decade column, so each cell repeats its topic */
+@media (max-width: 760px) {
+  .dstable { overflow-x: auto; }
+  .dstable table { width: 820px; font-size: .86rem; }
+  .dstable thead { display: none; }
+  .dstable tbody tr:first-child > * { border-top: 0; }
+  .dstable tbody th { position: sticky; left: 0; z-index: 1; width: 92px; padding: 10px; background: var(--card2); }
+  .dstable .card.pic { width: 72px; }
+  .dstable td::before { content: attr(data-l); display: block; color: var(--accent2); font-size: .72rem; font-weight: 600; }
+}

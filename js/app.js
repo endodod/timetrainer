@@ -2227,6 +2227,8 @@
     const S = D.sheets[id], P = I.pick, clues = Object.assign({ icon: S.icon }, S.clues);
     const strand = D.timeline.strands.find(s => s.id === id);
     const name = x => LANG === 'de' && x.n_de ? x.n_de : x.n;
+    const cols = Object.keys(S.table);
+    const thumbPic = e => { const x = strand.eras.find(y => y.d === e.d).items[0]; return picCard(x, '', () => ({ title: `${decLabel(e.d)} · ${esc(name(x))}`, body: `<p>${esc(P(e))}</p>` })); };
     const pics = e => {
       const te = strand.eras.find(x => x.d === e.d), title = n => `${decLabel(e.d)} · ${esc(n)}`;
       const main = te.items.map(x => picCard(x, `<div class="cap">${x.k ? `<small class="kind">${t(KIND_L[x.k] || x.k)}</small>` : ''}<b>${esc(name(x))}</b>${x.y ? `<small>${esc(x.y)}</small>` : ''}</div>`,
@@ -2240,31 +2242,44 @@
       <p class="eyebrow">${t('Cheat sheets')}</p>${sheetTabs(tab)}<h1>${S.icon} ${esc(P(S.title))}</h1>
       <p class="sub about">${esc(P(S.about))}</p>
       ${S.src ? `<p class="sub small"><a href="${esc(S.src.url)}" target="_blank" rel="noopener">${esc(P(S.src))} ↗</a></p>` : ''}
-      <div class="chips"><a class="chip" href="#ds-clues" data-jump="ds-clues">💡 ${esc(P(S.clues.title))}</a>${S.eras.map(e => `<a class="chip" href="#ds-${e.d}" data-jump="ds-${e.d}">${decLabel(e.d)}</a>`).join('')}<a class="chip" href="#ds-lag" data-jump="ds-lag">⏳ ${t('Delay by region')}</a></div>
       <div class="sheettools"><input class="search" id="dsq" type="search" placeholder="${esc(t('Filter…'))}" autocomplete="off"></div>
-      <section class="plgroup" id="ds-clues" data-g>
+      <p class="sub small dshint">${t('Tap a decade for pictures and details.')}</p>
+      <div class="dstable" id="ds-table" tabindex="0" role="region" aria-label="${esc(P(S.title))}"><table>
+        <thead><tr><th scope="col">${t('Decade')}</th>${cols.map(k => `<th scope="col">${esc(P(S.table[k]))}</th>`).join('')}</tr></thead>
+        <tbody>${S.eras.map(e => `<tr data-d="${e.d}"><th scope="row"><button type="button" aria-controls="ds-${e.d}">${decLabel(e.d)}</button>${thumbPic(e)}</th>${cols.map(k => `<td data-l="${esc(P(S.table[k]))}">${esc(P(e.short[k]))}</td>`).join('')}</tr>`).join('')}</tbody>
+      </table></div>
+      <h2 class="dshead">${t('Every decade in detail')}</h2>
+      ${S.eras.map(e => { const [main, more] = pics(e); return `<details class="dsera" id="ds-${e.d}" data-d="${e.d}">
+        <summary><h3>${decLabel(e.d)}</h3><span>${esc(P(e))}</span></summary>
+        <div class="dspics">${main}</div>
+        <div class="dsparts">${e.parts.map(p => `<div class="dspart${p.k === 'mix' ? ' mix' : ''}"><h4>${esc(P(S.parts[p.k]))}</h4><p>${esc(P(p))}</p></div>`).join('')}</div>
+        ${more ? `<h4 class="dsmore">${t('More cars from these years')}</h4><div class="dspics">${more}</div>` : ''}
+        <button type="button" class="btn sm ghost dsup">▲ ${t('Back to the table')}</button></details>`; }).join('')}
+      <section class="plgroup" id="ds-clues">
         <h2>💡 ${esc(P(S.clues.title))}</h2><p class="pllead">${esc(P(S.clues.lead))}</p>
         <div class="plgrid fagrid">${S.clues.items.map(x => factTile(x, clues)).join('')}</div></section>
-      ${S.eras.map(e => { const [main, more] = pics(e); return `<section class="plgroup" id="ds-${e.d}" data-g>
-        <h2>${decLabel(e.d)}</h2><p class="pllead">${esc(P(e))}</p>
-        <div class="dspics">${main}</div>
-        <div class="dsparts">${e.parts.map(p => `<div class="dspart${p.k === 'mix' ? ' mix' : ''}" data-city><h3>${esc(P(S.parts[p.k]))}</h3><p>${esc(P(p))}</p></div>`).join('')}</div>
-        ${more ? `<h3 class="dsmore">${t('More cars from these years')}</h3><div class="dspics">${more}</div>` : ''}</section>`; }).join('')}
       <section class="plgroup" id="ds-lag">${lagBox(strand)}</section>
       <p class="sub empty" id="dsnone" hidden>${t('Nothing matches.')}</p>
     </section>`;
-    $$('[data-jump]').forEach(a => a.onclick = ev => { ev.preventDefault(); document.getElementById(a.dataset.jump).scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+    const jump = el => el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    $$('.dstable tbody tr').forEach(tr => tr.onclick = ev => {
+      if (ev.target.closest('.pic')) return; // the small picture opens large
+      const box = $('#ds-' + tr.dataset.d); box.open = true; jump(box);
+      $('summary', box).focus({ preventScroll: true });
+    });
+    $$('.dsup').forEach(b => b.onclick = () => jump($('#ds-table')));
+    // The filter looks at the short row, the full text and the picture names of a decade, and at each quick clue.
+    const has = (el, v) => el.textContent.toLowerCase().includes(v);
     $('#dsq').oninput = e => {
-      const v = e.target.value.trim().toLowerCase(); let any = false;
-      $$('[data-g]').forEach(gr => {
-        const whole = !v || $('h2', gr).textContent.toLowerCase().includes(v) || $('.pllead', gr).textContent.toLowerCase().includes(v);
-        // A match in the pictures' names keeps the whole decade.
-        const inPics = [...gr.querySelectorAll('.dspics .cap')].some(c => c.textContent.toLowerCase().includes(v));
-        let n = 0;
-        $$('[data-city]', gr).forEach(c => { const show = whole || inPics || c.textContent.toLowerCase().includes(v); c.hidden = !show; n += show; });
-        gr.hidden = !n; any = any || n > 0;
+      const v = e.target.value.trim().toLowerCase(); let eras = 0, tiles = 0;
+      $$('.dsera').forEach(box => {
+        const row = $(`.dstable tr[data-d="${box.dataset.d}"]`), show = has(row, v) || has(box, v);
+        row.hidden = box.hidden = !show; eras += show;
       });
-      $('#dsnone').hidden = any;
+      $$('#ds-clues [data-city]').forEach(c => { c.hidden = !has(c, v); tiles += !c.hidden; });
+      $('#ds-table').hidden = $('.dshead').hidden = $('.dshint').hidden = !eras;
+      $('#ds-clues').hidden = !tiles;
+      $('#dsnone').hidden = eras + tiles > 0;
     };
     loadLeads();
   }
