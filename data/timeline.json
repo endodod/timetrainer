@@ -39,8 +39,8 @@
     {
      "d": 1910,
      "y": "1908",
-     "en": "Tall, upright and black, spoked wheels, brass radiator. The first mass-produced car; open tourers dominate.",
-     "de": "Hoch, aufrecht und schwarz, Speichenräder, Messingkühler. Das erste Massenauto; offene Tourenwagen dominieren.",
+     "en": "Tall, upright and black, spoked wheels, brass radiator. The first car built on a moving assembly line (1913); open tourers dominate.",
+     "de": "Hoch, aufrecht und schwarz, Speichenräder, Messingkühler. Das erste Auto vom Fließband (1913); offene Tourenwagen dominieren.",
      "items": [
       {
        "n": "Ford Model T",
@@ -356,8 +356,8 @@
       "de": "Afrika, Indien, Naher Osten"
      },
      "v": "+15–30",
-     "en": "Imported used cars and long-lived local models (Hindustan Ambassador 1958–2014).",
-     "de": "Importierte Gebrauchtwagen und langlebige lokale Modelle (Hindustan Ambassador 1958–2014)."
+     "en": "Imported used cars and long-lived local models (Hindustan Ambassador 1957–2014).",
+     "de": "Importierte Gebrauchtwagen und langlebige lokale Modelle (Hindustan Ambassador 1957–2014)."
     }
    ],
    "sub": {
@@ -880,8 +880,8 @@
       {
        "n": "Small tilted hat",
        "n_de": "Kleiner Schräghut",
-       "w": "Beret",
-       "k": "wacc"
+       "k": "wacc",
+       "file": "File:Model De Decker met hoed, Bestanddeelnr 191-0516.jpg"
       },
       {
        "n": "Fedora",
@@ -911,9 +911,9 @@
       },
       {
        "n": "Turban / headscarf",
-       "w": "Turban",
        "n_de": "Turban / Kopftuch",
-       "k": "wacc"
+       "k": "wacc",
+       "file": "File:Detail, Women working at Douglas Aircraft (cropped).jpg"
       },
       {
        "n": "Homburg",
@@ -1155,9 +1155,9 @@
      "items": [
       {
        "n": "Wide-leg & oversized",
-       "w": "2020s in fashion",
        "n_de": "Weit & oversized",
-       "k": "wclothes"
+       "k": "wclothes",
+       "file": "File:20210206 171157 (2) Fashion in 2021.jpg"
       },
       {
        "n": "Athleisure",
@@ -1243,7 +1243,7 @@
       {
        "n": "British khaki (Boer War)",
        "n_de": "Britisches Khaki (Burenkrieg)",
-       "file": "File:Boer War Troops Sydney slnsw.jpg",
+       "file": "File:Boer War officers P03206.001.jpg",
        "k": "uniform"
       },
       {
@@ -1307,7 +1307,7 @@
       {
        "n": "Red Army (Civil War)",
        "n_de": "Rote Armee (Bürgerkrieg)",
-       "file": "File:Туркестанский офицер, когда похода не будет.jpg",
+       "file": "File:1918-guard detachment red army.jpg",
        "k": "uniform"
       },
       {
@@ -1460,7 +1460,7 @@
       {
        "n": "British DPM (Northern Ireland)",
        "n_de": "Britisch DPM (Nordirland)",
-       "file": "File:British Army roadblock 1988.jpg",
+       "w": "Disruptive Pattern Material",
        "k": "uniform"
       },
       {

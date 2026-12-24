@@ -127,8 +127,8 @@
      "n": "Oslo",
      "w": "Oslo",
      "c": "Norway",
-     "en": "Fjord, hills with forest, new glass waterfront (Opera, Barcode), fewer old buildings, green trams.",
-     "de": "Fjord, bewaldete Hügel, neue Glasfassaden am Wasser (Oper, Barcode), weniger Altbauten, Straßenbahnen.",
+     "en": "Fjord, hills with forest, new glass waterfront (Opera, Barcode), fewer old buildings, light blue trams.",
+     "de": "Fjord, bewaldete Hügel, neue Glasfassaden am Wasser (Oper, Barcode), weniger Altbauten, hellblaue Straßenbahnen.",
      "old": {
       "file": "File:Buss på nåværende Arbeidersamfunnets plass (Olaf Bulls plass), ca. 1960, Oslo byarkiv, A-40202 Ua 0008 092.jpg",
       "y": "c. 1960"
@@ -260,8 +260,8 @@
     "de": "Osteuropa"
    },
    "lead": {
-    "en": "Prague and Budapest are intact old cities on a river; Warsaw is rebuilt plus glass towers; Moscow and Kyiv have huge Stalinist blocks and golden domes in Cyrillic; Bucharest grey communist boulevards.",
-    "de": "Prag und Budapest sind intakte Altstädte am Fluss; Warschau ist wiederaufgebaut mit Glastürmen; Moskau und Kiew haben riesige stalinistische Blöcke und goldene Kuppeln mit kyrillischer Schrift; Bukarest graue sozialistische Boulevards."
+    "en": "Prague is an intact old city and Budapest a grand one repaired after 1945, both on a river; Warsaw is rebuilt plus glass towers; Moscow and Kyiv have huge Stalinist blocks and golden domes in Cyrillic; Bucharest grey communist boulevards.",
+    "de": "Prag ist eine intakte Altstadt und Budapest eine prächtige, nach 1945 instand gesetzte Stadt, beide am Fluss; Warschau ist wiederaufgebaut mit Glastürmen; Moskau und Kiew haben riesige stalinistische Blöcke und goldene Kuppeln mit kyrillischer Schrift; Bukarest graue sozialistische Boulevards."
    },
    "cities": [
     {
@@ -388,11 +388,11 @@
      "n": "Shanghai",
      "w": "Shanghai",
      "c": "China",
-     "en": "Pudong skyline (Pearl Tower, Shanghai Tower) facing the colonial Bund; before 1995 no skyline at all.",
-     "de": "Skyline von Pudong (Perlenturm, Shanghai Tower) gegenüber dem kolonialen Bund; vor 1995 gar keine Skyline.",
+     "en": "Pudong skyline (Pearl Tower, Shanghai Tower) facing the colonial Bund; before the 1990s only the Bund side had tall buildings.",
+     "de": "Skyline von Pudong (Perlenturm, Shanghai Tower) gegenüber dem kolonialen Bund; vor den 1990ern standen nur auf der Bund-Seite hohe Häuser.",
      "old": {
-      "file": "File:003shanghai waitan.jpg",
-      "y": "1960"
+      "file": "File:1967-04 1967年上海.jpg",
+      "y": "1967"
      }
     },
     {
@@ -552,8 +552,8 @@
      "en": "Opera House and Harbour Bridge, sandstone and iron-lace terrace houses, gum trees, bright light, drive on the left.",
      "de": "Opernhaus und Harbour Bridge, Sandstein- und Eisenspitzen-Reihenhäuser, Eukalyptus, grelles Licht, Linksverkehr.",
      "old": {
-      "file": "File:00 3178 Sydney, Australia.jpg",
-      "y": "1950s"
+      "file": "File:Sydney 1932.jpg",
+      "y": "1932"
      }
     },
     {

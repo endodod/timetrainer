@@ -405,7 +405,7 @@
    "r": 20,
    "g": "North America",
    "k": "Disaster",
-   "tell": "The huge zeppelin bursting into flames at its mooring mast; burnt skeleton frame on the airfield."
+   "tell": "The huge zeppelin bursting into flames as it came in to its mooring mast; burnt skeleton frame on the airfield."
   },
   {
    "n": "Kristallnacht",
@@ -652,7 +652,7 @@
    "r": 20,
    "g": "Europe",
    "k": "Sport",
-   "tell": "Old Wembley's twin towers, cinder track, spectators in post-war coats and trilbies, black-and-white."
+   "tell": "Old Wembley's twin towers, cinder track, spectators in post-war coats and trilbies, mostly black-and-white photos."
   },
   {
    "n": "Korean War",
@@ -1367,7 +1367,7 @@
     "Siege of Sarajevo"
    ],
    "f": 1992,
-   "t": 1995,
+   "t": 1996,
    "place": [
     "Sarajevo",
     43.86,
@@ -1758,7 +1758,7 @@
    "r": 10,
    "g": "Europe",
    "k": "Disaster",
-   "tell": "The spire burning and falling, crowds on the Seine quays filming on phones, scaffolding afterwards."
+   "tell": "The spire burning and falling, crowds on the Seine quays filming on phones, scaffolding on the roof before and after."
   },
   {
    "n": "COVID-19 lockdowns",

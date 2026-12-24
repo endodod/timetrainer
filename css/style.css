@@ -824,3 +824,20 @@ h2.grouphead small { color: var(--mute); font-size: .88rem; font-weight: 400; }
 .facap { color: var(--ink); font-weight: 600; text-align: center; background: var(--card); }
 .fapics .card.diag { display: flex; flex-direction: column; overflow: hidden; }
 .fapics .card.diag svg { width: 100%; height: 110px; display: block; }
+/* facts: year lists (Olympic hosts, World Cup and Tour de France winners) */
+.farows { list-style: none; margin: 10px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 0 18px; }
+.farows li { display: flex; gap: 10px; padding: 5px 0; border-top: 1px solid var(--line); font-size: .86rem; line-height: 1.35; }
+.farows b { flex: none; min-width: 2.6em; color: var(--accent); font-variant-numeric: tabular-nums; }
+@media (max-width: 600px) { .farows { grid-template-columns: 1fr 1fr; gap: 0 12px; } .farows li { flex-wrap: wrap; gap: 0 8px; } .farows b { flex-shrink: 1; } }
+
+/* Clothes and Cars cheat sheets: a strip of pictures, then the decade in detail */
+.decsheet .plgroup { scroll-margin-top: calc(var(--toph, 62px) + 12px); }
+.dspics { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin-bottom: 12px; }
+.dspics .card.pic img, .dspics .card.pic .ph { aspect-ratio: 4/3; }
+.dsparts { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
+.dspart { background: var(--card); border: 1px solid var(--line); border-radius: var(--r-sm); padding: 12px 14px; }
+.dspart[hidden] { display: none; }
+.dspart h3 { margin: 0 0 4px; font-size: .95rem; }
+.dspart p { margin: 0; color: var(--mute); font-size: .9rem; line-height: 1.5; }
+.dspart.mix { border-left: 3px solid var(--accent); }
+.dsmore { margin: 14px 0 8px; font-size: .95rem; color: var(--mute); }

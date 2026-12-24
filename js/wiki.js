@@ -225,6 +225,16 @@
   const blocked = im => !!im && (BLOCKED.has(picId(im.file)) || (!!im.link && BLOCKED.has(picId(im.link))));
   const allowed = list => (list || []).filter(im => !blocked(im));
 
+  /* ---------- local copies of the pictures the site always shows ----------
+   * data/local.js (made by tools/fetch_images.py) lists the Commons files with a copy in img/fixed/ and the article or
+   * category each one stands for. Both return { src, file } or null, in which case the picture loads live. */
+  const local = window.TT_LOCAL || { files: {}, leads: {}, cats: {} };
+  function localFile(file) {
+    let n = String(file || '').replace(/^File:/, '').replace(/_/g, ' ').trim(); n = n.charAt(0).toUpperCase() + n.slice(1);
+    return local.files[n] && !BLOCKED.has(n) ? { src: local.files[n], file: 'File:' + n } : null;
+  }
+  const localLead = (title, cat) => localFile(local.leads[title] || local.cats[cat]);
+
   function fileUrl(file) {
     if (!file) return null;
     const f = file.startsWith('File:') ? file : 'File:' + file;
@@ -237,6 +247,6 @@
     lead: title => lead(title).then(im => blocked(im) ? null : im),
     gallery: (title, opts) => gallery(title, opts).then(allowed),
     category: (cat, opts) => category(cat, opts).then(allowed),
-    blocked, fileUrl, clearCache, cacheSize, health
+    localFile, localLead, blocked, fileUrl, clearCache, cacheSize, health
   };
 })();

@@ -12,8 +12,12 @@ window.I18N = (function () {
     // header, footer
     'Train': 'Training', 'Cheat sheets': 'Spickzettel', 'Progress': 'Fortschritt', 'Timeline': 'Zeitstrahl', 'Map': 'Karte',
     'unofficial fan training tool, not affiliated with TimeGuessr.': 'inoffizielles Fan-Trainingstool, nicht mit TimeGuessr verbunden.',
+    'Sources of the menu and cheat-sheet pictures': 'Quellen der Menü- und Spickzettel-Bilder',
     'Pictures load live from Wikimedia Commons, the Library of Congress and Europeana photo archives (click a picture\'s credit for its source and licence). Maps © OpenStreetMap contributors.':
       'Bilder werden live von Wikimedia Commons, der Library of Congress und Europeana-Fotoarchiven geladen (Klick auf die Bildquelle zeigt Herkunft und Lizenz). Karten © OpenStreetMap-Mitwirkende.',
+    'Many Full round photos come from': 'Viele Fotos der Ganzen Runde stammen von',
+    'They load directly from PastVu, keep its watermark and link to their PastVu page. The rights stay with their owners.':
+      'Sie werden direkt von PastVu geladen, behalten das Wasserzeichen und verlinken auf ihre PastVu-Seite. Die Rechte bleiben bei den Inhabern.',
     'Language': 'Sprache',
     // home
     'Training ground for TimeGuessr': 'Trainingsplatz für TimeGuessr',
@@ -122,6 +126,7 @@ window.I18N = (function () {
       'Grobe Schätzung: wie viele Jahre ein Look später auf der Straße ankommt als dort, wo er begann. Im Foto gibt das Neueste, das du siehst, trotzdem das frühestmögliche Jahr.',
     'Uniform': 'Uniform', 'Helmet': 'Helm', 'Rifle': 'Gewehr', 'Truck': 'Lkw', 'Beard': 'Bart', "Women's clothes": 'Frauenkleidung', "Men's clothes": 'Männerkleidung', "Women's accessory": 'Frauen-Accessoire', "Men's accessory": 'Männer-Accessoire', 'Scroll over a strand to move through time.': 'Scrolle über einem Strahl, um durch die Zeit zu wandern.',
     'Old': 'Früher', 'Today': 'Heute', 'Click a picture to see it big.': 'Klicke ein Bild, um es groß zu sehen.',
+    '👗 Clothes': '👗 Kleidung', '🚗 Cars': '🚗 Autos', '👗 Clothes: decade by decade': '👗 Kleidung: Jahrzehnt für Jahrzehnt', '🚗 Cars: decade by decade': '🚗 Autos: Jahrzehnt für Jahrzehnt', 'More detail ▶': 'Mehr Details ▶', 'More cars from these years': 'Weitere Autos aus diesen Jahren',
     '📅 Timeline': '📅 Zeitstrahl', '🗺️ Map': '🗺️ Karte',
     'Jump to': 'Springe zu', 'Show all three': 'Alle drei zeigen',
     // map
@@ -140,7 +145,7 @@ window.I18N = (function () {
   // Mode names, descriptions and question types.
   const MODES_DE = {
     review: { title: 'Verpasste Fotos', blurb: 'Die Fotos aus Ganze Runde und Epochen-Mix, bei denen du schlecht warst. Richtig (oder nah dran) und es verlässt den Stapel; wieder daneben und es kommt öfter.', types: { round: 'Ganze-Runde-Fotos (Jahr + Ort)', era: 'Epochen-Mix-Fotos (nur Jahr)' } },
-    round: { title: 'Ganze Runde', blurb: 'Das echte Spiel: ein Alltagsfoto von irgendwo auf der Welt, 1900 bis heute, aus echten Fotoarchiven (Library of Congress, europäische Archive über Europeana, Wikimedia Commons). Rate das Jahr UND setze einen Pin, gewertet wie bei TimeGuessr (bis zu 5.000 + 5.000 pro Runde).', types: { full: 'Jahr + Ort (TimeGuessr-Wertung)' } },
+    round: { title: 'Ganze Runde', blurb: 'Das echte Spiel: ein Alltagsfoto von irgendwo auf der Welt, 1900 bis heute. Jedes Foto wurde vorher geprüft: Es enthält Hinweise auf Jahr und Ort. Fotos bis 2000 stammen meist von PastVu (pastvu.com), spätere von Wikimedia Commons. Rate das Jahr UND setze einen Pin, gewertet wie bei TimeGuessr (bis zu 5.000 + 5.000 pro Runde).', types: { full: 'Jahr + Ort (TimeGuessr-Wertung)' } },
     cars: { title: 'Autos', blurb: 'Wann kam dieses Modell heraus? In Straßenszenen bestimmt das neueste Auto das frühestmögliche Jahr.', types: { year: 'Baujahr (Schieberegler)' } },
     outfits: { title: 'Outfits', blurb: 'Rate das Jahr anhand von Kleidung, Frisur und Fotostil. Modebilder nach Jahrzehnt.', types: { mix: 'Gemischt: beide Bildsätze', year: 'Genaues Jahr (tausende datierte Commons-Bilder)', articles: 'Klassischer Satz (Wikipedia-Modeartikel)' } },
     languages: { title: 'Sprachen', blurb: 'Lies die Schilder und nenne die Sprache: Spanien vs. Lateinamerika, Portugal vs. Brasilien, Nordisch, Kyrillisch, Osteuropa, Asien…', types: { mix: 'Gemischt: wählen & tippen', lang: 'Welche Sprache? (4 Optionen)', type: 'Sprachnamen tippen (englisch, ohne Optionen)' } },
@@ -187,7 +192,14 @@ window.I18N = (function () {
     Mongolia: 'Mongolei', Australia: 'Australien', 'New Zealand': 'Neuseeland', Tuvalu: 'Tuvalu', 'South Africa': 'Südafrika', Kenya: 'Kenia', Nigeria: 'Nigeria',
     Ghana: 'Ghana', Senegal: 'Senegal', Morocco: 'Marokko', Tunisia: 'Tunesien', Egypt: 'Ägypten', Ethiopia: 'Äthiopien', Tanzania: 'Tansania', Uganda: 'Uganda',
     Rwanda: 'Ruanda', Botswana: 'Botswana', Namibia: 'Namibia', Israel: 'Israel', Jordan: 'Jordanien', Lebanon: 'Libanon', 'United Arab Emirates': 'Vereinigte Arabische Emirate',
-    'Saudi Arabia': 'Saudi-Arabien', Qatar: 'Katar', Iran: 'Iran', Iraq: 'Irak'
+    'Saudi Arabia': 'Saudi-Arabien', Qatar: 'Katar', Iran: 'Iran', Iraq: 'Irak',
+    'Vatican City': 'Vatikanstadt', Armenia: 'Armenien', Azerbaijan: 'Aserbaidschan', Jamaica: 'Jamaika', 'Dominican Republic': 'Dominikanische Republik', 'The Bahamas': 'Bahamas', 'Trinidad and Tobago': 'Trinidad und Tobago',
+    'Antigua and Barbuda': 'Antigua und Barbuda', 'Saint Kitts and Nevis': 'St. Kitts und Nevis', 'Saint Lucia': 'St. Lucia', 'Saint Vincent and the Grenadines': 'St. Vincent und die Grenadinen', Cambodia: 'Kambodscha', 'East Timor': 'Osttimor', Fiji: 'Fidschi',
+    Kyrgyzstan: 'Kirgisistan', Maldives: 'Malediven', 'Marshall Islands': 'Marshallinseln', Micronesia: 'Mikronesien', 'North Korea': 'Nordkorea', 'Papua New Guinea': 'Papua-Neuguinea', 'Solomon Islands': 'Salomonen',
+    Tajikistan: 'Tadschikistan', Uzbekistan: 'Usbekistan', Algeria: 'Algerien', Cameroon: 'Kamerun', 'Cape Verde': 'Kap Verde', 'Central African Republic': 'Zentralafrikanische Republik', Chad: 'Tschad',
+    Comoros: 'Komoren', 'Democratic Republic of the Congo': 'DR Kongo', Djibouti: 'Dschibuti', 'Equatorial Guinea': 'Äquatorialguinea', Gabon: 'Gabun', 'Ivory Coast': 'Elfenbeinküste', Libya: 'Libyen',
+    Madagascar: 'Madagaskar', Mauritania: 'Mauretanien', Mozambique: 'Mosambik', Palestine: 'Palästina', 'Republic of the Congo': 'Republik Kongo', 'São Tomé and Príncipe': 'São Tomé und Príncipe', Seychelles: 'Seychellen',
+    'South Sudan': 'Südsudan', Syria: 'Syrien', Yemen: 'Jemen', Zambia: 'Sambia', Zimbabwe: 'Simbabwe'
   };
 
   // t('Round {r}', { r: 3 }): the German text if there is one, with {name} filled in.

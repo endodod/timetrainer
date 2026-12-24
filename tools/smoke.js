@@ -49,7 +49,7 @@ async function playToEnd(p, hash, answer) {
   const modes = await p.$$eval('.card.mode', as => as.map(a => a.getAttribute('href').split('/').pop()));
   if (modes.length < 10) fail(`home page lists only ${modes.length} modes`);
   const learn = ['cars', 'outfits', 'plates', 'landmarks', 'architecture', 'houses', 'people', 'events', 'tech', 'hair', 'domains', 'flags', 'languages'];
-  const pages = ['#/', '#/sheets/zeitstrahl', '#/sheets/karte', '#/sheets/orte', '#/sheets/eras', '#/stats', '#/mode/review'].concat(modes.map(m => '#/mode/' + m), learn.map(m => '#/learn/' + m));
+  const pages = ['#/', '#/sheets/zeitstrahl', '#/sheets/karte', '#/sheets/orte', '#/sheets/kleidung', '#/sheets/autos', '#/sheets/eras', '#/stats', '#/mode/review'].concat(modes.map(m => '#/mode/' + m), learn.map(m => '#/learn/' + m));
   for (const h of pages) {
     await check(h, async () => {
       await p.goto(BASE + h);
@@ -110,12 +110,45 @@ async function playToEnd(p, hash, answer) {
     await p.fill('#plq', 'tram');
     const tram = await p.$$eval('.plcity:not([hidden])', c => c.length);
     if (!(cities > 30 && tram >= 1 && tram < cities)) throw new Error(`places: ${cities} cities, ${tram} for "tram"`);
+    await p.goto(BASE + '#/sheets/fakten');
+    if ((await p.$$eval('#fa-sports .farows', l => l.filter(x => x.children.length >= 20).length)) !== 4) throw new Error('sports section lacks a year list');
+    await p.fill('#faq', 'Lillehammer');
+    const hits = await p.$$eval('.facard:not([hidden]) h3', h => h.map(x => x.textContent));
+    if (hits.length !== 1 || !/Winter/.test(hits[0])) throw new Error('facts search for Lillehammer: ' + hits.join(', '));
+    for (const s of ['kleidung', 'autos']) {
+      await p.goto(BASE + '#/sheets/' + s);
+      await p.waitForSelector('#ds-2020');
+      const n = await p.$$eval('.dsparts', d => d.filter(x => x.children.length >= 5).length);
+      const bare = await p.$$eval('.pllead + .dspics', d => d.filter(x => x.children.length < 3).length);
+      if (n !== 13 || bare) throw new Error(`${s}: ${n} detailed decades, ${bare} without pictures`);
+    }
+    await p.fill('#dsq', 'Trabant');
+    const trab = await p.$$eval('.plgroup[data-g]:not([hidden]) h2', h => h.map(x => x.textContent));
+    if (!trab.includes('1960s') || trab.includes('1920s')) throw new Error('cars sheet search for Trabant: ' + trab.join(', '));
+  });
+
+  await check('Full round: five different checked photos, credited to their source', async () => {
+    const png = Buffer.from(PIXEL.split(',')[1], 'base64');
+    await ctx.route(/pastvu\.com|wikimedia\.org/, r => r.fulfill({ contentType: 'image/png', body: png }));
+    const seen = new Set();
+    await p.goto(BASE + '#/play/round?n=5&t=1');
+    for (let i = 0; i < 5; i++) { // no map offline, so the 1-second timer ends each round
+      await p.waitForSelector('#go', { timeout: 20000 });
+      seen.add(await p.$eval('.media img', im => im.src));
+      await p.waitForSelector('#next', { timeout: 8000 });
+      const href = await p.$eval('.credits a', a => a.href);
+      if (!/^https:\/\/(pastvu\.com\/p\/\d+|commons\.wikimedia\.org|www\.loc\.gov|.*europeana)/.test(href)) throw new Error('no source link: ' + href);
+      await p.click('#next');
+    }
+    if (seen.size !== 5) throw new Error(`only ${seen.size} different photos`);
+    await p.waitForSelector('.result');
+    if (!(await p.$('.foot a[href="https://pastvu.com"]'))) throw new Error('no PastVu notice');
   });
 
   await check('German interface', async () => {
     await p.evaluate(() => localStorage.setItem('tt_lang', 'de'));
     await p.reload();
-    for (const h of ['#/', '#/mode/cars', '#/sheets/zeitstrahl', '#/sheets/karte', '#/sheets/orte', '#/stats']) {
+    for (const h of ['#/', '#/mode/cars', '#/sheets/zeitstrahl', '#/sheets/karte', '#/sheets/orte', '#/sheets/fakten', '#/sheets/kleidung', '#/sheets/autos', '#/stats']) {
       await p.goto(BASE + h); await p.waitForSelector('main#app > *', { timeout: 5000 });
     }
     await p.goto(BASE + '#/'); await p.reload();

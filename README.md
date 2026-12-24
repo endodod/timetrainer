@@ -6,7 +6,7 @@ Picture-based training for **TimeGuessr** (1900–today), made for practising 2v
 
 | Mode | What you see | What you answer |
 |---|---|---|
-| 🌍 Full round | One everyday photo taken in a given year, from real photo archives (see [Photo sources](#photo-sources)): US photos mostly from the Library of Congress, European ones mostly from Europeana's photo archives, the rest of the world from Wikimedia Commons "*year* in *country*" categories. 59 countries and former states (Soviet Union, Yugoslavia, Czechoslovakia, Russian Empire…), 1900 to last year | **Year and place**, like a real TimeGuessr round: drag the time scale and drop a pin. Scored like TimeGuessr, up to 5,000 + 5,000 per round (5 rounds = 50,000). Geotagged photos are scored to the exact spot; US photos to their city (big cities) or state; otherwise anywhere in the country counts as the right place |
+| 🌍 Full round | One everyday photo that was looked at first and has clues for both its year and its place (`data/checked.json`), 1900 to last year. Photos up to 2000 come mostly from PastVu, later ones from Wikimedia Commons (see [Growing the Full round](#growing-the-full-round)) | **Year and place**, like a real TimeGuessr round: drag the time scale and drop a pin. Scored like TimeGuessr, up to 5,000 + 5,000 per round (5 rounds = 50,000). Geotagged photos are scored to the exact spot; US photos to their city (big cities) or state; otherwise anywhere in the country counts as the right place |
 | 🚗 Cars | Photo of a car model (143 everyday models, 1901–2024, incl. Eastern Bloc, Latin America, India) | Launch year (slider) |
 | 👗 Outfits | Thousands of pictures from the Commons *Fashion in 1900 … Fashion in 2025* categories (exact year), or the classic Wikipedia *fashion by decade* set; optional era focus (1900–1945, 1945–1980, 1980–2000, 2000–today) | Year (slider; narrowed to the decade when focusing), from the exact-year set, the classic set or both mixed (default) |
 | 🔤 Languages | Street signs in 54 languages: Spain vs Latin America, Portugal vs Brazil, Nordic, Baltic, Cyrillic, Central/Eastern Europe, East/South/Southeast Asia, Middle East | Mixed (default), language (4 choices from the same family), or **type the language name**: right variant 1000, right language but wrong variant (e.g. Spain vs Latin America) 700, same family 250; aliases and small typos accepted |
@@ -19,7 +19,7 @@ Picture-based training for **TimeGuessr** (1900–today), made for practising 2v
 | 💇 Haircuts | 32 hairstyles, moustaches and beards (Gibson Girl updo, flapper bob, finger waves, victory rolls, beehive, Beatles mop-top, afro, Farrah flick, punk mohawk, Jheri curl, mullet, frosted tips, man bun, handlebar and pencil moustaches…). Only photos dated to the style's own era are used, because most Commons photos of retro styles are modern shots of vintage fans | When it was in fashion (time scale; styles that came back, like the undercut, score in both eras) or its name (4 choices) |
 | 🌐 Domain endings | Web addresses on shop signs, vans, posters and banners for 95 countries, incl. second-level endings (.co.uk, .com.br, .co.jp, .com.au…) and traps (.co, .me, .tv) | Which country (4 choices), where it is (map pin), or the ending of a given country (4 choices). No network needed: the signs are drawn in the page |
 | 🚦 Traffic | Road signs, markings, stop signs and traffic lights from 39 countries' *Road signs in …* Wikipedia articles (`data/traffic.json`) | Which country (4 choices from the same region) or where (map pin); the answer explains the country's tells (yellow vs white centre lines, ALTO/PARE/ARRÊT, mph, horizontal lights…) |
-| 🏳️ Flags | Today's flags of 95 countries plus 32 old flags that date a photo (Soviet Union, DDR, Yugoslavia, 48-star USA, Canada's Red Ensign, Franco's Spain, Zaire, Rhodesia, the Shah's Iran, British Hong Kong…) | Whose flag (4 choices), where it is flown (map pin), and for old flags when it was in use (time scale) or whose it was |
+| 🏳️ Flags | Today's flags of all 193 UN members plus Vatican City, Palestine, Kosovo, Taiwan and Hong Kong, and 32 old flags that date a photo (Soviet Union, DDR, Yugoslavia, 48-star USA, Canada's Red Ensign, Franco's Spain, Zaire, Rhodesia, the Shah's Iran, British Hong Kong…) | Whose flag (4 choices), where it is flown (map pin), and for old flags when it was in use (time scale) or whose it was |
 | 🎞️ Era mix | Everyday photos from one year, from the Library of Congress, about 70 European photo archives via Europeana, and Wikimedia Commons (*Fashion in YEAR* and *YEAR in COUNTRY* categories) | The year (time scale), from one picture or from four pictures of the same year at once |
 
 * **TimeGuessr scoring (Full round):** TimeGuessr doesn't publish its formulas. The site uses the curves a fan project fitted to in-game results
@@ -33,7 +33,9 @@ Picture-based training for **TimeGuessr** (1900–today), made for practising 2v
   * *📅 Timeline (Zeitstrahl):* one strand each for cars, hairstyles, clothes and the military (helmet, uniform, main rifle and truck),
     with 2–4 pictures stacked per decade (1900s → 2020s) and a short note. Click and drag a strand to move through time; the chapters (cars, hair, clothes, military) sit in a third header bar. Each strand ends with an estimate of how
     many years late a look reaches other regions (e.g. cars +10–20 years in the Eastern Bloc).
-  * *🗺️ Map (Karte):* flags, domain endings and languages of 99 countries on a zoomable map, with a searchable list.
+  * *👗 Clothes* and *🚗 Cars:* quick dating clues, then every decade in detail (who wears what, body shapes, lights, bumpers, colours,
+    typical cars by country and what to confuse it with), with the timeline's pictures and every model from the car gallery.
+  * *🗺️ Map (Karte):* flags, domain endings and languages of 198 countries on a zoomable map, with a searchable list.
     Two modes: each country filled with its flag, or each country coloured by language (a language spoken in several countries
     has the same colour everywhere; click a language to colour every country where it is spoken). Country outlines come from
     Natural Earth and live in `data/world.js` (rebuild with `python3 tools/make_world.py`).
@@ -70,13 +72,15 @@ cd timetrainer && python3 -m http.server 8000
 
 then open <http://localhost:8000>. It also works on GitHub Pages.
 
-Images are loaded live from Wikipedia / Wikimedia Commons, the Library of Congress and Europeana the first time you open a mode, then cached in
+The pictures that are always the same (home page and mode covers, cheat sheets, flags and most learn-gallery cards) are stored in
+[`img/fixed/`](img/fixed/) and appear at once; author, licence and source of each are in [`CREDITS.md`](img/fixed/CREDITS.md).
+The quiz pictures are loaded live from Wikipedia / Wikimedia Commons, the Library of Congress and Europeana the first time you open a mode, then cached in
 your browser. If nothing loads, check that an ad/privacy blocker isn't blocking `wikipedia.org`, `loc.gov` or `europeana.eu`.
 
 ## Photo sources
 
-The year-and-place modes (🌍 Full round, 🎞️ Era mix) use photos that were taken in that year, from free archives that
-need no sign-up and allow requests from the browser:
+🎞️ Era mix uses photos that were taken in that year, from free archives that need no sign-up and allow requests from the
+browser:
 
 | Source | What it has | How it's used |
 |---|---|---|
@@ -93,10 +97,28 @@ The Europeana Search API uses its public demo key (`api2demo`) out of the box. I
 personal key at <https://pro.europeana.eu/page/get-api> and set it in `js/sources.js` (or, for one browser,
 `localStorage.setItem('tt_eu_key', 'YOUR_KEY')`). Archives are listed in `EU_ARCHIVES` in `js/sources.js`.
 
+## Growing the Full round
+
+Full rounds only play checked photos. `tools/round_pics.py` finds candidates where the collection is thinnest (region and
+decade), puts 12 on a sheet with their answers, and remembers what was kept or rejected, so no photo is looked at twice:
+
+```bash
+python3 tools/round_pics.py status              # checked photos per region and decade
+python3 tools/round_pics.py collect 72          # new batch in tools/.cache/round/bNNN/ (stops after 90 seconds)
+python3 tools/round_pics.py keep b001 2,5,9-12  # keep these, reject the rest, rebuild the bundle
+```
+
+Keep a photo only if it is sharp, shows something that dates it (cars, clothes, shops, street furniture) and something that
+places it (signs, plates, architecture, a landmark), and doesn't print its own year or place as a caption.
+
+[PastVu](https://pastvu.com) photos have no open licence. The site loads them straight from PastVu (never copy one into the
+repo), leaves the watermark on, credits each one with a link to its PastVu page and names PastVu in the footer. To take one
+out, delete its line from `data/checked.json` and rebuild the bundle.
+
 ## Editing content
 
 All content is in `data/*.json` (`cars`, `outfits`, `languages`, `plates`, `landmarks`, `military`, `general`, `architecture`, `eras`, `houses`, `transport`, `timeline`, `places`, …).
-Interface text and its German translation are in `js/i18n.js`; `timeline.json` and `places.json` hold their text in both languages (`en`, `de`), and each country in `countries.json` lists its languages (`langs`, main language first).
+Interface text and its German translation are in `js/i18n.js`; `timeline.json`, `places.json`, `facts.json` and `sheets.json` (the Clothes and Cars cheat sheets, whose pictures come from the timeline and the car gallery) hold their text in both languages (`en`, `de`), and each country in `countries.json` lists its languages (`langs`, main language first).
 `houses.json` (everyday buildings), `transport.json`, `military.json`, `people.json` and `hair.json` are generated by `tools/make_houses.py`, `make_transport.py`, `make_military.py`, `make_people.py` and `make_hair.py`: edit those scripts, then run them.
 `python3 tools/check_pics.py` counts the pictures behind every building type, vehicle, uniform and person (and shows which regions and decades are covered); it reads the normal Wikipedia/Commons pages, so it works where the API is rate-limited.
 `eras.json` holds the decade-by-decade tells behind the *Why this date?* explanations.
@@ -110,6 +132,17 @@ python3 tools/check_data.py
 ```bash
 python3 tools/build_data.py
 ```
+
+After adding or changing a cheat-sheet picture, cover, flag or learn-gallery item, copy the new pictures into `img/fixed/`
+(needs Pillow; until then the new picture simply loads live):
+
+```bash
+python3 tools/fetch_images.py --sheet
+```
+
+It also updates `data/local.js` (which picture has a copy), `img/fixed/sources.json` and `CREDITS.md`, removes copies no longer used, and with
+`--sheet` writes contact sheets to `tools/.cache/` to look through. Wikimedia limits how fast it answers, so a full run takes a while; it can be
+stopped and started again.
 
 Map coordinates for landmarks and buildings (`lat`, `lon`) come from each item's Wikipedia article. After adding items, refresh them with:
 
