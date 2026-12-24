@@ -1,8 +1,8 @@
 {
  "title": "Facts",
  "about": {
-  "en": "The quick facts that settle a guess: which side people drive on, what licence plates look like, when famous buildings appeared and when flags, borders and technology changed.",
-  "de": "Die schnellen Fakten, die einen Tipp entscheiden: auf welcher Seite gefahren wird, wie Kennzeichen aussehen, wann berühmte Bauwerke entstanden und wann sich Flaggen, Grenzen und Technik änderten."
+  "en": "The quick facts that settle a guess: which side people drive on, what licence plates look like, when famous buildings appeared, when flags, borders and technology changed, and who hosted or won the big sports events.",
+  "de": "Die schnellen Fakten, die einen Tipp entscheiden: auf welcher Seite gefahren wird, wie Kennzeichen aussehen, wann berühmte Bauwerke entstanden, wann sich Flaggen, Grenzen und Technik änderten und wer die großen Sportereignisse ausrichtete oder gewann."
  },
  "sections": [
   {
@@ -566,6 +566,541 @@
      "w": "Electric kick scooter",
      "en": "Rental e-scooters on city pavements from 2017–2019.",
      "de": "Leih-E-Scooter auf Gehwegen ab 2017–2019."
+    }
+   ]
+  },
+  {
+   "id": "sports",
+   "icon": "🏅",
+   "title": {
+    "en": "Sports events",
+    "de": "Sportereignisse"
+   },
+   "lead": {
+    "en": "Banners, rings and jerseys often name the event: match the host city or the winner to the year.",
+    "de": "Banner, Ringe und Trikots verraten oft das Ereignis: Gastgeber oder Sieger führen direkt zum Jahr."
+   },
+   "items": [
+    {
+     "n": "Summer Olympics: host cities",
+     "n_de": "Olympische Sommerspiele: Gastgeber",
+     "en": "Every four years. No Games in 1916, 1940 and 1944 (world wars). Tokyo 2020 took place in 2021 but kept the name “2020”. The 1956 riding events were held in Stockholm.",
+     "de": "Alle vier Jahre. Keine Spiele 1916, 1940 und 1944 (Weltkriege). Tokio 2020 fand 2021 statt, behielt aber den Namen „2020“. Die Reitwettbewerbe 1956 waren in Stockholm.",
+     "rows": [
+      [
+       "1896",
+       "Athens",
+       "Athen"
+      ],
+      [
+       "1900",
+       "Paris"
+      ],
+      [
+       "1904",
+       "St. Louis"
+      ],
+      [
+       "1908",
+       "London"
+      ],
+      [
+       "1912",
+       "Stockholm"
+      ],
+      [
+       "1920",
+       "Antwerp",
+       "Antwerpen"
+      ],
+      [
+       "1924",
+       "Paris"
+      ],
+      [
+       "1928",
+       "Amsterdam"
+      ],
+      [
+       "1932",
+       "Los Angeles"
+      ],
+      [
+       "1936",
+       "Berlin"
+      ],
+      [
+       "1948",
+       "London"
+      ],
+      [
+       "1952",
+       "Helsinki"
+      ],
+      [
+       "1956",
+       "Melbourne"
+      ],
+      [
+       "1960",
+       "Rome",
+       "Rom"
+      ],
+      [
+       "1964",
+       "Tokyo",
+       "Tokio"
+      ],
+      [
+       "1968",
+       "Mexico City",
+       "Mexiko-Stadt"
+      ],
+      [
+       "1972",
+       "Munich",
+       "München"
+      ],
+      [
+       "1976",
+       "Montreal"
+      ],
+      [
+       "1980",
+       "Moscow",
+       "Moskau"
+      ],
+      [
+       "1984",
+       "Los Angeles"
+      ],
+      [
+       "1988",
+       "Seoul"
+      ],
+      [
+       "1992",
+       "Barcelona"
+      ],
+      [
+       "1996",
+       "Atlanta"
+      ],
+      [
+       "2000",
+       "Sydney"
+      ],
+      [
+       "2004",
+       "Athens",
+       "Athen"
+      ],
+      [
+       "2008",
+       "Beijing",
+       "Peking"
+      ],
+      [
+       "2012",
+       "London"
+      ],
+      [
+       "2016",
+       "Rio de Janeiro"
+      ],
+      [
+       "2021",
+       "Tokyo (“Tokyo 2020”)",
+       "Tokio („Tokyo 2020“)"
+      ],
+      [
+       "2024",
+       "Paris"
+      ],
+      [
+       "2028",
+       "Los Angeles"
+      ],
+      [
+       "2032",
+       "Brisbane"
+      ]
+     ]
+    },
+    {
+     "n": "Winter Olympics: host cities",
+     "n_de": "Olympische Winterspiele: Gastgeber",
+     "en": "Same year as the Summer Games until 1992, then moved to the even years in between from 1994. No Games in 1940 and 1944.",
+     "de": "Bis 1992 im selben Jahr wie die Sommerspiele, seit 1994 um zwei Jahre versetzt. Keine Spiele 1940 und 1944.",
+     "rows": [
+      [
+       "1924",
+       "Chamonix"
+      ],
+      [
+       "1928",
+       "St. Moritz"
+      ],
+      [
+       "1932",
+       "Lake Placid"
+      ],
+      [
+       "1936",
+       "Garmisch-Partenkirchen"
+      ],
+      [
+       "1948",
+       "St. Moritz"
+      ],
+      [
+       "1952",
+       "Oslo"
+      ],
+      [
+       "1956",
+       "Cortina d’Ampezzo"
+      ],
+      [
+       "1960",
+       "Squaw Valley"
+      ],
+      [
+       "1964",
+       "Innsbruck"
+      ],
+      [
+       "1968",
+       "Grenoble"
+      ],
+      [
+       "1972",
+       "Sapporo"
+      ],
+      [
+       "1976",
+       "Innsbruck"
+      ],
+      [
+       "1980",
+       "Lake Placid"
+      ],
+      [
+       "1984",
+       "Sarajevo"
+      ],
+      [
+       "1988",
+       "Calgary"
+      ],
+      [
+       "1992",
+       "Albertville"
+      ],
+      [
+       "1994",
+       "Lillehammer"
+      ],
+      [
+       "1998",
+       "Nagano"
+      ],
+      [
+       "2002",
+       "Salt Lake City"
+      ],
+      [
+       "2006",
+       "Turin"
+      ],
+      [
+       "2010",
+       "Vancouver"
+      ],
+      [
+       "2014",
+       "Sochi",
+       "Sotschi"
+      ],
+      [
+       "2018",
+       "Pyeongchang"
+      ],
+      [
+       "2022",
+       "Beijing",
+       "Peking"
+      ],
+      [
+       "2026",
+       "Milan & Cortina",
+       "Mailand & Cortina"
+      ],
+      [
+       "2030",
+       "French Alps",
+       "Französische Alpen"
+      ],
+      [
+       "2034",
+       "Utah"
+      ]
+     ]
+    },
+    {
+     "n": "World Cup: host → winner",
+     "n_de": "Fußball-WM: Gastgeber → Sieger",
+     "en": "Men’s football World Cup, every four years. No tournament in 1942 and 1946. Played in June and July, except Qatar 2022 (November and December).",
+     "de": "Fußball-WM der Männer, alle vier Jahre. Kein Turnier 1942 und 1946. Gespielt im Juni und Juli, außer Katar 2022 (November und Dezember).",
+     "rows": [
+      [
+       "1930",
+       "Uruguay → Uruguay"
+      ],
+      [
+       "1934",
+       "Italy → Italy",
+       "Italien → Italien"
+      ],
+      [
+       "1938",
+       "France → Italy",
+       "Frankreich → Italien"
+      ],
+      [
+       "1950",
+       "Brazil → Uruguay",
+       "Brasilien → Uruguay"
+      ],
+      [
+       "1954",
+       "Switzerland → West Germany",
+       "Schweiz → Westdeutschland"
+      ],
+      [
+       "1958",
+       "Sweden → Brazil",
+       "Schweden → Brasilien"
+      ],
+      [
+       "1962",
+       "Chile → Brazil",
+       "Chile → Brasilien"
+      ],
+      [
+       "1966",
+       "England → England"
+      ],
+      [
+       "1970",
+       "Mexico → Brazil",
+       "Mexiko → Brasilien"
+      ],
+      [
+       "1974",
+       "West Germany → West Germany",
+       "Westdeutschland → Westdeutschland"
+      ],
+      [
+       "1978",
+       "Argentina → Argentina",
+       "Argentinien → Argentinien"
+      ],
+      [
+       "1982",
+       "Spain → Italy",
+       "Spanien → Italien"
+      ],
+      [
+       "1986",
+       "Mexico → Argentina",
+       "Mexiko → Argentinien"
+      ],
+      [
+       "1990",
+       "Italy → West Germany",
+       "Italien → Westdeutschland"
+      ],
+      [
+       "1994",
+       "USA → Brazil",
+       "USA → Brasilien"
+      ],
+      [
+       "1998",
+       "France → France",
+       "Frankreich → Frankreich"
+      ],
+      [
+       "2002",
+       "Japan & South Korea → Brazil",
+       "Japan & Südkorea → Brasilien"
+      ],
+      [
+       "2006",
+       "Germany → Italy",
+       "Deutschland → Italien"
+      ],
+      [
+       "2010",
+       "South Africa → Spain",
+       "Südafrika → Spanien"
+      ],
+      [
+       "2014",
+       "Brazil → Germany",
+       "Brasilien → Deutschland"
+      ],
+      [
+       "2018",
+       "Russia → France",
+       "Russland → Frankreich"
+      ],
+      [
+       "2022",
+       "Qatar → Argentina",
+       "Katar → Argentinien"
+      ],
+      [
+       "2026",
+       "USA, Canada & Mexico → Spain",
+       "USA, Kanada & Mexiko → Spanien"
+      ],
+      [
+       "2030",
+       "Spain, Portugal & Morocco",
+       "Spanien, Portugal & Marokko"
+      ],
+      [
+       "2034",
+       "Saudi Arabia",
+       "Saudi-Arabien"
+      ]
+     ]
+    },
+    {
+     "n": "Tour de France: famous winners",
+     "n_de": "Tour de France: berühmte Sieger",
+     "en": "Every summer since 1903, usually in July, except 1915–18 and 1940–46; the 2020 race was moved to late August and September. The number in brackets is the total of wins; five is the record.",
+     "de": "Jeden Sommer seit 1903, meist im Juli, außer 1915–18 und 1940–46; 2020 wurde auf Ende August und September verlegt. Die Zahl in Klammern ist die Summe der Siege; fünf ist der Rekord.",
+     "rows": [
+      [
+       "1903",
+       "Maurice Garin"
+      ],
+      [
+       "1938, 1948",
+       "Gino Bartali"
+      ],
+      [
+       "1949, 1952",
+       "Fausto Coppi"
+      ],
+      [
+       "1953–55",
+       "Louison Bobet"
+      ],
+      [
+       "1957, 1961–64",
+       "Jacques Anquetil (5)"
+      ],
+      [
+       "1969–72, 1974",
+       "Eddy Merckx (5)"
+      ],
+      [
+       "1978–79, 1981–82, 1985",
+       "Bernard Hinault (5)"
+      ],
+      [
+       "1983–84",
+       "Laurent Fignon"
+      ],
+      [
+       "1986, 1989–90",
+       "Greg LeMond"
+      ],
+      [
+       "1991–95",
+       "Miguel Induráin (5)"
+      ],
+      [
+       "1996",
+       "Bjarne Riis"
+      ],
+      [
+       "1997",
+       "Jan Ullrich"
+      ],
+      [
+       "1998",
+       "Marco Pantani"
+      ],
+      [
+       "1999–2005",
+       "No winner (Armstrong stripped)",
+       "Kein Sieger (Armstrong aberkannt)"
+      ],
+      [
+       "2012",
+       "Bradley Wiggins"
+      ],
+      [
+       "2013, 2015–17",
+       "Chris Froome (4)"
+      ],
+      [
+       "2018",
+       "Geraint Thomas"
+      ],
+      [
+       "2019",
+       "Egan Bernal"
+      ],
+      [
+       "2020–21, 2024–26",
+       "Tadej Pogačar (5)"
+      ],
+      [
+       "2022–23",
+       "Jonas Vingegaard"
+      ]
+     ]
+    },
+    {
+     "n": "Dating Olympic photos",
+     "n_de": "Olympia-Fotos datieren",
+     "en": "The five rings flew at the Games for the first time in Antwerp 1920. Olympic flame since Amsterdam 1928, torch relay since Berlin 1936, mascots since Grenoble 1968.",
+     "de": "Die fünf Ringe wehten erstmals 1920 in Antwerpen bei den Spielen. Olympisches Feuer seit Amsterdam 1928, Fackellauf seit Berlin 1936, Maskottchen seit Grenoble 1968.",
+     "file": "Vasque Olympique Jardin Tuileries - Paris I (FR75) - 2024-07-27 - 25.jpg"
+    },
+    {
+     "n": "World Cup trophy",
+     "n_de": "WM-Pokal",
+     "en": "The golden trophy with two figures holding up the globe has been awarded since 1974. From 1930 to 1970 it was the smaller Jules Rimet cup with a winged figure. First mascot: World Cup Willie, the lion of 1966.",
+     "de": "Den goldenen Pokal mit zwei Figuren, die die Weltkugel tragen, gibt es seit 1974. Von 1930 bis 1970 war es der kleinere Jules-Rimet-Pokal mit geflügelter Figur. Erstes Maskottchen: der Löwe World Cup Willie 1966.",
+     "file": "FIFA World Cup Trophy photo by Djuradj Vujcic.jpg"
+    },
+    {
+     "n": "World Cup ball",
+     "n_de": "WM-Ball",
+     "en": "The black-and-white Telstar was the World Cup ball in 1970 and 1974. The Tango with its curved triangles followed in 1978.",
+     "de": "Der schwarz-weiße Telstar war 1970 und 1974 der WM-Ball. 1978 folgte der Tango mit seinen geschwungenen Dreiecken.",
+     "file": "Telstar Durlast.jpg"
+    },
+    {
+     "n": "Tour de France jerseys",
+     "n_de": "Trikots der Tour de France",
+     "en": "Yellow (overall leader) since 1919, green (points) since 1953, white with red dots (mountains) since 1975. A polka-dot jersey means 1975 or later.",
+     "de": "Gelb (Gesamtführender) seit 1919, Grün (Punkte) seit 1953, Weiß mit roten Punkten (Berge) seit 1975. Ein gepunktetes Trikot heißt also 1975 oder später.",
+     "file": "Tour de France 20130704 Aix-en-Provence 076.jpg"
+    },
+    {
+     "n": "Tour de France finish & helmets",
+     "n_de": "Tour de France: Ziel & Helme",
+     "en": "The race has finished on the Champs-Élysées since 1975 (2024: Nice, because of the Paris Olympics). Before that it ended in a Paris velodrome. Helmets have been compulsory since 2003, so bare heads or caps usually mean an earlier race.",
+     "de": "Ziel ist seit 1975 die Champs-Élysées (2024: Nizza, wegen Olympia in Paris). Davor endete das Rennen in einer Pariser Radrennbahn. Helme sind seit 2003 Pflicht; Fahrer ohne Helm oder mit Kappe heißen also meist: früher.",
+     "file": "Le Tour de France 2015 Stage 21 (19992590510).jpg"
     }
    ]
   }

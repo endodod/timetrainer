@@ -2162,6 +2162,9 @@
           // Several pictures (e.g. every country's stop sign): a wide tile with a captioned strip.
           if (x.pics) return `<div class="plcity facard wide" data-city><div class="fapics">${x.pics.map(([f, c]) => f[0] === '@' ? `<div class="card pic diag">${DIAG[f.slice(1)] || ''}<small class="facap">${esc(c)}</small></div>` : picCard({ file: 'File:' + f }, `<small class="facap">${esc(c)}</small>`, () => ({ title: `${esc(name(x))} · ${esc(c)}`, body: `<p>${esc(P(x))}</p>` }))).join('')}</div>
           <div class="pltext"><h3>${esc(name(x))}</h3><p>${esc(P(x))}</p></div></div>`;
+          // A list of years (hosts, winners): a wide tile with a compact table. Row: [year, English, German if different].
+          if (x.rows) return `<div class="plcity facard wide" data-city><div class="pltext"><h3>${esc(name(x))}</h3><p>${esc(P(x))}</p>
+          <ul class="farows">${x.rows.map(([y, en, de]) => `<li><b>${esc(y)}</b> <span>${esc(LANG === 'de' && de ? de : en)}</span></li>`).join('')}</ul></div></div>`;
           return `<div class="plcity facard" data-city>${x.w || x.file || x.img || x.cat ? picCard({ img: x.img, file: x.file, w: x.w, cat: x.cat }, '', lbox) : ''}
           <div class="pltext"><h3>${esc(name(x))}</h3><p>${esc(P(x))}</p></div></div>`; }).join('')}</div>
       </section>`).join('')}

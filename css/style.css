@@ -824,3 +824,8 @@ h2.grouphead small { color: var(--mute); font-size: .88rem; font-weight: 400; }
 .facap { color: var(--ink); font-weight: 600; text-align: center; background: var(--card); }
 .fapics .card.diag { display: flex; flex-direction: column; overflow: hidden; }
 .fapics .card.diag svg { width: 100%; height: 110px; display: block; }
+/* facts: year lists (Olympic hosts, World Cup and Tour de France winners) */
+.farows { list-style: none; margin: 10px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 0 18px; }
+.farows li { display: flex; gap: 10px; padding: 5px 0; border-top: 1px solid var(--line); font-size: .86rem; line-height: 1.35; }
+.farows b { flex: none; min-width: 2.6em; color: var(--accent); font-variant-numeric: tabular-nums; }
+@media (max-width: 600px) { .farows { grid-template-columns: 1fr 1fr; gap: 0 12px; } .farows li { flex-wrap: wrap; gap: 0 8px; } }
