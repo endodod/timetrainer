@@ -50,6 +50,7 @@ def get(url, tries=60):
         except urllib.error.HTTPError as e:
             if e.code not in (429, 500, 502, 503, 504) or i == tries - 1: raise
             wait = e.headers.get('retry-after') or ''
+            if wait.isdigit() and int(wait) > 60: raise  # an original over its limit: the caller tries a thumbnail, or the next run gets it
             time.sleep(min(int(wait) + 0.2 if wait.isdigit() else delay, 30))
             if e.code != 429 and i >= 5: raise
         except (urllib.error.URLError, TimeoutError, ConnectionError):
@@ -199,7 +200,7 @@ def copy(item):
     links = r.pop('urls'); error = None
     for i, u in enumerate(links):
         try:
-            save(get(u, tries=25 if i == len(links) - 1 else 6 if 'thumb' in u else 2), os.path.join(ROOT, r['img']), 'flag' in n.lower() and n.lower().endswith('.svg'))
+            save(get(u, tries=25 if i == len(links) - 1 else 6), os.path.join(ROOT, r['img']), 'flag' in n.lower() and n.lower().endswith('.svg'))
             return None
         except Exception as e: error = e
         finally: time.sleep(0.3)
