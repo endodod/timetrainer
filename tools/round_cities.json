@@ -42,7 +42,7 @@
 {"q": "Kyiv", "n": "Kyiv, Ukraine", "lat": 50.45, "lon": 30.52, "r": 20, "g": "Europe"},
 {"q": "Tallinn", "n": "Tallinn, Estonia", "lat": 59.44, "lon": 24.75, "r": 15, "g": "Europe"},
 {"q": "Riga", "n": "Riga, Latvia", "lat": 56.95, "lon": 24.11, "r": 15, "g": "Europe"},
-{"q": "New York", "n": "New York, United States", "lat": 40.73, "lon": -73.99, "r": 25, "g": "North America"},
+{"q": "New York", "cat": "New York City", "n": "New York, United States", "lat": 40.73, "lon": -73.99, "r": 25, "g": "North America"},
 {"q": "Chicago", "n": "Chicago, United States", "lat": 41.88, "lon": -87.63, "r": 25, "g": "North America"},
 {"q": "Los Angeles", "n": "Los Angeles, United States", "lat": 34.05, "lon": -118.25, "r": 40, "g": "North America"},
 {"q": "San Francisco", "n": "San Francisco, United States", "lat": 37.77, "lon": -122.42, "r": 15, "g": "North America"},

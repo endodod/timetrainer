@@ -40,8 +40,11 @@ ident = lambda im: cc.norm(im.get("file")) or im.get("link")
 def commons(city, a, b):
     """50 random hits per lookup from the city's categories for streets, markets and road traffic. Wikimedia only allows
     about 10 lookups a minute from a cloud machine, so every lookup has to bring in several photos."""
-    year = f" {random.randint(a, b)}" if b < 2010 and random.random() < .8 else ""  # few files are that old: ask for one year
-    where = 'deepcat:"%s in %s"' % (random.choice(["Streets", "Streets", "Streets", "Markets", "Road transport"]), city["q"]) + year
+    year = f" {random.randint(a, b)}" if random.random() < .8 else ""  # ask for one year: without it, most hits fall outside the wanted ones
+    kinds = ["Streets", "Streets", "Streets", "Markets", "Road transport"] + (["Demonstrations and protests", "Shops", "Buses", "Pedestrian zones"] if a >= 2010 else [])
+    if a >= 2020: kinds += ["COVID-19 pandemic"] * 4  # masks, distance signs and closed shops give the year away
+    kind = random.choice(kinds)
+    where = 'deepcat:"%s in %s"' % (kind, city.get("cat", city["q"])) + (year if "COVID" not in kind else "")
     q = cc.api(cc.COMMONS, generator="search", gsrnamespace=6, gsrlimit=50, gsrsort="random", gsrsearch="filetype:bitmap filew:>999 " + where,
                prop="imageinfo|coordinates", colimit="max", iiprop="url|size|extmetadata", iiurlwidth=960, iiextmetadatafilter="ImageDescription|DateTimeOriginal|LicenseShortName|Artist")
     for p in q.get("pages", []) if isinstance(q, dict) else []:
@@ -62,6 +65,7 @@ def commons(city, a, b):
             if km(co["lat"], co["lon"], city["lat"], city["lon"]) > 60: continue
             im.update(lat=co["lat"], lon=co["lon"])
         elif city["q"].lower() not in (title + " " + desc).lower(): continue
+        if y >= 2010 and "COVID" not in kind and not GOOD.search(title + " " + desc): continue  # plenty of recent files: take only likely street scenes
         yield im
 
 
@@ -141,7 +145,7 @@ def collect(want, region, a, b, seconds):
         hits = [im for im in hits if ident(im) not in old and a <= im["year"] <= b]
         random.shuffle(hits)
         hits.sort(key=lambda im: not GOOD.search((im.get("file") or "") + " " + im["desc"]))
-        return g, c, [(im, pic) for im in hits[:7] for pic in [cc.picture(im["src"])] if pic]
+        return g, c, [(im, pic) for im in hits[:7 if lo < 2001 else 12] for pic in [cc.picture(im["src"])] if pic]
 
     with cf.ThreadPoolExecutor(4) as ex:
         while len(got) < want and time.time() < end:
@@ -150,7 +154,7 @@ def collect(want, region, a, b, seconds):
                 stems, k = set(), 0
                 for im, pic in found:
                     stem = re.sub(r"[\d\W_]+", "", im.get("file") or im["desc"])[:25]  # at most one photo of a series
-                    if stem in stems or ident(im) in old or k >= 5: continue
+                    if stem in stems or ident(im) in old or k >= (5 if im["year"] < 2001 else 8): continue
                     stems.add(stem); old.add(ident(im)); k += 1
                     n[g, period(im["year"])] += 1
                     got.append(({"y": im["year"], "pl": {"n": c["n"], "lat": c["lat"], "lon": c["lon"], "r": c["r"], "g": g}, "img": im}, pic))
