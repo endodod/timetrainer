@@ -45,6 +45,9 @@ def commons(city, a, b):
     if a >= 2020: kinds += ["COVID-19 pandemic"] * 4  # masks, distance signs and closed shops give the year away
     kind = random.choice(kinds)
     where = 'deepcat:"%s in %s"' % (kind, city.get("cat", city["q"])) + (year if "COVID" not in kind else "")
+    if b <= 2000:  # old photos sit in other categories: by decade, or as historical pictures of the city
+        name = city.get("cat", city["q"]); dec = random.randint(a, b) // 10 * 10
+        where = random.choice([f'deepcat:"{name} in the {dec}s"'] * 3 + [f'deepcat:"Historical images of {name}" {random.randint(a, b)}', f'deepcat:"Black and white photographs of {name}"', where])
     q = cc.api(cc.COMMONS, generator="search", gsrnamespace=6, gsrlimit=50, gsrsort="random", gsrsearch="filetype:bitmap filew:>999 " + where,
                prop="imageinfo|coordinates", colimit="max", iiprop="url|size|extmetadata", iiurlwidth=960, iiextmetadatafilter="ImageDescription|DateTimeOriginal|LicenseShortName|Artist")
     for p in q.get("pages", []) if isinstance(q, dict) else []:
@@ -129,7 +132,7 @@ def status():
     print(f"{'all':21}" + "".join(f"{sum(n[g, p] for g in regions):>6}" for p in PERIODS) + f"{sum(n.values()):>6}")
 
 
-def collect(want, region, a, b, seconds):
+def collect(want, region, a, b, seconds, free=False):
     cities = [c for c in json.load(open(CITIES, encoding="utf-8")) if not region or c["g"] == region]
     n, old, got, tries, end = table(), seen(), [], 0, time.time() + seconds
     spots = [(g, p) for g in sorted({c["g"] for c in cities}) for p in PERIODS if p[1] >= a and p[0] <= b]
@@ -141,7 +144,7 @@ def collect(want, region, a, b, seconds):
         g, p = spot
         c, lo, hi = random.choice([c for c in cities if c["g"] == g]), max(a, p[0]), min(b, p[1])
         # Wikimedia hits of any year after 2000 are welcome: its search can't be narrowed to a decade reliably.
-        hits = [im for src, f, t in SOURCES if lo <= t and hi >= f for im in src(c, max(lo, f), min(hi, t))]
+        hits = [im for src, f, t in ([(commons, 1900, 9999)] if free else SOURCES) if lo <= t and hi >= f for im in src(c, max(lo, f), min(hi, t))]
         hits = [im for im in hits if ident(im) not in old and a <= im["year"] <= b]
         random.shuffle(hits)
         hits.sort(key=lambda im: not GOOD.search((im.get("file") or "") + " " + im["desc"]))
@@ -212,12 +215,12 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sp = ap.add_subparsers(dest="cmd", required=True)
     sp.add_parser("status")
-    c = sp.add_parser("collect"); c.add_argument("n", type=int); c.add_argument("--region"); c.add_argument("--from", dest="a", type=int, default=1900); c.add_argument("--to", dest="b", type=int, default=cc.NOW - 1); c.add_argument("--seconds", type=int, default=90, help="stop looking after this time")
+    c = sp.add_parser("collect"); c.add_argument("n", type=int); c.add_argument("--region"); c.add_argument("--from", dest="a", type=int, default=1900); c.add_argument("--to", dest="b", type=int, default=cc.NOW - 1); c.add_argument("--seconds", type=int, default=90, help="stop looking after this time"); c.add_argument("--free", action="store_true", help="only freely licensed photos (Wikimedia), also for the years up to 2000")
     k = sp.add_parser("keep"); k.add_argument("batch"); k.add_argument("numbers", help="2,5,9-12 or none")
     r = sp.add_parser("drop"); r.add_argument("source", help="for example PastVu")
     v = ap.parse_args()
     random.seed()
     if v.cmd == "status": status()
-    elif v.cmd == "collect": collect(v.n, v.region, v.a, v.b, v.seconds)
+    elif v.cmd == "collect": collect(v.n, v.region, v.a, v.b, v.seconds, v.free)
     elif v.cmd == "drop": drop(v.source)
     else: keep(v.batch, v.numbers)
