@@ -41,7 +41,7 @@ def commons(city, a, b):
     """50 random hits per lookup from the city's categories for streets, markets and road traffic. Wikimedia only allows
     about 10 lookups a minute from a cloud machine, so every lookup has to bring in several photos."""
     year = f" {random.randint(a, b)}" if random.random() < .8 else ""  # ask for one year: without it, most hits fall outside the wanted ones
-    kinds = ["Streets", "Streets", "Streets", "Markets", "Road transport"] + (["Demonstrations and protests", "Shops", "Buses", "Pedestrian zones"] if a >= 2010 else [])
+    kinds = ["Streets", "Streets", "Streets", "Markets", "Road transport"] + (["Demonstrations and protests", "Shops", "Buses", "Pedestrian zones"] if a >= 2001 else [])
     if a >= 2020: kinds += ["COVID-19 pandemic"] * 4  # masks, distance signs and closed shops give the year away
     kind = random.choice(kinds)
     where = 'deepcat:"%s in %s"' % (kind, city.get("cat", city["q"])) + (year if "COVID" not in kind else "")
