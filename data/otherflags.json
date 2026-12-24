@@ -2091,7 +2091,7 @@
    "g": "am",
    "file": "Flag of Toronto, Canada.svg",
    "c": "Canada",
-   "y": 1999,
+   "y": 1974,
    "place": [
     "Toronto",
     43.65,
@@ -3327,8 +3327,8 @@
    "flag": "h:#e1000f,#000000,#ffffff",
    "shirt": "v:#000000,#e1000f,#000000,#e1000f,#000000",
    "sleeves": "#000000",
-   "en": "Black, red and white; the shirt is striped in some years and plain in others. The badge is a red eagle, like the city's own arms.",
-   "de": "Schwarz, Rot und Weiß; das Trikot ist in manchen Jahren gestreift, in anderen einfarbig. Das Wappen ist ein roter Adler, ähnlich wie im Stadtwappen."
+   "en": "Black, red and white; the shirt is striped in some years and plain in others. The badge is a red eagle; the eagle in the city's own arms is white.",
+   "de": "Schwarz, Rot und Weiß; das Trikot ist in manchen Jahren gestreift, in anderen einfarbig. Das Wappen ist ein roter Adler; der Adler im Stadtwappen ist weiß."
   },
   {
    "n": "VfB Stuttgart",
@@ -3399,8 +3399,8 @@
    "flag": "v:#d70f1f,#00468b",
    "shirt": "v:#d70f1f,#00468b",
    "sleeves": "#00468b",
-   "en": "Half red, half blue. The badge says FCB, like those of Bayern and Barcelona.",
-   "de": "Halb Rot, halb Blau. Im Wappen steht FCB, wie bei Bayern und Barcelona.",
+   "en": "Half red, half blue. The badge says FCB, like Barcelona's.",
+   "de": "Halb Rot, halb Blau. Im Wappen steht FCB, wie bei Barcelona.",
    "crest": "FC Basel crest.svg"
   },
   {
