@@ -1,7 +1,7 @@
 /* TimeTrainer: English / German interface. The English text is the key; a missing German entry falls back to English.
  * The language is picked in the header (stored in the browser); the first visit follows the browser's language.
  * Translated: the interface, mode names and descriptions, questions, results, the Timeline and Map pages.
- * Not translated: the long explanations that come from the data files (data/*.json) and picture captions. */
+ * The clue texts in data/*.json carry their German version themselves (tell / tell_de). Not translated: names, long introductions and picture captions. */
 window.I18N = (function () {
   'use strict';
   let lang = 'en';
@@ -82,6 +82,8 @@ window.I18N = (function () {
     'When was this person in power (or at their most famous)?': 'Wann war diese Person an der Macht (oder am berühmtesten)?', 'Who is this?': 'Wer ist das?',
     'Where did this happen? Pin it on the map': 'Wo ist das passiert? Markiere es auf der Karte', 'When was this?': 'Wann war das?', 'Which event is this?': 'Welches Ereignis ist das?',
     'When did this first come out?': 'Wann kam das zuerst heraus?', 'What is this?': 'Was ist das?',
+    'Look for:': 'Achte auf:', 'Why it dates:': 'Warum es datiert:', 'Don\'t confuse:': 'Nicht verwechseln:', 'This picture:': 'Dieses Bild:',
+    'Unique:': 'Nur hier:', 'Giveaways:': 'Typische Wörter:', 'vs. others:': 'Im Vergleich:', 'Now:': 'Heute:',
     'When was this haircut in fashion?': 'Wann war diese Frisur in Mode?', 'What is this haircut called?': 'Wie heißt diese Frisur?',
     'Which country is this website from? Pin it on the map': 'Aus welchem Land ist diese Website? Markiere es auf der Karte',
     'Which country does this web address point to?': 'Auf welches Land verweist diese Webadresse?',

@@ -35,7 +35,8 @@
    "r": 30,
    "g": "North America",
    "k": "Disaster",
-   "tell": "Collapsed wooden houses, smoke over Market Street, tent camps in parks, horse carts among ruins."
+   "tell": "Collapsed wooden houses, smoke over Market Street, tent camps in parks, horse carts among ruins.",
+   "tell_de": "Eingestürzte Holzhäuser, Rauch über der Market Street, Zeltlager in Parks, Pferdewagen zwischen Ruinen."
   },
   {
    "n": "Messina earthquake",
@@ -53,7 +54,8 @@
    "r": 40,
    "g": "Europe",
    "k": "Disaster",
-   "tell": "Rubble-filled streets of a Sicilian port town, sailors and soldiers digging, long dresses and bowler hats."
+   "tell": "Rubble-filled streets of a Sicilian port town, sailors and soldiers digging, long dresses and bowler hats.",
+   "tell_de": "Straßen voller Trümmer in einer sizilianischen Hafenstadt, grabende Matrosen und Soldaten, lange Kleider und Melonen."
   },
   {
    "n": "Titanic sets sail",
@@ -72,6 +74,7 @@
    "g": "Europe",
    "k": "Disaster",
    "tell": "Four-funnelled liner at the quay or in the Belfast shipyard; crowds in boaters and long coats.",
+   "tell_de": "Dampfer mit vier Schornsteinen am Kai oder in der Belfaster Werft; Menschenmengen mit Strohhüten und langen Mänteln.",
    "places": [
     [
      "Southampton / Belfast",
@@ -102,7 +105,8 @@
    "r": 20,
    "g": "Europe",
    "k": "Politics",
-   "tell": "Open touring car with plumed helmets, the Latin Bridge, Austro-Hungarian officers."
+   "tell": "Open touring car with plumed helmets, the Latin Bridge, Austro-Hungarian officers.",
+   "tell_de": "Offener Tourenwagen mit Federbuschhelmen, die Lateinerbrücke, österreichisch-ungarische Offiziere."
   },
   {
    "n": "Trench warfare on the Western Front",
@@ -121,7 +125,8 @@
    "r": 150,
    "g": "Europe",
    "k": "War",
-   "tell": "Mud, sandbagged trenches, Brodie and Adrian helmets (from 1915–16), shattered trees, horses hauling guns."
+   "tell": "Mud, sandbagged trenches, Brodie and Adrian helmets (from 1915–16), shattered trees, horses hauling guns.",
+   "tell_de": "Schlamm, Schützengräben mit Sandsäcken, Brodie- und Adrian-Helme (ab 1915–16), zerschossene Bäume, Pferde vor Geschützen."
   },
   {
    "n": "Easter Rising",
@@ -139,7 +144,8 @@
    "r": 20,
    "g": "Europe",
    "k": "War",
-   "tell": "Burnt-out shells of Sackville (O'Connell) Street, British soldiers with barricades, GPO ruins."
+   "tell": "Burnt-out shells of Sackville (O'Connell) Street, British soldiers with barricades, GPO ruins.",
+   "tell_de": "Ausgebrannte Häuser in der Sackville (O’Connell) Street, britische Soldaten an Barrikaden, Ruine des GPO."
   },
   {
    "n": "Russian Revolution",
@@ -159,7 +165,8 @@
    "r": 30,
    "g": "Europe",
    "k": "Politics",
-   "tell": "Crowds with red banners on the Nevsky Prospect, soldiers in greatcoats and papakha hats, armoured cars."
+   "tell": "Crowds with red banners on the Nevsky Prospect, soldiers in greatcoats and papakha hats, armoured cars.",
+   "tell_de": "Massen mit roten Bannern auf dem Newski-Prospekt, Soldaten in langen Mänteln und Papacha-Fellmützen, Panzerwagen."
   },
   {
    "n": "Armistice Day celebrations",
@@ -179,6 +186,7 @@
    "g": "Europe",
    "k": "Celebration",
    "tell": "Jubilant crowds in the street, soldiers in uniform among civilians, flags of the Allies.",
+   "tell_de": "Jubelnde Massen auf der Straße, uniformierte Soldaten zwischen Zivilisten, Flaggen der Alliierten.",
    "places": [
     [
      "Paris / London / New York",
@@ -214,6 +222,7 @@
    "g": "North America",
    "k": "Disaster",
    "tell": "Gauze masks on police, nurses and streetcar conductors; emergency hospital wards with rows of cots.",
+   "tell_de": "Mullmasken bei Polizisten, Krankenschwestern und Straßenbahnschaffnern; Notlazarette mit Reihen von Feldbetten.",
    "places": [
     [
      "United States",
@@ -248,7 +257,8 @@
    "r": 30,
    "g": "Europe",
    "k": "Politics",
-   "tell": "Blackshirts in fezzes and black shirts marching, Mussolini in a bowler or uniform."
+   "tell": "Blackshirts in fezzes and black shirts marching, Mussolini in a bowler or uniform.",
+   "tell_de": "Marschierende Schwarzhemden mit Fes und schwarzem Hemd, Mussolini mit Melone oder in Uniform."
   },
   {
    "n": "Great Kantō earthquake",
@@ -266,7 +276,8 @@
    "r": 50,
    "g": "Asia",
    "k": "Disaster",
-   "tell": "Flattened wooden city with a few Western-style brick buildings standing, people in kimono among ruins."
+   "tell": "Flattened wooden city with a few Western-style brick buildings standing, people in kimono among ruins.",
+   "tell_de": "Dem Erdboden gleiche Holzstadt, in der noch einzelne westliche Backsteinbauten stehen, Menschen im Kimono zwischen Ruinen."
   },
   {
    "n": "Lindbergh flies the Atlantic",
@@ -286,6 +297,7 @@
    "g": "North America",
    "k": "Celebration",
    "tell": "Single-engine silver monoplane, huge crowds at Le Bourget, ticker-tape parade in New York.",
+   "tell_de": "Einmotoriger silberner Eindecker, riesige Menschenmengen in Le Bourget, Konfettiparade in New York.",
    "places": [
     [
      "New York / Paris",
@@ -315,7 +327,8 @@
    "r": 15,
    "g": "North America",
    "k": "Politics",
-   "tell": "Crowds of men in fedoras and overcoats packed outside the Stock Exchange on Wall Street."
+   "tell": "Crowds of men in fedoras and overcoats packed outside the Stock Exchange on Wall Street.",
+   "tell_de": "Dicht gedrängte Männer mit Fedoras und Mänteln vor der Börse an der Wall Street."
   },
   {
    "n": "Gandhi's Salt March",
@@ -333,7 +346,8 @@
    "r": 200,
    "g": "Asia",
    "k": "Protest",
-   "tell": "Gandhi with a staff leading men in white khadi caps and dhotis along a dusty road, salt pans at Dandi."
+   "tell": "Gandhi with a staff leading men in white khadi caps and dhotis along a dusty road, salt pans at Dandi.",
+   "tell_de": "Gandhi mit Stab, gefolgt von Männern mit weißen Khadi-Kappen und Dhotis auf staubiger Straße, Salzpfannen in Dandi."
   },
   {
    "n": "Dust Bowl",
@@ -351,7 +365,8 @@
    "r": 450,
    "g": "North America",
    "k": "Disaster",
-   "tell": "Black dust clouds over farmhouses, half-buried fences and tractors, farm families in overalls (FSA photos)."
+   "tell": "Black dust clouds over farmhouses, half-buried fences and tractors, farm families in overalls (FSA photos).",
+   "tell_de": "Schwarze Staubwolken über Farmhäusern, halb verschüttete Zäune und Traktoren, Farmerfamilien in Latzhosen (FSA-Fotos)."
   },
   {
    "n": "Berlin Olympics",
@@ -369,7 +384,8 @@
    "r": 20,
    "g": "Europe",
    "k": "Sport",
-   "tell": "Huge stone Olympiastadion, swastika flags beside Olympic rings, athletes in wool vests, Jesse Owens."
+   "tell": "Huge stone Olympiastadion, swastika flags beside Olympic rings, athletes in wool vests, Jesse Owens.",
+   "tell_de": "Riesiges Olympiastadion aus Stein, Hakenkreuzfahnen neben olympischen Ringen, Sportler in Wolltrikots, Jesse Owens."
   },
   {
    "n": "Spanish Civil War",
@@ -387,7 +403,8 @@
    "r": 400,
    "g": "Europe",
    "k": "War",
-   "tell": "Militias in overalls with rifles, barricades of paving stones, bombed Madrid and Guernica, refugees with carts."
+   "tell": "Militias in overalls with rifles, barricades of paving stones, bombed Madrid and Guernica, refugees with carts.",
+   "tell_de": "Milizen in Overalls mit Gewehren, Barrikaden aus Pflastersteinen, das zerbombte Madrid und Guernica, Flüchtlinge mit Karren."
   },
   {
    "n": "Hindenburg disaster",
@@ -405,7 +422,8 @@
    "r": 20,
    "g": "North America",
    "k": "Disaster",
-   "tell": "The huge zeppelin bursting into flames as it came in to its mooring mast; burnt skeleton frame on the airfield."
+   "tell": "The huge zeppelin bursting into flames as it came in to its mooring mast; burnt skeleton frame on the airfield.",
+   "tell_de": "Der riesige Zeppelin geht beim Anlegen am Ankermast in Flammen auf; ausgebranntes Gerippe auf dem Flugfeld."
   },
   {
    "n": "Kristallnacht",
@@ -423,7 +441,8 @@
    "r": 400,
    "g": "Europe",
    "k": "Politics",
-   "tell": "Smashed Jewish shop windows, burning synagogues, onlookers in hats and long coats."
+   "tell": "Smashed Jewish shop windows, burning synagogues, onlookers in hats and long coats.",
+   "tell_de": "Eingeschlagene Schaufenster jüdischer Geschäfte, brennende Synagogen, Schaulustige mit Hüten und langen Mänteln."
   },
   {
    "n": "New York World's Fair",
@@ -441,7 +460,8 @@
    "r": 15,
    "g": "North America",
    "k": "Celebration",
-   "tell": "White Trylon spire and Perisphere ball, streamlined pavilions, visitors in suits and hats."
+   "tell": "White Trylon spire and Perisphere ball, streamlined pavilions, visitors in suits and hats.",
+   "tell_de": "Weiße Trylon-Nadel und Perisphere-Kugel, Pavillons in Stromlinienform, Besucher mit Anzug und Hut."
   },
   {
    "n": "Dunkirk evacuation",
@@ -460,7 +480,8 @@
    "r": 30,
    "g": "Europe",
    "k": "War",
-   "tell": "Long lines of British soldiers on the beach and mole, small boats, burning port in the background."
+   "tell": "Long lines of British soldiers on the beach and mole, small boats, burning port in the background.",
+   "tell_de": "Lange Schlangen britischer Soldaten an Strand und Mole, kleine Boote, brennender Hafen im Hintergrund."
   },
   {
    "n": "The Blitz",
@@ -478,7 +499,8 @@
    "r": 30,
    "g": "Europe",
    "k": "War",
-   "tell": "Bombed terraced streets, St Paul's dome in smoke, people sheltering on Underground platforms, ARP helmets."
+   "tell": "Bombed terraced streets, St Paul's dome in smoke, people sheltering on Underground platforms, ARP helmets.",
+   "tell_de": "Zerbombte Reihenhausstraßen, die Kuppel von St Paul’s im Rauch, Schutzsuchende auf U-Bahnsteigen, Helme des Luftschutzes (ARP)."
   },
   {
    "n": "Attack on Pearl Harbor",
@@ -496,7 +518,8 @@
    "r": 20,
    "g": "North America",
    "k": "War",
-   "tell": "Burning battleships in a harbour, black smoke columns, sailors in white uniforms."
+   "tell": "Burning battleships in a harbour, black smoke columns, sailors in white uniforms.",
+   "tell_de": "Brennende Schlachtschiffe in einem Hafen, schwarze Rauchsäulen, Matrosen in weißen Uniformen."
   },
   {
    "n": "D-Day landings",
@@ -516,7 +539,8 @@
    "r": 60,
    "g": "Europe",
    "k": "War",
-   "tell": "Landing craft, GIs in M1 helmets wading ashore, beach obstacles, barrage balloons over Omaha beach."
+   "tell": "Landing craft, GIs in M1 helmets wading ashore, beach obstacles, barrage balloons over Omaha beach.",
+   "tell_de": "Landungsboote, GIs mit M1-Helmen waten an Land, Strandhindernisse, Sperrballons über Omaha Beach."
   },
   {
    "n": "Bombing of Dresden",
@@ -535,7 +559,8 @@
    "r": 20,
    "g": "Europe",
    "k": "War",
-   "tell": "A burnt-out baroque city of empty facades, rubble women clearing bricks, statues looking over ruins."
+   "tell": "A burnt-out baroque city of empty facades, rubble women clearing bricks, statues looking over ruins.",
+   "tell_de": "Ausgebrannte Barockstadt aus leeren Fassaden, Trümmerfrauen beim Ziegelräumen, Statuen blicken über Ruinen."
   },
   {
    "n": "Hiroshima and Nagasaki",
@@ -555,6 +580,7 @@
    "g": "Asia",
    "k": "War",
    "tell": "Flattened city with a few concrete shells (the Genbaku Dome), mushroom cloud, burnt trees.",
+   "tell_de": "Dem Erdboden gleiche Stadt mit wenigen Betongerippen (der Genbaku-Dom), Atompilz, verbrannte Bäume.",
    "places": [
     [
      "Hiroshima",
@@ -586,6 +612,7 @@
    "g": "Europe",
    "k": "Celebration",
    "tell": "Packed crowds and sailors in white caps, women in 1940s dresses with victory rolls, flags everywhere.",
+   "tell_de": "Dichte Menschenmengen und Matrosen mit weißen Mützen, Frauen in 1940er-Kleidern mit Victory Rolls, überall Flaggen.",
    "places": [
     [
      "London / New York",
@@ -615,7 +642,8 @@
    "r": 250,
    "g": "Asia",
    "k": "Politics",
-   "tell": "Overloaded refugee trains with people on the roofs, bullock carts on dusty roads, camps."
+   "tell": "Overloaded refugee trains with people on the roofs, bullock carts on dusty roads, camps.",
+   "tell_de": "Überfüllte Flüchtlingszüge mit Menschen auf den Dächern, Ochsenkarren auf staubigen Straßen, Lager."
   },
   {
    "n": "Berlin Airlift",
@@ -634,7 +662,8 @@
    "r": 20,
    "g": "Europe",
    "k": "Politics",
-   "tell": "C-47 and C-54 planes swooping low over bombed apartment blocks, children watching on rubble heaps."
+   "tell": "C-47 and C-54 planes swooping low over bombed apartment blocks, children watching on rubble heaps.",
+   "tell_de": "C-47 und C-54 im Tiefflug über zerbombten Wohnblocks, Kinder schauen von Trümmerbergen zu."
   },
   {
    "n": "London Olympics (Austerity Games)",
@@ -652,7 +681,8 @@
    "r": 20,
    "g": "Europe",
    "k": "Sport",
-   "tell": "Old Wembley's twin towers, cinder track, spectators in post-war coats and trilbies, mostly black-and-white photos."
+   "tell": "Old Wembley's twin towers, cinder track, spectators in post-war coats and trilbies, mostly black-and-white photos.",
+   "tell_de": "Zwillingstürme des alten Wembley, Aschenbahn, Zuschauer mit Nachkriegsmänteln und Trilbys, meist Schwarz-Weiß-Fotos."
   },
   {
    "n": "Korean War",
@@ -670,7 +700,8 @@
    "r": 300,
    "g": "Asia",
    "k": "War",
-   "tell": "Snowy hills, US soldiers in pile caps and parkas, refugees with A-frame back carriers, Jeeps."
+   "tell": "Snowy hills, US soldiers in pile caps and parkas, refugees with A-frame back carriers, Jeeps.",
+   "tell_de": "Verschneite Hügel, US-Soldaten mit Fellmützen und Parkas, Flüchtlinge mit A-förmigen Rückentragen, Jeeps."
   },
   {
    "n": "Coronation of Elizabeth II",
@@ -688,7 +719,8 @@
    "r": 20,
    "g": "Europe",
    "k": "Celebration",
-   "tell": "Gold State Coach on the Mall, bunting on terraced streets, street parties, first colour newsreels."
+   "tell": "Gold State Coach on the Mall, bunting on terraced streets, street parties, first colour newsreels.",
+   "tell_de": "Goldene Staatskutsche auf der Mall, Wimpel in Reihenhausstraßen, Straßenfeste, erste Wochenschauen in Farbe."
   },
   {
    "n": "East German uprising",
@@ -706,7 +738,8 @@
    "r": 20,
    "g": "Europe",
    "k": "Protest",
-   "tell": "Soviet T-34 tanks on Leipziger Straße, young men throwing stones, workers in flat caps."
+   "tell": "Soviet T-34 tanks on Leipziger Straße, young men throwing stones, workers in flat caps.",
+   "tell_de": "Sowjetische T-34-Panzer auf der Leipziger Straße, junge Männer werfen Steine, Arbeiter mit Schiebermützen."
   },
   {
    "n": "Montgomery bus boycott",
@@ -724,7 +757,8 @@
    "r": 20,
    "g": "North America",
    "k": "Protest",
-   "tell": "Rosa Parks being fingerprinted, rounded 1950s city buses, people walking to work."
+   "tell": "Rosa Parks being fingerprinted, rounded 1950s city buses, people walking to work.",
+   "tell_de": "Rosa Parks bei der Abnahme der Fingerabdrücke, rundliche Stadtbusse der 1950er, Menschen auf dem Fußweg zur Arbeit."
   },
   {
    "n": "Hungarian Revolution",
@@ -742,7 +776,8 @@
    "r": 20,
    "g": "Europe",
    "k": "War",
-   "tell": "Flags with the communist emblem cut out, burnt-out Soviet tanks, toppled Stalin statue, young fighters with rifles."
+   "tell": "Flags with the communist emblem cut out, burnt-out Soviet tanks, toppled Stalin statue, young fighters with rifles.",
+   "tell_de": "Fahnen mit herausgeschnittenem kommunistischem Emblem, ausgebrannte Sowjetpanzer, gestürzte Stalin-Statue, junge Kämpfer mit Gewehren."
   },
   {
    "n": "Expo 58",
@@ -760,7 +795,8 @@
    "r": 15,
    "g": "Europe",
    "k": "Celebration",
-   "tell": "The brand-new Atomium, futuristic pavilions, visitors in 1950s suits and full skirts."
+   "tell": "The brand-new Atomium, futuristic pavilions, visitors in 1950s suits and full skirts.",
+   "tell_de": "Das nagelneue Atomium, futuristische Pavillons, Besucher in Anzügen und weiten Röcken der 1950er."
   },
   {
    "n": "Cuban Revolution",
@@ -778,7 +814,8 @@
    "r": 30,
    "g": "Latin America",
    "k": "Politics",
-   "tell": "Bearded barbudos in olive fatigues, Castro and Che, crowds among big 1950s American cars."
+   "tell": "Bearded barbudos in olive fatigues, Castro and Che, crowds among big 1950s American cars.",
+   "tell_de": "Bärtige Barbudos in olivgrüner Uniform, Castro und Che, Menschenmengen zwischen großen US-Autos der 1950er."
   },
   {
    "n": "Building the Berlin Wall",
@@ -796,7 +833,8 @@
    "r": 15,
    "g": "Europe",
    "k": "Politics",
-   "tell": "Breeze-block wall and barbed wire across a street, East German soldiers, West Berliners watching from platforms."
+   "tell": "Breeze-block wall and barbed wire across a street, East German soldiers, West Berliners watching from platforms.",
+   "tell_de": "Mauer aus Hohlblocksteinen und Stacheldraht quer über eine Straße, DDR-Soldaten, West-Berliner schauen von Podesten hinüber."
   },
   {
    "n": "Kennedy assassination",
@@ -814,7 +852,8 @@
    "r": 15,
    "g": "North America",
    "k": "Politics",
-   "tell": "Open blue Lincoln limousine, Jackie in a pink suit and pillbox hat, Dealey Plaza and the Book Depository."
+   "tell": "Open blue Lincoln limousine, Jackie in a pink suit and pillbox hat, Dealey Plaza and the Book Depository.",
+   "tell_de": "Offene blaue Lincoln-Limousine, Jackie in rosa Kostüm und Pillbox-Hut, Dealey Plaza und das Book Depository."
   },
   {
    "n": "March on Washington",
@@ -832,7 +871,8 @@
    "r": 15,
    "g": "North America",
    "k": "Protest",
-   "tell": "Huge crowd around the Reflecting Pool, placards, men in white shirts and ties, Martin Luther King."
+   "tell": "Huge crowd around the Reflecting Pool, placards, men in white shirts and ties, Martin Luther King.",
+   "tell_de": "Riesige Menschenmenge rund um den Reflecting Pool, Plakate, Männer in weißen Hemden und Krawatten, Martin Luther King."
   },
   {
    "n": "Tokyo Olympics",
@@ -850,7 +890,8 @@
    "r": 20,
    "g": "Asia",
    "k": "Sport",
-   "tell": "New expressways and the Shinkansen, Kenzo Tange's swooping Yoyogi gymnasium, early colour photos."
+   "tell": "New expressways and the Shinkansen, Kenzo Tange's swooping Yoyogi gymnasium, early colour photos.",
+   "tell_de": "Neue Stadtautobahnen und der Shinkansen, Kenzo Tanges geschwungene Yoyogi-Halle, frühe Farbfotos."
   },
   {
    "n": "Florence flood",
@@ -868,7 +909,8 @@
    "r": 15,
    "g": "Europe",
    "k": "Disaster",
-   "tell": "Mud-filled streets, Fiat 500s piled up, 'mud angels' rescuing books, Ponte Vecchio in brown water."
+   "tell": "Mud-filled streets, Fiat 500s piled up, 'mud angels' rescuing books, Ponte Vecchio in brown water.",
+   "tell_de": "Verschlammte Straßen, aufgetürmte Fiat 500, ‚Schlammengel‘ retten Bücher, Ponte Vecchio im braunen Wasser."
   },
   {
    "n": "World Cup final at Wembley",
@@ -887,7 +929,8 @@
    "r": 20,
    "g": "Europe",
    "k": "Sport",
-   "tell": "Bobby Moore lifting the Jules Rimet trophy, red English shirts, men in suits and ties on the terraces."
+   "tell": "Bobby Moore lifting the Jules Rimet trophy, red English shirts, men in suits and ties on the terraces.",
+   "tell_de": "Bobby Moore stemmt den Jules-Rimet-Pokal, rote England-Trikots, Männer mit Anzug und Krawatte auf den Stehrängen."
   },
   {
    "n": "Expo 67",
@@ -905,7 +948,8 @@
    "r": 15,
    "g": "North America",
    "k": "Celebration",
-   "tell": "Buckminster Fuller's geodesic dome, Habitat 67 stacked boxes, monorail, mod 1960s fashion."
+   "tell": "Buckminster Fuller's geodesic dome, Habitat 67 stacked boxes, monorail, mod 1960s fashion.",
+   "tell_de": "Buckminster Fullers geodätische Kuppel, die gestapelten Boxen von Habitat 67, Einschienenbahn, Mod-Mode der 1960er."
   },
   {
    "n": "May 68 in Paris",
@@ -923,7 +967,8 @@
    "r": 15,
    "g": "Europe",
    "k": "Protest",
-   "tell": "Students and CRS riot police in the Latin Quarter, overturned Citroëns, cobblestone barricades, posters."
+   "tell": "Students and CRS riot police in the Latin Quarter, overturned Citroëns, cobblestone barricades, posters.",
+   "tell_de": "Studenten und CRS-Bereitschaftspolizei im Quartier Latin, umgestürzte Citroëns, Barrikaden aus Pflastersteinen, Plakate."
   },
   {
    "n": "Mexico City Olympics",
@@ -941,7 +986,8 @@
    "r": 20,
    "g": "Latin America",
    "k": "Sport",
-   "tell": "Op-art 'Mexico 68' graphics, the Black Power salute on the podium, Bob Beamon's long jump."
+   "tell": "Op-art 'Mexico 68' graphics, the Black Power salute on the podium, Bob Beamon's long jump.",
+   "tell_de": "Op-Art-Grafik ‚Mexico 68‘, der Black-Power-Gruß auf dem Podest, Bob Beamons Weitsprung."
   },
   {
    "n": "Warsaw Pact invasion of Czechoslovakia",
@@ -959,7 +1005,8 @@
    "r": 20,
    "g": "Europe",
    "k": "Politics",
-   "tell": "Soviet tanks on Wenceslas Square surrounded by young Czechs arguing with soldiers, Škoda cars, flags."
+   "tell": "Soviet tanks on Wenceslas Square surrounded by young Czechs arguing with soldiers, Škoda cars, flags.",
+   "tell_de": "Sowjetische Panzer auf dem Wenzelsplatz, umringt von jungen Tschechen, die mit Soldaten diskutieren, Škodas, Fahnen."
   },
   {
    "n": "Apollo 11",
@@ -977,7 +1024,8 @@
    "r": 40,
    "g": "North America",
    "k": "Space",
-   "tell": "Saturn V launch, crowds with binoculars on Florida beaches, families gathered round TV sets, astronauts on the Moon."
+   "tell": "Saturn V launch, crowds with binoculars on Florida beaches, families gathered round TV sets, astronauts on the Moon.",
+   "tell_de": "Start der Saturn V, Menschenmengen mit Ferngläsern an Floridas Stränden, Familien vor dem Fernseher, Astronauten auf dem Mond."
   },
   {
    "n": "Woodstock",
@@ -995,7 +1043,8 @@
    "r": 30,
    "g": "North America",
    "k": "Celebration",
-   "tell": "Sea of long-haired hippies in a muddy field, VW buses, fringed jackets, tie-dye and headbands."
+   "tell": "Sea of long-haired hippies in a muddy field, VW buses, fringed jackets, tie-dye and headbands.",
+   "tell_de": "Meer aus langhaarigen Hippies auf einem schlammigen Feld, VW-Busse, Fransenjacken, Batik und Stirnbänder."
   },
   {
    "n": "Munich Olympics",
@@ -1013,7 +1062,8 @@
    "r": 15,
    "g": "Europe",
    "k": "Sport",
-   "tell": "Tent-like transparent roof of the Olympiastadion, pastel 'Otl Aicher' signs, the hostage-crisis balcony."
+   "tell": "Tent-like transparent roof of the Olympiastadion, pastel 'Otl Aicher' signs, the hostage-crisis balcony.",
+   "tell_de": "Zeltartiges, durchsichtiges Dach des Olympiastadions, pastellfarbene Schilder von Otl Aicher, der Balkon der Geiselnahme."
   },
   {
    "n": "Car-free Sundays (oil crisis)",
@@ -1032,7 +1082,8 @@
    "r": 300,
    "g": "Europe",
    "k": "Politics",
-   "tell": "Empty motorways with cyclists, pedestrians and horses on the Autobahn, queues at petrol stations."
+   "tell": "Empty motorways with cyclists, pedestrians and horses on the Autobahn, queues at petrol stations.",
+   "tell_de": "Leere Autobahnen mit Radfahrern, Fußgängern und Pferden, Schlangen an den Tankstellen."
   },
   {
    "n": "Carnation Revolution",
@@ -1050,7 +1101,8 @@
    "r": 15,
    "g": "Europe",
    "k": "Politics",
-   "tell": "Soldiers with red carnations in rifle barrels, crowds on tanks, Lisbon trams and old Fiat/VW cars."
+   "tell": "Soldiers with red carnations in rifle barrels, crowds on tanks, Lisbon trams and old Fiat/VW cars.",
+   "tell_de": "Soldaten mit roten Nelken in den Gewehrläufen, Menschenmengen auf Panzern, Lissabonner Straßenbahnen und alte Fiats und VWs."
   },
   {
    "n": "Fall of Saigon",
@@ -1068,7 +1120,8 @@
    "r": 20,
    "g": "Asia",
    "k": "War",
-   "tell": "Helicopters on rooftops, a tank crashing the Independence Palace gates, crowds at the US embassy."
+   "tell": "Helicopters on rooftops, a tank crashing the Independence Palace gates, crowds at the US embassy.",
+   "tell_de": "Hubschrauber auf Dächern, ein Panzer durchbricht das Tor des Unabhängigkeitspalasts, Menschenmassen an der US-Botschaft."
   },
   {
    "n": "Montreal Olympics",
@@ -1086,7 +1139,8 @@
    "r": 15,
    "g": "North America",
    "k": "Sport",
-   "tell": "Unfinished concrete stadium with a stump of a tower, Nadia Comăneci, 1970s colour film tones."
+   "tell": "Unfinished concrete stadium with a stump of a tower, Nadia Comăneci, 1970s colour film tones.",
+   "tell_de": "Unfertiges Betonstadion mit Turmstumpf, Nadia Comăneci, Farbfilmtöne der 1970er."
   },
   {
    "n": "Iranian Revolution",
@@ -1104,7 +1158,8 @@
    "r": 30,
    "g": "Middle East & Africa",
    "k": "Politics",
-   "tell": "Huge marches with Khomeini portraits, women in black chadors, men with sideburns and flared trousers."
+   "tell": "Huge marches with Khomeini portraits, women in black chadors, men with sideburns and flared trousers.",
+   "tell_de": "Riesige Demonstrationszüge mit Chomeini-Porträts, Frauen im schwarzen Tschador, Männer mit Koteletten und Schlaghosen."
   },
   {
    "n": "Mount St. Helens eruption",
@@ -1122,7 +1177,8 @@
    "r": 40,
    "g": "North America",
    "k": "Disaster",
-   "tell": "Ash column over a decapitated volcano, flattened forests, ash-covered cars and towns."
+   "tell": "Ash column over a decapitated volcano, flattened forests, ash-covered cars and towns.",
+   "tell_de": "Aschesäule über einem Vulkan mit weggesprengtem Gipfel, umgeknickte Wälder, aschebedeckte Autos und Orte."
   },
   {
    "n": "Solidarity strikes in Gdańsk",
@@ -1141,7 +1197,8 @@
    "r": 15,
    "g": "Europe",
    "k": "Protest",
-   "tell": "Shipyard gate with flowers and pictures of the Pope, Lech Wałęsa with a moustache, Fiat 126p cars."
+   "tell": "Shipyard gate with flowers and pictures of the Pope, Lech Wałęsa with a moustache, Fiat 126p cars.",
+   "tell_de": "Werfttor mit Blumen und Papstbildern, Lech Wałęsa mit Schnurrbart, Fiat 126p."
   },
   {
    "n": "Wedding of Charles and Diana",
@@ -1159,7 +1216,8 @@
    "r": 15,
    "g": "Europe",
    "k": "Celebration",
-   "tell": "Huge puffy wedding dress, St Paul's Cathedral, Union Jacks, crowds with 1980s perms."
+   "tell": "Huge puffy wedding dress, St Paul's Cathedral, Union Jacks, crowds with 1980s perms.",
+   "tell_de": "Riesiges, bauschiges Brautkleid, St Paul’s Cathedral, Union Jacks, Menschenmengen mit 1980er-Dauerwellen."
   },
   {
    "n": "Los Angeles Olympics",
@@ -1177,7 +1235,8 @@
    "r": 30,
    "g": "North America",
    "k": "Sport",
-   "tell": "Pastel 'stars in motion' graphics, Coliseum with the Olympic torch, jetpack at the opening ceremony."
+   "tell": "Pastel 'stars in motion' graphics, Coliseum with the Olympic torch, jetpack at the opening ceremony.",
+   "tell_de": "Pastellfarbene ‚Stars in Motion‘-Grafik, Coliseum mit olympischem Feuer, Raketenrucksack bei der Eröffnungsfeier."
   },
   {
    "n": "Chernobyl disaster",
@@ -1195,7 +1254,8 @@
    "r": 30,
    "g": "Europe",
    "k": "Disaster",
-   "tell": "Wrecked reactor building, abandoned Soviet panel blocks and a Ferris wheel, workers in protective suits."
+   "tell": "Wrecked reactor building, abandoned Soviet panel blocks and a Ferris wheel, workers in protective suits.",
+   "tell_de": "Zerstörtes Reaktorgebäude, verlassene sowjetische Plattenbauten und ein Riesenrad, Arbeiter in Schutzanzügen."
   },
   {
    "n": "Seoul Olympics",
@@ -1213,7 +1273,8 @@
    "r": 20,
    "g": "Asia",
    "k": "Sport",
-   "tell": "Hodori tiger mascot, a brand-new Seoul of high-rise apartment blocks, Ben Johnson's 100 m."
+   "tell": "Hodori tiger mascot, a brand-new Seoul of high-rise apartment blocks, Ben Johnson's 100 m.",
+   "tell_de": "Tigermaskottchen Hodori, ein nagelneues Seoul aus Wohnhochhäusern, Ben Johnsons 100-Meter-Lauf."
   },
   {
    "n": "Fall of the Berlin Wall",
@@ -1231,7 +1292,8 @@
    "r": 15,
    "g": "Europe",
    "k": "Celebration",
-   "tell": "People dancing on a graffiti-covered wall at the Brandenburg Gate, hammers and chisels, Trabants crossing."
+   "tell": "People dancing on a graffiti-covered wall at the Brandenburg Gate, hammers and chisels, Trabants crossing.",
+   "tell_de": "Tanzende Menschen auf der mit Graffiti bedeckten Mauer am Brandenburger Tor, Hammer und Meißel, Trabis beim Grenzübertritt."
   },
   {
    "n": "Tiananmen Square protests",
@@ -1249,7 +1311,8 @@
    "r": 15,
    "g": "Asia",
    "k": "Protest",
-   "tell": "Students with headbands and bicycles, the 'Goddess of Democracy', a man in front of a column of tanks."
+   "tell": "Students with headbands and bicycles, the 'Goddess of Democracy', a man in front of a column of tanks.",
+   "tell_de": "Studenten mit Stirnbändern und Fahrrädern, die ‚Göttin der Demokratie‘, ein Mann vor einer Panzerkolonne."
   },
   {
    "n": "Velvet Revolution",
@@ -1267,7 +1330,8 @@
    "r": 20,
    "g": "Europe",
    "k": "Protest",
-   "tell": "Wenceslas Square packed in winter coats, jangling keys, Havel on a balcony, Škoda and Lada cars."
+   "tell": "Wenceslas Square packed in winter coats, jangling keys, Havel on a balcony, Škoda and Lada cars.",
+   "tell_de": "Wenzelsplatz voller Menschen in Wintermänteln, klimpernde Schlüssel, Havel auf einem Balkon, Škodas und Ladas."
   },
   {
    "n": "German reunification",
@@ -1285,7 +1349,8 @@
    "r": 15,
    "g": "Europe",
    "k": "Celebration",
-   "tell": "Black-red-gold flags at the Reichstag and Brandenburg Gate, fireworks, Trabants and Golfs together."
+   "tell": "Black-red-gold flags at the Reichstag and Brandenburg Gate, fireworks, Trabants and Golfs together.",
+   "tell_de": "Schwarz-rot-goldene Fahnen an Reichstag und Brandenburger Tor, Feuerwerk, Trabis und Golfs nebeneinander."
   },
   {
    "n": "Kuwaiti oil fires",
@@ -1304,7 +1369,8 @@
    "r": 150,
    "g": "Middle East & Africa",
    "k": "War",
-   "tell": "Black smoke columns over the desert, burnt-out vehicles on the Highway of Death, desert camo uniforms."
+   "tell": "Black smoke columns over the desert, burnt-out vehicles on the Highway of Death, desert camo uniforms.",
+   "tell_de": "Schwarze Rauchsäulen über der Wüste, ausgebrannte Fahrzeuge auf dem Highway of Death, Uniformen in Wüstentarn."
   },
   {
    "n": "Soviet coup attempt",
@@ -1322,7 +1388,8 @@
    "r": 20,
    "g": "Europe",
    "k": "Politics",
-   "tell": "Tanks outside the White House parliament, Yeltsin on a tank, barricades of trolleybuses, Russian tricolours."
+   "tell": "Tanks outside the White House parliament, Yeltsin on a tank, barricades of trolleybuses, Russian tricolours.",
+   "tell_de": "Panzer vor dem Weißen Haus (Parlament), Jelzin auf einem Panzer, Barrikaden aus Oberleitungsbussen, russische Trikoloren."
   },
   {
    "n": "Barcelona Olympics",
@@ -1340,7 +1407,8 @@
    "r": 15,
    "g": "Europe",
    "k": "Sport",
-   "tell": "Montjuïc diving platform over the city, Cobi mascot, the US 'Dream Team', early-90s neon sportswear."
+   "tell": "Montjuïc diving platform over the city, Cobi mascot, the US 'Dream Team', early-90s neon sportswear.",
+   "tell_de": "Sprungturm am Montjuïc über der Stadt, Maskottchen Cobi, das ‚Dream Team‘ der USA, neonfarbene Sportmode der frühen 90er."
   },
   {
    "n": "Los Angeles riots",
@@ -1358,7 +1426,8 @@
    "r": 30,
    "g": "North America",
    "k": "Protest",
-   "tell": "Burning strip malls, National Guard Humvees, boxy 1980s American cars, baggy clothes."
+   "tell": "Burning strip malls, National Guard Humvees, boxy 1980s American cars, baggy clothes.",
+   "tell_de": "Brennende Ladenzeilen, Humvees der Nationalgarde, kantige US-Autos der 1980er, weite Kleidung."
   },
   {
    "n": "Siege of Sarajevo",
@@ -1376,7 +1445,8 @@
    "r": 15,
    "g": "Europe",
    "k": "War",
-   "tell": "Shell-pocked tower blocks, 'Sniper Alley', UN white armoured vehicles, people carrying water canisters."
+   "tell": "Shell-pocked tower blocks, 'Sniper Alley', UN white armoured vehicles, people carrying water canisters.",
+   "tell_de": "Hochhäuser voller Einschusslöcher, ‚Sniper Alley‘, weiße UN-Panzerfahrzeuge, Menschen mit Wasserkanistern."
   },
   {
    "n": "Kobe earthquake",
@@ -1394,7 +1464,8 @@
    "r": 20,
    "g": "Asia",
    "k": "Disaster",
-   "tell": "Toppled elevated Hanshin Expressway, collapsed tiled-roof houses, fires in a dense Japanese city."
+   "tell": "Toppled elevated Hanshin Expressway, collapsed tiled-roof houses, fires in a dense Japanese city.",
+   "tell_de": "Umgekippte Hanshin-Hochautobahn, eingestürzte Häuser mit Ziegeldächern, Brände in einer dichten japanischen Stadt."
   },
   {
    "n": "Hong Kong handover",
@@ -1412,7 +1483,8 @@
    "r": 15,
    "g": "Asia",
    "k": "Politics",
-   "tell": "Rainy harbourfront ceremony, Union Jack lowered, PLA trucks crossing the border, fireworks over Victoria Harbour."
+   "tell": "Rainy harbourfront ceremony, Union Jack lowered, PLA trucks crossing the border, fireworks over Victoria Harbour.",
+   "tell_de": "Verregnete Zeremonie am Hafen, der Union Jack wird eingeholt, Lkw der Volksbefreiungsarmee überqueren die Grenze, Feuerwerk über dem Victoria Harbour."
   },
   {
    "n": "Sydney Olympics",
@@ -1430,7 +1502,8 @@
    "r": 25,
    "g": "Oceania",
    "k": "Sport",
-   "tell": "Fireworks on the Harbour Bridge, Olympic rings, Cathy Freeman's hooded bodysuit."
+   "tell": "Fireworks on the Harbour Bridge, Olympic rings, Cathy Freeman's hooded bodysuit.",
+   "tell_de": "Feuerwerk an der Harbour Bridge, olympische Ringe, Cathy Freemans Ganzkörperanzug mit Kapuze."
   },
   {
    "n": "September 11 attacks",
@@ -1448,7 +1521,8 @@
    "r": 15,
    "g": "North America",
    "k": "Disaster",
-   "tell": "Smoke from the Twin Towers, dust-covered people in Lower Manhattan, firefighters at Ground Zero."
+   "tell": "Smoke from the Twin Towers, dust-covered people in Lower Manhattan, firefighters at Ground Zero.",
+   "tell_de": "Rauch aus den Zwillingstürmen, staubbedeckte Menschen in Lower Manhattan, Feuerwehrleute am Ground Zero."
   },
   {
    "n": "Iraq War: fall of Baghdad",
@@ -1467,7 +1541,8 @@
    "r": 20,
    "g": "Middle East & Africa",
    "k": "War",
-   "tell": "Toppling the Saddam statue on Firdos Square, US Humvees and desert-tan uniforms, early digital photos."
+   "tell": "Toppling the Saddam statue on Firdos Square, US Humvees and desert-tan uniforms, early digital photos.",
+   "tell_de": "Sturz der Saddam-Statue auf dem Firdos-Platz, US-Humvees und sandfarbene Uniformen, frühe Digitalfotos."
   },
   {
    "n": "Indian Ocean tsunami",
@@ -1487,6 +1562,7 @@
    "g": "Asia",
    "k": "Disaster",
    "tell": "Debris fields of palm trunks and boats inland, tourists and locals in shorts, flattened coastal towns.",
+   "tell_de": "Trümmerfelder aus Palmstämmen und Booten im Landesinneren, Touristen und Einheimische in kurzen Hosen, zerstörte Küstenorte.",
    "places": [
     [
      "Banda Aceh / Thai coast",
@@ -1521,7 +1597,8 @@
    "r": 30,
    "g": "North America",
    "k": "Disaster",
-   "tell": "Flooded streets up to the roofs, people on rooftops, the Superdome, National Guard boats."
+   "tell": "Flooded streets up to the roofs, people on rooftops, the Superdome, National Guard boats.",
+   "tell_de": "Bis zu den Dächern überflutete Straßen, Menschen auf Hausdächern, der Superdome, Boote der Nationalgarde."
   },
   {
    "n": "World Cup in Germany",
@@ -1539,7 +1616,8 @@
    "r": 300,
    "g": "Europe",
    "k": "Sport",
-   "tell": "Fan miles in front of big screens, face paint and flags everywhere, 2000s football shirts, compact cameras."
+   "tell": "Fan miles in front of big screens, face paint and flags everywhere, 2000s football shirts, compact cameras.",
+   "tell_de": "Fanmeilen vor Großbildleinwänden, überall Gesichtsbemalung und Fahnen, Fußballtrikots der 2000er, Kompaktkameras."
   },
   {
    "n": "Beijing Olympics",
@@ -1557,7 +1635,8 @@
    "r": 20,
    "g": "Asia",
    "k": "Sport",
-   "tell": "Bird's Nest stadium and Water Cube, Fuwa mascots, smoggy skies, Usain Bolt."
+   "tell": "Bird's Nest stadium and Water Cube, Fuwa mascots, smoggy skies, Usain Bolt.",
+   "tell_de": "Stadion ‚Vogelnest‘ und Water Cube, Fuwa-Maskottchen, Smoghimmel, Usain Bolt."
   },
   {
    "n": "Obama's inauguration",
@@ -1575,7 +1654,8 @@
    "r": 15,
    "g": "North America",
    "k": "Politics",
-   "tell": "Huge winter crowd on the National Mall waving flags, people photographing with point-and-shoots and flip phones."
+   "tell": "Huge winter crowd on the National Mall waving flags, people photographing with point-and-shoots and flip phones.",
+   "tell_de": "Riesige Menschenmenge im Winter auf der National Mall, Fahnenschwenken, Fotos mit Kompaktkameras und Klapphandys."
   },
   {
    "n": "Eyjafjallajökull eruption",
@@ -1594,7 +1674,8 @@
    "r": 50,
    "g": "Europe",
    "k": "Disaster",
-   "tell": "Ash plume over a glacier, ash-covered farms; elsewhere stranded passengers sleeping in airports."
+   "tell": "Ash plume over a glacier, ash-covered farms; elsewhere stranded passengers sleeping in airports.",
+   "tell_de": "Aschewolke über einem Gletscher, aschebedeckte Höfe; anderswo gestrandete Passagiere, die in Flughäfen schlafen."
   },
   {
    "n": "Haiti earthquake",
@@ -1612,7 +1693,8 @@
    "r": 20,
    "g": "Latin America",
    "k": "Disaster",
-   "tell": "Collapsed concrete buildings and the National Palace, tent camps, UN blue helmets."
+   "tell": "Collapsed concrete buildings and the National Palace, tent camps, UN blue helmets.",
+   "tell_de": "Eingestürzte Betonbauten und der zerstörte Nationalpalast, Zeltlager, UN-Blauhelme."
   },
   {
    "n": "Arab Spring in Tahrir Square",
@@ -1631,7 +1713,8 @@
    "r": 15,
    "g": "Middle East & Africa",
    "k": "Protest",
-   "tell": "Packed Tahrir Square with Egyptian flags, people filming with smartphones, army tanks with protesters on them."
+   "tell": "Packed Tahrir Square with Egyptian flags, people filming with smartphones, army tanks with protesters on them.",
+   "tell_de": "Überfüllter Tahrir-Platz mit ägyptischen Fahnen, Menschen filmen mit Smartphones, Armeepanzer mit Demonstranten darauf."
   },
   {
    "n": "Tōhoku tsunami",
@@ -1650,7 +1733,8 @@
    "r": 150,
    "g": "Asia",
    "k": "Disaster",
-   "tell": "Ships washed into towns, kei cars piled in debris, flattened coastal neighbourhoods, workers in hazmat suits."
+   "tell": "Ships washed into towns, kei cars piled in debris, flattened coastal neighbourhoods, workers in hazmat suits.",
+   "tell_de": "In Städte gespülte Schiffe, Kei-Cars in Trümmerhaufen, zerstörte Küstenviertel, Arbeiter in Schutzanzügen."
   },
   {
    "n": "London Olympics",
@@ -1668,7 +1752,8 @@
    "r": 20,
    "g": "Europe",
    "k": "Sport",
-   "tell": "Magenta 2012 logo and wayfinding, the red ArcelorMittal Orbit tower, Usain Bolt, smartphones in the stands."
+   "tell": "Magenta 2012 logo and wayfinding, the red ArcelorMittal Orbit tower, Usain Bolt, smartphones in the stands.",
+   "tell_de": "Magentafarbenes 2012-Logo und Leitsystem, der rote Turm ArcelorMittal Orbit, Usain Bolt, Smartphones auf den Rängen."
   },
   {
    "n": "Euromaidan",
@@ -1686,7 +1771,8 @@
    "r": 15,
    "g": "Europe",
    "k": "Protest",
-   "tell": "Barricades of tyres and snow, smoke and tents on Independence Square, protesters in helmets and EU/Ukraine flags."
+   "tell": "Barricades of tyres and snow, smoke and tents on Independence Square, protesters in helmets and EU/Ukraine flags.",
+   "tell_de": "Barrikaden aus Reifen und Schnee, Rauch und Zelte auf dem Unabhängigkeitsplatz, Demonstranten mit Helmen und EU- und Ukraine-Flaggen."
   },
   {
    "n": "World Cup in Brazil",
@@ -1704,7 +1790,8 @@
    "r": 800,
    "g": "Latin America",
    "k": "Sport",
-   "tell": "Yellow shirts, fan fests on Copacabana beach, new stadiums like the Maracanã revamp, selfie sticks."
+   "tell": "Yellow shirts, fan fests on Copacabana beach, new stadiums like the Maracanã revamp, selfie sticks.",
+   "tell_de": "Gelbe Trikots, Fanfeste am Strand der Copacabana, neue Stadien wie das umgebaute Maracanã, Selfie-Sticks."
   },
   {
    "n": "Rio Olympics",
@@ -1722,7 +1809,8 @@
    "r": 25,
    "g": "Latin America",
    "k": "Sport",
-   "tell": "Green-yellow Rio 2016 branding, Copacabana beach volleyball, smartphones everywhere."
+   "tell": "Green-yellow Rio 2016 branding, Copacabana beach volleyball, smartphones everywhere.",
+   "tell_de": "Grün-gelbes Rio-2016-Design, Beachvolleyball an der Copacabana, überall Smartphones."
   },
   {
    "n": "Hong Kong protests",
@@ -1740,7 +1828,8 @@
    "r": 15,
    "g": "Asia",
    "k": "Protest",
-   "tell": "Black-clad protesters with yellow helmets, umbrellas and gas masks, Lennon walls of sticky notes."
+   "tell": "Black-clad protesters with yellow helmets, umbrellas and gas masks, Lennon walls of sticky notes.",
+   "tell_de": "Schwarz gekleidete Demonstranten mit gelben Helmen, Regenschirmen und Gasmasken, Lennon Walls aus Haftnotizen."
   },
   {
    "n": "Notre-Dame fire",
@@ -1758,7 +1847,8 @@
    "r": 10,
    "g": "Europe",
    "k": "Disaster",
-   "tell": "The spire burning and falling, crowds on the Seine quays filming on phones, scaffolding on the roof before and after."
+   "tell": "The spire burning and falling, crowds on the Seine quays filming on phones, scaffolding on the roof before and after.",
+   "tell_de": "Der brennende und einstürzende Spitzturm, Menschenmengen an den Seine-Ufern filmen mit Handys, Gerüst am Dach davor und danach."
   },
   {
    "n": "COVID-19 lockdowns",
@@ -1777,6 +1867,7 @@
    "g": "Asia",
    "k": "Disaster",
    "tell": "Face masks on everyone, empty city streets, floor stickers for distancing, plexiglass screens, testing tents.",
+   "tell_de": "Alle mit Gesichtsmaske, leere Innenstädte, Abstandsaufkleber auf dem Boden, Plexiglasscheiben, Testzelte.",
    "places": [
     [
      "Worldwide (Wuhan, Italy, New York…)",
@@ -1817,6 +1908,7 @@
    "g": "North America",
    "k": "Protest",
    "tell": "Black Lives Matter signs, masked crowds (COVID), burnt police precinct, murals of George Floyd.",
+   "tell_de": "Black-Lives-Matter-Schilder, Menschenmengen mit Masken (COVID), ausgebrannte Polizeiwache, Wandbilder von George Floyd.",
    "places": [
     [
      "Minneapolis",
@@ -1851,7 +1943,8 @@
    "r": 10,
    "g": "North America",
    "k": "Politics",
-   "tell": "Crowds with Trump flags and red MAGA caps on the Capitol steps, winter jackets, phones filming everything."
+   "tell": "Crowds with Trump flags and red MAGA caps on the Capitol steps, winter jackets, phones filming everything.",
+   "tell_de": "Menschenmenge mit Trump-Fahnen und roten MAGA-Kappen auf den Stufen des Kapitols, Winterjacken, alles wird mit Handys gefilmt."
   },
   {
    "n": "Funeral of Elizabeth II",
@@ -1870,7 +1963,8 @@
    "r": 15,
    "g": "Europe",
    "k": "Politics",
-   "tell": "Gun carriage and the Mall lined with crowds, the miles-long queue along the Thames, black clothes, flowers."
+   "tell": "Gun carriage and the Mall lined with crowds, the miles-long queue along the Thames, black clothes, flowers.",
+   "tell_de": "Sarg auf der Lafette, Menschenmassen entlang der Mall, die kilometerlange Schlange an der Themse, schwarze Kleidung, Blumen."
   },
   {
    "n": "Russian invasion of Ukraine",
@@ -1888,7 +1982,8 @@
    "r": 400,
    "g": "Europe",
    "k": "War",
-   "tell": "Destroyed tanks and apartment blocks, refugees with trolley cases at train stations, blue-and-yellow flags."
+   "tell": "Destroyed tanks and apartment blocks, refugees with trolley cases at train stations, blue-and-yellow flags.",
+   "tell_de": "Zerstörte Panzer und Wohnblocks, Flüchtlinge mit Rollkoffern an Bahnhöfen, blau-gelbe Fahnen."
   },
   {
    "n": "Turkey–Syria earthquake",
@@ -1907,7 +2002,8 @@
    "r": 200,
    "g": "Middle East & Africa",
    "k": "Disaster",
-   "tell": "Pancaked concrete apartment blocks, rescuers in orange and hard hats, snow and tents."
+   "tell": "Pancaked concrete apartment blocks, rescuers in orange and hard hats, snow and tents.",
+   "tell_de": "Wie Pfannkuchen zusammengesackte Wohnblocks aus Beton, Retter in Orange und mit Schutzhelmen, Schnee und Zelte."
   }
  ]
 }

@@ -27,8 +27,11 @@
     "Queen Anne architecture in the United States"
    ],
    "feat": "Asymmetric wooden house with a round corner turret, wrap-around porch, fish-scale shingles, gables everywhere, several paint colours",
+   "feat_de": "Asymmetrisches Holzhaus mit rundem Eckturm, umlaufender Veranda, Fischschuppenschindeln, Giebeln überall und mehreren Farbtönen",
    "ex": "The late-Victorian show-off house; went out of fashion soon after 1900 when simpler bungalows and foursquares took over.",
-   "vs": "Craftsman bungalows are low and plain; Queen Anne is tall, fussy and towered"
+   "ex_de": "Das Prunkhaus der spätviktorianischen Zeit; kam bald nach 1900 aus der Mode, als schlichtere Bungalows und Foursquares übernahmen.",
+   "vs": "Craftsman bungalows are low and plain; Queen Anne is tall, fussy and towered",
+   "vs_de": "Craftsman-Bungalows sind niedrig und schlicht; Queen Anne ist hoch, verspielt und mit Turm"
   },
   {
    "id": "shotgun",
@@ -43,8 +46,11 @@
     "Shotgun houses"
    ],
    "feat": "One room wide, rooms in a row front to back, gable to the street, small front porch, raised on piers; New Orleans and the US South",
+   "feat_de": "Nur ein Zimmer breit, Räume hintereinander von vorn nach hinten, Giebel zur Straße, kleine Veranda vorn, auf Pfeilern; New Orleans und die US-Südstaaten",
    "ex": "Cheap narrow workers' houses of the decades around 1900, especially in the South.",
-   "vs": "Bungalows are wider with a deep porch across the front"
+   "ex_de": "Billige, schmale Arbeiterhäuser der Jahrzehnte um 1900, vor allem im Süden.",
+   "vs": "Bungalows are wider with a deep porch across the front",
+   "vs_de": "Bungalows sind breiter, mit tiefer Veranda über die ganze Front"
   },
   {
    "id": "nyctenement",
@@ -57,8 +63,11 @@
     "Fire escapes in New York City"
    ],
    "feat": "Five- or six-storey brick blocks with zig-zag fire escapes on the front, decorative cornices, shops at street level; New York, Boston, Chicago",
+   "feat_de": "Fünf- bis sechsgeschossige Backsteinblöcke mit Zickzack-Feuertreppen an der Fassade, verzierten Kranzgesimsen, Läden im Erdgeschoss; New York, Boston, Chicago",
    "ex": "Built for immigrant workers before elevators were common; fire escapes were required from 1867, air shafts from 1879, and the 1901 Tenement House Act demanded courtyards, light and toilets. The type stopped by the 1930s.",
-   "vs": "Pre-war apartment houses are taller with lifts and doormen; 1960s blocks are plain with no cornice"
+   "ex_de": "Für eingewanderte Arbeiter gebaut, bevor Aufzüge üblich waren; Feuertreppen waren ab 1867 Pflicht, Lichtschächte ab 1879, und der Tenement House Act von 1901 verlangte Höfe, Licht und Toiletten. In den 1930ern lief der Typ aus.",
+   "vs": "Pre-war apartment houses are taller with lifts and doormen; 1960s blocks are plain with no cornice",
+   "vs_de": "Apartmenthäuser der Vorkriegszeit sind höher, mit Aufzug und Portier; Blöcke der 1960er sind schlicht und ohne Kranzgesims"
   },
   {
    "id": "foursquare",
@@ -72,8 +81,11 @@
     "American Foursquare architecture"
    ],
    "feat": "Plain two-storey cube, hipped roof with a central dormer, full-width front porch, often sold as a mail-order kit",
+   "feat_de": "Schlichter zweigeschossiger Würfel, Walmdach mit mittiger Gaube, Veranda über die ganze Front, oft als Bausatz per Versandkatalog verkauft",
    "ex": "A practical reaction against Victorian ornament; mass-built in streetcar suburbs 1900–1930.",
-   "vs": "Queen Anne is asymmetric and decorated; the foursquare is a boxy, symmetrical block"
+   "ex_de": "Eine praktische Gegenreaktion auf den viktorianischen Zierrat; 1900–1930 in Massen in den Straßenbahnvororten gebaut.",
+   "vs": "Queen Anne is asymmetric and decorated; the foursquare is a boxy, symmetrical block",
+   "vs_de": "Queen Anne ist asymmetrisch und verziert; der Foursquare ist ein kastiger, symmetrischer Block"
   },
   {
    "id": "craftsman",
@@ -88,8 +100,11 @@
     "Bungalows in the United States"
    ],
    "feat": "Low one-and-a-half storey house, wide gabled roof with exposed rafter tails and brackets, deep porch on tapered square columns, stone or brick piers",
+   "feat_de": "Niedriges Haus mit eineinhalb Geschossen, breites Giebeldach mit sichtbaren Sparrenköpfen und Konsolen, tiefe Veranda auf konischen Vierkantsäulen, Sockelpfeiler aus Stein oder Backstein",
    "ex": "The Arts and Crafts bungalow was the default American house before the Depression; sold in catalogues (Sears kits).",
-   "vs": "Ranch houses (1945+) are long and low without the big porch and tapered columns"
+   "ex_de": "Der Arts-and-Crafts-Bungalow war vor der Weltwirtschaftskrise das amerikanische Standardhaus; per Katalog verkauft (Bausätze von Sears).",
+   "vs": "Ranch houses (1945+) are long and low without the big porch and tapered columns",
+   "vs_de": "Ranchhäuser (1945+) sind lang und niedrig, ohne die große Veranda und die konischen Säulen"
   },
   {
    "id": "capecod",
@@ -103,8 +118,11 @@
     "Cape Cod architecture"
    ],
    "feat": "Small one-and-a-half storey box, steep side-gabled roof, central door, symmetrical windows with shutters, two dormers",
+   "feat_de": "Kleiner Kasten mit eineinhalb Geschossen, steiles Satteldach mit Traufe zur Straße, Tür in der Mitte, symmetrische Fenster mit Läden, zwei Gauben",
    "ex": "A colonial form revived from the 1920s, then as cheap small houses in the Depression and the postwar boom (Levittown 1947).",
-   "vs": "Minimal Traditional houses have lower roofs and no dormers; Colonial originals are 18th century"
+   "ex_de": "Eine Form der Kolonialzeit, ab den 1920ern wiederbelebt, dann als billiges kleines Haus in der Weltwirtschaftskrise und im Nachkriegsboom (Levittown 1947).",
+   "vs": "Minimal Traditional houses have lower roofs and no dormers; Colonial originals are 18th century",
+   "vs_de": "Minimal-Traditional-Häuser haben flachere Dächer und keine Gauben; Originale der Kolonialzeit stammen aus dem 18. Jahrhundert"
   },
   {
    "id": "minimal",
@@ -118,8 +136,11 @@
     "Minimal Traditional architecture in New York (state)"
    ],
    "feat": "Small, plain, one storey, low-to-medium pitched roof, little or no eaves, one front gable, tiny porch",
+   "feat_de": "Klein, schlicht, eingeschossig, flach bis mittelstark geneigtes Dach, kaum oder kein Dachüberstand, ein Frontgiebel, winzige Veranda",
    "ex": "FHA-financed starter homes of the Depression and WW2 years, built in huge numbers.",
-   "vs": "Ranch houses are longer and lower; Cape Cods have dormers"
+   "ex_de": "FHA-finanzierte Einsteigerhäuser aus der Weltwirtschaftskrise und dem Zweiten Weltkrieg, in riesiger Zahl gebaut.",
+   "vs": "Ranch houses are longer and lower; Cape Cods have dormers",
+   "vs_de": "Ranchhäuser sind länger und niedriger; Cape Cods haben Gauben"
   },
   {
    "id": "gardenapt",
@@ -133,8 +154,11 @@
     "Garden apartments"
    ],
    "feat": "Two- or three-storey brick blocks set around lawns and courtyards, no shops, separate entrances, parking behind",
+   "feat_de": "Zwei- bis dreigeschossige Backsteinblöcke um Rasenflächen und Höfe, keine Läden, separate Eingänge, Parkplätze dahinter",
    "ex": "The FHA-financed rental housing of the late 1930s to early 1960s in US suburbs.",
-   "vs": "1970s apartment complexes have wooden siding, balconies and big parking lots in front"
+   "ex_de": "Der FHA-finanzierte Mietwohnungsbau der späten 1930er bis frühen 1960er in US-Vororten.",
+   "vs": "1970s apartment complexes have wooden siding, balconies and big parking lots in front",
+   "vs_de": "Wohnanlagen der 1970er haben Holzverkleidung, Balkone und große Parkplätze davor"
   },
   {
    "id": "usprojects",
@@ -149,8 +173,11 @@
     "Public housing in Chicago"
    ],
    "feat": "Identical red-brick slab or cross-shaped towers in a 'tower in the park' layout, small windows, no ornament",
-   "ex": "US federal public housing boomed after 1937 and especially 1949–1970; many were demolished from the 1990s (Pruitt-Igoe 1972, Cabrini-Green 2011).",
-   "vs": "Private 1960s high-rises have balconies and glass lobbies; post-1990 HOPE VI public housing looks like rowhouses"
+   "feat_de": "Identische Scheiben- oder Kreuzhochhäuser aus rotem Backstein nach dem Prinzip ‚Turm im Park‘, kleine Fenster, kein Schmuck",
+   "ex": "US federal public housing boomed after 1937 and especially 1949–1970; many were demolished later (Pruitt-Igoe from 1972, Cabrini-Green until 2011).",
+   "ex_de": "Der staatliche soziale Wohnungsbau der USA boomte nach 1937 und vor allem 1949–1970; vieles wurde später abgerissen (Pruitt-Igoe ab 1972, Cabrini-Green bis 2011).",
+   "vs": "Private 1960s high-rises have balconies and glass lobbies; post-1990 HOPE VI public housing looks like rowhouses",
+   "vs_de": "Private Hochhäuser der 1960er haben Balkone und verglaste Lobbys; Sozialbauten des Programms HOPE VI nach 1990 sehen aus wie Reihenhäuser"
   },
   {
    "id": "ranch",
@@ -165,8 +192,11 @@
     "Ranch-style architecture"
    ],
    "feat": "Long, low, single storey, very shallow roof with wide eaves, attached garage or carport, picture window, big lawn",
+   "feat_de": "Lang, niedrig, eingeschossig, sehr flaches Dach mit breitem Überstand, angebaute Garage oder Carport, Panoramafenster, großer Rasen",
    "ex": "THE postwar American suburban house: cheap land and cars allowed sprawling one-storey homes.",
-   "vs": "Craftsman bungalows have big porches; split-levels have staggered floors"
+   "ex_de": "DAS amerikanische Vorstadthaus der Nachkriegszeit: Billiges Land und Autos erlaubten ausladende eingeschossige Häuser.",
+   "vs": "Craftsman bungalows have big porches; split-levels have staggered floors",
+   "vs_de": "Craftsman-Bungalows haben große Veranden; Split-Level-Häuser haben versetzte Ebenen"
   },
   {
    "id": "midcentury",
@@ -180,8 +210,11 @@
     "Mid-century modern architecture in the United States"
    ],
    "feat": "Flat or butterfly roof, floor-to-ceiling glass, post-and-beam structure, clean lines, carports, open plan (Eichler homes)",
+   "feat_de": "Flach- oder Schmetterlingsdach, raumhohes Glas, Ständer-Balken-Konstruktion, klare Linien, Carports, offener Grundriss (Eichler-Häuser)",
    "ex": "Modernism made domestic for postwar California and beyond.",
-   "vs": "Contemporary 2010s houses also have big glass but add dark cladding, black window frames and slab-like volumes"
+   "ex_de": "Die Moderne, wohnlich gemacht für das Kalifornien der Nachkriegszeit und darüber hinaus.",
+   "vs": "Contemporary 2010s houses also have big glass but add dark cladding, black window frames and slab-like volumes",
+   "vs_de": "Zeitgenössische Häuser der 2010er haben auch viel Glas, dazu aber dunkle Verkleidung, schwarze Fensterrahmen und plattenartige Baukörper"
   },
   {
    "id": "splitlevel",
@@ -195,8 +228,11 @@
     "Split-level houses"
    ],
    "feat": "Two or three staggered half-floors: a garage wing below a bedroom wing, next to a one-storey living wing",
+   "feat_de": "Zwei oder drei versetzte Halbgeschosse: Garagentrakt unter dem Schlaftrakt, daneben ein eingeschossiger Wohntrakt",
    "ex": "A 1950s–70s suburban answer to sloping lots and families wanting more rooms than a ranch.",
-   "vs": "Ranch houses have all rooms on one level"
+   "ex_de": "Die Vorstadtantwort der 1950er–70er auf Hanggrundstücke und Familien, die mehr Zimmer wollten, als ein Ranchhaus bot.",
+   "vs": "Ranch houses have all rooms on one level",
+   "vs_de": "Ranchhäuser haben alle Räume auf einer Ebene"
   },
   {
    "id": "mobile",
@@ -211,8 +247,11 @@
     "Manufactured homes"
    ],
    "feat": "Long narrow single- or double-wide box with metal or vinyl siding, low roof, skirting hiding the wheels, in trailer parks",
+   "feat_de": "Langer, schmaler Kasten in einfacher oder doppelter Breite mit Metall- oder Vinylverkleidung, flaches Dach, Schürze vor den Rädern, in Trailerparks",
    "ex": "Postwar housing for workers; 1950s–70s ones have rounded metal skins and two-tone stripes, later ones look like small houses.",
-   "vs": "Pre-1976 'trailers' are narrow (8–10 ft) and metallic; modern manufactured homes are wider with pitched shingle roofs"
+   "ex_de": "Nachkriegswohnungen für Arbeiter; die der 1950er–70er haben eine abgerundete Metallhaut und zweifarbige Streifen, spätere sehen aus wie kleine Häuser.",
+   "vs": "Pre-1976 'trailers' are narrow (8–10 ft) and metallic; modern manufactured homes are wider with pitched shingle roofs",
+   "vs_de": "‚Trailer‘ von vor 1976 sind schmal (8–10 ft) und aus Metall; moderne Fertighäuser dieser Art sind breiter, mit geneigten Schindeldächern"
   },
   {
    "id": "aframe",
@@ -226,8 +265,11 @@
     "A-frame buildings"
    ],
    "feat": "Triangular house: the steep roof reaches the ground on both sides, glass gable end, often a vacation cabin",
+   "feat_de": "Dreieckiges Haus: Das steile Dach reicht auf beiden Seiten bis zum Boden, verglaste Giebelseite, oft eine Ferienhütte",
    "ex": "A 1960s holiday-home craze; cheap kits for lake and ski cabins.",
-   "vs": "Swiss chalets have walls below a shallower roof"
+   "ex_de": "Eine Ferienhausmode der 1960er; billige Bausätze für Hütten am See und im Skigebiet.",
+   "vs": "Swiss chalets have walls below a shallower roof",
+   "vs_de": "Schweizer Chalets haben Wände unter einem flacheren Dach"
   },
   {
    "id": "neoeclectic",
@@ -241,8 +283,11 @@
     "McMansions"
    ],
    "feat": "Big house mixing styles: many steep gables, a two-storey entry with a Palladian window, vinyl siding with a stone or brick front, three-car garage",
+   "feat_de": "Großes Haus mit Stilmix: viele steile Giebel, zweigeschossiger Eingang mit Palladio-Fenster, Vinylverkleidung mit Stein- oder Backsteinfront, Dreifachgarage",
    "ex": "The housing-bubble suburb of the late 1980s–2000s.",
-   "vs": "Older revival houses are smaller and use one consistent style"
+   "ex_de": "Die Vorstadt der Immobilienblase, späte 1980er–2000er.",
+   "vs": "Older revival houses are smaller and use one consistent style",
+   "vs_de": "Ältere Häuser im Revival-Stil sind kleiner und halten sich an einen einheitlichen Stil"
   },
   {
    "id": "casachorizo",
@@ -256,8 +301,11 @@
     "Casa chorizo"
    ],
    "feat": "Long narrow one-storey house with an Italianate street front, tall shuttered windows and a side patio running back; Buenos Aires, Rosario, Montevideo",
+   "feat_de": "Langes, schmales, eingeschossiges Haus mit italianisierender Straßenfassade, hohen Fenstern mit Läden und seitlichem Patio, der nach hinten verläuft; Buenos Aires, Rosario, Montevideo",
    "ex": "The Italian-immigrant house of the Argentine boom; built until apartment blocks took over in the 1930s–40s.",
-   "vs": "Colonial houses are older with thick walls and barred windows; 1950s houses are plain brick with flat roofs"
+   "ex_de": "Das Haus der italienischen Einwanderer im argentinischen Boom; gebaut, bis in den 1930er–40ern Apartmentblöcke übernahmen.",
+   "vs": "Colonial houses are older with thick walls and barred windows; 1950s houses are plain brick with flat roofs",
+   "vs_de": "Kolonialhäuser sind älter, mit dicken Mauern und vergitterten Fenstern; Häuser der 1950er sind aus schlichtem Backstein mit Flachdach"
   },
   {
    "id": "portenos",
@@ -270,8 +318,11 @@
     "Apartment buildings in Buenos Aires"
    ],
    "feat": "Eight-to-fifteen-storey blocks built wall to wall along the street, rationalist or plain modern facades, balconies with railings, French-style older buildings next to them",
+   "feat_de": "Acht- bis fünfzehngeschossige Blöcke, Wand an Wand entlang der Straße, rationalistische oder schlicht moderne Fassaden, Balkone mit Geländern, daneben ältere Bauten im französischen Stil",
    "ex": "Buenos Aires turned from casas chorizo into a city of apartment blocks between the 1930s and 1970s.",
-   "vs": "Casas chorizo are one storey; newer towers (1990s+) stand alone with glass and amenities"
+   "ex_de": "Buenos Aires wandelte sich zwischen den 1930ern und 1970ern von Casas chorizo zu einer Stadt der Apartmentblöcke.",
+   "vs": "Casas chorizo are one storey; newer towers (1990s+) stand alone with glass and amenities",
+   "vs_de": "Casas chorizo sind eingeschossig; neuere Türme (1990er+) stehen frei, mit Glas und Gemeinschaftseinrichtungen"
   },
   {
    "id": "multifamiliar",
@@ -286,8 +337,11 @@
     "Residential buildings in Brasília"
    ],
    "feat": "Long slab blocks on pilotis with brise-soleil sun screens, coloured panels and open ground floors; Mexico City multifamiliares, Brasília superquadras, Caracas superbloques",
+   "feat_de": "Lange Scheibenblöcke auf Pilotis mit Brise-Soleil-Sonnenschutz, farbigen Paneelen und offenem Erdgeschoss; Multifamiliares in Mexiko-Stadt, Superquadras in Brasília, Superbloques in Caracas",
    "ex": "Latin America's big modernist housing push followed Le Corbusier from the late 1940s to the 1970s.",
-   "vs": "Favelas are self-built and unplanned; 1990s+ blocks are towers in gated condominiums"
+   "ex_de": "Lateinamerikas große Welle des modernen Wohnungsbaus folgte von den späten 1940ern bis in die 1970er Le Corbusier.",
+   "vs": "Favelas are self-built and unplanned; 1990s+ blocks are towers in gated condominiums",
+   "vs_de": "Favelas sind selbst gebaut und ungeplant; Blöcke der 1990er+ sind Türme in bewachten Wohnanlagen"
   },
   {
    "id": "favela",
@@ -302,8 +356,11 @@
     "Rocinha"
    ],
    "feat": "Dense two-to-five-storey houses of bare red brick and concrete frames, rebar sticking out of the roofs for the next floor, water tanks, tangled wires",
+   "feat_de": "Dichte zwei- bis fünfgeschossige Häuser aus rohem rotem Backstein und Betonskelett, aus den Dächern ragende Bewehrungseisen für das nächste Geschoss, Wassertanks, Kabelgewirr",
    "ex": "Favelas existed earlier as wooden shacks; the brick-and-concrete look spread from the 1960s–70s and keeps growing today.",
-   "vs": "Old wooden shacks mean before the 1960s; painted, finished facades come from upgrading programmes of the 2000s"
+   "ex_de": "Favelas gab es schon früher als Holzhütten; der Look aus Backstein und Beton breitete sich ab den 1960er–70er Jahren aus und wächst bis heute weiter.",
+   "vs": "Old wooden shacks mean before the 1960s; painted, finished facades come from upgrading programmes of the 2000s",
+   "vs_de": "Alte Holzhütten bedeuten vor den 1960ern; gestrichene, fertige Fassaden stammen aus Sanierungsprogrammen der 2000er"
   },
   {
    "id": "ukterrace",
@@ -318,8 +375,11 @@
     "Terraced houses in England"
    ],
    "feat": "Long rows of identical two-storey brick houses, bay windows, sash windows, chimney pots on every party wall, door straight onto the pavement",
+   "feat_de": "Lange Reihen identischer zweigeschossiger Backsteinhäuser, Erker, Schiebefenster, Schornsteinköpfe auf jeder Trennwand, Haustür direkt am Gehweg",
    "ex": "Built by the million for industrial workers until WW1; the backdrop of almost every old British street.",
-   "vs": "Interwar semis come in pairs with front gardens; 1950s–60s council houses are plainer"
+   "ex_de": "Bis zum Ersten Weltkrieg millionenfach für Industriearbeiter gebaut; die Kulisse fast jeder alten britischen Straße.",
+   "vs": "Interwar semis come in pairs with front gardens; 1950s–60s council houses are plainer",
+   "vs_de": "Doppelhäuser der Zwischenkriegszeit stehen paarweise mit Vorgarten; Council Houses der 1950er–60er sind schlichter"
   },
   {
    "id": "mansionblock",
@@ -333,8 +393,11 @@
     "Mansion blocks in London"
    ],
    "feat": "Red brick and white stone bands, four to seven storeys, bay windows, gables and turrets, grand entrances; London's richer districts",
+   "feat_de": "Roter Backstein mit weißen Steinbändern, vier bis sieben Geschosse, Erker, Giebel und Türmchen, prächtige Eingänge; Londons wohlhabendere Viertel",
    "ex": "Victorian and Edwardian luxury flats, the first time the British middle class lived in apartments.",
-   "vs": "1930s blocks are plain brick with metal windows; council blocks have open walkways"
+   "ex_de": "Viktorianische und edwardianische Luxuswohnungen; zum ersten Mal wohnte die britische Mittelschicht in Etagenwohnungen.",
+   "vs": "1930s blocks are plain brick with metal windows; council blocks have open walkways",
+   "vs_de": "Blöcke der 1930er sind aus schlichtem Backstein mit Metallfenstern; Sozialbaublöcke haben offene Laubengänge"
   },
   {
    "id": "ukinterwar",
@@ -349,8 +412,11 @@
     "Tudor Revival architecture in England"
    ],
    "feat": "Steep gables with decorative half-timbering over render or brick, tall chimneys; in 1930s Britain pairs of semis with hipped roofs, two-storey bays, pebble-dash and sunrise doors",
+   "feat_de": "Steile Giebel mit dekorativem Fachwerk über Putz oder Backstein, hohe Schornsteine; im Großbritannien der 1930er Doppelhäuser mit Walmdach, zweigeschossigen Erkern, Kieselputz und Türen mit Sonnenaufgangsmotiv",
    "ex": "Storybook 'old English' look for suburbs in Britain and the US from the 1890s to WW2; interwar Britain built millions of mock-Tudor semis along new roads and Tube lines.",
-   "vs": "Real Tudor buildings are centuries older and irregular; 1980s Neo-eclectic houses use thin fake timbers on vinyl; Victorian terraces are continuous rows"
+   "ex_de": "Märchenhafter ‚altenglischer‘ Look für Vororte in Großbritannien und den USA von den 1890ern bis zum Zweiten Weltkrieg; in der Zwischenkriegszeit entstanden in Großbritannien Millionen Mock-Tudor-Doppelhäuser entlang neuer Straßen und U-Bahn-Linien.",
+   "vs": "Real Tudor buildings are centuries older and irregular; 1980s Neo-eclectic houses use thin fake timbers on vinyl; Victorian terraces are continuous rows",
+   "vs_de": "Echte Tudor-Bauten sind Jahrhunderte älter und unregelmäßig; Neo-eclectic-Häuser der 1980er haben dünne Fachwerkimitate auf Vinyl; viktorianische Reihenhäuser stehen in durchgehenden Zeilen"
   },
   {
    "id": "councilhouse",
@@ -364,8 +430,11 @@
     "Council housing in England"
    ],
    "feat": "Plain brick or render houses in pairs or short terraces, uniform estates with greens, metal Crittall windows (early), later concrete panels",
+   "feat_de": "Schlichte Backstein- oder Putzhäuser, paarweise oder in kurzen Reihen, einheitliche Siedlungen mit Grünflächen, Crittall-Metallfenster (frühe), später Betonplatten",
    "ex": "Public housing built after both World Wars, peaking in the 1950s–60s.",
-   "vs": "Private interwar semis have bays and Tudor details"
+   "ex_de": "Sozialer Wohnungsbau nach beiden Weltkriegen, Höhepunkt in den 1950er–60er Jahren.",
+   "vs": "Private interwar semis have bays and Tudor details",
+   "vs_de": "Private Doppelhäuser der Zwischenkriegszeit haben Erker und Tudor-Details"
   },
   {
    "id": "towerblock",
@@ -377,8 +446,11 @@
    "g": "UK & Ireland",
    "nolead": true,
    "feat": "10–30 storey concrete slab or point blocks in landscaped estates, deck access, panel walls",
+   "feat_de": "Scheiben- oder Punkthochhäuser aus Beton mit 10–30 Geschossen in begrünten Siedlungen, Laubengänge, Plattenwände",
    "ex": "Slum clearance in the 1960s; the Ronan Point collapse (1968) ended the boom.",
-   "vs": "Eastern Bloc panel estates look similar; check cars, signs and script"
+   "ex_de": "Slumsanierung in den 1960ern; der Einsturz von Ronan Point (1968) beendete den Boom.",
+   "vs": "Eastern Bloc panel estates look similar; check cars, signs and script",
+   "vs_de": "Plattenbausiedlungen im Ostblock sehen ähnlich aus; auf Autos, Schilder und Schrift achten"
   },
   {
    "id": "poundbury",
@@ -393,8 +465,11 @@
     "Poundbury"
    ],
    "feat": "Brand-new houses imitating Georgian and vernacular styles: crisp stonework, mixed colours, narrow lanes, no visible weathering",
+   "feat_de": "Nagelneue Häuser, die georgianische und regionale Stile nachahmen: makelloses Mauerwerk, gemischte Farben, schmale Gassen, keine sichtbare Verwitterung",
    "ex": "A movement that began with Seaside in Florida (1981) and Poundbury (1993), building 'traditional' towns.",
-   "vs": "Genuine old houses are weathered, irregular and have old window glass"
+   "ex_de": "Eine Bewegung, die mit Seaside in Florida (1981) und Poundbury (1993) begann und ‚traditionelle‘ Städte baut.",
+   "vs": "Genuine old houses are weathered, irregular and have old window glass",
+   "vs_de": "Echte alte Häuser sind verwittert, unregelmäßig und haben altes Fensterglas"
   },
   {
    "id": "haussmann",
@@ -409,8 +484,11 @@
     "Boulevard Haussmann (Paris)"
    ],
    "feat": "Cream limestone facades of identical height along boulevards, wrought-iron balconies on the 2nd and 5th floors, grey zinc mansard roofs",
+   "feat_de": "Cremefarbene Kalksteinfassaden von gleicher Höhe entlang der Boulevards, schmiedeeiserne Balkone im 2. und 5. Stock, graue Mansarddächer aus Zink",
    "ex": "Haussmann's rebuilding of Paris (1853–1870) and its copies in French cities until WW1.",
-   "vs": "Art Nouveau buildings have curvy ornament; 1930s Paris blocks are brick with bow windows"
+   "ex_de": "Haussmanns Umbau von Paris (1853–1870) und seine Kopien in französischen Städten bis zum Ersten Weltkrieg.",
+   "vs": "Art Nouveau buildings have curvy ornament; 1930s Paris blocks are brick with bow windows",
+   "vs_de": "Jugendstilbauten haben geschwungenen Schmuck; Pariser Blöcke der 1930er sind aus Backstein mit runden Erkern"
   },
   {
    "id": "gruenderzeit",
@@ -426,8 +504,11 @@
     "Wilhelminian architecture"
    ],
    "feat": "4–5 storey apartment blocks with ornate stucco facades, tall windows, balconies, courtyards behind (Mietskasernen)",
+   "feat_de": "4- bis 5-geschossige Wohnhäuser mit reich verzierten Stuckfassaden, hohen Fenstern, Balkonen, Hinterhöfen (Mietskasernen)",
    "ex": "The late 19th-century building boom (in Germany above all after unification in 1871): whole districts of Berlin, Vienna, Leipzig and Prague.",
-   "vs": "1950s rebuilding is plain with small windows; 1920s Siedlungen are low and white"
+   "ex_de": "Der Bauboom des späten 19. Jahrhunderts (in Deutschland vor allem nach der Reichsgründung 1871): ganze Viertel in Berlin, Wien, Leipzig und Prag.",
+   "vs": "1950s rebuilding is plain with small windows; 1920s Siedlungen are low and white",
+   "vs_de": "Der Wiederaufbau der 1950er ist schlicht mit kleinen Fenstern; Siedlungen der 1920er sind niedrig und weiß"
   },
   {
    "id": "amsterdamschool",
@@ -441,8 +522,11 @@
     "Amsterdam School"
    ],
    "feat": "Expressive brick housing blocks with rounded corners, towers, tiled roofs, wavy brickwork and sculpted details",
+   "feat_de": "Expressive Wohnblöcke aus Backstein mit runden Ecken, Türmen, Ziegeldächern, welligem Mauerwerk und plastischen Details",
    "ex": "Amsterdam's social housing boom after the 1901 Housing Act.",
-   "vs": "Later Dutch housing (1950s+) is flat-roofed brick and glass rows"
+   "ex_de": "Amsterdams Boom im sozialen Wohnungsbau nach dem Wohnungsgesetz von 1901.",
+   "vs": "Later Dutch housing (1950s+) is flat-roofed brick and glass rows",
+   "vs_de": "Spätere niederländische Wohnbauten (1950er+) sind Zeilen aus Backstein und Glas mit Flachdach"
   },
   {
    "id": "siedlung",
@@ -456,8 +540,11 @@
     "Berlin Modernism Housing Estates"
    ],
    "feat": "Rows of flat-roofed rendered blocks in bright colours, ribbon windows, balconies, green courtyards (Hufeisensiedlung)",
+   "feat_de": "Zeilen verputzter Flachdachblöcke in kräftigen Farben, Fensterbänder, Balkone, grüne Höfe (Hufeisensiedlung)",
    "ex": "Social housing of the Weimar Republic (ended by the Nazis in 1933) and of 'Red Vienna' (ended by the Dollfuß regime in 1934).",
-   "vs": "Postwar housing is taller and greyer; Gründerzeit blocks have ornate facades"
+   "ex_de": "Sozialer Wohnungsbau der Weimarer Republik (1933 von den Nazis beendet) und des ‚Roten Wien‘ (1934 vom Dollfuß-Regime beendet).",
+   "vs": "Postwar housing is taller and greyer; Gründerzeit blocks have ornate facades",
+   "vs_de": "Nachkriegsbauten sind höher und grauer; Gründerzeithäuser haben verzierte Fassaden"
   },
   {
    "id": "funkis",
@@ -471,8 +558,11 @@
     "Functionalist architecture in Stockholm"
    ],
    "feat": "White or pastel rendered blocks, flat roofs, corner windows, round balconies, steel railings",
+   "feat_de": "Weiß oder pastellfarben verputzte Blöcke, Flachdächer, Eckfenster, runde Balkone, Stahlgeländer",
    "ex": "Scandinavia's welfare-state housing from the 1930 Stockholm exhibition to the 1950s.",
-   "vs": "Million Programme blocks (1965–75) are bigger, prefab and greyer"
+   "ex_de": "Skandinaviens Wohnungsbau des Wohlfahrtsstaats, von der Stockholmer Ausstellung 1930 bis in die 1950er.",
+   "vs": "Million Programme blocks (1965–75) are bigger, prefab and greyer",
+   "vs_de": "Blöcke des Millionenprogramms (1965–75) sind größer, aus Fertigteilen und grauer"
   },
   {
    "id": "million",
@@ -486,8 +576,11 @@
     "Million programme"
    ],
    "feat": "Long three-storey or high-rise prefab blocks in grey or brown, balconies in rows, car-free courtyards, identical repetition",
+   "feat_de": "Lange dreigeschossige Blöcke oder Hochhäuser aus Fertigteilen in Grau oder Braun, Balkone in Reihen, autofreie Höfe, ständige Wiederholung",
    "ex": "Sweden built a million homes in ten years, 1965–1974.",
-   "vs": "Funkis blocks (1930s–50s) are smaller, lighter and rendered"
+   "ex_de": "Schweden baute in zehn Jahren eine Million Wohnungen, 1965–1974.",
+   "vs": "Funkis blocks (1930s–50s) are smaller, lighter and rendered",
+   "vs_de": "Funkis-Blöcke (1930er–50er) sind kleiner, heller und verputzt"
   },
   {
    "id": "passive",
@@ -501,8 +594,11 @@
     "Passive houses"
    ],
    "feat": "Compact boxy form, thick walls, triple glazing, wood or fibre-cement cladding, solar panels, flat or simple roofs",
+   "feat_de": "Kompakte, kastige Form, dicke Wände, Dreifachverglasung, Verkleidung aus Holz oder Faserzement, Solarmodule, Flachdach oder einfache Dachform",
    "ex": "A German 1990s standard that became mainstream in the 2010s.",
-   "vs": "1960s–70s modern houses have thin walls, single glazing and no solar panels"
+   "ex_de": "Ein deutscher Standard der 1990er, der sich in den 2010ern allgemein durchsetzte.",
+   "vs": "1960s–70s modern houses have thin walls, single glazing and no solar panels",
+   "vs_de": "Moderne Häuser der 1960er–70er haben dünne Wände, Einfachverglasung und keine Solarmodule"
   },
   {
    "id": "vinex",
@@ -516,8 +612,11 @@
     "Vinex locations (the Netherlands)"
    ],
    "feat": "Rows of brick houses with large windows and flat or angled roofs, canals and new trees, everything the same age; edges of Dutch cities",
+   "feat_de": "Reihen von Backsteinhäusern mit großen Fenstern und Flach- oder Schrägdächern, Kanäle und junge Bäume, alles gleich alt; Ränder niederländischer Städte",
    "ex": "A government plan (1995–2015) for new suburbs around every Dutch city.",
-   "vs": "1970s–80s 'cauliflower' neighbourhoods are curvy with dark brick and steep roofs"
+   "ex_de": "Ein Regierungsplan (1995–2015) für neue Vororte rund um jede niederländische Stadt.",
+   "vs": "1970s–80s 'cauliflower' neighbourhoods are curvy with dark brick and steep roofs",
+   "vs_de": "‚Blumenkohl‘-Viertel der 1970er–80er sind kurvig angelegt, mit dunklem Backstein und steilen Dächern"
   },
   {
    "id": "tinyhouse",
@@ -532,8 +631,11 @@
     "Container architecture"
    ],
    "feat": "Very small cabins on trailers or made from shipping containers, big windows, plywood or metal cladding",
+   "feat_de": "Sehr kleine Häuschen auf Anhängern oder aus Schiffscontainern, große Fenster, Verkleidung aus Sperrholz oder Metall",
    "ex": "A trend of the late 2000s and 2010s.",
-   "vs": "Mobile homes are older, wider and plainer"
+   "ex_de": "Ein Trend der späten 2000er und der 2010er.",
+   "vs": "Mobile homes are older, wider and plainer",
+   "vs_de": "Mobile Homes sind älter, breiter und schlichter"
   },
   {
    "id": "eixample",
@@ -547,8 +649,11 @@
     "Apartment buildings in Barcelona"
    ],
    "feat": "Square city blocks with chamfered corners, five-to-seven-storey stone apartment buildings with iron balconies along wide streets",
+   "feat_de": "Quadratische Häuserblöcke mit abgeschrägten Ecken, fünf- bis siebengeschossige Wohnhäuser aus Stein mit Eisenbalkonen an breiten Straßen",
    "ex": "Cerdà's grid (1860) filled up until the 1930s; Modernisme facades from 1890–1915 sit between plainer ones.",
-   "vs": "Later Barcelona blocks (1960s+) are plain brick or concrete with roller blinds"
+   "ex_de": "Cerdàs Raster (1860) füllte sich bis in die 1930er; Modernisme-Fassaden von 1890–1915 stehen zwischen schlichteren.",
+   "vs": "Later Barcelona blocks (1960s+) are plain brick or concrete with roller blinds",
+   "vs_de": "Spätere Blocks in Barcelona (ab den 1960ern) sind schlichter Backstein oder Beton mit Rollläden"
   },
   {
    "id": "southnouveau",
@@ -563,8 +668,11 @@
     "Art Deco architecture in Lisbon"
    ],
    "feat": "City buildings with tiles, wrought-iron balconies, flower and plant ornament, curved windows; Lisbon's Avenidas Novas, Milan, Turin, Barcelona",
+   "feat_de": "Stadthäuser mit Fliesen, schmiedeeisernen Balkonen, Blumen- und Pflanzenornament, geschwungenen Fenstern; Lissabons Avenidas Novas, Mailand, Turin, Barcelona",
    "ex": "Southern Europe's version of Art Nouveau, fashionable between 1900 and the early 1920s.",
-   "vs": "Polykatoikia and INA-Casa blocks (1950s+) are plain concrete; 19th-century buildings are symmetrical and classical"
+   "ex_de": "Die südeuropäische Spielart des Jugendstils, in Mode zwischen 1900 und den frühen 1920ern.",
+   "vs": "Polykatoikia and INA-Casa blocks (1950s+) are plain concrete; 19th-century buildings are symmetrical and classical",
+   "vs_de": "Polykatoikia und INA-Casa-Blocks (ab den 1950ern) sind schlichter Beton; Bauten des 19. Jahrhunderts sind symmetrisch und klassizistisch"
   },
   {
    "id": "inacasa",
@@ -578,8 +686,11 @@
     "INA-Casa housing estates in Milan"
    ],
    "feat": "Three-to-eight-storey blocks with pitched tiled roofs, plaster in warm colours, loggias and brick details; neighbourhoods on the edge of Italian cities",
+   "feat_de": "Drei- bis achtgeschossige Blocks mit geneigten Ziegeldächern, Putz in warmen Farben, Loggien und Backsteindetails; Viertel am Rand italienischer Städte",
    "ex": "A state programme that built 350,000 homes between 1949 and 1963.",
-   "vs": "Fascist-era blocks are more monumental; 1970s Italian housing is big concrete slabs"
+   "ex_de": "Ein staatliches Programm, das zwischen 1949 und 1963 350.000 Wohnungen baute.",
+   "vs": "Fascist-era blocks are more monumental; 1970s Italian housing is big concrete slabs",
+   "vs_de": "Blocks aus der Zeit des Faschismus sind monumentaler; italienischer Wohnungsbau der 1970er besteht aus großen Betonscheiben"
   },
   {
    "id": "polykatoikia",
@@ -594,8 +705,11 @@
     "Apartment buildings in Greece"
    ],
    "feat": "White concrete frames of five to seven storeys with long continuous balconies, awnings and flat roofs with solar water heaters",
+   "feat_de": "Weiße Betonskelettbauten mit fünf bis sieben Geschossen, langen durchlaufenden Balkonen, Markisen und Flachdächern mit Solarboilern",
    "ex": "Built through 'antiparochi' land swaps, they replaced almost all old houses in Athens and Thessaloniki from the 1950s to the 1980s.",
-   "vs": "Pre-war Athens houses are neoclassical; 2000s blocks have glass balustrades and colours"
+   "ex_de": "Durch ‚Antiparochi‘-Tauschgeschäfte (Grundstück gegen Wohnungen) gebaut, ersetzten sie von den 1950ern bis in die 1980er fast alle alten Häuser in Athen und Thessaloniki.",
+   "vs": "Pre-war Athens houses are neoclassical; 2000s blocks have glass balustrades and colours",
+   "vs_de": "Athener Vorkriegshäuser sind klassizistisch; Blocks der 2000er haben Glasbrüstungen und Farben"
   },
   {
    "id": "costa",
@@ -610,8 +724,11 @@
     "Skyscrapers in Benidorm"
    ],
    "feat": "White and pastel apartment towers with big balconies lined up along a beach; Benidorm, Costa del Sol, Canary Islands",
+   "feat_de": "Weiße und pastellfarbene Apartmenttürme mit großen Balkonen, aufgereiht am Strand; Benidorm, Costa del Sol, Kanarische Inseln",
    "ex": "Package tourism from the 1960s turned fishing villages into high-rise resorts.",
-   "vs": "Old town houses behind them are two or three storeys with tiled roofs"
+   "ex_de": "Der Pauschaltourismus machte ab den 1960ern aus Fischerdörfern Hochhaus-Ferienorte.",
+   "vs": "Old town houses behind them are two or three storeys with tiled roofs",
+   "vs_de": "Die Altstadthäuser dahinter haben zwei oder drei Geschosse und Ziegeldächer"
   },
   {
    "id": "rigaapts",
@@ -625,8 +742,11 @@
     "Art Nouveau architecture in Riga"
    ],
    "feat": "Five-to-six-storey city blocks with masks, faces, sculpted women, flowing ornament and vertical bands; Riga's Alberta iela is the showcase",
+   "feat_de": "Fünf- bis sechsgeschossige Stadthäuser mit Masken, Gesichtern, Frauenfiguren, fließendem Ornament und senkrechten Bändern; Paradebeispiel ist Rigas Alberta iela",
    "ex": "A third of central Riga was built in this style in 1899–1914; Budapest, Prague and Lviv have the same boom before WW1.",
-   "vs": "Stalinkas (1935–55) have classical columns and cornices; Gründerzeit blocks are calmer and historicist"
+   "ex_de": "Ein Drittel der Rigaer Innenstadt entstand 1899–1914 in diesem Stil; Budapest, Prag und Lwiw erlebten vor dem Ersten Weltkrieg denselben Boom.",
+   "vs": "Stalinkas (1935–55) have classical columns and cornices; Gründerzeit blocks are calmer and historicist",
+   "vs_de": "Stalinkas (1935–55) haben klassische Säulen und Gesimse; Gründerzeithäuser sind ruhiger und historistisch"
   },
   {
    "id": "stalinka",
@@ -640,8 +760,11 @@
     "Stalinist architecture in Moscow"
    ],
    "feat": "Massive blocks with neoclassical details: cornices, columns, arches, high ceilings, ochre or yellow plaster; lining main avenues",
+   "feat_de": "Massige Blocks mit klassizistischen Details: Gesimse, Säulen, Bögen, hohe Räume, ockerfarbener oder gelber Putz; an großen Prachtstraßen",
    "ex": "Stalin-era housing for the elite, ended by Khrushchev's 1955 decree against 'architectural excess'.",
-   "vs": "Khrushchyovkas (1956+) are plain five-storey boxes; Tsarist buildings are older with Art Nouveau or eclectic ornament"
+   "ex_de": "Wohnungsbau der Stalinzeit für die Elite, beendet durch Chruschtschows Erlass von 1955 gegen ‚architektonische Exzesse‘.",
+   "vs": "Khrushchyovkas (1956+) are plain five-storey boxes; Tsarist buildings are older with Art Nouveau or eclectic ornament",
+   "vs_de": "Chruschtschowkas (ab 1956) sind schlichte fünfgeschossige Kästen; Bauten der Zarenzeit sind älter und tragen Jugendstil- oder eklektisches Ornament"
   },
   {
    "id": "khrushchyovka",
@@ -656,8 +779,11 @@
     "Khrushchev houses"
    ],
    "feat": "Five-storey panel or brick blocks with no lift, small windows, flat roof, cramped balconies",
+   "feat_de": "Fünfgeschossige Platten- oder Ziegelblocks ohne Aufzug, kleine Fenster, Flachdach, enge Balkone",
    "ex": "Khrushchev's crash programme to rehouse the USSR, started 1956.",
-   "vs": "Brezhnevkas (1970s–80s) are taller, 9–16 storeys with lifts"
+   "ex_de": "Chruschtschows Eilprogramm gegen die Wohnungsnot in der UdSSR, gestartet 1956.",
+   "vs": "Brezhnevkas (1970s–80s) are taller, 9–16 storeys with lifts",
+   "vs_de": "Breschnewkas (1970er–80er) sind höher, 9–16 Geschosse mit Aufzug"
   },
   {
    "id": "plattenbau",
@@ -673,8 +799,11 @@
     "Plattenbau"
    ],
    "feat": "East German concrete panel blocks with visible joints, repeated balconies, 5–11 storeys; many repainted and insulated after 1990",
+   "feat_de": "Ostdeutsche Blocks aus Betonplatten mit sichtbaren Fugen, gereihten Balkonen, 5–11 Geschossen; viele nach 1990 neu gestrichen und gedämmt",
    "ex": "The GDR's mass housing; renovation with colourful insulation came after reunification.",
-   "vs": "Unrenovated grey panels = before ~1995; pastel insulation = 2000s+"
+   "ex_de": "Der Massenwohnungsbau der DDR; die Sanierung mit bunter Dämmung kam nach der Wiedervereinigung.",
+   "vs": "Unrenovated grey panels = before ~1995; pastel insulation = 2000s+",
+   "vs_de": "Unsanierte graue Platte = vor ca. 1995; pastellfarbene Dämmung = ab den 2000ern"
   },
   {
    "id": "sovietpanel",
@@ -690,8 +819,11 @@
     "Microdistricts"
    ],
    "feat": "Nine-to-sixteen-storey panel blocks with lifts, loggias and tiled or painted panel joints, set in large microdistricts",
+   "feat_de": "Neun- bis sechzehngeschossige Plattenbauten mit Aufzug, Loggien und gefliesten oder gestrichenen Plattenfugen, in großen Mikrorajons",
    "ex": "The Brezhnev-era successor to the five-storey Khrushchyovka, built until the end of the USSR.",
-   "vs": "Khrushchyovkas have five floors and no lift; 2000s Russian towers are monolithic concrete with colourful facades"
+   "ex_de": "Der Nachfolger der fünfgeschossigen Chruschtschowka aus der Breschnew-Zeit, gebaut bis zum Ende der UdSSR.",
+   "vs": "Khrushchyovkas have five floors and no lift; 2000s Russian towers are monolithic concrete with colourful facades",
+   "vs_de": "Chruschtschowkas haben fünf Geschosse und keinen Aufzug; russische Hochhäuser der 2000er sind aus Ortbeton mit bunten Fassaden"
   },
   {
    "id": "telaviv",
@@ -706,8 +838,11 @@
     "White City of Tel Aviv"
    ],
    "feat": "White plastered three-storey blocks on pilotis with long curved balconies and strip windows, among trees",
+   "feat_de": "Weiß verputzte dreigeschossige Häuser auf Pilotis mit langen gerundeten Balkonen und Fensterbändern, zwischen Bäumen",
    "ex": "About 4,000 International Style buildings went up in Tel Aviv in the 1930s and 1940s.",
-   "vs": "Later Israeli 'shikun' blocks are long and plain; 2000s towers are glass"
+   "ex_de": "Rund 4.000 Bauten im Internationalen Stil entstanden in den 1930ern und 1940ern in Tel Aviv.",
+   "vs": "Later Israeli 'shikun' blocks are long and plain; 2000s towers are glass",
+   "vs_de": "Spätere israelische ‚Schikun‘-Blocks sind lang und schlicht; Türme der 2000er sind aus Glas"
   },
   {
    "id": "matchbox",
@@ -722,8 +857,11 @@
     "Townships in South Africa"
    ],
    "feat": "Rows of tiny identical four-room brick houses with corrugated iron or asbestos roofs, dirt roads, later extended and walled",
+   "feat_de": "Reihen winziger identischer Vierzimmerhäuser aus Backstein mit Wellblech- oder Asbestdächern, unbefestigte Straßen, später erweitert und ummauert",
    "ex": "Built by the apartheid government in townships like Soweto from the late 1940s to the 1980s; after 1994 came RDP houses and shacks.",
-   "vs": "RDP houses (1994+) are even smaller, freestanding and unplastered; shacks are corrugated iron"
+   "ex_de": "Von der Apartheid-Regierung in Townships wie Soweto von den späten 1940ern bis in die 1980er gebaut; nach 1994 kamen RDP-Häuser und Hütten.",
+   "vs": "RDP houses (1994+) are even smaller, freestanding and unplastered; shacks are corrugated iron",
+   "vs_de": "RDP-Häuser (ab 1994) sind noch kleiner, freistehend und unverputzt; Hütten sind aus Wellblech"
   },
   {
    "id": "gecekondu",
@@ -738,8 +876,11 @@
     "Gecekondular in Ankara"
    ],
    "feat": "One- or two-storey self-built houses of concrete and brick on hillsides, gardens and walls, often unfinished upper floors",
+   "feat_de": "Ein- oder zweigeschossige Eigenbauten aus Beton und Ziegeln an Hängen, Gärten und Mauern, oft unfertige Obergeschosse",
    "ex": "Migrants to Ankara and Istanbul built them overnight from the 1950s; most were replaced by apartment towers after 2000.",
-   "vs": "Favelas are denser and taller; newer Turkish TOKİ estates are identical high towers"
+   "ex_de": "Zuwanderer in Ankara und Istanbul bauten sie ab den 1950ern über Nacht; die meisten wichen nach 2000 Wohntürmen.",
+   "vs": "Favelas are denser and taller; newer Turkish TOKİ estates are identical high towers",
+   "vs_de": "Favelas sind dichter und höher; neuere türkische TOKİ-Siedlungen sind identische hohe Türme"
   },
   {
    "id": "westafrica",
@@ -753,8 +894,11 @@
     "Houses in Greater Accra"
    ],
    "feat": "Concrete-block houses behind high painted walls and metal gates, flat or hipped iron roofs, water tanks, generators; Lagos, Accra",
+   "feat_de": "Häuser aus Betonsteinen hinter hohen gestrichenen Mauern und Metalltoren, flache Dächer oder Walmdächer aus Blech, Wassertanks, Generatoren; Lagos, Accra",
    "ex": "Oil and remittance money from the 1970s on filled West African suburbs with these houses; walls got higher from the 1990s.",
-   "vs": "Colonial-era houses have verandas and wooden shutters; new estates are rows of identical duplexes"
+   "ex_de": "Ölgeld und Überweisungen aus dem Ausland füllten ab den 1970ern westafrikanische Vororte mit diesen Häusern; ab den 1990ern wurden die Mauern höher.",
+   "vs": "Colonial-era houses have verandas and wooden shutters; new estates are rows of identical duplexes",
+   "vs_de": "Häuser der Kolonialzeit haben Veranden und hölzerne Fensterläden; neue Siedlungen sind Reihen identischer Duplexhäuser"
   },
   {
    "id": "dubaimarina",
@@ -769,8 +913,11 @@
     "Jumeirah Beach Residence"
    ],
    "feat": "Clusters of brand-new glass and concrete residential towers around a marina or along a beach, palm trees, wide roads",
+   "feat_de": "Gruppen nagelneuer Wohntürme aus Glas und Beton um eine Marina oder am Strand, Palmen, breite Straßen",
    "ex": "Dubai's freehold law of 2002 started the boom; most of these towers were finished 2005–2015.",
-   "vs": "1980s Gulf buildings are low, white and boxy with small windows"
+   "ex_de": "Dubais Gesetz von 2002 zum freien Immobilienerwerb löste den Boom aus; die meisten dieser Türme wurden 2005–2015 fertig.",
+   "vs": "1980s Gulf buildings are low, white and boxy with small windows",
+   "vs_de": "Golf-Bauten der 1980er sind niedrig, weiß und kastig mit kleinen Fenstern"
   },
   {
    "id": "chawl",
@@ -784,8 +931,11 @@
     "Chawl"
    ],
    "feat": "Three-to-five-storey blocks with long shared open corridors on every floor, one-room homes off them, laundry over the railings; Mumbai",
+   "feat_de": "Drei- bis fünfgeschossige Blocks mit langen offenen Gemeinschaftsgängen auf jeder Etage, davon abgehend Einzimmerwohnungen, Wäsche über den Geländern; Mumbai",
    "ex": "Mill-worker housing of colonial Bombay; few were built after independence.",
-   "vs": "Post-1990 Mumbai housing is high-rise towers; Art Deco Marine Drive blocks are curved and ornamented"
+   "ex_de": "Wohnungen für Textilarbeiter im kolonialen Bombay; nach der Unabhängigkeit kaum noch gebaut.",
+   "vs": "Post-1990 Mumbai housing is high-rise towers; Art Deco Marine Drive blocks are curved and ornamented",
+   "vs_de": "Wohnungsbau in Mumbai nach 1990 heißt Hochhäuser; Art-déco-Häuser am Marine Drive sind gerundet und verziert"
   },
   {
    "id": "mumbaideco",
@@ -800,8 +950,11 @@
     "Marine Drive, Mumbai"
    ],
    "feat": "Rounded corners, horizontal bands, sunburst motifs and 'eyebrow' sun shades; Marine Drive and Oval Maidan",
+   "feat_de": "Runde Ecken, horizontale Bänder, Sonnenstrahlenmotive und ‚Augenbrauen‘ als Sonnenblenden; Marine Drive und Oval Maidan",
    "ex": "Mumbai has the world's second-largest group of Art Deco buildings, nearly all from 1930–1950.",
-   "vs": "Chawls are plain with open corridors; post-1990 towers are glass and very tall"
+   "ex_de": "Mumbai hat das zweitgrößte Art-déco-Ensemble der Welt, fast alles von 1930–1950.",
+   "vs": "Chawls are plain with open corridors; post-1990 towers are glass and very tall",
+   "vs_de": "Chawls sind schlicht mit offenen Gängen; Türme nach 1990 sind gläsern und sehr hoch"
   },
   {
    "id": "chandigarh",
@@ -815,8 +968,11 @@
     "Buildings in Chandigarh"
    ],
    "feat": "Exposed brick and raw concrete, deep sun-shading, flat roofs and jali screens; low blocks in green sectors",
+   "feat_de": "Sichtbackstein und roher Beton, tiefer Sonnenschutz, Flachdächer und Jali-Gitter; niedrige Blocks in grünen Sektoren",
    "ex": "Le Corbusier's Chandigarh (1951+) set the style for Indian government housing and colonies for three decades.",
-   "vs": "Chawls are older with open corridors; post-1990 towers are tall and glassy"
+   "ex_de": "Le Corbusiers Chandigarh (ab 1951) prägte drei Jahrzehnte lang den Stil indischer Staatswohnungen und Colonies.",
+   "vs": "Chawls are older with open corridors; post-1990 towers are tall and glassy",
+   "vs_de": "Chawls sind älter und haben offene Gänge; Türme nach 1990 sind hoch und gläsern"
   },
   {
    "id": "indiatower",
@@ -830,8 +986,11 @@
     "Residential skyscrapers in India"
    ],
    "feat": "20–60-storey residential towers with small balconies and air-conditioners on the facade, often in gated groups with a builder's name; Mumbai, Gurgaon, Bangalore",
+   "feat_de": "Wohntürme mit 20–60 Geschossen, kleinen Balkonen und Klimageräten an der Fassade, oft in bewachten Gruppen mit dem Namen des Bauträgers; Mumbai, Gurgaon, Bangalore",
    "ex": "Liberalisation after 1991 started a high-rise housing boom; most towers date from after 2000.",
-   "vs": "Older Indian housing is 3–5 storeys (chawls, Art Deco blocks, government flats)"
+   "ex_de": "Die Liberalisierung ab 1991 löste einen Hochhausboom aus; die meisten Türme stammen aus der Zeit nach 2000.",
+   "vs": "Older Indian housing is 3–5 storeys (chawls, Art Deco blocks, government flats)",
+   "vs_de": "Älterer indischer Wohnungsbau hat 3–5 Geschosse (Chawls, Art-déco-Blocks, Staatswohnungen)"
   },
   {
    "id": "shikumen",
@@ -845,8 +1004,11 @@
     "Shikumen"
    ],
    "feat": "Two-to-three storey grey brick row houses in alleys (lilong) with stone door frames, mixing Chinese and Western details",
+   "feat_de": "Zwei- bis dreigeschossige Reihenhäuser aus grauem Backstein in Gassen (Lilong) mit steinernen Türrahmen, Mischung aus chinesischen und westlichen Details",
    "ex": "Shanghai's typical housing in the treaty-port era; most lilong were cleared after the 1990s.",
-   "vs": "Modern Chinese estates are 20–30 storey towers"
+   "ex_de": "Shanghais typische Wohnform zur Zeit der Vertragshäfen; die meisten Lilong wurden nach den 1990ern abgerissen.",
+   "vs": "Modern Chinese estates are 20–30 storey towers",
+   "vs_de": "Moderne chinesische Siedlungen sind Türme mit 20–30 Geschossen"
   },
   {
    "id": "tonglau",
@@ -861,8 +1023,11 @@
     "Pre-war tenement houses in Hong Kong"
    ],
    "feat": "Three-to-six-storey tenements with shops below, deep verandas or balconies over the pavement, shuttered windows",
+   "feat_de": "Drei- bis sechsgeschossige Mietshäuser mit Läden im Erdgeschoss, tiefen Veranden oder Balkonen über dem Gehweg, Fenstern mit Läden",
    "ex": "Hong Kong's standard building until high-rise public and private estates replaced them in the 1950s–60s.",
-   "vs": "Singapore shophouses are lower with a covered 'five-foot way'; post-1960 buildings are tall towers"
+   "ex_de": "Hongkongs Standardhaus, bis es in den 1950er–60ern von öffentlichen und privaten Hochhaussiedlungen abgelöst wurde.",
+   "vs": "Singapore shophouses are lower with a covered 'five-foot way'; post-1960 buildings are tall towers",
+   "vs_de": "Shophouses in Singapur sind niedriger und haben einen überdachten ‚Five-Foot Way‘; Bauten nach 1960 sind hohe Türme"
   },
   {
    "id": "hanok",
@@ -876,8 +1041,11 @@
     "Bukchon Hanok Village"
    ],
    "feat": "One-storey wooden houses with curved grey tiled roofs packed into alleys, U-shaped around a courtyard; Bukchon in Seoul",
+   "feat_de": "Eingeschossige Holzhäuser mit geschwungenen grauen Ziegeldächern, dicht an dicht in Gassen, U-förmig um einen Hof; Bukchon in Seoul",
    "ex": "Developers built dense city hanok for the growing middle class in the 1920s–30s; apartment blocks took over after the 1960s.",
-   "vs": "Traditional rural hanok are larger and freestanding; Japanese machiya have flat street fronts with lattices"
+   "ex_de": "Bauträger errichteten in den 1920er–30ern dichte Stadt-Hanok für die wachsende Mittelschicht; nach den 1960ern übernahmen Wohnblocks.",
+   "vs": "Traditional rural hanok are larger and freestanding; Japanese machiya have flat street fronts with lattices",
+   "vs_de": "Traditionelle Hanok auf dem Land sind größer und freistehend; japanische Machiya haben flache Straßenfronten mit Holzgittern"
   },
   {
    "id": "hkestate",
@@ -891,8 +1059,11 @@
     "Public housing estates in Hong Kong"
    ],
    "feat": "Huge numbered towers around courtyards, cruciform or slab plans, pastel paint, laundry poles out of every window",
+   "feat_de": "Riesige nummerierte Türme um Höfe, Kreuz- oder Scheibengrundriss, Pastellfarben, Wäschestangen aus jedem Fenster",
    "ex": "Started after the 1953 Shek Kip Mei fire; standard tower types follow each other (H-shaped 1950s, Harmony 1990s).",
-   "vs": "Private estates are taller glass towers with podiums; tong lau are low and old"
+   "ex_de": "Begann nach dem Brand von Shek Kip Mei 1953; Standardtypen folgen aufeinander (H-Form 1950er, Harmony 1990er).",
+   "vs": "Private estates are taller glass towers with podiums; tong lau are low and old",
+   "vs_de": "Private Siedlungen sind höhere Glastürme auf Sockelbauten; Tong Lau sind niedrig und alt"
   },
   {
    "id": "danchi",
@@ -906,8 +1077,11 @@
     "Danchi"
    ],
    "feat": "Rows of identical 4–5 storey concrete apartment blocks with numbered ends, balconies with laundry, parallel to each other",
+   "feat_de": "Reihen identischer Betonwohnblocks mit 4–5 Geschossen, Nummern an den Stirnseiten, Balkonen mit Wäsche, parallel zueinander",
    "ex": "Japan's postwar public housing for the new middle class.",
-   "vs": "1990s+ Japanese mansions (condos) are taller with tiled facades"
+   "ex_de": "Japans öffentlicher Wohnungsbau der Nachkriegszeit für die neue Mittelschicht.",
+   "vs": "1990s+ Japanese mansions (condos) are taller with tiled facades",
+   "vs_de": "Japanische Mansions (Eigentumswohnungen) ab den 1990ern sind höher und haben geflieste Fassaden"
   },
   {
    "id": "koreanapt",
@@ -920,8 +1094,11 @@
     "Apartment buildings in Seoul"
    ],
    "feat": "Rows of identical 15–30-storey slab towers with a big number painted on the side and the builder's brand at the top",
+   "feat_de": "Reihen identischer Hochhausscheiben mit 15–30 Geschossen, große aufgemalte Nummer an der Seite, Marke des Bauträgers ganz oben",
    "ex": "Apartment complexes became the main Korean home from the 1970s; brand names (Raemian, Xi, Hillstate) appear after 2000.",
-   "vs": "Chinese estates are similar but rarely have the big building numbers; Japanese danchi are lower"
+   "ex_de": "Apartmentkomplexe wurden ab den 1970ern zur wichtigsten Wohnform Koreas; Markennamen (Raemian, Xi, Hillstate) tauchen nach 2000 auf.",
+   "vs": "Chinese estates are similar but rarely have the big building numbers; Japanese danchi are lower",
+   "vs_de": "Chinesische Siedlungen sind ähnlich, haben aber selten die großen Hausnummern; japanische Danchi sind niedriger"
   },
   {
    "id": "japanmansion",
@@ -935,8 +1112,11 @@
     "Mansions in Japan"
    ],
    "feat": "Concrete apartment blocks with tiled facades and open-air corridors and balconies, futon and laundry hanging out, tangled overhead wires in the street",
+   "feat_de": "Wohnblocks aus Beton mit gefliesten Fassaden, offenen Laubengängen und Balkonen, Futons und Wäsche hängen draußen, Kabelgewirr über der Straße",
    "ex": "Privately built condos ('mansions') spread from the late 1960s; post-2000 ones are taller towers.",
-   "vs": "Danchi are older state estates of identical slabs; wooden houses in the same street are often older"
+   "ex_de": "Privat gebaute Eigentumswohnungen (‚Mansions‘) verbreiteten sich ab den späten 1960ern; nach 2000 sind es höhere Türme.",
+   "vs": "Danchi are older state estates of identical slabs; wooden houses in the same street are often older",
+   "vs_de": "Danchi sind ältere staatliche Siedlungen aus identischen Zeilen; Holzhäuser in derselben Straße sind oft älter"
   },
   {
    "id": "chinaestate",
@@ -951,8 +1131,11 @@
     "Residential buildings in Shanghai"
    ],
    "feat": "Dozens of identical 18–33-storey towers in a gated compound, beige or white tiles, window bars on the lower floors, air-conditioner cages",
+   "feat_de": "Dutzende identische Türme mit 18–33 Geschossen in einer umzäunten Anlage, beige oder weiße Fliesen, Fenstergitter in den unteren Etagen, Käfige für Klimageräte",
    "ex": "Housing was privatised in 1998; since then most Chinese families moved into these estates.",
-   "vs": "Work-unit blocks of the 1950s–80s are six storeys of grey or red brick; Korean complexes have big numbers on the side"
+   "ex_de": "1998 wurde der Wohnungsmarkt privatisiert; seitdem zogen die meisten chinesischen Familien in solche Siedlungen.",
+   "vs": "Work-unit blocks of the 1950s–80s are six storeys of grey or red brick; Korean complexes have big numbers on the side",
+   "vs_de": "Danwei-Blocks der 1950er–80er haben sechs Geschosse aus grauem oder rotem Backstein; koreanische Komplexe tragen große Nummern an der Seite"
   },
   {
    "id": "shophouse",
@@ -968,8 +1151,11 @@
     "Shophouses in Thailand"
    ],
    "feat": "Two-to-three-storey terraces with a shop below and home above, a covered arcade ('five-foot way'), shuttered windows, pastel paint and ornate plaster",
+   "feat_de": "Zwei- bis dreigeschossige Reihenhäuser mit Laden unten und Wohnung oben, überdachter Arkade (‚Five-Foot Way‘), Fensterläden, Pastellfarben und reichem Stuck",
    "ex": "Built in styles from early (1840s) to Art Deco (1930s–60s); after 1960 they gave way to tower blocks.",
-   "vs": "Modern concrete shophouses (Thailand, 1960s–90s) are plain grey boxes with roller shutters"
+   "ex_de": "Gebaut in Stilen von früh (1840er) bis Art déco (1930er–60er); nach 1960 wichen sie Hochhäusern.",
+   "vs": "Modern concrete shophouses (Thailand, 1960s–90s) are plain grey boxes with roller shutters",
+   "vs_de": "Moderne Shophouses aus Beton (Thailand, 1960er–90er) sind schlichte graue Kästen mit Rolltoren"
   },
   {
    "id": "hdb",
@@ -984,8 +1170,11 @@
     "Apartment buildings in Singapore"
    ],
    "feat": "Numbered concrete slab blocks painted in bright colours, void decks on the ground floor, laundry poles, covered walkways",
+   "feat_de": "Nummerierte Betonscheiben in kräftigen Farben, offene Erdgeschosse (Void Decks), Wäschestangen, überdachte Wege",
    "ex": "The Housing and Development Board (1960) houses about 80% of Singaporeans; newer blocks are taller with bold colours.",
-   "vs": "Hong Kong estates are denser and older-looking; private condos have pools and glass"
+   "ex_de": "Das Housing and Development Board (1960) versorgt rund 80 % der Singapurer mit Wohnungen; neuere Blocks sind höher und kräftig farbig.",
+   "vs": "Hong Kong estates are denser and older-looking; private condos have pools and glass",
+   "vs_de": "Siedlungen in Hongkong sind dichter und wirken älter; private Condos haben Pools und Glas"
   },
   {
    "id": "tubehouse",
@@ -1002,8 +1191,11 @@
     "Streets in Hanoi"
    ],
    "feat": "Very narrow (3–5 m) and tall concrete houses, each a different height and colour, with balconies and decorative railings",
+   "feat_de": "Sehr schmale (3–5 m) und hohe Betonhäuser, jedes anders in Höhe und Farbe, mit Balkonen und verzierten Geländern",
    "ex": "Most were built after the 1986 Đổi Mới reforms let families build; the streets look like this from the 1990s on.",
-   "vs": "Old French colonial houses are yellow with green shutters; older tube houses in Hanoi's Old Quarter are low with tiled roofs"
+   "ex_de": "Die meisten entstanden nach den Đổi-Mới-Reformen von 1986, als Familien bauen durften; so sehen die Straßen seit den 1990ern aus.",
+   "vs": "Old French colonial houses are yellow with green shutters; older tube houses in Hanoi's Old Quarter are low with tiled roofs",
+   "vs_de": "Alte französische Kolonialhäuser sind gelb mit grünen Fensterläden; ältere Röhrenhäuser in Hanois Altstadt sind niedrig mit Ziegeldächern"
   },
   {
    "id": "queenslander",
@@ -1018,8 +1210,11 @@
     "Queenslanders (verandas)"
    ],
    "feat": "Timber house raised on stumps, wide verandas all round, corrugated iron roof, lattice and decorative brackets",
+   "feat_de": "Holzhaus auf Stelzen, breite Veranden ringsum, Wellblechdach, Holzgitter und verzierte Konsolen",
    "ex": "Built for the tropical climate of Queensland from the 1840s, mostly before WW2.",
-   "vs": "Post-war Australian houses are brick-veneer on concrete slabs"
+   "ex_de": "Für das tropische Klima von Queensland gebaut, ab den 1840ern, meist vor dem Zweiten Weltkrieg.",
+   "vs": "Post-war Australian houses are brick-veneer on concrete slabs",
+   "vs_de": "Australische Nachkriegshäuser haben Backsteinverblendung und stehen auf Betonplatten"
   },
   {
    "id": "federation",
@@ -1033,8 +1228,11 @@
     "Federation houses in Randwick, New South Wales"
    ],
    "feat": "Red brick, terracotta tiled roofs with dragon finials, white timber fretwork on verandas, leadlight windows",
+   "feat_de": "Roter Backstein, Terrakotta-Ziegeldächer mit Drachen als Firstzier, weißes Holz-Schnitzwerk an den Veranden, Bleiglasfenster",
    "ex": "Around Federation (1901) Australia's suburbs were built in this style.",
-   "vs": "California bungalows (1915–1930) are lower with heavy porches"
+   "ex_de": "Um die Föderation (1901) wurden Australiens Vororte in diesem Stil gebaut.",
+   "vs": "California bungalows (1915–1930) are lower with heavy porches",
+   "vs_de": "California Bungalows (1915–1930) sind niedriger und haben wuchtige Vorbauten"
   },
   {
    "id": "calbungalow",
@@ -1050,8 +1248,11 @@
     "California bungalow architecture in New Zealand"
    ],
    "feat": "Low gabled house with a heavy front porch on squat brick or stone pillars, shingles and timber",
+   "feat_de": "Niedriges Giebelhaus mit wuchtiger Veranda vorn auf gedrungenen Backstein- oder Steinpfeilern, Schindeln und Holz",
    "ex": "The American Craftsman bungalow, copied in Australia and New Zealand in the 1920s.",
-   "vs": "Federation houses are red brick with fussy fretwork"
+   "ex_de": "Der amerikanische Craftsman-Bungalow, in den 1920ern in Australien und Neuseeland kopiert.",
+   "vs": "Federation houses are red brick with fussy fretwork",
+   "vs_de": "Federation-Häuser sind aus rotem Backstein mit verspieltem Schnitzwerk"
   },
   {
    "id": "ausapts",
@@ -1065,8 +1266,11 @@
     "Apartment buildings in Melbourne"
    ],
    "feat": "Red or cream brick walk-up flats of three storeys (1930s Art Deco, 1960s 'six-packs'), later concrete and glass towers with balconies",
+   "feat_de": "Dreigeschossige Wohnhäuser ohne Aufzug aus rotem oder cremefarbenem Backstein (1930er Art déco, 1960er ‚Six-Packs‘), später Türme aus Beton und Glas mit Balkonen",
    "ex": "Australians lived in houses until flats spread in Sydney and Melbourne: Art Deco blocks in the 1930s, cheap walk-ups in the 1960s–70s, towers after 2000.",
-   "vs": "Queenslanders, Federation houses and bungalows are single houses; the newest towers have glass balustrades"
+   "ex_de": "Australier wohnten in Häusern, bis sich in Sydney und Melbourne Etagenwohnungen verbreiteten: Art-déco-Blocks in den 1930ern, billige Walk-ups in den 1960er–70ern, Türme nach 2000.",
+   "vs": "Queenslanders, Federation houses and bungalows are single houses; the newest towers have glass balustrades",
+   "vs_de": "Queenslander, Federation-Häuser und Bungalows sind Einzelhäuser; die neuesten Türme haben Glasbrüstungen"
   }
  ]
 }

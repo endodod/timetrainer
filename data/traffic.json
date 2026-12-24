@@ -5,197 +5,236 @@
   {
    "c": "United States",
    "w": "Road signs in the United States",
-   "tell": "Yellow centre line, white edge lines. Yellow diamond warning signs, green motorway signs, speeds in mph. Traffic lights hang on wires or long arms over the junction. Four-way stops are everywhere."
+   "tell": "Yellow centre line, white edge lines. Yellow diamond warning signs, green motorway signs, speeds in mph. Traffic lights hang on wires or long arms over the junction. Four-way stops are everywhere.",
+   "tell_de": "Gelbe Mittellinie, weiße Randlinien. Gelbe rautenförmige Warnschilder, grüne Autobahnschilder, Tempo in mph. Ampeln hängen an Drähten oder langen Auslegern über der Kreuzung. Überall Kreuzungen mit vier Stoppschildern (Four-Way-Stop)."
   },
   {
    "c": "Canada",
    "w": "Road signs in Canada",
-   "tell": "Like the US (yellow centre line, yellow diamond warnings) but speeds in km/h. In Quebec the stop sign says ARRÊT and signs are in French."
+   "tell": "Like the US (yellow centre line, yellow diamond warnings) but speeds in km/h. In Quebec the stop sign says ARRÊT and signs are in French.",
+   "tell_de": "Wie in den USA (gelbe Mittellinie, gelbe Warnrauten), aber Tempo in km/h. In Québec steht auf dem Stoppschild ARRÊT und die Schilder sind auf Französisch."
   },
   {
    "c": "Mexico",
    "w": "Road signs in Mexico",
-   "tell": "Stop sign says ALTO. Yellow centre lines, km/h, white-on-green direction signs, lots of speed bumps (topes)."
+   "tell": "Stop sign says ALTO. Yellow centre lines, km/h, white-on-green direction signs, lots of speed bumps (topes).",
+   "tell_de": "Auf dem Stoppschild steht ALTO. Gelbe Mittellinien, km/h, Wegweiser weiß auf grün, viele Bremsschwellen (topes)."
   },
   {
    "c": "Colombia",
    "w": "Road signs in Colombia",
-   "tell": "Stop sign says PARE. Yellow centre lines, yellow diamond warning signs like the US, km/h."
+   "tell": "Stop sign says PARE. Yellow centre lines, yellow diamond warning signs like the US, km/h.",
+   "tell_de": "Auf dem Stoppschild steht PARE. Gelbe Mittellinien, gelbe Warnrauten wie in den USA, km/h."
   },
   {
    "c": "Brazil",
    "w": "Road signs in Brazil",
-   "tell": "Stop sign says PARE. Yellow centre lines, white edge lines, green direction signs, yellow diamond warnings, Portuguese text."
+   "tell": "Stop sign says PARE. Yellow centre lines, white edge lines, green direction signs, yellow diamond warnings, Portuguese text.",
+   "tell_de": "Auf dem Stoppschild steht PARE. Gelbe Mittellinien, weiße Randlinien, grüne Wegweiser, gelbe Warnrauten, portugiesischer Text."
   },
   {
    "c": "Argentina",
    "w": "Road signs in Argentina",
-   "tell": "Stop sign says PARE. White centre lines (yellow = no overtaking), yellow diamond warning signs, green motorway signs, Spanish text, km/h."
+   "tell": "Stop sign says PARE. White centre lines (yellow = no overtaking), yellow diamond warning signs, green motorway signs, Spanish text, km/h.",
+   "tell_de": "Auf dem Stoppschild steht PARE. Weiße Mittellinien (gelb = Überholverbot), gelbe Warnrauten, grüne Autobahnschilder, spanischer Text, km/h."
   },
   {
    "c": "United Kingdom",
    "w": "Road signs in the United Kingdom",
-   "tell": "Drives on the left. White centre lines, double yellow lines along the kerb (no parking), zig-zag lines at crossings, Belisha beacons at zebra crossings. Red and amber show together before green. Speeds in mph, blue motorway and green primary-road signs."
+   "tell": "Drives on the left. White centre lines, double yellow lines along the kerb (no parking), zig-zag lines at crossings, Belisha beacons at zebra crossings. Red and amber show together before green. Speeds in mph, blue motorway and green primary-road signs.",
+   "tell_de": "Linksverkehr. Weiße Mittellinien, doppelte gelbe Linien am Bordstein (Parkverbot), Zickzacklinien an Überwegen, Belisha Beacons an Zebrastreifen. Rot und Gelb leuchten vor Grün zusammen. Tempo in mph, Autobahnschilder blau, Schilder an Hauptstraßen (Primary Roads) grün."
   },
   {
    "c": "Ireland",
    "w": "Road signs in Ireland",
-   "tell": "Drives on the left. Yellow diamond warning signs (unique in Europe), bilingual Irish/English signs, yellow edge lines along the hard shoulder, speeds in km/h since 2005."
+   "tell": "Drives on the left. Yellow diamond warning signs (unique in Europe), bilingual Irish/English signs, yellow edge lines along the hard shoulder, speeds in km/h since 2005.",
+   "tell_de": "Linksverkehr. Gelbe Warnrauten (einzigartig in Europa), zweisprachige Schilder auf Irisch und Englisch, gelbe Randlinien am Seitenstreifen, Tempo seit 2005 in km/h."
   },
   {
    "c": "France",
    "w": "Road signs in France",
-   "tell": "White lines, often dashed edge lines. Blue autoroute signs, green for main roads. Town names on white signs with a red border. Small repeater traffic lights at eye level on the pole. Stop sign says STOP."
+   "tell": "White lines, often dashed edge lines. Blue autoroute signs, green for main roads. Town names on white signs with a red border. Small repeater traffic lights at eye level on the pole. Stop sign says STOP.",
+   "tell_de": "Weiße Linien, Randlinien oft gestrichelt. Blaue Autobahnschilder, grüne an Hauptstraßen. Ortsnamen auf weißen Schildern mit rotem Rand. Kleine Zusatzampeln in Augenhöhe am Mast. Auf dem Stoppschild steht STOP."
   },
   {
    "c": "Belgium",
    "w": "Road signs in Belgium",
-   "tell": "Signs in Dutch or French depending on the region (or both in Brussels). Shark-teeth give-way markings, red-brown cycle lanes, motorways lit at night."
+   "tell": "Signs in Dutch or French depending on the region (or both in Brussels). Shark-teeth give-way markings, red-brown cycle lanes, motorways lit at night.",
+   "tell_de": "Schilder je nach Region auf Niederländisch oder Französisch (in Brüssel beides). Haifischzähne als Wartelinie, rotbraune Radwege, nachts beleuchtete Autobahnen."
   },
   {
    "c": "Netherlands",
    "w": "Road signs in the Netherlands",
-   "tell": "Shark-teeth (haaientanden) give-way markings, red asphalt cycle paths everywhere, blue ANWB direction signs, dashed edge lines on rural roads."
+   "tell": "Shark-teeth (haaientanden) give-way markings, red asphalt cycle paths everywhere, blue ANWB direction signs, dashed edge lines on rural roads.",
+   "tell_de": "Haifischzähne (haaientanden) als Wartelinie, überall Radwege aus rotem Asphalt, blaue ANWB-Wegweiser, gestrichelte Randlinien auf Landstraßen."
   },
   {
    "c": "Germany",
    "w": "Road signs in Germany",
-   "tell": "White lines (yellow only at roadworks). Yellow priority-road diamond, blue Autobahn signs, yellow direction signs on normal roads. In the east the Ampelmännchen man on pedestrian lights."
+   "tell": "White lines (yellow only at roadworks). Yellow priority-road diamond, blue Autobahn signs, yellow direction signs on normal roads. In the east the Ampelmännchen man on pedestrian lights.",
+   "tell_de": "Weiße Linien (gelb nur an Baustellen). Gelbe Raute für die Vorfahrtstraße, blaue Autobahnschilder, gelbe Wegweiser auf normalen Straßen. Im Osten das Ampelmännchen an Fußgängerampeln."
   },
   {
    "c": "Switzerland",
    "w": "Road signs in Switzerland and Liechtenstein",
-   "tell": "Yellow zebra crossings and yellow parking markings. Green motorway signs and blue signs for other roads, the opposite of most neighbours. Signs in German, French or Italian."
+   "tell": "Yellow zebra crossings and yellow parking markings. Green motorway signs and blue signs for other roads, the opposite of most neighbours. Signs in German, French or Italian.",
+   "tell_de": "Gelbe Zebrastreifen und gelbe Parkmarkierungen. Autobahnschilder grün, Schilder für andere Straßen blau, umgekehrt wie bei den meisten Nachbarn. Schilder auf Deutsch, Französisch oder Italienisch."
   },
   {
    "c": "Austria",
    "w": "Road signs in Austria",
-   "tell": "Green light flashes four times before amber. Blue motorway signs, white lines, German text; town name signs are white with a black border."
+   "tell": "Green light flashes four times before amber. Blue motorway signs, white lines, German text; town name signs are white with a blue border.",
+   "tell_de": "Grün blinkt viermal, bevor Gelb kommt. Blaue Autobahnschilder, weiße Linien, deutscher Text; Ortstafeln sind weiß mit blauem Rand."
   },
   {
    "c": "Italy",
    "w": "Road signs in Italy",
-   "tell": "Green autostrada signs, blue for other roads. White lines, town names on white signs, brown signs for sights. Stop sign says STOP."
+   "tell": "Green autostrada signs, blue for other roads. White lines, town names on white signs, brown signs for sights. Stop sign says STOP.",
+   "tell_de": "Grüne Autostrada-Schilder, blaue für andere Straßen. Weiße Linien, Ortsnamen auf weißen Schildern, braune Schilder für Sehenswürdigkeiten. Auf dem Stoppschild steht STOP."
   },
   {
    "c": "Spain",
    "w": "Road signs in Spain",
-   "tell": "Blue autopista and autovía signs, white lines, Spanish (plus Catalan, Basque or Galician in some regions). Stop sign says STOP."
+   "tell": "Blue autopista and autovía signs, white lines, Spanish (plus Catalan, Basque or Galician in some regions). Stop sign says STOP.",
+   "tell_de": "Blaue Schilder an Autopista und Autovía, weiße Linien, Spanisch (in manchen Regionen dazu Katalanisch, Baskisch oder Galicisch). Auf dem Stoppschild steht STOP."
   },
   {
    "c": "Portugal",
    "w": "Road signs in Portugal",
-   "tell": "Blue motorway signs, white lines, Portuguese text, stone-paved (calçada) pavements in towns."
+   "tell": "Blue motorway signs, white lines, Portuguese text, stone-paved (calçada) pavements in towns.",
+   "tell_de": "Blaue Autobahnschilder, weiße Linien, portugiesischer Text, in Orten gepflasterte Gehwege (calçada)."
   },
   {
    "c": "Sweden",
    "w": "Road signs in Sweden",
-   "tell": "Warning triangles with a yellow background and red border, moose warning signs, white lines. Drives on the right since 1967 (Dagen H)."
+   "tell": "Warning triangles with a yellow background and red border, moose warning signs, white lines. Drives on the right since 1967 (Dagen H).",
+   "tell_de": "Warndreiecke mit gelbem Grund und rotem Rand, Elch-Warnschilder, weiße Linien. Rechtsverkehr seit 1967 (Dagen H)."
   },
   {
    "c": "Norway",
    "w": "Road signs in Norway",
-   "tell": "Yellow centre lines (rare in Europe), white warning signs with a red border (yellow ones are only temporary), tunnels and ferries signposted everywhere, white edge lines."
+   "tell": "Yellow centre lines (rare in Europe), white warning signs with a red border (yellow ones are only temporary), tunnels and ferries signposted everywhere, white edge lines.",
+   "tell_de": "Gelbe Mittellinien (in Europa selten), weiße Warnschilder mit rotem Rand (gelbe gelten nur vorübergehend), überall Schilder für Tunnel und Fähren, weiße Randlinien."
   },
   {
    "c": "Finland",
    "w": "Road signs in Finland",
-   "tell": "White centre lines (yellow only marked no overtaking, white since 2023), yellow-background warning signs with elk and reindeer, signs in Finnish and Swedish."
+   "tell": "White centre lines (yellow only marked no overtaking, white since 2023), yellow-background warning signs with elk and reindeer, signs in Finnish and Swedish.",
+   "tell_de": "Weiße Mittellinien (Gelb stand nur für Überholverbot, seit 2023 weiß), Warnschilder mit gelbem Grund und Elch oder Rentier, Schilder auf Finnisch und Schwedisch."
   },
   {
    "c": "Poland",
    "w": "Road signs in Poland",
-   "tell": "Yellow-background warning triangles, blue motorway signs and green signs for other roads, white lines, Polish letters like ł, ż, ś."
+   "tell": "Yellow-background warning triangles, blue motorway signs and green signs for other roads, white lines, Polish letters like ł, ż, ś.",
+   "tell_de": "Warndreiecke mit gelbem Grund, blaue Autobahnschilder und grüne Schilder für andere Straßen, weiße Linien, polnische Buchstaben wie ł, ż, ś."
   },
   {
    "c": "Czechia",
    "w": "Road signs in the Czech Republic",
-   "tell": "Green motorway signs, blue for other roads, white lines, Czech letters with háček (č, ř, ž)."
+   "tell": "Green motorway signs, blue for other roads, white lines, Czech letters with háček (č, ř, ž).",
+   "tell_de": "Grüne Autobahnschilder, blaue für andere Straßen, weiße Linien, tschechische Buchstaben mit Háček (č, ř, ž)."
   },
   {
    "c": "Greece",
    "w": "Road signs in Greece",
-   "tell": "Direction signs in Greek with the Latin spelling underneath, green for motorways, blue for national roads, white lines, stop sign says STOP."
+   "tell": "Direction signs in Greek with the Latin spelling underneath, green for motorways, blue for national roads, white lines, stop sign says STOP.",
+   "tell_de": "Wegweiser auf Griechisch mit lateinischer Schreibweise darunter, grün für Autobahnen, blau für Nationalstraßen, weiße Linien, auf dem Stoppschild steht STOP."
   },
   {
    "c": "Turkey",
    "w": "Road signs in Turkey",
-   "tell": "Stop sign says DUR. Green motorway signs and blue for other roads, white lines, Turkish letters (ş, ğ, ı)."
+   "tell": "Stop sign says DUR. Green motorway signs and blue for other roads, white lines, Turkish letters (ş, ğ, ı).",
+   "tell_de": "Auf dem Stoppschild steht DUR. Grüne Autobahnschilder, blaue für andere Straßen, weiße Linien, türkische Buchstaben (ş, ğ, ı)."
   },
   {
    "c": "Russia",
    "w": "Road signs in Russia",
-   "tell": "Cyrillic signs, blue direction signs, kerbs painted black and white, traffic lights often with countdown timers."
+   "tell": "Cyrillic signs, blue direction signs, kerbs painted black and white, traffic lights often with countdown timers.",
+   "tell_de": "Kyrillische Schilder, blaue Wegweiser, schwarz-weiß gestrichene Bordsteine, Ampeln oft mit Countdown-Anzeige."
   },
   {
    "c": "Ukraine",
    "w": "Road signs in Ukraine",
-   "tell": "Like Russia but with Ukrainian letters (і, ї, є), and Latin spellings on main roads. Kerbs often painted black and white."
+   "tell": "Like Russia but with Ukrainian letters (і, ї, є), and Latin spellings on main roads. Kerbs often painted black and white.",
+   "tell_de": "Wie Russland, aber mit ukrainischen Buchstaben (і, ї, є) und lateinischer Schreibweise an Hauptstraßen. Bordsteine oft schwarz-weiß gestrichen."
   },
   {
    "c": "Israel",
    "w": "Road signs in Israel",
-   "tell": "Signs in Hebrew, Arabic and English, kerbs painted red and white (no stopping) or blue and white (paid parking)."
+   "tell": "Signs in Hebrew, Arabic and English, kerbs painted red and white (no stopping) or blue and white (paid parking).",
+   "tell_de": "Schilder auf Hebräisch, Arabisch und Englisch, Bordsteine rot-weiß (Halteverbot) oder blau-weiß (gebührenpflichtiges Parken) gestrichen."
   },
   {
    "c": "South Africa",
    "w": "Road signs in the Southern African Development Community",
-   "tell": "Drives on the left. Yellow edge lines with a wide shoulder, four-way stops, English signs (sometimes Afrikaans)."
+   "tell": "Drives on the left. Yellow edge lines with a wide shoulder, four-way stops, English signs (sometimes Afrikaans).",
+   "tell_de": "Linksverkehr. Gelbe Randlinien mit breitem Seitenstreifen, Kreuzungen mit vier Stoppschildern, englische Schilder (manchmal Afrikaans)."
   },
   {
    "c": "Japan",
    "w": "Road signs in Japan",
-   "tell": "Drives on the left. Stop sign is a red downward triangle (止まれ). White centre lines; a yellow centre line means no overtaking. Horizontal traffic lights with a blue-green light."
+   "tell": "Drives on the left. Stop sign is a red downward triangle (止まれ). White centre lines; a yellow centre line means no overtaking. Horizontal traffic lights with a blue-green light.",
+   "tell_de": "Linksverkehr. Stoppschild ist ein rotes Dreieck mit der Spitze nach unten (止まれ). Weiße Mittellinien; eine gelbe Mittellinie bedeutet Überholverbot. Waagerechte Ampeln mit blaugrünem Licht."
   },
   {
    "c": "South Korea",
    "w": "Road signs in South Korea",
-   "tell": "Drives on the right. Double yellow centre lines, horizontal traffic lights, signs in Korean and English."
+   "tell": "Drives on the right. Double yellow centre lines, horizontal traffic lights, signs in Korean and English.",
+   "tell_de": "Rechtsverkehr. Doppelte gelbe Mittellinien, waagerechte Ampeln, Schilder auf Koreanisch und Englisch."
   },
   {
    "c": "China",
    "w": "Road signs in China",
-   "tell": "Yellow centre lines, blue direction signs in Chinese with pinyin, stop sign says 停."
+   "tell": "Yellow centre lines, blue direction signs in Chinese with pinyin, stop sign says 停.",
+   "tell_de": "Gelbe Mittellinien, blaue Wegweiser auf Chinesisch mit Pinyin, auf dem Stoppschild steht 停."
   },
   {
    "c": "Taiwan",
    "w": "Road signs in Taiwan",
-   "tell": "Lots of scooters with their own waiting boxes at junctions, red and yellow kerb lines, signs in traditional Chinese with English, stop sign says 停."
+   "tell": "Lots of scooters with their own waiting boxes at junctions, red and yellow kerb lines, signs in traditional Chinese with English, stop sign says 停.",
+   "tell_de": "Viele Motorroller mit eigenen Wartefeldern an Kreuzungen, rote und gelbe Linien am Bordstein, Schilder in traditionellem Chinesisch mit Englisch, auf dem Stoppschild steht 停."
   },
   {
    "c": "Thailand",
    "w": "Road signs in Thailand",
-   "tell": "Drives on the left. Yellow centre lines, kerbs painted black and white or red and white, signs in Thai with English."
+   "tell": "Drives on the left. Yellow centre lines, kerbs painted black and white or red and white, signs in Thai with English.",
+   "tell_de": "Linksverkehr. Gelbe Mittellinien, schwarz-weiß oder rot-weiß gestrichene Bordsteine, Schilder auf Thai mit Englisch."
   },
   {
    "c": "Malaysia",
    "w": "Road signs in Malaysia",
-   "tell": "Drives on the left. Green expressway signs, Malay text, yellow lines along the kerb for no parking."
+   "tell": "Drives on the left. Green expressway signs, Malay text, yellow lines along the kerb for no parking.",
+   "tell_de": "Linksverkehr. Grüne Schnellstraßenschilder, malaiischer Text, gelbe Linien am Bordstein für Parkverbot."
   },
   {
    "c": "Indonesia",
    "w": "Road signs in Indonesia",
-   "tell": "Drives on the left. Green direction signs, white lines (yellow centre lines on national roads in recent years), Indonesian text, crowds of motorbikes."
+   "tell": "Drives on the left. Green direction signs, white lines (yellow centre lines on national roads in recent years), Indonesian text, crowds of motorbikes.",
+   "tell_de": "Linksverkehr. Grüne Wegweiser, weiße Linien (auf Nationalstraßen seit einigen Jahren gelbe Mittellinien), indonesischer Text, Massen von Motorrädern."
   },
   {
    "c": "Philippines",
    "w": "Road signs in the Philippines",
-   "tell": "Drives on the right (unlike most neighbours). Mostly white centre lines (yellow = no overtaking), jeepneys and tricycles, English signs."
+   "tell": "Drives on the right (unlike most neighbours). Mostly white centre lines (yellow = no overtaking), jeepneys and tricycles, English signs.",
+   "tell_de": "Rechtsverkehr (anders als bei den meisten Nachbarn). Meist weiße Mittellinien (gelb = Überholverbot), Jeepneys und Tricycles, englische Schilder."
   },
   {
    "c": "India",
    "w": "Road signs in India",
-   "tell": "Drives on the left. Kerbs and medians painted yellow and black, signs in English, Hindi and the local language, few lane markings in cities."
+   "tell": "Drives on the left. Kerbs and medians painted yellow and black, signs in English, Hindi and the local language, few lane markings in cities.",
+   "tell_de": "Linksverkehr. Bordsteine und Mittelstreifen gelb-schwarz gestrichen, Schilder auf Englisch, Hindi und in der Regionalsprache, in Städten kaum Fahrbahnmarkierungen."
   },
   {
    "c": "Australia",
    "w": "Road signs in Australia",
-   "tell": "Drives on the left. Yellow diamond warning signs, green direction signs, white lines, Give Way signs, kangaroo warnings."
+   "tell": "Drives on the left. Yellow diamond warning signs, green direction signs, white lines, Give Way signs, kangaroo warnings.",
+   "tell_de": "Linksverkehr. Gelbe rautenförmige Warnschilder, grüne Wegweiser, weiße Linien, Give-Way-Schilder, Känguru-Warnungen."
   },
   {
    "c": "New Zealand",
    "w": "Road signs in New Zealand",
-   "tell": "Drives on the left. Yellow diamond warning signs, yellow no-overtaking lines next to the white centre line, lots of one-lane bridges."
+   "tell": "Drives on the left. Yellow diamond warning signs, yellow no-overtaking lines next to the white centre line, lots of one-lane bridges.",
+   "tell_de": "Linksverkehr. Gelbe rautenförmige Warnschilder, gelbe Überholverbotslinien neben der weißen Mittellinie, viele einspurige Brücken."
   }
  ]
 }

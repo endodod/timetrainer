@@ -3,6 +3,11 @@
   'use strict';
   const D = window.TT_DATA;
   const I = window.I18N, t = I.t, LANG = I.lang;
+  // German clue texts: a data item keeps the German version of a field next to it (tell / tell_de), so every view can go on reading the plain field.
+  if (LANG === 'de') {
+    const CLUES = ['tell', 'feat', 'ex', 'vs', 'now', 'ftell', 'dtell', 'uniq'];
+    Object.values(D).forEach(d => [].concat((d && d.items) || [], (d && d.styles) || []).forEach(x => CLUES.forEach(k => { if (x[k + '_de']) x[k] = x[k + '_de']; })));
+  }
   const app = document.getElementById('app');
   const NOW = new Date().getFullYear();
   const MIN_YEAR = 1900;
@@ -188,7 +193,7 @@
     const uniqueS = l.s.filter(t => !sampleOwners[t.toLowerCase()] || sampleOwners[t.toLowerCase()] === 1);
     return { l, texts: shuffle(rng, uniqueS.length >= 3 ? uniqueS : l.s).slice(0, 3) };
   }
-  const langReveal = l => `<b>${esc(l.n)}</b> · ${esc(l.script)}<br><span class="tell">Unique: ${esc(l.uniq)}<br>Giveaways: ${esc(l.words)}<br>vs. others: ${esc(l.vs)}</span>`;
+  const langReveal = l => `<b>${esc(l.n)}</b> · ${esc(l.script)}<br><span class="tell">${t('Unique:')} ${esc(l.uniq)}<br>${t('Giveaways:')} ${esc(l.words)}<br>${t('vs. others:')} ${esc(l.vs)}</span>`;
   /* ---------- typed language answers ---------- */
   const norm = t => String(t || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z ]+/g, ' ').replace(/\s+/g, ' ').trim();
   const LANG_EXTRA = { 'es-ES': ['castilian', 'european spanish', 'spain spanish'], 'es-LA': ['latin american spanish', 'mexican spanish', 'latam spanish', 'south american spanish'],
@@ -276,7 +281,7 @@
   }
   function transExplain(x, img) {
     return `<b>${KIND_EMOJI[x.k] || ''} ${esc(x.n)}</b> · ${esc(x.k)} · introduced ${x.f}${x.t ? `, in regular service until ${x.t}` : ', still running'}
-      <br><span class="tell">${esc(x.tell)}</span>${picDesc(img) ? `<p class="thispic"><b>This picture:</b> ${esc(picDesc(img))}</p>` : ''}
+      <br><span class="tell">${esc(x.tell)}</span>${picDesc(img) ? `<p class="thispic"><b>${t('This picture:')}</b> ${esc(picDesc(img))}</p>` : ''}
       <p class="sub">Runs in: ${esc(transPlaces(x))}. In a street photo it means ${x.f} or later${x.t ? ` (and usually before ${x.t + 1})` : ''}, and it points to these cities.</p>
       ${why(x.f, x.f, ['street', 'cars'], { closed: true, sum: 'When it was introduced:' })}`;
   }
@@ -297,7 +302,7 @@
     const prev = nb(e.d - 10), next = e.d + 10 <= decade(NOW) ? nb(e.d + 10) : '';
     const vs = [prev && `<li><b>⬅ ${e.d - 10}s instead?</b> ${esc(prev)}</li>`, next && `<li><b>➡ ${e.d + 10}s instead?</b> ${esc(next)}</li>`].filter(Boolean).join('');
     return `<details class="why"${o.closed ? '' : ' open'}><summary>💡 ${o.sum ? esc(o.sum) + ' ' : `Why ${f === hi ? f : `${f}–${t == null ? 'today' : hi}`}? `}Learn the ${e.d}s</summary>
-      ${o.pic ? `<p class="thispic"><b>This picture:</b> ${esc(o.pic)}</p>` : ''}${o.lead || ''}
+      ${o.pic ? `<p class="thispic"><b>${t('This picture:')}</b> ${esc(o.pic)}</p>` : ''}${o.lead || ''}
       ${rows ? `<ul class="whylist">${rows}</ul>` : ''}${vs ? `<p class="vshead">Telling it apart from the neighbours</p><ul class="whylist vs">${vs}</ul>` : ''}</details>`;
   }
   const picDesc = img => img && img.desc && img.desc.length > 8 && !/^(own work|unknown|photo|image)\.?$/i.test(img.desc) ? img.desc : '';
@@ -347,7 +352,7 @@
   }
   function styleBlock(st, open = true) {
     return `<details class="why"${open ? ' open' : ''}><summary>🏛️ ${esc(st.n)} · ${styleRange(st)}</summary>
-      <ul class="whylist"><li><b>Look for:</b> ${esc(st.feat)}</li><li><b>Why it dates:</b> ${esc(st.ex)}</li><li><b>Don't confuse:</b> ${esc(st.vs)}</li></ul></details>`;
+      <ul class="whylist"><li><b>${t('Look for:')}</b> ${esc(st.feat)}</li><li><b>${t('Why it dates:')}</b> ${esc(st.ex)}</li><li><b>${t('Don\'t confuse:')}</b> ${esc(st.vs)}</li></ul></details>`;
   }
   const buildRange = b => b.yt ? `${b.y}–${b.yt}` : `${b.y}`;
   function buildExplain(b) {
@@ -418,11 +423,11 @@
   }
   function houseBlock(h, open = true) {
     return `<details class="why"${open ? ' open' : ''}><summary>${KIND_ICON[h.k] || '🏠'} ${esc(h.n)} · ${houseRange(h)}</summary>
-      <ul class="whylist"><li><b>Look for:</b> ${esc(h.feat)}</li><li><b>Why it dates:</b> ${esc(h.ex)}</li><li><b>Don't confuse:</b> ${esc(h.vs)}</li></ul></details>`;
+      <ul class="whylist"><li><b>${t('Look for:')}</b> ${esc(h.feat)}</li><li><b>${t('Why it dates:')}</b> ${esc(h.ex)}</li><li><b>${t('Don\'t confuse:')}</b> ${esc(h.vs)}</li></ul></details>`;
   }
   function houseExplain(h, img) {
     const mid = Math.round((h.f + Math.min(h.t, NOW)) / 2);
-    return `<b>${esc(h.n)}</b> · ${esc(h.g)} · mainly built ${houseRange(h)}${picDesc(img) ? `<p class="thispic"><b>This picture:</b> ${esc(picDesc(img))}</p>` : ''}
+    return `<b>${esc(h.n)}</b> · ${esc(h.g)} · mainly built ${houseRange(h)}${picDesc(img) ? `<p class="thispic"><b>${t('This picture:')}</b> ${esc(picDesc(img))}</p>` : ''}
       ${houseBlock(h)}<p class="sub">In a street photo these buildings mean ${h.f} or later; they stand for a century, so check cars and people for the real year.</p>
       ${why(mid, mid, ['build', 'street', 'cars'], { closed: true, sum: 'Peak of this building type:' })}`;
   }
@@ -626,7 +631,7 @@
     const exact = img.lat != null;
     const truth = exact ? { lat: img.lat, lon: img.lon, r: 0 } : { lat: pl.lat, lon: pl.lon, r: pl.r };
     const reveal = `<b>${y}</b> · ${esc(pl.n)}${exact ? ' <small>(📍 where the photo was taken)</small>' : ` <small>(no exact spot on file: a pin within ${pl.r.toLocaleString('en')} km of the centre counts as spot on)</small>`}
-      ${picDesc(img) ? `<p class="thispic"><b>This picture:</b> ${esc(picDesc(img))}</p>` : ''}
+      ${picDesc(img) ? `<p class="thispic"><b>${t('This picture:')}</b> ${esc(picDesc(img))}</p>` : ''}
       <p class="sub">Scored like TimeGuessr: the year is worth 5,000 (about 4,500 at 4 years off, 2,500 at 12, 1,000 at 24) and the place 5,000 (about 4,600 at 100 km, 3,000 at 1,000 km, 1,750 at 2,000 km).</p>
       ${why(y, y, ['photo', 'people', 'street', 'cars', 'tech', 'build'])}`;
     return Object.assign({ key: roundKey(img), label: `${y} · ${pl.n}`, media: figure(img, 'a photo'), img, prompt: 'When and where was this photo taken?', kind: 'full',
@@ -771,7 +776,7 @@
         if (!img) return null;
         let others = shuffle(rng, plates.filter(x => x !== p && x.g === p.g));
         const opts = shuffle(rng, [p, ...others.slice(0, 3)]);
-        const reveal = `<b>${esc(p.c)}</b>${img.year ? ` · image year ${img.year}` : ''}<br><span class="tell">Now: ${esc(p.now)}<br>${esc(p.tell)}</span>${img.desc ? `<br><span class="desc">${esc(img.desc)}</span>` : ''}`;
+        const reveal = `<b>${esc(p.c)}</b>${img.year ? ` · image year ${img.year}` : ''}<br><span class="tell">${t('Now:')} ${esc(p.now)}<br>${esc(p.tell)}</span>${img.desc ? `<br><span class="desc">${esc(img.desc)}</span>` : ''}`;
         if (type === 'where') {
           const co = plateCountry(p);
           return { key: kp + p.c, label: `${p.c} (where)`, media: figure(img, 'license plate'), img, prompt: 'Where is this plate from? Pin the country', kind: 'map', place: p.c, lat: co.cap[1], lon: co.cap[2], r: co.r, reveal };
@@ -852,7 +857,7 @@
         const span = personSpan(x);
         const where = (x.places || [x.place]).map(pl => pl[0]).join(' or ');
         const reveal = `<b>${esc(x.n)}</b> · ${esc(where)} · ${esc(x.k)}, ${span}<br><span class="tell">${esc(x.tell)}</span>
-          ${picDesc(img) ? `<p class="thispic"><b>This picture:</b> ${esc(picDesc(img))}</p>` : ''}
+          ${picDesc(img) ? `<p class="thispic"><b>${t('This picture:')}</b> ${esc(picDesc(img))}</p>` : ''}
           <p class="sub">A photo of them in public, or their portrait on a wall, usually means ${esc(span.replace('today', 'now'))} in ${esc(where)}.</p>
           ${why(x.f, Math.min(x.t, NOW), ['people', 'events'], { closed: true, sum: 'Their time:' })}`;
         const base = { key: kp + x.w, label: x.n + (type === 'who' ? '' : ` (${type})`), media: figure(img, 'a person'), img, reveal };
@@ -1006,7 +1011,7 @@
         if (live && gal.length < 3) gal = gal.concat((await Wiki.gallery(x.w)).filter(im => !TRAFFIC_BAD.test(im.file)));
         if (!gal.length) return null;
         const img = gal[Math.floor(which * gal.length)];
-        const reveal = `<b>${esc(x.c)}</b><br><span class="tell">${esc(x.tell)}</span>${picDesc(img) ? `<p class="thispic"><b>This picture:</b> ${esc(picDesc(img))}</p>` : ''}`;
+        const reveal = `<b>${esc(x.c)}</b><br><span class="tell">${esc(x.tell)}</span>${picDesc(img) ? `<p class="thispic"><b>${t('This picture:')}</b> ${esc(picDesc(img))}</p>` : ''}`;
         const base = { key: kp + x.c, label: x.c + (type === 'where' ? ' (where)' : ''), media: figure(img, 'a road sign'), img, reveal };
         if (type === 'where') return Object.assign(base, { prompt: 'Which country is this road from? Pin it on the map', kind: 'map', place: x.c, lat: x.co.cap[1], lon: x.co.cap[2], r: x.co.r });
         const near = others.filter(y => y.co.g === x.co.g);
@@ -1798,7 +1803,7 @@
       loadLeads(); fillPlaceMap(builds.filter(b => b.lat != null).map(b => ({ lat: b.lat, lon: b.lon, n: b.n, sub: `${b.city} · ${buildRange(b)} · ${styleById[b.s].n}` })));
       $$('[data-style]').forEach(el => lazy(el, async () => {
         const st = styleById[el.dataset.style];
-        picGrid(el, await styleImages(st), img => `<em>${esc(img.desc || img.file.replace(/^File:/, ''))}</em>`, img => ({ title: esc(st.n), body: `${picDesc(img) ? `<p class="thispic"><b>This picture:</b> ${esc(picDesc(img))}</p>` : ''}${styleBlock(st)}` }));
+        picGrid(el, await styleImages(st), img => `<em>${esc(img.desc || img.file.replace(/^File:/, ''))}</em>`, img => ({ title: esc(st.n), body: `${picDesc(img) ? `<p class="thispic"><b>${t('This picture:')}</b> ${esc(picDesc(img))}</p>` : ''}${styleBlock(st)}` }));
       }));
     } else if (id === 'plates') {
       app.innerHTML = `<section>${head('Plates by country', `<p class="sub">${D.plates.about}</p>`)}
@@ -1810,7 +1815,7 @@
     } else if (id === 'languages') {
       const rng = rngFrom('learn');
       app.innerHTML = `<section>${head('Languages & scripts', `<p class="sub">${D.languages.about}</p>`)}
-        ${Object.entries(D.languages.groups).map(([g, label]) => `<h2 class="dechead">${esc(label)}</h2><div class="grid langs">${langs.filter(l => l.g[0] === g).map(l => `<div class="card lang"><h3>${esc(l.n)} <small>${esc(l.script)}</small></h3>${signs(l.s.slice(0, 4), rng)}<p><b>Unique:</b> ${esc(l.uniq)}</p><p><b>Giveaways:</b> ${esc(l.words)}</p><p><b>Don't confuse:</b> ${esc(l.vs)}</p></div>`).join('')}</div>`).join('')}</section>`;
+        ${Object.entries(D.languages.groups).map(([g, label]) => `<h2 class="dechead">${esc(label)}</h2><div class="grid langs">${langs.filter(l => l.g[0] === g).map(l => `<div class="card lang"><h3>${esc(l.n)} <small>${esc(l.script)}</small></h3>${signs(l.s.slice(0, 4), rng)}<p><b>Unique:</b> ${esc(l.uniq)}</p><p><b>Giveaways:</b> ${esc(l.words)}</p><p><b>${t('Don\'t confuse:')}</b> ${esc(l.vs)}</p></div>`).join('')}</div>`).join('')}</section>`;
     } else viewHome();
   }
 
