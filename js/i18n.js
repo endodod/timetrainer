@@ -175,7 +175,8 @@ window.I18N = (function () {
     Bengali: 'Bengalisch', Tamil: 'Tamil', Telugu: 'Telugu', Thai: 'Thai', Vietnamese: 'Vietnamesisch', Malay: 'Malaiisch', Indonesian: 'Indonesisch', Filipino: 'Filipino',
     Sinhala: 'Singhalesisch', Urdu: 'Urdu', Kazakh: 'Kasachisch', Mongolian: 'Mongolisch', 'Māori': 'Māori', Tuvaluan: 'Tuvaluisch', Zulu: 'Zulu', Xhosa: 'Xhosa',
     Afrikaans: 'Afrikaans', Swahili: 'Swahili', Hausa: 'Hausa', Yoruba: 'Yoruba', Igbo: 'Igbo', Akan: 'Akan', Wolof: 'Wolof', Arabic: 'Arabisch', Berber: 'Berberisch',
-    Amharic: 'Amharisch', Kinyarwanda: 'Kinyarwanda', Tswana: 'Setswana', Hebrew: 'Hebräisch', Persian: 'Persisch', Kurdish: 'Kurdisch'
+    Amharic: 'Amharisch', Kinyarwanda: 'Kinyarwanda', Tswana: 'Setswana', Hebrew: 'Hebräisch', Persian: 'Persisch', Kurdish: 'Kurdisch',
+    Kyrgyz: 'Kirgisisch', 'Scottish Gaelic': 'Schottisch-Gälisch', 'Haitian Creole': 'Haitianisch', Malagasy: 'Madagassisch', Bislama: 'Bislama'
   };
   // Country names on the map page (anything missing stays English).
   const COUNTRY_DE = {

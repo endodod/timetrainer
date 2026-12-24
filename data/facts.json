@@ -1,8 +1,8 @@
 {
  "title": "Facts",
  "about": {
-  "en": "The quick facts that settle a guess: which side people drive on, what licence plates look like, when famous buildings appeared, when flags, borders and technology changed, and who hosted or won the big sports events.",
-  "de": "Die schnellen Fakten, die einen Tipp entscheiden: auf welcher Seite gefahren wird, wie Kennzeichen aussehen, wann berühmte Bauwerke entstanden, wann sich Flaggen, Grenzen und Technik änderten und wer die großen Sportereignisse ausrichtete oder gewann."
+  "en": "The quick facts that settle a guess: which side people drive on, what licence plates look like, when famous buildings appeared, which countries use several languages, who ruled which colony until when, when flags, borders and technology changed, and who hosted or won the big sports events.",
+  "de": "Die schnellen Fakten, die einen Tipp entscheiden: auf welcher Seite gefahren wird, wie Kennzeichen aussehen, wann berühmte Bauwerke entstanden, welche Länder mehrere Sprachen nutzen, wer welche Kolonie bis wann beherrschte, wann sich Flaggen, Grenzen und Technik änderten und wer die großen Sportereignisse ausrichtete oder gewann."
  },
  "sections": [
   {
@@ -519,6 +519,1763 @@
      "w": "Euro",
      "en": "€ on price tags means 1999 (cards) or 2002 (cash) and later. Before that: DM, FF (francs), Lire, Ptas, hfl. £ for the UK, Kč in Czechia, zł in Poland, Ft in Hungary, лв in Bulgaria (until the euro in 2026), ₽ (Russia, sign from 2013), ₺ (Turkey, from 2012), ₹ (India, from 2010).",
      "de": "€ auf Preisschildern heißt 1999 (bargeldlos) bzw. 2002 (Bargeld) oder später. Davor: DM, FF, Lire, Ptas, hfl. £ für UK, Kč in Tschechien, zł in Polen, Ft in Ungarn, лв in Bulgarien (bis zum Euro 2026), ₽ (Russland, Zeichen ab 2013), ₺ (Türkei, ab 2012), ₹ (Indien, ab 2010)."
+    }
+   ]
+  },
+  {
+   "id": "multilang",
+   "icon": "🗣️",
+   "title": {
+    "en": "Countries with several languages",
+    "de": "Länder mit mehreren Sprachen"
+   },
+   "lead": {
+    "en": "Two or three languages on one sign narrow the photo down to a few countries, often to one region. The languages shown are the ones you see on signs, not every official one.",
+    "de": "Zwei oder drei Sprachen auf einem Schild grenzen das Foto auf wenige Länder ein, oft auf eine Region. Genannt sind die Sprachen auf den Schildern, nicht alle Amtssprachen."
+   },
+   "items": [
+    {
+     "n": "Signs in two or three languages",
+     "n_de": "Schilder in zwei oder drei Sprachen",
+     "en": "Compare the scripts, the order and the lettering.",
+     "de": "Vergleiche Schriften, Reihenfolge und Schriftart.",
+     "pics": [
+      [
+       "TrafficSigns HK cropped.jpg",
+       "Hong Kong"
+      ],
+      [
+       "Trilingual sign Burg-Reuland, Belgium.jpg",
+       "Belgium (Burg-Reuland)"
+      ],
+      [
+       "Bilingual street sign of Hietalahdenkatu in Helsinki, Finland, 2020.jpg",
+       "Helsinki"
+      ],
+      [
+       "BilingualsignGraftonStreetDublinIreland.jpg",
+       "Dublin"
+      ],
+      [
+       "Bilingual direction sign, Brackla Street, Bridgend - geograph.org.uk - 6958365.jpg",
+       "Wales"
+      ],
+      [
+       "Bilingual street signs, Ottawa.jpeg",
+       "Ottawa"
+      ],
+      [
+       "Québec (canada) stopsign.JPG",
+       "Québec"
+      ],
+      [
+       "Israel - Placas em Tres Idiomas.jpg",
+       "Israel"
+      ],
+      [
+       "Zgh plake otovoye Tandjî-Rabat ⵎⵍⵍⵓⵙⴰ.jpg",
+       "Morocco"
+      ],
+      [
+       "Trilingual warning signs in Vanuatu.jpg",
+       "Vanuatu"
+      ]
+     ]
+    },
+    {
+     "n": "Asia",
+     "n_de": "Asien",
+     "en": "English next to a local script usually points to a former British colony; Portuguese next to Chinese means Macau.",
+     "de": "Englisch neben einer einheimischen Schrift deutet meist auf eine ehemalige britische Kolonie; Portugiesisch neben Chinesisch heißt Macau.",
+     "lists": [
+      {
+       "rows": [
+        {
+         "c": "Hong Kong",
+         "l": [
+          "Chinese",
+          "English"
+         ],
+         "en": "Traditional characters with English, driving on the left. Chinese became an official language only in 1974; before that the government used English.",
+         "de": "Traditionelle Schriftzeichen mit Englisch, Linksverkehr. Chinesisch ist erst seit 1974 Amtssprache; davor nutzte die Regierung Englisch."
+        },
+        {
+         "c": "Macau",
+         "l": [
+          "Chinese",
+          "Portuguese"
+         ],
+         "en": "Blue-and-white tiled street signs. Portuguese stayed official after the handover in 1999.",
+         "de": "Straßenschilder aus blau-weißen Kacheln. Portugiesisch blieb auch nach der Übergabe 1999 Amtssprache."
+        },
+        {
+         "c": "Singapore",
+         "l": [
+          "English",
+          "Chinese",
+          "Malay",
+          "Tamil"
+         ],
+         "en": "Street signs in English; warning signs often in all four languages.",
+         "de": "Straßenschilder auf Englisch; Warnschilder oft in allen vier Sprachen."
+        },
+        {
+         "c": "Malaysia",
+         "l": [
+          "Malay",
+          "English",
+          "Chinese",
+          "Tamil"
+         ],
+         "en": "Road signs in Malay (Latin letters); shop signs add Chinese, English or Tamil.",
+         "de": "Verkehrsschilder auf Malaiisch (lateinische Buchstaben); Ladenschilder zusätzlich auf Chinesisch, Englisch oder Tamil."
+        },
+        {
+         "c": "India",
+         "l": [
+          "Hindi",
+          "English"
+         ],
+         "en": "Often three languages: the state's own script, Hindi and English. The state script gives you the region.",
+         "de": "Oft drei Sprachen: die Schrift des Bundesstaats, Hindi und Englisch. Die Schrift des Bundesstaats verrät die Region."
+        },
+        {
+         "c": "Sri Lanka",
+         "l": [
+          "Sinhala",
+          "Tamil",
+          "English"
+         ],
+         "en": "Round Sinhala letters on top, then Tamil and English. Sinhala alone was official from 1956; Tamil was added in 1987.",
+         "de": "Runde singhalesische Buchstaben oben, dann Tamil und Englisch. Ab 1956 war nur Singhalesisch Amtssprache; Tamil kam 1987 dazu."
+        },
+        {
+         "c": "Philippines",
+         "l": [
+          "Filipino",
+          "English"
+         ],
+         "en": "Everything in Latin letters; official signs are mostly English.",
+         "de": "Alles in lateinischen Buchstaben; amtliche Schilder meist auf Englisch."
+        },
+        {
+         "c": "Kazakhstan",
+         "l": [
+          "Kazakh",
+          "Russian"
+         ],
+         "en": "Both in Cyrillic; extra letters such as ә, қ, ң, ү are Kazakh.",
+         "de": "Beide kyrillisch; Zusatzbuchstaben wie ә, қ, ң, ү sind Kasachisch."
+        },
+        {
+         "c": "Kyrgyzstan",
+         "l": [
+          "Kyrgyz",
+          "Russian"
+         ],
+         "en": "Both in Cyrillic; Kyrgyz has only three extra letters: ң, ө, ү.",
+         "de": "Beide kyrillisch; Kirgisisch hat nur drei Zusatzbuchstaben: ң, ө, ү."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Western & Northern Europe",
+     "n_de": "West- & Nordeuropa",
+     "en": "In most of these countries the language changes by region, so the sign also tells you which part you are in.",
+     "de": "In den meisten dieser Länder wechselt die Sprache je nach Region, das Schild verrät also auch den Landesteil.",
+     "lists": [
+      {
+       "t": {
+        "en": "Belgium",
+        "de": "Belgien"
+       },
+       "rows": [
+        {
+         "c": "Belgium",
+         "n": "Brussels",
+         "n_de": "Brüssel",
+         "l": [
+          "French",
+          "Dutch"
+         ],
+         "en": "The only officially bilingual region: every street sign has both.",
+         "de": "Die einzige offiziell zweisprachige Region: jedes Straßenschild hat beide."
+        },
+        {
+         "c": "Belgium",
+         "n": "Flanders",
+         "n_de": "Flandern",
+         "l": [
+          "Dutch"
+         ],
+         "en": "North: Antwerp, Ghent, Bruges. Dutch only.",
+         "de": "Norden: Antwerpen, Gent, Brügge. Nur Niederländisch."
+        },
+        {
+         "c": "Belgium",
+         "n": "Wallonia",
+         "n_de": "Wallonien",
+         "l": [
+          "French"
+         ],
+         "en": "South: Liège, Namur, Charleroi. French only.",
+         "de": "Süden: Lüttich, Namur, Charleroi. Nur Französisch."
+        },
+        {
+         "c": "Belgium",
+         "n": "East Belgium",
+         "n_de": "Ostbelgien",
+         "l": [
+          "German",
+          "French"
+         ],
+         "en": "Nine municipalities around Eupen and St. Vith, annexed from Germany after the First World War.",
+         "de": "Neun Gemeinden um Eupen und St. Vith, nach dem Ersten Weltkrieg von Deutschland abgetreten."
+        }
+       ]
+      },
+      {
+       "t": {
+        "en": "Other countries",
+        "de": "Weitere Länder"
+       },
+       "rows": [
+        {
+         "c": "Switzerland",
+         "l": [
+          "German",
+          "French",
+          "Italian",
+          "Romansh"
+         ],
+         "en": "One language per region. Both German and French in Biel/Bienne and Fribourg.",
+         "de": "Eine Sprache pro Region. Deutsch und Französisch zusammen in Biel/Bienne und Freiburg."
+        },
+        {
+         "c": "Luxembourg",
+         "l": [
+          "French",
+          "German",
+          "Luxembourgish"
+         ],
+         "en": "Mostly French on signs, with Germanic place names (-ange, -dorf).",
+         "de": "Schilder meist auf Französisch, dazu germanische Ortsnamen (-ange, -dorf)."
+        },
+        {
+         "c": "Finland",
+         "l": [
+          "Finnish",
+          "Swedish"
+         ],
+         "en": "Both on the south and west coast (Helsinki/Helsingfors); only Finnish inland, only Swedish on Åland.",
+         "de": "Beide an der Süd- und Westküste (Helsinki/Helsingfors); im Inland nur Finnisch, auf Åland nur Schwedisch."
+        },
+        {
+         "c": "Ireland",
+         "l": [
+          "Irish",
+          "English"
+         ],
+         "en": "Irish in italics above English capitals. Irish alone in the Gaeltacht in the west.",
+         "de": "Irisch kursiv über englischen Großbuchstaben. Nur Irisch in der Gaeltacht im Westen."
+        },
+        {
+         "c": "United Kingdom",
+         "n": "Wales",
+         "l": [
+          "Welsh",
+          "English"
+         ],
+         "en": "ARAF/SLOW on the road. Two languages spread from the 1970s; Welsh comes first on new signs since 2016.",
+         "de": "ARAF/SLOW auf der Straße. Zwei Sprachen verbreiteten sich ab den 1970ern; auf neuen Schildern steht seit 2016 Walisisch zuerst."
+        },
+        {
+         "c": "United Kingdom",
+         "n": "Scotland",
+         "n_de": "Schottland",
+         "l": [
+          "Scottish Gaelic",
+          "English"
+         ],
+         "en": "Gaelic with English in the Highlands and Hebrides.",
+         "de": "Gälisch mit Englisch in den Highlands und auf den Hebriden."
+        },
+        {
+         "c": "Spain",
+         "l": [
+          "Spanish",
+          "Catalan",
+          "Basque",
+          "Galician"
+         ],
+         "en": "Catalonia, the Basque Country and Galicia. Under Franco (1939–1975) only Spanish was official, so public signs in Catalan or Basque usually mean the late 1970s or later.",
+         "de": "Katalonien, Baskenland und Galicien. Unter Franco (1939–1975) war nur Spanisch Amtssprache, amtliche Schilder auf Katalanisch oder Baskisch heißen also meist: späte 1970er oder später."
+        },
+        {
+         "c": "Italy",
+         "n": "South Tyrol",
+         "n_de": "Südtirol",
+         "l": [
+          "Italian",
+          "German"
+         ],
+         "en": "Bozen/Bolzano, Meran/Merano; Austrian until the First World War.",
+         "de": "Bozen/Bolzano, Meran/Merano; bis zum Ersten Weltkrieg österreichisch."
+        },
+        {
+         "c": "Italy",
+         "n": "Aosta Valley",
+         "n_de": "Aostatal",
+         "l": [
+          "Italian",
+          "French"
+         ],
+         "en": "French place names below Mont Blanc.",
+         "de": "Französische Ortsnamen am Fuß des Montblanc."
+        },
+        {
+         "c": "Malta",
+         "l": [
+          "Maltese",
+          "English"
+         ],
+         "en": "Ħ, ġ, ż and English together, driving on the left.",
+         "de": "Ħ, ġ, ż und Englisch zusammen, Linksverkehr."
+        },
+        {
+         "c": "Cyprus",
+         "l": [
+          "Greek",
+          "Turkish",
+          "English"
+         ],
+         "en": "Greek and Latin letters in the south, Turkish in the north; the island has been divided since 1974. Driving on the left.",
+         "de": "Griechische und lateinische Buchstaben im Süden, Türkisch im Norden; seit 1974 geteilt. Linksverkehr."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Eastern & Southeastern Europe",
+     "n_de": "Ost- & Südosteuropa",
+     "en": "Here two alphabets, Latin and Cyrillic, are often the clue.",
+     "de": "Hier sind oft zwei Alphabete, lateinisch und kyrillisch, der Hinweis.",
+     "lists": [
+      {
+       "rows": [
+        {
+         "c": "Bosnia and Herzegovina",
+         "l": [
+          "Bosnian",
+          "Croatian",
+          "Serbian"
+         ],
+         "en": "The same names in Latin and Cyrillic letters; Cyrillic first in Republika Srpska.",
+         "de": "Dieselben Namen lateinisch und kyrillisch; Kyrillisch zuerst in der Republika Srpska."
+        },
+        {
+         "c": "Kosovo",
+         "l": [
+          "Albanian",
+          "Serbian"
+         ],
+         "en": "Both on road signs, Albanian first; the Serbian line is often painted over.",
+         "de": "Beide auf Verkehrsschildern, Albanisch zuerst; die serbische Zeile ist oft übermalt."
+        },
+        {
+         "c": "North Macedonia",
+         "l": [
+          "Macedonian",
+          "Albanian"
+         ],
+         "en": "Cyrillic plus Albanian (ë, ç) in the west and in Skopje.",
+         "de": "Kyrillisch plus Albanisch (ë, ç) im Westen und in Skopje."
+        },
+        {
+         "c": "Belarus",
+         "l": [
+          "Belarusian",
+          "Russian"
+         ],
+         "en": "Both in Cyrillic; ў and і are Belarusian, и and щ are Russian.",
+         "de": "Beide kyrillisch; ў und і sind Belarussisch, и und щ Russisch."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "The Americas",
+     "n_de": "Amerika",
+     "en": "French in North America means Quebec or its neighbours.",
+     "de": "Französisch in Nordamerika heißt Québec oder seine Nachbarn.",
+     "lists": [
+      {
+       "rows": [
+        {
+         "c": "Canada",
+         "l": [
+          "English",
+          "French"
+         ],
+         "en": "Federal buildings, airports and packaging in both languages.",
+         "de": "Bundesgebäude, Flughäfen und Verpackungen in beiden Sprachen."
+        },
+        {
+         "c": "Canada",
+         "n": "Quebec",
+         "n_de": "Québec",
+         "l": [
+          "French"
+         ],
+         "en": "ARRÊT on most stop signs. Shop signs had to be French only from 1977; since 1993 other languages are allowed if French dominates.",
+         "de": "ARRÊT auf den meisten Stoppschildern. Ladenschilder ab 1977 nur auf Französisch; seit 1993 sind andere Sprachen erlaubt, wenn Französisch überwiegt."
+        },
+        {
+         "c": "Canada",
+         "n": "New Brunswick",
+         "l": [
+          "English",
+          "French"
+         ],
+         "en": "Stop signs with both words: STOP ARRÊT.",
+         "de": "Stoppschilder mit beiden Wörtern: STOP ARRÊT."
+        },
+        {
+         "c": "Puerto Rico",
+         "l": [
+          "Spanish",
+          "English"
+         ],
+         "en": "US-style roads and signs, but in Spanish: PARE instead of STOP.",
+         "de": "Straßen und Schilder wie in den USA, aber auf Spanisch: PARE statt STOP."
+        },
+        {
+         "c": "Haiti",
+         "l": [
+          "French",
+          "Haitian Creole"
+         ],
+         "en": "The only independent country in the Caribbean with French on signs.",
+         "de": "Der einzige unabhängige Karibikstaat mit Französisch auf Schildern."
+        },
+        {
+         "c": "Paraguay",
+         "l": [
+          "Spanish",
+          "Guarani"
+         ],
+         "en": "Signs mostly Spanish; Guarani names with many y and tildes (ỹ, ã).",
+         "de": "Schilder meist auf Spanisch; Guaraní-Namen mit vielen y und Tilden (ỹ, ã)."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Africa",
+     "n_de": "Afrika",
+     "en": "The European language on the sign usually shows who ruled the country before.",
+     "de": "Die europäische Sprache auf dem Schild zeigt meist, wer das Land früher beherrschte.",
+     "lists": [
+      {
+       "rows": [
+        {
+         "c": "Morocco",
+         "l": [
+          "Arabic",
+          "French",
+          "Berber"
+         ],
+         "en": "Arabic above French. The Berber script Tifinagh (ⵣ) appears on official signs since Berber became official in 2011.",
+         "de": "Arabisch über Französisch. Die Berberschrift Tifinagh (ⵣ) steht auf amtlichen Schildern, seit Berberisch 2011 Amtssprache wurde."
+        },
+        {
+         "c": "Algeria",
+         "l": [
+          "Arabic",
+          "French",
+          "Berber"
+         ],
+         "en": "Arabic with French; Berber mostly in Kabylia, official nationwide since 2016.",
+         "de": "Arabisch mit Französisch; Berberisch vor allem in der Kabylei, landesweit Amtssprache seit 2016."
+        },
+        {
+         "c": "Tunisia",
+         "l": [
+          "Arabic",
+          "French"
+         ],
+         "en": "Arabic above French, no Berber script.",
+         "de": "Arabisch über Französisch, keine Berberschrift."
+        },
+        {
+         "c": "Chad",
+         "l": [
+          "French",
+          "Arabic"
+         ],
+         "en": "French and Arabic south of the Sahara; also in Djibouti.",
+         "de": "Französisch und Arabisch südlich der Sahara; auch in Dschibuti."
+        },
+        {
+         "c": "Cameroon",
+         "l": [
+          "French",
+          "English"
+         ],
+         "en": "French in eight regions, English in two in the west, which were British until 1961.",
+         "de": "Französisch in acht Regionen, Englisch in zweien im Westen, die bis 1961 britisch waren."
+        },
+        {
+         "c": "Rwanda",
+         "l": [
+          "Kinyarwanda",
+          "French",
+          "English"
+         ],
+         "en": "French was common until schools switched to English in 2008.",
+         "de": "Französisch war üblich, bis die Schulen 2008 auf Englisch umstellten."
+        },
+        {
+         "c": "Kenya",
+         "l": [
+          "Swahili",
+          "English"
+         ],
+         "en": "Also in Tanzania and Uganda; all three drive on the left.",
+         "de": "Auch in Tansania und Uganda; alle drei fahren links."
+        },
+        {
+         "c": "South Africa",
+         "l": [
+          "English",
+          "Afrikaans"
+         ],
+         "en": "Until 1994 English and Afrikaans were the official pair on signs (Slegs Blankes / Whites Only under apartheid); since then eleven, now twelve official languages.",
+         "de": "Bis 1994 waren Englisch und Afrikaans das amtliche Paar auf Schildern (Slegs Blankes / Whites Only in der Apartheid); seitdem elf, heute zwölf Amtssprachen."
+        },
+        {
+         "c": "Namibia",
+         "l": [
+          "English",
+          "Afrikaans",
+          "German"
+         ],
+         "en": "English alone is official since 1990; shops and older street names still in German and Afrikaans.",
+         "de": "Seit 1990 ist nur Englisch Amtssprache; Läden und ältere Straßennamen noch auf Deutsch und Afrikaans."
+        },
+        {
+         "c": "Mauritius",
+         "l": [
+          "English",
+          "French"
+         ],
+         "en": "Both languages and driving on the left.",
+         "de": "Beide Sprachen und Linksverkehr."
+        },
+        {
+         "c": "Madagascar",
+         "l": [
+          "Malagasy",
+          "French"
+         ],
+         "en": "Very long names such as Antananarivo next to French.",
+         "de": "Sehr lange Namen wie Antananarivo neben Französisch."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Middle East & Pacific",
+     "n_de": "Naher Osten & Pazifik",
+     "en": "Arabic with English is common in the whole Gulf; Hebrew appears only in Israel and the West Bank.",
+     "de": "Arabisch mit Englisch ist am ganzen Golf üblich; Hebräisch gibt es nur in Israel und im Westjordanland.",
+     "lists": [
+      {
+       "rows": [
+        {
+         "c": "Israel",
+         "l": [
+          "Hebrew",
+          "Arabic",
+          "English"
+         ],
+         "en": "Three scripts on road signs, Hebrew on top.",
+         "de": "Drei Schriften auf Verkehrsschildern, Hebräisch oben."
+        },
+        {
+         "c": "Lebanon",
+         "l": [
+          "Arabic",
+          "French",
+          "English"
+         ],
+         "en": "Arabic with French, more and more English on shops.",
+         "de": "Arabisch mit Französisch, an Läden immer mehr Englisch."
+        },
+        {
+         "c": "United Arab Emirates",
+         "l": [
+          "Arabic",
+          "English"
+         ],
+         "en": "Also in Qatar, Kuwait, Bahrain, Oman and Saudi Arabia.",
+         "de": "Auch in Katar, Kuwait, Bahrain, Oman und Saudi-Arabien."
+        },
+        {
+         "c": "New Zealand",
+         "l": [
+          "English",
+          "Māori"
+         ],
+         "en": "Many Māori place names (wh-, -nui); double names on public buildings.",
+         "de": "Viele Māori-Ortsnamen (wh-, -nui); Doppelnamen an öffentlichen Gebäuden."
+        },
+        {
+         "c": "Vanuatu",
+         "l": [
+          "Bislama",
+          "English",
+          "French"
+         ],
+         "en": "Ruled jointly by Britain and France until 1980.",
+         "de": "Bis 1980 gemeinsam von Großbritannien und Frankreich regiert."
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "colonies",
+   "icon": "🌍",
+   "title": {
+    "en": "Former colonies by ruler",
+    "de": "Ehemalige Kolonien nach Kolonialmacht"
+   },
+   "lead": {
+    "en": "A colonial flag, uniform or old country name in the photo means it is older than the year shown: that is when colonial rule ended. Two years are the start and the end; no year means it still belongs to that country. The small name is what the place was called then. Protectorates and League of Nations mandates are included.",
+    "de": "Eine Kolonialflagge, Uniform oder ein alter Landesname im Foto heißt: älter als das genannte Jahr, denn da endete die Kolonialherrschaft. Zwei Jahre sind Anfang und Ende; ohne Jahr gehört es bis heute dazu. Der kleine Name ist der damalige. Protektorate und Völkerbundmandate sind dabei."
+   },
+   "items": [
+    {
+     "n": "German colonies · until 1914–18",
+     "n_de": "Deutsche Kolonien · bis 1914–18",
+     "en": "All lost in the First World War, so a photo from German rule is from the 1880s to 1918. The years end when the colony was taken; formally Germany gave them up in 1919–20. German buildings still stand in Namibia (Swakopmund, Windhoek) and Qingdao.",
+     "de": "Alle im Ersten Weltkrieg verloren, ein Foto aus deutscher Zeit stammt also aus den 1880ern bis 1918. Die Jahre enden mit der Besetzung; formell trat Deutschland sie 1919–20 ab. Deutsche Bauten stehen noch in Namibia (Swakopmund, Windhuk) und Qingdao.",
+     "lists": [
+      {
+       "t": {
+        "en": "Africa",
+        "de": "Afrika"
+       },
+       "rows": [
+        {
+         "c": "Namibia",
+         "y": "1884–1915",
+         "en": "German South West Africa; then South African until 1990",
+         "de": "Deutsch-Südwestafrika; danach südafrikanisch bis 1990"
+        },
+        {
+         "c": "Tanzania",
+         "y": "1885–1918",
+         "en": "German East Africa; then British (mainland only)",
+         "de": "Deutsch-Ostafrika; danach britisch (nur Festland)"
+        },
+        {
+         "c": "Rwanda",
+         "y": "1916",
+         "en": "part of German East Africa; then Belgian",
+         "de": "Teil von Deutsch-Ostafrika; danach belgisch"
+        },
+        {
+         "c": "Burundi",
+         "y": "1916",
+         "en": "part of German East Africa; then Belgian",
+         "de": "Teil von Deutsch-Ostafrika; danach belgisch"
+        },
+        {
+         "c": "Cameroon",
+         "y": "1884–1916",
+         "en": "Kamerun; then French and British",
+         "de": "Kamerun; danach französisch und britisch"
+        },
+        {
+         "c": "Togo",
+         "y": "1884–1914",
+         "en": "Togoland; then French, the west British (now Ghana)",
+         "de": "Togoland; danach französisch, der Westen britisch (heute Ghana)"
+        }
+       ]
+      },
+      {
+       "t": {
+        "en": "Pacific & China",
+        "de": "Pazifik & China"
+       },
+       "rows": [
+        {
+         "c": "Papua New Guinea",
+         "y": "1884–1914",
+         "en": "German New Guinea (the north); then Australian",
+         "de": "Deutsch-Neuguinea (der Norden); danach australisch"
+        },
+        {
+         "c": "Samoa",
+         "y": "1900–1914",
+         "en": "German Samoa; then New Zealand until 1962",
+         "de": "Deutsch-Samoa; danach neuseeländisch bis 1962"
+        },
+        {
+         "c": "Nauru",
+         "y": "1888–1914",
+         "en": "then Australian until 1968",
+         "de": "danach australisch bis 1968"
+        },
+        {
+         "c": "Marshall Islands",
+         "y": "1885–1914",
+         "en": "then Japanese",
+         "de": "danach japanisch"
+        },
+        {
+         "c": "Micronesia",
+         "y": "1899–1914",
+         "en": "Caroline Islands; then Japanese",
+         "de": "Karolinen; danach japanisch"
+        },
+        {
+         "c": "Palau",
+         "y": "1899–1914",
+         "en": "then Japanese",
+         "de": "danach japanisch"
+        },
+        {
+         "c": "China",
+         "y": "1897–1914",
+         "en": "Tsingtau in Kiautschou; then Japanese until 1922",
+         "de": "Tsingtau in Kiautschou; danach japanisch bis 1922",
+         "n": "Qingdao"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "British Empire",
+     "n_de": "Britisches Weltreich",
+     "en": "Look for English on signs, driving on the left, the Union Jack in the corner of a flag and British cars. Most of Africa and the Caribbean became independent between 1957 and 1983.",
+     "de": "Achte auf Englisch auf Schildern, Linksverkehr, den Union Jack in der Flaggenecke und britische Autos. Der Großteil Afrikas und der Karibik wurde zwischen 1957 und 1983 unabhängig.",
+     "lists": [
+      {
+       "t": {
+        "en": "Africa",
+        "de": "Afrika"
+       },
+       "rows": [
+        {
+         "c": "South Africa",
+         "y": "1910",
+         "en": "self-governing from this year",
+         "de": "ab diesem Jahr selbstverwaltet"
+        },
+        {
+         "c": "Egypt",
+         "y": "1922",
+         "en": "British troops at the Suez Canal until 1956",
+         "de": "britische Truppen am Suezkanal bis 1956"
+        },
+        {
+         "c": "Sudan",
+         "y": "1956",
+         "en": "ruled together with Egypt",
+         "de": "gemeinsam mit Ägypten regiert"
+        },
+        {
+         "c": "Ghana",
+         "y": "1957",
+         "en": "Gold Coast",
+         "de": "Goldküste"
+        },
+        {
+         "c": "Nigeria",
+         "y": "1960"
+        },
+        {
+         "c": "Somaliland",
+         "y": "1960",
+         "en": "British Somaliland; now the north of Somalia",
+         "de": "Britisch-Somaliland; heute Norden Somalias"
+        },
+        {
+         "c": "Sierra Leone",
+         "y": "1961"
+        },
+        {
+         "c": "Tanzania",
+         "y": "1961",
+         "en": "Tanganyika; Zanzibar 1963",
+         "de": "Tanganjika; Sansibar 1963"
+        },
+        {
+         "c": "Uganda",
+         "y": "1962"
+        },
+        {
+         "c": "Kenya",
+         "y": "1963"
+        },
+        {
+         "c": "Malawi",
+         "y": "1964",
+         "en": "Nyasaland",
+         "de": "Njassaland"
+        },
+        {
+         "c": "Zambia",
+         "y": "1964",
+         "en": "Northern Rhodesia",
+         "de": "Nordrhodesien"
+        },
+        {
+         "c": "Gambia",
+         "y": "1965"
+        },
+        {
+         "c": "Botswana",
+         "y": "1966",
+         "en": "Bechuanaland",
+         "de": "Betschuanaland"
+        },
+        {
+         "c": "Lesotho",
+         "y": "1966",
+         "en": "Basutoland"
+        },
+        {
+         "c": "Mauritius",
+         "y": "1968"
+        },
+        {
+         "c": "Eswatini",
+         "y": "1968",
+         "en": "Swaziland, name until 2018",
+         "de": "Swasiland, Name bis 2018"
+        },
+        {
+         "c": "Seychelles",
+         "y": "1976"
+        },
+        {
+         "c": "Zimbabwe",
+         "y": "1980",
+         "en": "Southern Rhodesia; Rhodesia from 1965",
+         "de": "Südrhodesien; Rhodesien ab 1965"
+        }
+       ]
+      },
+      {
+       "t": {
+        "en": "Asia & Middle East",
+        "de": "Asien & Naher Osten"
+       },
+       "rows": [
+        {
+         "c": "Iraq",
+         "y": "1932",
+         "en": "Mandate of Mesopotamia",
+         "de": "Mandat Mesopotamien"
+        },
+        {
+         "c": "Jordan",
+         "y": "1946",
+         "en": "Transjordan",
+         "de": "Transjordanien"
+        },
+        {
+         "c": "India",
+         "y": "1947",
+         "en": "British Raj",
+         "de": "Britisch-Indien"
+        },
+        {
+         "c": "Pakistan",
+         "y": "1947",
+         "en": "part of British India",
+         "de": "Teil Britisch-Indiens"
+        },
+        {
+         "c": "Bangladesh",
+         "y": "1947",
+         "en": "then East Pakistan until 1971",
+         "de": "danach Ostpakistan bis 1971"
+        },
+        {
+         "c": "Sri Lanka",
+         "y": "1948",
+         "en": "Ceylon, name until 1972",
+         "de": "Ceylon, Name bis 1972"
+        },
+        {
+         "c": "Myanmar",
+         "y": "1948",
+         "en": "Burma, name until 1989",
+         "de": "Birma, Name bis 1989"
+        },
+        {
+         "c": "Israel",
+         "y": "1948",
+         "en": "Mandate of Palestine",
+         "de": "Mandat Palästina",
+         "n": "Israel & Palestine",
+         "n_de": "Israel & Palästina"
+        },
+        {
+         "c": "Malaysia",
+         "y": "1957",
+         "en": "Malaya; Sabah and Sarawak 1963",
+         "de": "Malaya; Sabah und Sarawak 1963"
+        },
+        {
+         "c": "Kuwait",
+         "y": "1961"
+        },
+        {
+         "c": "Singapore",
+         "y": "1963",
+         "en": "then part of Malaysia until 1965",
+         "de": "danach Teil Malaysias bis 1965"
+        },
+        {
+         "c": "Maldives",
+         "y": "1965"
+        },
+        {
+         "c": "Yemen",
+         "y": "1967",
+         "en": "Aden, the south only",
+         "de": "Aden, nur der Süden"
+        },
+        {
+         "c": "Bahrain",
+         "y": "1971"
+        },
+        {
+         "c": "Qatar",
+         "y": "1971"
+        },
+        {
+         "c": "United Arab Emirates",
+         "y": "1971",
+         "en": "Trucial States",
+         "de": "Vertragsstaaten (Trucial States)"
+        },
+        {
+         "c": "Brunei",
+         "y": "1984"
+        },
+        {
+         "c": "Hong Kong",
+         "y": "1997",
+         "en": "handed over to China",
+         "de": "an China übergeben"
+        }
+       ]
+      },
+      {
+       "t": {
+        "en": "The Americas",
+        "de": "Amerika"
+       },
+       "rows": [
+        {
+         "c": "Canada",
+         "y": "1867",
+         "en": "self-governing from this year",
+         "de": "ab diesem Jahr selbstverwaltet"
+        },
+        {
+         "c": "Jamaica",
+         "y": "1962"
+        },
+        {
+         "c": "Trinidad and Tobago",
+         "y": "1962"
+        },
+        {
+         "c": "Barbados",
+         "y": "1966"
+        },
+        {
+         "c": "Guyana",
+         "y": "1966",
+         "en": "British Guiana",
+         "de": "Britisch-Guayana"
+        },
+        {
+         "c": "The Bahamas",
+         "y": "1973"
+        },
+        {
+         "c": "Grenada",
+         "y": "1974"
+        },
+        {
+         "c": "Dominica",
+         "y": "1978"
+        },
+        {
+         "c": "Saint Lucia",
+         "y": "1979"
+        },
+        {
+         "c": "Saint Vincent and the Grenadines",
+         "y": "1979"
+        },
+        {
+         "c": "Antigua and Barbuda",
+         "y": "1981"
+        },
+        {
+         "c": "Belize",
+         "y": "1981",
+         "en": "British Honduras, name until 1973",
+         "de": "Britisch-Honduras, Name bis 1973"
+        },
+        {
+         "c": "Saint Kitts and Nevis",
+         "y": "1983"
+        }
+       ]
+      },
+      {
+       "t": {
+        "en": "Pacific",
+        "de": "Pazifik"
+       },
+       "rows": [
+        {
+         "c": "Australia",
+         "y": "1901",
+         "en": "self-governing from this year",
+         "de": "ab diesem Jahr selbstverwaltet"
+        },
+        {
+         "c": "New Zealand",
+         "y": "1907",
+         "en": "dominion from this year",
+         "de": "ab diesem Jahr Dominion"
+        },
+        {
+         "c": "Tonga",
+         "y": "1970"
+        },
+        {
+         "c": "Fiji",
+         "y": "1970"
+        },
+        {
+         "c": "Solomon Islands",
+         "y": "1978"
+        },
+        {
+         "c": "Tuvalu",
+         "y": "1978",
+         "en": "Ellice Islands",
+         "de": "Ellice-Inseln"
+        },
+        {
+         "c": "Kiribati",
+         "y": "1979",
+         "en": "Gilbert Islands",
+         "de": "Gilbertinseln"
+        },
+        {
+         "c": "Vanuatu",
+         "y": "1980",
+         "en": "New Hebrides, together with France",
+         "de": "Neue Hebriden, gemeinsam mit Frankreich"
+        }
+       ]
+      },
+      {
+       "t": {
+        "en": "Europe",
+        "de": "Europa"
+       },
+       "rows": [
+        {
+         "c": "Ireland",
+         "y": "1922",
+         "en": "Northern Ireland stayed British",
+         "de": "Nordirland blieb britisch"
+        },
+        {
+         "c": "Cyprus",
+         "y": "1960"
+        },
+        {
+         "c": "Malta",
+         "y": "1964"
+        }
+       ]
+      },
+      {
+       "t": {
+        "en": "Still British",
+        "de": "Bis heute britisch"
+       },
+       "rows": [
+        {
+         "c": "Bermuda",
+         "y": ""
+        },
+        {
+         "c": "Cayman Islands",
+         "y": "",
+         "n": "Cayman Islands",
+         "n_de": "Kaimaninseln"
+        },
+        {
+         "c": "British Virgin Islands",
+         "y": "",
+         "n": "British Virgin Islands",
+         "n_de": "Britische Jungferninseln"
+        },
+        {
+         "c": "Turks and Caicos Islands",
+         "y": "",
+         "n": "Turks and Caicos Islands",
+         "n_de": "Turks- und Caicosinseln"
+        },
+        {
+         "c": "Falkland Islands",
+         "y": "",
+         "n": "Falkland Islands",
+         "n_de": "Falklandinseln"
+        },
+        {
+         "c": "Saint Helena",
+         "y": "",
+         "n": "Saint Helena",
+         "n_de": "St. Helena"
+        },
+        {
+         "c": "United Kingdom",
+         "y": "",
+         "n": "Gibraltar"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "French colonies",
+     "n_de": "Französische Kolonien",
+     "en": "Look for French on signs, driving on the right, and Citroëns, Renaults and Peugeots. Fourteen African countries became independent in 1960 alone.",
+     "de": "Achte auf Französisch auf Schildern, Rechtsverkehr und Citroëns, Renaults und Peugeots. Allein 1960 wurden vierzehn afrikanische Länder unabhängig.",
+     "lists": [
+      {
+       "t": {
+        "en": "North Africa",
+        "de": "Nordafrika"
+       },
+       "rows": [
+        {
+         "c": "Morocco",
+         "y": "1956",
+         "en": "protectorate from 1912",
+         "de": "Protektorat ab 1912"
+        },
+        {
+         "c": "Tunisia",
+         "y": "1956",
+         "en": "protectorate from 1881",
+         "de": "Protektorat ab 1881"
+        },
+        {
+         "c": "Algeria",
+         "y": "1962",
+         "en": "French from 1830",
+         "de": "französisch ab 1830"
+        }
+       ]
+      },
+      {
+       "t": {
+        "en": "West Africa",
+        "de": "Westafrika"
+       },
+       "rows": [
+        {
+         "c": "Guinea",
+         "y": "1958"
+        },
+        {
+         "c": "Senegal",
+         "y": "1960"
+        },
+        {
+         "c": "Mali",
+         "y": "1960",
+         "en": "French Sudan",
+         "de": "Französisch-Sudan"
+        },
+        {
+         "c": "Mauritania",
+         "y": "1960"
+        },
+        {
+         "c": "Ivory Coast",
+         "y": "1960"
+        },
+        {
+         "c": "Burkina Faso",
+         "y": "1960",
+         "en": "Upper Volta, name until 1984",
+         "de": "Obervolta, Name bis 1984"
+        },
+        {
+         "c": "Benin",
+         "y": "1960",
+         "en": "Dahomey, name until 1975",
+         "de": "Dahomey, Name bis 1975"
+        },
+        {
+         "c": "Niger",
+         "y": "1960"
+        },
+        {
+         "c": "Togo",
+         "y": "1960",
+         "en": "German until 1914",
+         "de": "deutsch bis 1914"
+        }
+       ]
+      },
+      {
+       "t": {
+        "en": "Central Africa",
+        "de": "Zentralafrika"
+       },
+       "rows": [
+        {
+         "c": "Cameroon",
+         "y": "1960",
+         "en": "German until 1916",
+         "de": "deutsch bis 1916"
+        },
+        {
+         "c": "Chad",
+         "y": "1960"
+        },
+        {
+         "c": "Central African Republic",
+         "y": "1960",
+         "en": "Ubangi-Shari",
+         "de": "Ubangi-Schari"
+        },
+        {
+         "c": "Republic of the Congo",
+         "y": "1960",
+         "en": "French Congo; capital Brazzaville",
+         "de": "Französisch-Kongo; Hauptstadt Brazzaville"
+        },
+        {
+         "c": "Gabon",
+         "y": "1960"
+        }
+       ]
+      },
+      {
+       "t": {
+        "en": "Indian Ocean & Horn of Africa",
+        "de": "Indischer Ozean & Horn von Afrika"
+       },
+       "rows": [
+        {
+         "c": "Madagascar",
+         "y": "1960"
+        },
+        {
+         "c": "Comoros",
+         "y": "1975"
+        },
+        {
+         "c": "Djibouti",
+         "y": "1977",
+         "en": "French Somaliland",
+         "de": "Französisch-Somaliland"
+        }
+       ]
+      },
+      {
+       "t": {
+        "en": "Asia, Middle East & Pacific",
+        "de": "Asien, Naher Osten & Pazifik"
+       },
+       "rows": [
+        {
+         "c": "Lebanon",
+         "y": "1943",
+         "en": "mandate from 1920; troops left in 1946",
+         "de": "Mandat ab 1920; Truppenabzug 1946"
+        },
+        {
+         "c": "Syria",
+         "y": "1946",
+         "en": "mandate from 1920",
+         "de": "Mandat ab 1920"
+        },
+        {
+         "c": "Laos",
+         "y": "1953",
+         "en": "French Indochina",
+         "de": "Französisch-Indochina"
+        },
+        {
+         "c": "Cambodia",
+         "y": "1953",
+         "en": "French Indochina",
+         "de": "Französisch-Indochina"
+        },
+        {
+         "c": "Vietnam",
+         "y": "1954",
+         "en": "Indochina: Tonkin, Annam, Cochinchina",
+         "de": "Indochina: Tonkin, Annam, Cochinchina"
+        },
+        {
+         "c": "India",
+         "y": "1954",
+         "en": "French until this year",
+         "de": "französisch bis zu diesem Jahr",
+         "n": "Puducherry (Pondichéry)"
+        },
+        {
+         "c": "Vanuatu",
+         "y": "1980",
+         "en": "New Hebrides, together with Britain",
+         "de": "Neue Hebriden, gemeinsam mit Großbritannien"
+        }
+       ]
+      },
+      {
+       "t": {
+        "en": "Still French",
+        "de": "Bis heute französisch"
+       },
+       "rows": [
+        {
+         "c": "France",
+         "y": "",
+         "n": "Guadeloupe"
+        },
+        {
+         "c": "France",
+         "y": "",
+         "n": "Martinique"
+        },
+        {
+         "c": "France",
+         "y": "",
+         "n": "French Guiana",
+         "n_de": "Französisch-Guayana"
+        },
+        {
+         "c": "France",
+         "y": "",
+         "n": "Réunion"
+        },
+        {
+         "c": "France",
+         "y": "",
+         "n": "Mayotte"
+        },
+        {
+         "c": "French Polynesia",
+         "y": "",
+         "n": "French Polynesia",
+         "n_de": "Französisch-Polynesien"
+        },
+        {
+         "c": "New Caledonia",
+         "y": "",
+         "n": "New Caledonia",
+         "n_de": "Neukaledonien"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Portuguese colonies",
+     "n_de": "Portugiesische Kolonien",
+     "en": "Portuguese signs, tiled façades and patterned black-and-white paving. The African colonies all ended in 1974–75, after the revolution in Lisbon.",
+     "de": "Portugiesische Schilder, Kachelfassaden und schwarz-weißes Musterpflaster. Die afrikanischen Kolonien endeten alle 1974–75, nach der Revolution in Lissabon.",
+     "lists": [
+      {
+       "rows": [
+        {
+         "c": "Brazil",
+         "y": "1822"
+        },
+        {
+         "c": "India",
+         "y": "1961",
+         "en": "taken by India",
+         "de": "von Indien eingenommen",
+         "n": "Goa"
+        },
+        {
+         "c": "Guinea-Bissau",
+         "y": "1974",
+         "en": "Portuguese Guinea",
+         "de": "Portugiesisch-Guinea"
+        },
+        {
+         "c": "Mozambique",
+         "y": "1975",
+         "en": "drives on the left; capital then Lourenço Marques",
+         "de": "Linksverkehr; Hauptstadt damals Lourenço Marques"
+        },
+        {
+         "c": "Cape Verde",
+         "y": "1975"
+        },
+        {
+         "c": "São Tomé and Príncipe",
+         "y": "1975"
+        },
+        {
+         "c": "Angola",
+         "y": "1975"
+        },
+        {
+         "c": "East Timor",
+         "y": "1975",
+         "en": "then Indonesian; independent in 2002",
+         "de": "danach indonesisch; unabhängig 2002"
+        },
+        {
+         "c": "Macau",
+         "y": "1999",
+         "en": "handed over to China",
+         "de": "an China übergeben"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Spanish colonies",
+     "n_de": "Spanische Kolonien",
+     "en": "Mainland Latin America was lost between 1810 and 1825, before photography. Photos of Spanish rule can only come from the places below.",
+     "de": "Das lateinamerikanische Festland ging zwischen 1810 und 1825 verloren, vor der Fotografie. Fotos aus spanischer Zeit gibt es nur aus den Orten unten.",
+     "lists": [
+      {
+       "rows": [
+        {
+         "c": "Cuba",
+         "y": "1898"
+        },
+        {
+         "c": "Puerto Rico",
+         "y": "1898",
+         "en": "then American",
+         "de": "danach amerikanisch"
+        },
+        {
+         "c": "Philippines",
+         "y": "1898",
+         "en": "then American",
+         "de": "danach amerikanisch"
+        },
+        {
+         "c": "Guam",
+         "y": "1898",
+         "en": "then American",
+         "de": "danach amerikanisch"
+        },
+        {
+         "c": "Morocco",
+         "y": "1956",
+         "en": "Spanish Morocco (Tetuán); Ifni until 1969",
+         "de": "Spanisch-Marokko (Tetuán); Ifni bis 1969",
+         "n": "Northern Morocco",
+         "n_de": "Nordmarokko"
+        },
+        {
+         "c": "Equatorial Guinea",
+         "y": "1968",
+         "en": "Spanish Guinea",
+         "de": "Spanisch-Guinea"
+        },
+        {
+         "c": "Western Sahara",
+         "y": "1976",
+         "en": "Spanish Sahara; then taken by Morocco",
+         "de": "Spanisch-Sahara; danach von Marokko besetzt",
+         "n": "Western Sahara",
+         "n_de": "Westsahara"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Dutch & Belgian colonies",
+     "n_de": "Niederländische & belgische Kolonien",
+     "en": "Dutch rule left driving on the left in Indonesia and Suriname. The Belgian Congo had signs in French and Dutch.",
+     "de": "Aus niederländischer Zeit stammt der Linksverkehr in Indonesien und Suriname. In Belgisch-Kongo gab es Schilder auf Französisch und Niederländisch.",
+     "lists": [
+      {
+       "t": {
+        "en": "Netherlands",
+        "de": "Niederlande"
+       },
+       "rows": [
+        {
+         "c": "Indonesia",
+         "y": "1949",
+         "en": "Dutch East Indies; Jakarta was Batavia; declared in 1945",
+         "de": "Niederländisch-Indien; Jakarta hieß Batavia; ausgerufen 1945"
+        },
+        {
+         "c": "Indonesia",
+         "y": "1962",
+         "en": "Dutch New Guinea",
+         "de": "Niederländisch-Neuguinea",
+         "n": "Western New Guinea",
+         "n_de": "West-Neuguinea"
+        },
+        {
+         "c": "Suriname",
+         "y": "1975",
+         "en": "Dutch Guiana",
+         "de": "Niederländisch-Guayana"
+        },
+        {
+         "c": "Curaçao",
+         "y": "",
+         "en": "still part of the Kingdom, like Aruba and Sint Maarten",
+         "de": "bis heute im Königreich, wie Aruba und Sint Maarten"
+        }
+       ]
+      },
+      {
+       "t": {
+        "en": "Belgium",
+        "de": "Belgien"
+       },
+       "rows": [
+        {
+         "c": "Democratic Republic of the Congo",
+         "y": "1908–1960",
+         "en": "Belgian Congo; King Leopold's Congo Free State from 1885; Kinshasa was Léopoldville",
+         "de": "Belgisch-Kongo; ab 1885 Kongo-Freistaat König Leopolds; Kinshasa hieß Léopoldville"
+        },
+        {
+         "c": "Rwanda",
+         "y": "1916–1962",
+         "en": "Ruanda-Urundi"
+        },
+        {
+         "c": "Burundi",
+         "y": "1916–1962",
+         "en": "Ruanda-Urundi"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Italian colonies",
+     "n_de": "Italienische Kolonien",
+     "en": "Italian shop signs and 1930s modernist buildings, best preserved in Asmara. All were lost in the Second World War.",
+     "de": "Italienische Ladenschilder und modernistische Bauten der 1930er, am besten erhalten in Asmara. Alle gingen im Zweiten Weltkrieg verloren.",
+     "lists": [
+      {
+       "rows": [
+        {
+         "c": "Eritrea",
+         "y": "1890–1941",
+         "en": "then British until 1952",
+         "de": "danach britisch bis 1952"
+        },
+        {
+         "c": "Somalia",
+         "y": "1889–1941",
+         "en": "Italian Somaliland; under Italian trusteeship again 1950–60",
+         "de": "Italienisch-Somaliland; 1950–60 erneut unter italienischer Treuhand"
+        },
+        {
+         "c": "Libya",
+         "y": "1911–1943",
+         "en": "then British and French; independent in 1951",
+         "de": "danach britisch und französisch; unabhängig 1951"
+        },
+        {
+         "c": "Ethiopia",
+         "y": "1936–1941",
+         "en": "occupied, otherwise never a colony",
+         "de": "besetzt, sonst nie Kolonie"
+        },
+        {
+         "c": "Albania",
+         "y": "1939–1943",
+         "en": "occupied",
+         "de": "besetzt"
+        },
+        {
+         "c": "Greece",
+         "y": "1912–1943",
+         "en": "Dodecanese; Greek since 1947",
+         "de": "Dodekanes; griechisch seit 1947",
+         "n": "Rhodes",
+         "n_de": "Rhodos"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "Japanese colonies",
+     "n_de": "Japanische Kolonien",
+     "en": "All ended with the defeat in August 1945. Before that: Japanese signs, the sun flag and big Western-style government buildings in Taipei and Seoul.",
+     "de": "Alle endeten mit der Niederlage im August 1945. Davor: japanische Schilder, die Sonnenflagge und große Regierungsbauten im westlichen Stil in Taipeh und Seoul.",
+     "lists": [
+      {
+       "rows": [
+        {
+         "c": "Taiwan",
+         "y": "1895–1945",
+         "en": "Formosa"
+        },
+        {
+         "c": "South Korea",
+         "y": "1910–1945",
+         "en": "Chosen; Seoul was Keijo",
+         "de": "Chosen; Seoul hieß Keijo",
+         "n": "Korea (North & South)",
+         "n_de": "Korea (Nord & Süd)"
+        },
+        {
+         "c": "China",
+         "y": "1905–1945",
+         "en": "Kwantung",
+         "de": "Kwantung",
+         "n": "Dalian"
+        },
+        {
+         "c": "China",
+         "y": "1932–1945",
+         "en": "puppet state",
+         "de": "Marionettenstaat",
+         "n": "Manchuria (Manchukuo)",
+         "n_de": "Mandschurei (Mandschukuo)"
+        },
+        {
+         "c": "Russia",
+         "y": "1905–1945",
+         "en": "Karafuto",
+         "n": "Southern Sakhalin",
+         "n_de": "Südsachalin"
+        },
+        {
+         "c": "Palau",
+         "y": "1914–1945",
+         "en": "with Micronesia, the Marshalls and Saipan",
+         "de": "mit Mikronesien, den Marshallinseln und Saipan"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "n": "US & Danish territories",
+     "n_de": "US- & dänische Gebiete",
+     "en": "American rule means US-style flags, cars and signs far from the mainland.",
+     "de": "Amerikanische Herrschaft heißt US-Flaggen, amerikanische Autos und Schilder weit weg vom Festland.",
+     "lists": [
+      {
+       "t": {
+        "en": "United States",
+        "de": "USA"
+       },
+       "rows": [
+        {
+         "c": "Philippines",
+         "y": "1898–1946",
+         "en": "Spanish before",
+         "de": "davor spanisch"
+        },
+        {
+         "c": "Puerto Rico",
+         "y": "1898–",
+         "en": "American to this day",
+         "de": "bis heute amerikanisch"
+        },
+        {
+         "c": "Guam",
+         "y": "1898–",
+         "en": "American to this day",
+         "de": "bis heute amerikanisch"
+        },
+        {
+         "c": "United States Virgin Islands",
+         "y": "1917–",
+         "en": "bought from Denmark",
+         "de": "von Dänemark gekauft",
+         "n": "US Virgin Islands",
+         "n_de": "Amerikanische Jungferninseln"
+        },
+        {
+         "c": "Panama",
+         "y": "1903–1979",
+         "en": "the canal itself was handed over in 1999",
+         "de": "der Kanal selbst wurde 1999 übergeben",
+         "n": "Panama Canal Zone",
+         "n_de": "Panamakanalzone"
+        },
+        {
+         "c": "United States",
+         "y": "1898–1959",
+         "en": "territory, then the 50th state",
+         "de": "Territorium, dann 50. Bundesstaat",
+         "n": "Hawaii"
+        }
+       ]
+      },
+      {
+       "t": {
+        "en": "Denmark",
+        "de": "Dänemark"
+       },
+       "rows": [
+        {
+         "c": "Iceland",
+         "y": "1944",
+         "en": "own kingdom under the Danish king from 1918",
+         "de": "ab 1918 eigenes Königreich unter dem dänischen König"
+        },
+        {
+         "c": "Greenland",
+         "y": "1953",
+         "en": "colony until then, still part of the Kingdom",
+         "de": "bis dahin Kolonie, noch heute im Königreich",
+         "n": "Greenland",
+         "n_de": "Grönland"
+        }
+       ]
+      }
+     ]
     }
    ]
   },

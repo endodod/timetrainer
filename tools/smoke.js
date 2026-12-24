@@ -115,6 +115,12 @@ async function playToEnd(p, hash, answer) {
     await p.fill('#faq', 'Lillehammer');
     const hits = await p.$$eval('.facard:not([hidden]) h3', h => h.map(x => x.textContent));
     if (hits.length !== 1 || !/Winter/.test(hits[0])) throw new Error('facts search for Lillehammer: ' + hits.join(', '));
+    const groups = await p.$$eval('.faland', l => l.length);
+    const noFlag = await p.$$eval('#fa-colonies .faland img, #fa-multilang .faland img', l => l.filter(i => !/img\/fixed\//.test(i.getAttribute('src'))).map(i => i.nextElementSibling.textContent));
+    if (groups < 20 || noFlag.length) throw new Error(`country lists: ${groups} groups, no local flag for: ${noFlag.join(', ')}`);
+    await p.fill('#faq', 'Gold Coast');
+    const rows = await p.$$eval('.faland li:not([hidden])', l => l.filter(x => x.offsetParent).map(x => x.querySelector('span').textContent));
+    if (rows.join() !== 'Ghana') throw new Error('facts search for Gold Coast: ' + rows.join(', '));
     for (const s of ['kleidung', 'autos']) {
       await p.goto(BASE + '#/sheets/' + s);
       await p.waitForSelector('#ds-2020');

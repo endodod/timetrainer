@@ -2150,6 +2150,7 @@
       'tl-redamber': sky('<rect x="72" y="40" width="6" height="60" fill="#555"/>' + head(65, 6, 'ra'))
     };
   })();
+  const flagOf = c => { const k = D.countries.items.find(x => x.c === c); return flagImg(k ? k.flag : EXTRA_FLAGS[c] || `Flag of ${c}.svg`, 80).src; };
   // One tile of the Facts sheet or of the quick clues on the Clothes and Cars sheets; s is its section (icon, title).
   function factTile(x, s) {
     const P = I.pick, name = x => LANG === 'de' && x.n_de ? x.n_de : x.n;
@@ -2160,6 +2161,9 @@
     // A list of years (hosts, winners, hemlines): a wide tile with a compact table. Row: [year, English, German if different]; the year can be [English, German] too.
     if (x.rows) return `<div class="plcity facard wide" data-city><div class="pltext"><h3>${esc(name(x))}</h3><p>${esc(P(x))}</p>
     <ul class="farows">${x.rows.map(([y, en, de]) => `<li><b>${esc([].concat(y)[LANG === 'de' && Array.isArray(y) ? 1 : 0])}</b> <span>${esc(LANG === 'de' && de ? de : en)}</span></li>`).join('')}</ul></div></div>`;
+    // Countries in groups (languages, colonies): flag, name, year or languages, short note. A row's "c" picks the flag, "n" another name.
+    if (x.lists) return `<div class="plcity facard wide" data-city><div class="pltext"><h3>${esc(name(x))}</h3><p>${esc(P(x))}</p>
+    ${x.lists.map(g => `<div data-list>${g.t ? `<h4>${esc(P(g.t))}</h4>` : ''}<ul class="faland${g.rows[0].l ? ' langs' : ''}">${g.rows.map(r => `<li><img src="${esc(flagOf(r.c))}" alt="" loading="lazy" decoding="async" onerror="this.style.visibility='hidden'"><div><span>${esc(r.n ? name(r) : I.countryName(r.c))}</span>${r.y || r.l ? ` <b>${esc(r.y || r.l.map(I.langName).join(' · '))}</b>` : ''}${r.en ? `<small>${esc(P(r))}</small>` : ''}</div></li>`).join('')}</ul></div>`).join('')}</div></div>`;
     return `<div class="plcity facard" data-city>${x.w || x.file || x.cat ? picCard({ file: x.file, w: x.w, cat: x.cat }, '', lbox) : ''}
     <div class="pltext"><h3>${esc(name(x))}</h3><p>${esc(P(x))}</p></div></div>`; 
   }
@@ -2184,7 +2188,14 @@
       $$('[data-g]').forEach(gr => {
         const whole = !v || $('.pllead', gr).textContent.toLowerCase().includes(v) || $('h2', gr).textContent.toLowerCase().includes(v);
         let n = 0;
-        $$('[data-city]', gr).forEach(c => { const show = whole || c.textContent.toLowerCase().includes(v); c.hidden = !show; n += show; });
+        $$('[data-city]', gr).forEach(c => { const show = whole || c.textContent.toLowerCase().includes(v); c.hidden = !show; n += show;
+          // In a country list, keep only the rows that match, unless the card's own title or text matches.
+          const all = whole || $$('h3, .pltext > p', c).some(e => e.textContent.toLowerCase().includes(v));
+          $$('[data-list]', c).forEach(l => {
+            const head = $('h4', l), group = all || (head && head.textContent.toLowerCase().includes(v)); let k = 0;
+            $$('li', l).forEach(r => { r.hidden = !(group || r.textContent.toLowerCase().includes(v)); k += !r.hidden; });
+            l.hidden = !k;
+          }); });
         gr.hidden = !n; any = any || n > 0;
       });
       $('#fanone').hidden = any;

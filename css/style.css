@@ -828,6 +828,16 @@ h2.grouphead small { color: var(--mute); font-size: .88rem; font-weight: 400; }
 .farows { list-style: none; margin: 10px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 0 18px; }
 .farows li { display: flex; gap: 10px; padding: 5px 0; border-top: 1px solid var(--line); font-size: .86rem; line-height: 1.35; }
 .farows b { flex: none; min-width: 2.6em; color: var(--accent); font-variant-numeric: tabular-nums; }
+.facard h4 { margin: 16px 0 2px; font-size: .86rem; color: var(--mute); }
+.faland { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 0 18px; }
+.faland.langs { grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); }
+.faland li { display: flex; gap: 10px; padding: 6px 0; border-top: 1px solid var(--line); font-size: .86rem; line-height: 1.35; }
+.faland li[hidden] { display: none; }
+.faland img { flex: none; width: 27px; height: 18px; margin-top: 1px; object-fit: contain; }
+.faland b { color: var(--accent); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.faland.langs span { font-weight: 600; }
+.faland.langs b { display: block; white-space: normal; font-weight: 500; }
+.faland small { display: block; color: var(--mute); }
 @media (max-width: 600px) { .farows { grid-template-columns: 1fr 1fr; gap: 0 12px; } .farows li { flex-wrap: wrap; gap: 0 8px; } .farows b { flex-shrink: 1; } }
 
 /* Clothes and Cars cheat sheets: a strip of pictures, then the decade in detail */
