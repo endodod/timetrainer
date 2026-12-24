@@ -729,10 +729,7 @@ td.num .bar { display: inline-block; width: 80px; vertical-align: middle; margin
 .wm-modes { display: inline-flex; gap: 4px; padding: 4px; background: var(--panel); border: 1px solid var(--line); border-radius: 999px; margin: 4px 0 10px; }
 .wm-modes button { background: none; border: 0; color: var(--mute); font: inherit; font-weight: 600; font-size: .9rem; padding: 7px 16px; border-radius: 999px; cursor: pointer; }
 .wm-modes button.on { background: var(--accent); color: var(--accent-ink); }
-.wm-legend.dim { opacity: .55; }
-.wm-modes button:disabled { opacity: .55; cursor: not-allowed; }
 .wm-map .loading { height: 100%; display: grid; place-content: center; color: #1d1a16; }
-.wm-map path.leaflet-interactive:hover { stroke: #fff; stroke-width: 2; }
 .wm-row.flash { border-color: var(--accent); background: var(--card2); }
 .wm-pop { color: var(--ink); font-size: .85rem; }
 .wm-pop img { display: block; width: 100px; margin-bottom: 6px; border: 1px solid #fff3; }

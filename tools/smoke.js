@@ -103,6 +103,10 @@ async function playToEnd(p, hash, answer) {
     await p.click('.wm-legend .lchip[data-l="Spanish"]'); await p.click('.wm-legend .lchip[data-l="French"]');
     const fr = await p.$$eval('.wm-row:not([hidden]) .wm-main > b', b => b.map(x => x.textContent));
     if (!fr.includes('Chad')) throw new Error('French does not list Chad: ' + fr.join(', '));
+    await p.click('.wm-modes [data-mode="flags"]'); await p.click('#wmclear'); await p.fill('#wmq', 'Russia');
+    const ru = await p.$$eval('.wm-row:not([hidden]) .wm-main > b', b => b.map(x => x.textContent));
+    if (!(await p.isHidden('#wmlegend')) || ru.join() !== 'Russia') throw new Error('flag map: search for Russia lists ' + ru.join(', '));
+    if (!(await p.evaluate(() => typeof PrintMap === 'function'))) throw new Error('js/printmap.js did not load');
     await p.goto(BASE + '#/sheets/orte');
     const cities = await p.$$eval('.plcity', c => c.length);
     const lonely = await p.$$eval('.plcity', c => c.filter(x => x.querySelectorAll('.plpics .card').length < 2).length);

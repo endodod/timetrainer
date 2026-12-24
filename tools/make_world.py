@@ -3,25 +3,27 @@
 
     python3 tools/make_world.py
 
-Source: Natural Earth 1:50m admin-0 countries (public domain), downloaded once into tools/.cache.
+Also lakes, cities (names in English and German) and the best spot for each country's name, for js/printmap.js.
+Source: Natural Earth 1:50m countries, lakes and populated places (public domain), downloaded once into tools/.cache.
 Outlines are simplified (Ramer-Douglas-Peucker, ~2 km) and rounded to 0.01 degrees to keep the file small;
 the page loads it only when the map is opened.
 """
 import hashlib, json, os, urllib.parse, urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-URL = "https://cdn.jsdelivr.net/gh/nvkelso/natural-earth-vector@master/geojson/ne_50m_admin_0_countries.geojson"
-CACHE = os.path.join(ROOT, "tools", ".cache", "ne_50m_admin_0_countries.geojson")
+URL = "https://cdn.jsdelivr.net/gh/nvkelso/natural-earth-vector@master/geojson/"
+CACHE = os.path.join(ROOT, "tools", ".cache")
 TOL = 0.02  # degrees
 
 
-def source():
-    if not os.path.exists(CACHE):
-        os.makedirs(os.path.dirname(CACHE), exist_ok=True)
-        req = urllib.request.Request(URL, headers={"User-Agent": "TimeTrainer/1.0 (study tool)"})
-        with urllib.request.urlopen(req, timeout=120) as r, open(CACHE, "wb") as f:
+def source(name="ne_50m_admin_0_countries"):
+    path = os.path.join(CACHE, name + ".geojson")
+    if not os.path.exists(path):
+        os.makedirs(CACHE, exist_ok=True)
+        req = urllib.request.Request(URL + name + ".geojson", headers={"User-Agent": "TimeTrainer/1.0 (study tool)"})
+        with urllib.request.urlopen(req, timeout=120) as r, open(path, "wb") as f:
             f.write(r.read())
-    with open(CACHE, encoding="utf-8") as f:
+    with open(path, encoding="utf-8") as f:
         return json.load(f)
 
 
@@ -68,6 +70,31 @@ def geom(g):
     return res
 
 
+def box_area(poly):
+    xs, ys = [p[0] for p in poly[0]], [p[1] for p in poly[0]]
+    return (max(xs) - min(xs)) * (max(ys) - min(ys))
+
+
+def extras_for_print(names, world):
+    """Everything js/printmap.js prints besides the countries: spots for their names, lakes, uninhabited land, cities."""
+    spots, land = {}, []
+    for ft in source()["features"]:
+        q = ft["properties"]
+        name = next((q[k] for k in ("ADMIN", "NAME", "NAME_LONG", "NAME_EN") if q.get(k) in names), q["ADMIN"])
+        if name in world:
+            spots.setdefault(name, [round(q["LABEL_X"], 2), round(q["LABEL_Y"], 2)])
+        else:
+            land += geom(ft["geometry"])
+    lakes = [p for ft in source("ne_50m_lakes")["features"] for p in geom(ft["geometry"]) if box_area(p) > 0.4]
+    cities = []
+    for ft in sorted(source("ne_50m_populated_places")["features"], key=lambda f: -f["properties"]["POP_MAX"]):
+        q = ft["properties"]
+        en, de = q["NAME_EN"] or q["NAME"], q["NAME_DE"] or q["NAME"]
+        cities.append([en, de if de != en else 0, round(q["LONGITUDE"], 2), round(q["LATITUDE"], 2),
+                       round(q["MIN_ZOOM"]), 1 if q["FEATURECLA"] == "Admin-0 capital" else 0])
+    return {"spots": spots, "land": land, "lakes": lakes, "cities": cities}
+
+
 def main():
     with open(os.path.join(ROOT, "data", "countries.json"), encoding="utf-8") as f:
         items = json.load(f)["items"]
@@ -100,10 +127,11 @@ def main():
         print("no outline for:", ", ".join(missing))
     body = json.dumps(world, separators=(",", ":"))
     with open(os.path.join(ROOT, "data", "world.js"), "w", encoding="utf-8") as f:
-        f.write("/* Country outlines for the Map cheat sheet: Natural Earth 1:50m admin-0 countries (public domain,\n"
+        f.write("/* Country outlines for the Map cheat sheet: Natural Earth 1:50m (public domain,\n"
                 " * naturalearthdata.com), simplified. Built by tools/make_world.py: do not edit by hand. */\n")
         f.write("window.TT_WORLD = " + body + ";\n")
         f.write("window.TT_EXTRA = " + json.dumps(extra, ensure_ascii=False, separators=(",", ":")) + ";\n")
+        f.write("window.TT_PRINT = " + json.dumps(extras_for_print(names, world), ensure_ascii=False, separators=(",", ":")) + ";\n")
         f.write("window.TT_FLAGS = " + json.dumps(flags, ensure_ascii=False, separators=(",", ":")) + ";\n")
     print(f"data/world.js: {len(world)} countries, {len(body) // 1024} KB")
 
