@@ -72,7 +72,7 @@
    "n": "Ford Model A",
    "w": "Ford Model A (1927–1931)",
    "f": 1927,
-   "t": 1931,
+   "t": 1932,
    "r": "US",
    "tell": "Successor of the T: lower, rounder, still separate fenders"
   },
@@ -219,7 +219,7 @@
    "f": 1948,
    "t": 1990,
    "r": "FR",
-   "tell": "Corrugated bonnet, canvas roof; rural France for 40 years",
+   "tell": "Corrugated bonnet (until 1960), canvas roof; rural France for 40 years",
    "cats": [
     "Citroën 2CV"
    ]
@@ -230,7 +230,7 @@
    "f": 1948,
    "t": 1958,
    "r": "UK",
-   "tell": "Flat-panel 4x4, headlights behind mesh grille",
+   "tell": "Flat-panel 4x4, headlights behind the mesh grille until 1950",
    "cats": [
     "Land Rover Series I"
    ]
@@ -269,7 +269,7 @@
    "n": "Saab 92",
    "w": "Saab 92",
    "f": 1949,
-   "t": 1956,
+   "t": 1957,
    "r": "SE",
    "tell": "Teardrop-shaped Swedish",
    "cats": [
@@ -409,7 +409,7 @@
    "n": "Ford Anglia 105E",
    "w": "Ford Anglia",
    "f": 1959,
-   "t": 1968,
+   "t": 1967,
    "r": "UK",
    "tell": "Reverse-raked rear window",
    "cats": [
@@ -554,7 +554,7 @@
    "n": "Moskvitch 412",
    "w": "Moskvitch 412",
    "f": 1967,
-   "t": 1998,
+   "t": 1997,
    "r": "SU",
    "tell": "Square Soviet saloon"
   },
@@ -760,7 +760,7 @@
   {
    "n": "Mercedes-Benz W123",
    "w": "Mercedes-Benz W123",
-   "f": 1976,
+   "f": 1975,
    "t": 1986,
    "r": "DE",
    "tell": "Wide grille, Middle East/Africa taxi icon",
@@ -772,7 +772,7 @@
    "n": "Fiat 147",
    "w": "Fiat 147",
    "f": 1976,
-   "t": 1986,
+   "t": 1987,
    "r": "BR",
    "tell": "Brazilian/Argentine Fiat 127",
    "cats": [
@@ -1014,7 +1014,7 @@
    "w": "Ford Mondeo (first generation)",
    "f": 1993,
    "t": 2000,
-   "r": "UK",
+   "r": "BE",
    "tell": "Rounded 90s family car"
   },
   {
@@ -1286,7 +1286,7 @@
   {
    "n": "Range Rover Evoque (2nd gen)",
    "w": "Range Rover Evoque",
-   "f": 2019,
+   "f": 2018,
    "t": null,
    "r": "UK",
    "tell": "Coupe-like SUV, flush door handles",

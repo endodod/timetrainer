@@ -2175,6 +2175,7 @@
       ${F.sections.map(s => `<section class="plgroup" id="fa-${s.id}" data-g>
         <h2>${s.icon} ${esc(P(s.title))}</h2>
         <p class="pllead">💡 ${esc(P(s.lead))}</p>
+        ${s.src ? `<p class="sub small"><a href="${esc(s.src.url)}" target="_blank" rel="noopener">${esc(P(s.src))} ↗</a></p>` : ''}
         <div class="plgrid fagrid">${s.items.map(x => {
           const lbox = () => ({ title: esc(name(x)), body: `<p>${esc(P(x))}</p><p class="sub small">${s.icon} ${esc(P(s.title))}</p>` });
           // Several pictures (e.g. every country's stop sign): a wide tile with a captioned strip.
