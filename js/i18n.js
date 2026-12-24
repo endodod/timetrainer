@@ -15,6 +15,9 @@ window.I18N = (function () {
     'Sources of the menu and cheat-sheet pictures': 'Quellen der Menü- und Spickzettel-Bilder',
     'Pictures load live from Wikimedia Commons, the Library of Congress and Europeana photo archives (click a picture\'s credit for its source and licence). Maps © OpenStreetMap contributors.':
       'Bilder werden live von Wikimedia Commons, der Library of Congress und Europeana-Fotoarchiven geladen (Klick auf die Bildquelle zeigt Herkunft und Lizenz). Karten © OpenStreetMap-Mitwirkende.',
+    'Many Full round photos come from': 'Viele Fotos der Ganzen Runde stammen von',
+    'They load directly from PastVu, keep its watermark and link to their PastVu page. The rights stay with their owners.':
+      'Sie werden direkt von PastVu geladen, behalten das Wasserzeichen und verlinken auf ihre PastVu-Seite. Die Rechte bleiben bei den Inhabern.',
     'Language': 'Sprache',
     // home
     'Training ground for TimeGuessr': 'Trainingsplatz für TimeGuessr',
@@ -141,7 +144,7 @@ window.I18N = (function () {
   // Mode names, descriptions and question types.
   const MODES_DE = {
     review: { title: 'Verpasste Fotos', blurb: 'Die Fotos aus Ganze Runde und Epochen-Mix, bei denen du schlecht warst. Richtig (oder nah dran) und es verlässt den Stapel; wieder daneben und es kommt öfter.', types: { round: 'Ganze-Runde-Fotos (Jahr + Ort)', era: 'Epochen-Mix-Fotos (nur Jahr)' } },
-    round: { title: 'Ganze Runde', blurb: 'Das echte Spiel: ein Alltagsfoto von irgendwo auf der Welt, 1900 bis heute, aus echten Fotoarchiven (Library of Congress, europäische Archive über Europeana, Wikimedia Commons). Rate das Jahr UND setze einen Pin, gewertet wie bei TimeGuessr (bis zu 5.000 + 5.000 pro Runde).', types: { full: 'Jahr + Ort (TimeGuessr-Wertung)' } },
+    round: { title: 'Ganze Runde', blurb: 'Das echte Spiel: ein Alltagsfoto von irgendwo auf der Welt, 1900 bis heute. Jedes Foto wurde vorher geprüft: Es enthält Hinweise auf Jahr und Ort. Fotos bis 2000 stammen meist von PastVu (pastvu.com), spätere von Wikimedia Commons. Rate das Jahr UND setze einen Pin, gewertet wie bei TimeGuessr (bis zu 5.000 + 5.000 pro Runde).', types: { full: 'Jahr + Ort (TimeGuessr-Wertung)' } },
     cars: { title: 'Autos', blurb: 'Wann kam dieses Modell heraus? In Straßenszenen bestimmt das neueste Auto das frühestmögliche Jahr.', types: { year: 'Baujahr (Schieberegler)' } },
     outfits: { title: 'Outfits', blurb: 'Rate das Jahr anhand von Kleidung, Frisur und Fotostil. Modebilder nach Jahrzehnt.', types: { mix: 'Gemischt: beide Bildsätze', year: 'Genaues Jahr (tausende datierte Commons-Bilder)', articles: 'Klassischer Satz (Wikipedia-Modeartikel)' } },
     languages: { title: 'Sprachen', blurb: 'Lies die Schilder und nenne die Sprache: Spanien vs. Lateinamerika, Portugal vs. Brasilien, Nordisch, Kyrillisch, Osteuropa, Asien…', types: { mix: 'Gemischt: wählen & tippen', lang: 'Welche Sprache? (4 Optionen)', type: 'Sprachnamen tippen (englisch, ohne Optionen)' } },

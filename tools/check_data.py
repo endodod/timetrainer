@@ -416,6 +416,30 @@ def check_offline(D):
             if not (isinstance(x.get("langs"), list) and x["langs"] and all(isinstance(l, str) and l for l in x["langs"])):
                 err(f"countries.json · {x.get('c')}", "langs should be a non-empty list of language names (main language first)")
 
+    # ---- checked pictures (tools/collect_checked.py): every one belongs to an item that still exists
+    if "checked" in D:
+        ids = {m: {x[k] for x in D[m]["items"]} for m, k in
+               {"cars": "w", "landmarks": "w", "architecture": "w", "people": "w", "events": "w", "plates": "c",
+                "traffic": "c", "tech": "n", "hair": "n", "houses": "id"}.items() if m in D}
+        for m, items in D["checked"].items():
+            if m not in ids and m not in ("round", "era", "outfits"):
+                err("checked.json", f"unknown mode {m!r}")
+                continue
+            unique(f"checked.json · {m}", items, lambda x: x.get("img", {}).get("src"), "picture")
+            for x in items:
+                w = f"checked.json · {m} · {x.get('id') or x.get('y') or x.get('f')}"
+                if not str(x.get("img", {}).get("src", "")).startswith("https://"):
+                    err(w, "the picture needs an https address in img.src")
+                if m in ids:
+                    member(w, x.get("id"), ids[m], "item")
+                elif m == "outfits":
+                    span(w, x, t_none_ok=False, lo=1900)
+                else:
+                    year(w, x.get("y"), lo=1900)
+                if m == "round":
+                    pl = x.get("pl") or {}
+                    need(w, pl, ["n", "g"])
+                    latlon(w, pl.get("lat"), pl.get("lon"))
     # ---- reported pictures that are never shown
     if "blocked" in D:
         unique("blocked.json", D["blocked"].get("items", []), lambda x: str(x.get("file")).replace("_", " "), "file")

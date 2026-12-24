@@ -16,7 +16,7 @@ UA = "TimeTrainer/1.0 (personal study tool; python urllib)"
 WP = "https://en.wikipedia.org/w/api.php"
 COMMONS = "https://commons.wikimedia.org/w/api.php"
 
-MODES = ["cars", "outfits", "languages", "plates", "landmarks", "military", "general", "architecture", "eras", "houses", "transport", "people", "events", "tech", "countries", "flags", "hair", "timeline", "places", "facts", "traffic", "blocked"]
+MODES = ["cars", "outfits", "languages", "plates", "landmarks", "military", "general", "architecture", "eras", "houses", "transport", "people", "events", "tech", "countries", "flags", "hair", "timeline", "places", "facts", "traffic", "blocked", "checked"]
 
 
 def load(name):
