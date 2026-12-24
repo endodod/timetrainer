@@ -96,7 +96,7 @@ personal key at <https://pro.europeana.eu/page/get-api> and set it in `js/source
 ## Growing the Full round
 
 Full rounds only play checked photos. `tools/round_pics.py` finds candidates where the collection is thinnest (region and
-decade), puts 12 on a sheet with their answers, and remembers what was kept or rejected, so no photo is looked at twice:
+decade), puts 20 on a sheet with their answers, and remembers what was kept or rejected, so no photo is looked at twice:
 
 ```bash
 python3 tools/round_pics.py status              # checked photos per region and decade
@@ -109,7 +109,7 @@ places it (signs, plates, architecture, a landmark), and doesn't print its own y
 
 [PastVu](https://pastvu.com) photos have no open licence. The site loads them straight from PastVu (never copy one into the
 repo), leaves the watermark on, credits each one with a link to its PastVu page and names PastVu in the footer. To take one
-out, delete its line from `data/checked.json` and rebuild the bundle.
+out, delete its line from `data/checked.json` and rebuild the bundle; `round_pics.py drop PastVu` takes them all out.
 
 ## Editing content
 
