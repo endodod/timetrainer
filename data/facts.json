@@ -1,8 +1,8 @@
 {
  "title": "Facts",
  "about": {
-  "en": "The quick facts that settle a guess: which side people drive on, what licence plates look like, when famous buildings appeared, which countries use several languages, who ruled which colony until when, when flags, borders and technology changed, and who hosted or won the big sports events.",
-  "de": "Die schnellen Fakten, die einen Tipp entscheiden: auf welcher Seite gefahren wird, wie Kennzeichen aussehen, wann berühmte Bauwerke entstanden, welche Länder mehrere Sprachen nutzen, wer welche Kolonie bis wann beherrschte, wann sich Flaggen, Grenzen und Technik änderten und wer die großen Sportereignisse ausrichtete oder gewann."
+  "en": "The quick facts that settle a guess: which side people drive on, what licence plates look like, when famous buildings appeared, which countries use several languages, who ruled which colony until when, when flags and borders changed, and who hosted or won the big sports events.",
+  "de": "Die schnellen Fakten, die einen Tipp entscheiden: auf welcher Seite gefahren wird, wie Kennzeichen aussehen, wann berühmte Bauwerke entstanden, welche Länder mehrere Sprachen nutzen, wer welche Kolonie bis wann beherrschte, wann sich Flaggen und Grenzen änderten und wer die großen Sportereignisse ausrichtete oder gewann."
  },
  "sections": [
   {
@@ -2276,64 +2276,6 @@
        ]
       }
      ]
-    }
-   ]
-  },
-  {
-   "id": "tech",
-   "icon": "📱",
-   "title": {
-    "en": "Technology in the picture",
-    "de": "Technik im Bild"
-   },
-   "lead": {
-    "en": "The newest device in a photo sets the earliest possible year.",
-    "de": "Das neueste Gerät im Foto bestimmt das frühestmögliche Jahr."
-   },
-   "items": [
-    {
-     "n": "Colour photos",
-     "n_de": "Farbfotos",
-     "w": "Kodachrome",
-     "en": "Almost all photos are black and white before ~1940; colour slides (Kodachrome) from 1936, colour snapshots common from the late 1960s.",
-     "de": "Fast alle Fotos sind vor ~1940 schwarzweiß; Farbdias (Kodachrome) ab 1936, Farbschnappschüsse ab den späten 1960ern üblich.",
-     "file": "London , Kodachrome by Chalmers Butterfield edit.jpg"
-    },
-    {
-     "n": "TV aerials & dishes",
-     "n_de": "Antennen & Schüsseln",
-     "w": "Satellite dish",
-     "en": "Rooftop TV aerials spread in the 1950s–60s; satellite dishes on balconies from the late 1980s.",
-     "de": "Dachantennen ab den 1950er–60ern; Satellitenschüsseln an Balkonen ab den späten 1980ern.",
-     "file": "Multiple Antenna.JPG"
-    },
-    {
-     "n": "Mobile phones",
-     "n_de": "Handys",
-     "w": "Mobile phone",
-     "en": "Brick phones in the late 1980s, small phones by the late 1990s, first modern smartphones from 2007, everywhere from about 2010–2013.",
-     "de": "Knochen-Handys Ende der 1980er, kleine Handys Ende der 1990er, erste moderne Smartphones ab 2007, überall ab etwa 2010–2013."
-    },
-    {
-     "n": "How people hold the phone",
-     "n_de": "Wie das Handy gehalten wird",
-     "w": "Selfie stick",
-     "en": "Small digital cameras in the crowd: about 2000 to 2013 (sales peaked in 2010). Phones held sideways to film: mostly 2010s. A whole crowd filming upright: likely late 2010s or later (Snapchat, then TikTok). Thick bars above and below the screen: a phone designed before about 2017.",
-     "de": "Kleine Digitalkameras in der Menge: etwa 2000 bis 2013 (Verkaufshoch 2010). Handys beim Filmen quer gehalten: meist 2010er. Eine ganze Menge filmt hochkant: wohl späte 2010er oder danach (Snapchat, dann TikTok). Dicke Balken über und unter dem Bildschirm: ein Handy, das vor etwa 2017 entworfen wurde."
-    },
-    {
-     "n": "Flat screens & LED",
-     "n_de": "Flachbildschirme & LED",
-     "w": "Flat-panel display",
-     "en": "Bulky CRT screens until the mid-2000s; flat screens and LED billboards after that.",
-     "de": "Klobige Röhrenbildschirme bis Mitte der 2000er; danach Flachbildschirme und LED-Werbetafeln."
-    },
-    {
-     "n": "E-scooters",
-     "n_de": "E-Scooter",
-     "w": "Electric kick scooter",
-     "en": "Rental e-scooters on city pavements from 2017–2019.",
-     "de": "Leih-E-Scooter auf Gehwegen ab 2017–2019."
     }
    ]
   },

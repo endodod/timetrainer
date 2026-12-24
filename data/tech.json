@@ -592,6 +592,406 @@
    "f": 1965,
    "tell": "Home movies with saturated colour and jumpy frames, late 60s–70s.",
    "tell_de": "Private Schmalfilme mit satten Farben und ruckelnden Bildern, späte 60er–70er."
+  },
+  {
+   "n": "Trimline telephone",
+   "w": "Trimline telephone",
+   "k": "Phones",
+   "f": 1965,
+   "tell": "Slim handset with the dial or keys built into its inner side, lying on a flat base; American homes from the late 1960s to the 1980s.",
+   "tell_de": "Schmaler Hörer mit Wählscheibe oder Tasten auf der Innenseite, der auf einem flachen Sockel liegt; in US-Haushalten von den späten 1960ern bis in die 1980er."
+  },
+  {
+   "n": "Minitel",
+   "w": "Minitel",
+   "k": "Phones",
+   "f": 1982,
+   "tell": "Small beige screen with a fold-down keyboard next to the phone: France in the 1980s and 1990s, and almost nowhere else.",
+   "tell_de": "Kleiner beiger Bildschirm mit Klapptastatur neben dem Telefon: Frankreich in den 1980ern und 1990ern, sonst fast nirgends."
+  },
+  {
+   "n": "Glass phone box (BT KX)",
+   "w": "KX telephone boxes",
+   "k": "Phones",
+   "f": 1985,
+   "tell": "Plain metal-and-glass kiosk that replaced many red boxes: Britain from the late 1980s.",
+   "tell_de": "Schlichte Zelle aus Metall und Glas, die viele rote Telefonzellen ersetzte: Großbritannien ab den späten 1980ern."
+  },
+  {
+   "n": "Nokia 9000 Communicator",
+   "w": "Nokia 9000 Communicator",
+   "k": "Phones",
+   "f": 1996,
+   "tell": "Thick phone that opens lengthwise to a wide screen and a full keyboard; late 1990s managers.",
+   "tell_de": "Dickes Handy, das sich längs aufklappen lässt, innen breiter Bildschirm und volle Tastatur; Manager der späten 1990er."
+  },
+  {
+   "n": "Samsung Galaxy Z Flip",
+   "w": "Samsung Galaxy Z Flip",
+   "k": "Phones",
+   "f": 2020,
+   "tell": "Smartphone whose screen folds in the middle, so it closes into a small square: 2020s only.",
+   "tell_de": "Smartphone, dessen Bildschirm sich in der Mitte faltet und das zu einem kleinen Quadrat wird: nur 2020er."
+  },
+  {
+   "n": "Argus C3",
+   "w": "Argus C3",
+   "k": "Cameras",
+   "f": 1939,
+   "tell": "Brick-shaped 35 mm camera with a gear wheel on the front; very common in the US from the 1940s to the 1960s.",
+   "tell_de": "Ziegelförmige Kleinbildkamera mit Zahnrad auf der Vorderseite; in den USA von den 1940ern bis in die 1960er sehr verbreitet."
+  },
+  {
+   "n": "Kodak Carousel slide projector",
+   "w": "Carousel slide projector",
+   "k": "Cameras",
+   "f": 1961,
+   "tell": "Slide projector with a round tray on top: family slide evenings and lecture rooms of the 1960s to 1990s.",
+   "tell_de": "Diaprojektor mit rundem Magazin obenauf: Dia-Abende und Hörsäle der 1960er bis 1990er."
+  },
+  {
+   "n": "Olympus Trip 35",
+   "w": "Olympus Trip 35",
+   "k": "Cameras",
+   "f": 1967,
+   "tell": "Small metal holiday camera with a bubbly ring of light-meter cells around the lens; sold until 1984.",
+   "tell_de": "Kleine Reisekamera aus Metall mit einem genoppten Belichtungsmesser-Ring um das Objektiv; bis 1984 verkauft."
+  },
+  {
+   "n": "Camcorder",
+   "w": "Camcorder",
+   "k": "Cameras",
+   "f": 1983,
+   "tell": "Camera and video recorder in one: big and on the shoulder in the 1980s, palm-sized by the 1990s, replaced by phones in the 2010s.",
+   "tell_de": "Kamera und Videorekorder in einem: in den 1980ern groß und auf der Schulter, in den 1990ern handlich, in den 2010ern vom Handy verdrängt."
+  },
+  {
+   "n": "Nikon D1",
+   "w": "Nikon D1",
+   "k": "Cameras",
+   "f": 1999,
+   "tell": "Digital SLR of the press: from about 2000 photographers at big events have a screen on the back of the camera.",
+   "tell_de": "Digitale Spiegelreflex der Presse: Ab etwa 2000 haben Fotografen bei großen Ereignissen einen Bildschirm auf der Kamerarückseite."
+  },
+  {
+   "n": "Canon EOS 300D",
+   "w": "Canon EOS 300D",
+   "k": "Cameras",
+   "f": 2003,
+   "tell": "Silver plastic SLR, the first digital one under 1,000 dollars: hobby photographers and tourists of the mid-2000s.",
+   "tell_de": "Silberne Kunststoff-Spiegelreflex, die erste digitale unter 1.000 Dollar: Hobbyfotografen und Touristen Mitte der 2000er."
+  },
+  {
+   "n": "DJI Phantom drone",
+   "w": "Phantom (UAV)",
+   "k": "Cameras",
+   "f": 2013,
+   "tell": "White drone with four rotors and a camera underneath: views from just above the rooftops become common in the 2010s.",
+   "tell_de": "Weiße Drohne mit vier Rotoren und Kamera darunter: Bilder von knapp über den Dächern werden in den 2010ern üblich."
+  },
+  {
+   "n": "Volksempfänger radio",
+   "w": "Volksempfänger",
+   "k": "Sound & video",
+   "f": 1933,
+   "tell": "Cheap, dark Bakelite radio with a round cloth-covered speaker, sold in Nazi Germany: 1930s and 1940s living rooms.",
+   "tell_de": "Billiges, dunkles Bakelit-Radio mit rundem, stoffbespanntem Lautsprecher aus der NS-Zeit: Wohnzimmer der 1930er und 1940er."
+  },
+  {
+   "n": "Wurlitzer 1015 jukebox",
+   "w": "Jukebox",
+   "k": "Sound & video",
+   "f": 1946,
+   "tell": "Arched jukebox with glowing coloured tubes full of bubbles; the classic one in American diners and bars after the war.",
+   "tell_de": "Musikbox mit Rundbogen und leuchtenden Farbröhren voller Blasen; der Klassiker in US-Diners und Bars der Nachkriegszeit."
+  },
+  {
+   "n": "LP record",
+   "w": "LP record",
+   "k": "Sound & video",
+   "f": 1948,
+   "tell": "30 cm vinyl record in a big picture sleeve: record shops of the 1950s to 1980s, and again as a retro trend since the 2010s.",
+   "tell_de": "30-cm-Schallplatte in großer Bildhülle: Plattenläden der 1950er bis 1980er, seit den 2010ern wieder als Retro-Trend."
+  },
+  {
+   "n": "Philco Predicta TV",
+   "w": "Predicta",
+   "k": "Sound & video",
+   "f": 1958,
+   "tell": "Television with the picture tube perched on top like a round mirror: American space-age style around 1960.",
+   "tell_de": "Fernseher, dessen Bildröhre wie ein runder Spiegel obenauf sitzt: US-Design des Raumfahrtzeitalters um 1960."
+  },
+  {
+   "n": "8-track cartridge",
+   "w": "8-track cartridge",
+   "k": "Sound & video",
+   "f": 1965,
+   "tell": "Chunky plastic tape cartridge for the car: mostly North America, late 1960s to about 1980.",
+   "tell_de": "Klobige Tonbandkassette fürs Auto: vor allem Nordamerika, späte 1960er bis etwa 1980."
+  },
+  {
+   "n": "Sony Trinitron TV",
+   "w": "Trinitron",
+   "k": "Sound & video",
+   "f": 1968,
+   "tell": "Colour TV with a screen that is flat from top to bottom; one of the standard sets until the early 2000s.",
+   "tell_de": "Farbfernseher, dessen Bildschirm senkrecht flach ist; bis in die frühen 2000er eines der Standardgeräte."
+  },
+  {
+   "n": "Boombox",
+   "w": "Boombox",
+   "k": "Sound & video",
+   "f": 1966,
+   "tell": "Portable radio-cassette recorder. The first came in 1966, but the big ones with two speakers on someone's shoulder mean late 1970s to 1980s.",
+   "tell_de": "Tragbarer Radiorekorder. Der erste kam 1966, aber die großen mit zwei Lautsprechern auf der Schulter bedeuten späte 1970er bis 1980er."
+  },
+  {
+   "n": "LaserDisc",
+   "w": "LaserDisc",
+   "k": "Sound & video",
+   "f": 1978,
+   "tell": "Silver video disc as big as an LP; a niche product in the US and Europe, more common in Japan until the 1990s.",
+   "tell_de": "Silberne Bildplatte, so groß wie eine LP; in den USA und Europa ein Nischenprodukt, in Japan bis in die 1990er häufiger."
+  },
+  {
+   "n": "MiniDisc",
+   "w": "MiniDisc",
+   "k": "Sound & video",
+   "f": 1992,
+   "tell": "Small disc in a square plastic case, with tiny metal players: Japan and Europe, 1990s to early 2000s.",
+   "tell_de": "Kleine Scheibe in quadratischer Kunststoffhülle, dazu winzige Metall-Player: Japan und Europa, 1990er bis frühe 2000er."
+  },
+  {
+   "n": "AirPods",
+   "w": "AirPods",
+   "k": "Sound & video",
+   "f": 2016,
+   "tell": "White earbuds with short stems and no cable: late 2010s or 2020s. White earbuds with a cable point to the 2000s or early 2010s.",
+   "tell_de": "Weiße Ohrstöpsel mit kurzem Stiel und ohne Kabel: späte 2010er oder 2020er. Weiße Ohrhörer mit Kabel sprechen für die 2000er oder frühen 2010er."
+  },
+  {
+   "n": "Amazon Echo",
+   "w": "Amazon Echo",
+   "k": "Sound & video",
+   "f": 2014,
+   "tell": "Smart speaker for the shelf: homes from the late 2010s on.",
+   "tell_de": "Smarter Lautsprecher fürs Regal: Wohnungen ab den späten 2010ern."
+  },
+  {
+   "n": "Underwood No. 5 typewriter",
+   "w": "Underwood Typewriter Company",
+   "k": "Computers & games",
+   "f": 1900,
+   "tell": "Black, open-sided office typewriter; its shape stays the standard until the 1930s and 1940s.",
+   "tell_de": "Schwarze, seitlich offene Büroschreibmaschine; ihre Form bleibt bis in die 1930er und 1940er Standard."
+  },
+  {
+   "n": "Olivetti Lettera 22",
+   "w": "Olivetti Lettera 22",
+   "k": "Computers & games",
+   "f": 1950,
+   "tell": "Flat portable typewriter in a pastel or grey case: reporters and students of the 1950s and 1960s.",
+   "tell_de": "Flache Reiseschreibmaschine in Pastell oder Grau: Reporter und Studenten der 1950er und 1960er."
+  },
+  {
+   "n": "HP-35 pocket calculator",
+   "w": "HP-35",
+   "k": "Computers & games",
+   "f": 1972,
+   "tell": "Pocket calculator with red glowing digits: engineers and students of the 1970s. Before that they used slide rules.",
+   "tell_de": "Taschenrechner mit rot leuchtenden Ziffern: Ingenieure und Studenten der 1970er. Davor benutzten sie Rechenschieber."
+  },
+  {
+   "n": "Space Invaders arcade machine",
+   "w": "Space Invaders",
+   "k": "Computers & games",
+   "f": 1978,
+   "tell": "The game that filled arcades and cafés around 1980; rows of tall game cabinets fit the late 1970s to the 1990s.",
+   "tell_de": "Das Spiel, das um 1980 Spielhallen und Cafés füllte; Reihen hoher Spielautomaten passen zu den späten 1970ern bis 1990ern."
+  },
+  {
+   "n": "ZX Spectrum",
+   "w": "ZX Spectrum",
+   "k": "Computers & games",
+   "f": 1982,
+   "tell": "Small black home computer with rubber keys and a rainbow stripe: Britain in the 1980s.",
+   "tell_de": "Kleiner schwarzer Heimcomputer mit Gummitasten und Regenbogenstreifen: Großbritannien in den 1980ern."
+  },
+  {
+   "n": "Commodore Amiga 500",
+   "w": "Amiga 500",
+   "k": "Computers & games",
+   "f": 1987,
+   "tell": "Beige wedge with the computer inside the keyboard; teenagers' rooms in Europe around 1990.",
+   "tell_de": "Beiger Keil mit dem Computer in der Tastatur; Jugendzimmer in Europa um 1990."
+  },
+  {
+   "n": "Sega Mega Drive / Genesis",
+   "w": "Sega Genesis",
+   "k": "Computers & games",
+   "f": 1988,
+   "tell": "Black console with a round ridge on top: Japan 1988, US 1989, Europe 1990.",
+   "tell_de": "Schwarze Konsole mit rundem Wulst obenauf: Japan 1988, USA 1989, Europa 1990."
+  },
+  {
+   "n": "Super Nintendo (SNES)",
+   "w": "Super Nintendo Entertainment System",
+   "k": "Computers & games",
+   "f": 1990,
+   "tell": "Grey console, with purple switches in the US: Japan 1990, US 1991, Europe 1992.",
+   "tell_de": "Graue Konsole, in den USA mit violetten Schaltern: Japan 1990, USA 1991, Europa 1992."
+  },
+  {
+   "n": "Tamagotchi",
+   "w": "Tamagotchi",
+   "k": "Computers & games",
+   "f": 1996,
+   "tell": "Egg-shaped virtual pet on a key chain; the school-yard craze of 1997.",
+   "tell_de": "Eiförmiges virtuelles Haustier am Schlüsselanhänger; der Schulhof-Hype von 1997."
+  },
+  {
+   "n": "Nintendo 64",
+   "w": "Nintendo 64",
+   "k": "Computers & games",
+   "f": 1996,
+   "tell": "Dark console with an odd three-pronged controller; late 1990s.",
+   "tell_de": "Dunkle Konsole mit ungewöhnlichem dreiarmigem Controller; späte 1990er."
+  },
+  {
+   "n": "PalmPilot",
+   "w": "PalmPilot",
+   "k": "Computers & games",
+   "f": 1997,
+   "tell": "Pocket organiser used with a stylus; business people around 2000.",
+   "tell_de": "Taschen-Organizer mit Eingabestift; Geschäftsleute um 2000."
+  },
+  {
+   "n": "PlayStation 2",
+   "w": "PlayStation 2",
+   "k": "Computers & games",
+   "f": 2000,
+   "tell": "Black upright box with blue lettering; the console of the 2000s, often next to a tube TV.",
+   "tell_de": "Schwarzer, aufrecht stehender Kasten mit blauer Schrift; die Konsole der 2000er, oft neben einem Röhrenfernseher."
+  },
+  {
+   "n": "Nintendo DS",
+   "w": "Nintendo DS",
+   "k": "Computers & games",
+   "f": 2004,
+   "tell": "Folding handheld with two screens; children on trains and in cars, 2005 to about 2012.",
+   "tell_de": "Aufklappbares Handheld mit zwei Bildschirmen; Kinder in Zug und Auto, 2005 bis etwa 2012."
+  },
+  {
+   "n": "Xbox 360",
+   "w": "Xbox 360",
+   "k": "Computers & games",
+   "f": 2005,
+   "tell": "White, slightly waisted console; living rooms of the late 2000s.",
+   "tell_de": "Weiße, leicht taillierte Konsole; Wohnzimmer der späten 2000er."
+  },
+  {
+   "n": "Nintendo Wii",
+   "w": "Wii",
+   "k": "Computers & games",
+   "f": 2006,
+   "tell": "Small white box and a stick-shaped remote that people swing in front of the TV: late 2000s.",
+   "tell_de": "Kleiner weißer Kasten und eine stabförmige Fernbedienung, die man vor dem Fernseher schwingt: späte 2000er."
+  },
+  {
+   "n": "Asus Eee PC (netbook)",
+   "w": "Asus Eee PC",
+   "k": "Computers & games",
+   "f": 2007,
+   "tell": "Tiny cheap laptop with a thick frame around the screen: travellers and students, 2008 to about 2012.",
+   "tell_de": "Winziger, billiger Laptop mit dickem Rand um den Bildschirm: Reisende und Studenten, 2008 bis etwa 2012."
+  },
+  {
+   "n": "Amazon Kindle",
+   "w": "Amazon Kindle",
+   "k": "Computers & games",
+   "f": 2007,
+   "tell": "Grey e-ink reader on beaches and trains: from about 2010.",
+   "tell_de": "E-Reader mit grauem Bildschirm an Stränden und in Zügen: ab etwa 2010."
+  },
+  {
+   "n": "Oculus Rift VR headset",
+   "w": "Oculus Rift",
+   "k": "Computers & games",
+   "f": 2016,
+   "tell": "Black goggles that cover half the face: fairs and living rooms from the mid-2010s.",
+   "tell_de": "Schwarze Brille, die das halbe Gesicht bedeckt: Messen und Wohnzimmer ab Mitte der 2010er."
+  },
+  {
+   "n": "Nintendo Switch",
+   "w": "Nintendo Switch",
+   "k": "Computers & games",
+   "f": 2017,
+   "tell": "Tablet-like console with a controller on each side, often red and blue: late 2010s and 2020s.",
+   "tell_de": "Tabletartige Konsole mit je einem Controller links und rechts, oft rot und blau: späte 2010er und 2020er."
+  },
+  {
+   "n": "PlayStation 5",
+   "w": "PlayStation 5",
+   "k": "Computers & games",
+   "f": 2020,
+   "tell": "Tall console with curved white side panels: 2020s only.",
+   "tell_de": "Hohe Konsole mit geschwungenen weißen Seitenteilen: nur 2020er."
+  },
+  {
+   "n": "Steam Deck",
+   "w": "Steam Deck",
+   "k": "Computers & games",
+   "f": 2022,
+   "tell": "Wide black handheld computer for games: 2022 or later.",
+   "tell_de": "Breiter schwarzer Handheld-Computer für Spiele: 2022 oder später."
+  },
+  {
+   "n": "Casio F-91W digital watch",
+   "w": "Casio F-91W",
+   "k": "Street & everyday",
+   "f": 1989,
+   "tell": "Small black plastic digital watch; still sold, so it only says 1989 or later.",
+   "tell_de": "Kleine schwarze Digitaluhr aus Kunststoff; wird bis heute verkauft und sagt deshalb nur: 1989 oder später."
+  },
+  {
+   "n": "Parcel locker",
+   "w": "Parcel locker",
+   "k": "Street & everyday",
+   "f": 2001,
+   "tell": "Wall of numbered steel doors. Germany's Packstation started the idea in 2001; in most countries they are a sight of the late 2010s and 2020s.",
+   "tell_de": "Wand aus nummerierten Stahlfächern. Die deutsche Packstation machte 2001 den Anfang; in den meisten Ländern gehören sie zu den späten 2010ern und 2020ern."
+  },
+  {
+   "n": "Roomba robot vacuum",
+   "w": "Roomba",
+   "k": "Street & everyday",
+   "f": 2002,
+   "tell": "Flat round vacuum cleaner that drives by itself: homes from the 2000s, common in the 2010s.",
+   "tell_de": "Flacher runder Staubsauger, der allein fährt: Wohnungen ab den 2000ern, verbreitet in den 2010ern."
+  },
+  {
+   "n": "Google Street View car",
+   "w": "Google Street View",
+   "k": "Street & everyday",
+   "f": 2007,
+   "tell": "Car with a ball of cameras on a mast on the roof: US from 2007, much of the world from about 2009.",
+   "tell_de": "Auto mit einer Kamerakugel auf einem Mast auf dem Dach: USA ab 2007, große Teile der Welt ab etwa 2009."
+  },
+  {
+   "n": "Tesla Supercharger",
+   "w": "Tesla Supercharger",
+   "k": "Street & everyday",
+   "f": 2012,
+   "tell": "Row of white and red charging posts: US from 2012, Europe from 2013.",
+   "tell_de": "Reihe weiß-roter Ladesäulen: USA ab 2012, Europa ab 2013."
+  },
+  {
+   "n": "Apple Watch",
+   "w": "Apple Watch",
+   "k": "Street & everyday",
+   "f": 2015,
+   "tell": "Rounded rectangular screen on the wrist: a black square on many wrists means the late 2010s or later.",
+   "tell_de": "Abgerundeter rechteckiger Bildschirm am Handgelenk: Viele schwarze Vierecke an Handgelenken bedeuten späte 2010er oder später."
   }
  ]
 }
