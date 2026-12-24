@@ -9,6 +9,7 @@
    "t": 1907,
    "r": "US",
    "tell": "Horseless-carriage look, tiller steering, no roof",
+   "tell_de": "Sieht aus wie eine Kutsche ohne Pferde, Lenkhebel statt Lenkrad, kein Dach",
    "cats": [
     "Oldsmobile Curved Dash"
    ]
@@ -20,6 +21,7 @@
    "t": 1927,
    "r": "US",
    "tell": "Tall, upright, black, spoked wheels, brass radiator before 1917",
+   "tell_de": "Hoch, aufrecht, schwarz, Speichenräder, vor 1917 Messingkühler",
    "cats": [
     "Ford Model T"
    ]
@@ -31,6 +33,7 @@
    "t": 1921,
    "r": "FR",
    "tell": "First Citroën, early 1920s tourer",
+   "tell_de": "Erster Citroën, offener Tourenwagen der frühen 1920er",
    "cats": [
     "Citroën Type A"
    ]
@@ -42,6 +45,7 @@
    "t": 1939,
    "r": "UK",
    "tell": "Very small upright 1920s/30s British car",
+   "tell_de": "Sehr kleines, aufrechtes britisches Auto der 1920er/30er",
    "cats": [
     "Austin 7"
    ]
@@ -53,6 +57,7 @@
    "t": 1926,
    "r": "IT",
    "tell": "1920s Italian tourer",
+   "tell_de": "Italienischer Tourenwagen der 1920er",
    "cats": [
     "Fiat 501"
    ]
@@ -64,6 +69,7 @@
    "t": 1931,
    "r": "DE",
    "tell": "Small green 1920s German car",
+   "tell_de": "Kleiner grüner deutscher Wagen der 1920er",
    "cats": [
     "Opel 4 PS"
    ]
@@ -74,7 +80,8 @@
    "f": 1927,
    "t": 1932,
    "r": "US",
-   "tell": "Successor of the T: lower, rounder, still separate fenders"
+   "tell": "Successor of the T: lower, rounder, still separate fenders",
+   "tell_de": "Nachfolger des T: niedriger, runder, Kotflügel noch freistehend"
   },
   {
    "n": "Opel 1,2 Liter / P4",
@@ -83,6 +90,7 @@
    "t": 1937,
    "r": "DE",
    "tell": "Small upright box with flat windscreen and separate round lamps; Germany's common cheap car before the war",
+   "tell_de": "Kleiner aufrechter Kasten mit flacher Frontscheibe und freistehenden runden Lampen; Deutschlands gängiger Billigwagen vor dem Krieg",
    "cats": [
     "Opel 1,2 Liter"
    ]
@@ -94,6 +102,7 @@
    "t": 1938,
    "r": "FR",
    "tell": "Upright 1930s saloon, from 1934 with a slightly sloping radiator and a big double chevron",
+   "tell_de": "Aufrechte Limousine der 1930er, ab 1934 mit leicht schrägem Kühler und großem Doppelwinkel",
    "cats": [
     "Citroën Rosalie"
    ]
@@ -105,6 +114,7 @@
    "t": 1942,
    "r": "US",
    "tell": "Fat rounded mudguards, long nose, tall narrow grille; everywhere in the US in the late 1930s",
+   "tell_de": "Dicke runde Kotflügel, lange Haube, hoher schmaler Kühlergrill; Ende der 1930er überall in den USA",
    "cats": [
     "Chevrolet Master"
    ]
@@ -116,6 +126,7 @@
    "t": 1937,
    "r": "US",
    "tell": "First full-size streamlined US production car, waterfall grille",
+   "tell_de": "Erster großer US-Serienwagen in Stromlinienform, Wasserfall-Kühlergrill",
    "cats": [
     "Chrysler Airflow"
    ]
@@ -127,6 +138,7 @@
    "t": 1957,
    "r": "FR",
    "tell": "Low black French saloon, gangster-film look; WW2 France",
+   "tell_de": "Flache schwarze französische Limousine, Gangsterfilm-Look; Frankreich im Zweiten Weltkrieg",
    "cats": [
     "Citroën Traction Avant"
    ]
@@ -137,7 +149,8 @@
    "f": 1936,
    "t": 1942,
    "r": "US",
-   "tell": "Streamlined late-30s American"
+   "tell": "Streamlined late-30s American",
+   "tell_de": "Stromlinien-Amerikaner der späten 30er"
   },
   {
    "n": "GAZ-M1",
@@ -146,6 +159,7 @@
    "t": 1943,
    "r": "SU",
    "tell": "Soviet 1930s saloon, Ford-derived",
+   "tell_de": "Sowjetische Limousine der 1930er, von Ford abgeleitet",
    "cats": [
     "GAZ-M1"
    ]
@@ -157,6 +171,7 @@
    "t": 1955,
    "r": "IT",
    "tell": "Tiny, headlights on the fenders",
+   "tell_de": "Winzig, Scheinwerfer auf den Kotflügeln",
    "cats": [
     "Fiat 500 \"Topolino\""
    ]
@@ -168,6 +183,7 @@
    "t": 1953,
    "r": "DE",
    "tell": "Separate fenders, upright grille; still common in post-war Germany",
+   "tell_de": "Freistehende Kotflügel, aufrechter Kühlergrill; auch im Nachkriegsdeutschland noch häufig",
    "cats": [
     "Mercedes-Benz W136"
    ]
@@ -179,6 +195,7 @@
    "t": 1953,
    "r": "DE",
    "tell": "Rounded late-30s German saloon",
+   "tell_de": "Rundliche deutsche Limousine der späten 30er",
    "cats": [
     "Opel Olympia"
    ]
@@ -190,6 +207,7 @@
    "t": 1942,
    "r": "FR",
    "tell": "Headlights behind the grille",
+   "tell_de": "Scheinwerfer hinter dem Kühlergrill",
    "cats": [
     "Peugeot 402"
    ]
@@ -201,6 +219,7 @@
    "t": 1953,
    "r": "IT",
    "tell": "Late-1930s look kept until 1953: pointed grille, separate mudguards, sloping back",
+   "tell_de": "Look der späten 1930er, bis 1953 beibehalten: spitzer Kühlergrill, freistehende Kotflügel, schräges Heck",
    "cats": [
     "Fiat 1100 B",
     "Fiat 1100 E"
@@ -213,6 +232,7 @@
    "t": 2003,
    "r": "DE",
    "tell": "Everywhere 1950s–70s Europe; split rear window until 1953, small oval until 1957; Mexico taxis until 2000s",
+   "tell_de": "In Europa von den 1950ern bis in die 70er überall; geteiltes Heckfenster (Brezel) bis 1953, kleines ovales bis 1957; Taxis in Mexiko bis in die 2000er",
    "cats": [
     "Volkswagen Type 1"
    ]
@@ -223,7 +243,8 @@
    "f": 1941,
    "t": 1945,
    "r": "US",
-   "tell": "WW2 military jeep, slotted grille"
+   "tell": "WW2 military jeep, slotted grille",
+   "tell_de": "Militärjeep des Zweiten Weltkriegs, geschlitzter Kühlergrill"
   },
   {
    "n": "GAZ-M20 Pobeda",
@@ -232,6 +253,7 @@
    "t": 1958,
    "r": "SU",
    "tell": "Fastback Soviet saloon, no separate fenders",
+   "tell_de": "Sowjetische Fließheck-Limousine ohne freistehende Kotflügel",
    "cats": [
     "GAZ-M20 Pobeda"
    ]
@@ -243,6 +265,7 @@
    "t": 1961,
    "r": "FR",
    "tell": "Small rounded rear-engine; Paris 1950s",
+   "tell_de": "Klein, rundlich, Heckmotor; Paris der 1950er",
    "cats": [
     "Renault 4CV"
    ]
@@ -254,6 +277,7 @@
    "t": 1958,
    "r": "SE",
    "tell": "Hump-backed Swedish saloon",
+   "tell_de": "Schwedische Limousine mit Buckel",
    "cats": [
     "Volvo PV444"
    ]
@@ -265,6 +289,7 @@
    "t": 1990,
    "r": "FR",
    "tell": "Corrugated bonnet (until 1960), canvas roof; rural France for 40 years",
+   "tell_de": "Wellblech-Motorhaube (bis 1960), Rolldach aus Stoff; 40 Jahre lang auf dem Land in Frankreich",
    "cats": [
     "Citroën 2CV"
    ]
@@ -276,6 +301,7 @@
    "t": 1958,
    "r": "UK",
    "tell": "Flat-panel 4x4, headlights behind the mesh grille until 1950",
+   "tell_de": "Geländewagen mit flachen Blechen, Scheinwerfer bis 1950 hinter dem Gittergrill",
    "cats": [
     "Land Rover Series I"
    ]
@@ -287,6 +313,7 @@
    "t": 1971,
    "r": "UK",
    "tell": "Rounded British small car, split windscreen until 1956",
+   "tell_de": "Rundlicher britischer Kleinwagen, bis 1956 geteilte Frontscheibe",
    "cats": [
     "Morris Minor"
    ]
@@ -297,7 +324,8 @@
    "f": 1948,
    "t": 1952,
    "r": "US",
-   "tell": "Rounded post-war pickup"
+   "tell": "Rounded post-war pickup",
+   "tell_de": "Rundlicher Pick-up der Nachkriegszeit"
   },
   {
    "n": "Peugeot 203",
@@ -306,6 +334,7 @@
    "t": 1960,
    "r": "FR",
    "tell": "Fastback rounded 1950s French",
+   "tell_de": "Rundlicher Franzose der 1950er mit Fließheck",
    "cats": [
     "Peugeot 203"
    ]
@@ -317,6 +346,7 @@
    "t": 1957,
    "r": "SE",
    "tell": "Teardrop-shaped Swedish",
+   "tell_de": "Schwede in Tropfenform",
    "cats": [
     "Saab 92"
    ]
@@ -328,6 +358,7 @@
    "t": 1967,
    "r": "DE",
    "tell": "Windscreen in two halves, big VW badge on a V-shaped nose, often two-tone; built in Brazil until 1975",
+   "tell_de": "Zweigeteilte Frontscheibe, großes VW-Zeichen auf V-förmiger Front, oft zweifarbig; in Brasilien bis 1975 gebaut",
    "cats": [
     "Volkswagen T1"
    ],
@@ -340,6 +371,7 @@
    "t": 1962,
    "r": "DE",
    "tell": "Pontoon body: fenders merged into the sides",
+   "tell_de": "Pontonkarosserie: Kotflügel in die Seiten integriert",
    "cats": [
     "Mercedes-Benz W120"
    ]
@@ -351,6 +383,7 @@
    "t": 1954,
    "r": "US",
    "tell": "Low open cruiser, chrome strip dipping along the side, wire wheels; rare and expensive",
+   "tell_de": "Flaches offenes Cabrio, Chromleiste mit Knick nach unten an der Seite, Drahtspeichenräder; selten und teuer",
    "cats": [
     "Buick Skylark Series 70",
     "1954 Buick Skylark"
@@ -364,6 +397,7 @@
    "t": 1975,
    "r": "FR",
    "tell": "Spaceship nose; swivelling double headlights from 1967",
+   "tell_de": "Raumschiff-Front; ab 1967 mitlenkende Doppelscheinwerfer",
    "cats": [
     "Citroën DS"
    ]
@@ -375,6 +409,7 @@
    "t": 1962,
    "r": "DE",
    "tell": "Bubble car with front door",
+   "tell_de": "Kabinenroller mit Tür an der Front",
    "cats": [
     "BMW Isetta"
    ]
@@ -386,6 +421,7 @@
    "t": 1969,
    "r": "IT",
    "tell": "Small rounded rear-engine; Spain (SEAT 600) everywhere in the 60s",
+   "tell_de": "Klein, rundlich, Heckmotor; in Spanien (SEAT 600) in den 60ern überall",
    "cats": [
     "Fiat 600"
    ]
@@ -397,6 +433,7 @@
    "t": 1962,
    "r": "JP",
    "tell": "Small, tall American-style saloon with rounded roof; Tokyo taxis of the late 1950s",
+   "tell_de": "Kleine, hohe Limousine im US-Stil mit rundem Dach; Taxis in Tokio Ende der 1950er",
    "cats": [
     "Toyopet Crown (S20/S30)"
    ],
@@ -409,6 +446,7 @@
    "t": 1970,
    "r": "SE",
    "tell": "Rounded Swedish saloon with grille 'mouth'",
+   "tell_de": "Rundliche schwedische Limousine mit Kühlergrill als ‚Mund‘",
    "cats": [
     "Volvo Amazon"
    ]
@@ -420,6 +458,7 @@
    "t": 1967,
    "r": "FR",
    "tell": "Small rounded rear-engine French",
+   "tell_de": "Kleiner rundlicher Franzose mit Heckmotor",
    "cats": [
     "Renault Dauphine"
    ]
@@ -430,7 +469,8 @@
    "f": 1956,
    "t": 1970,
    "r": "SU",
-   "tell": "Chrome 'shark' grille, Soviet taxi of the 60s"
+   "tell": "Chrome 'shark' grille, Soviet taxi of the 60s",
+   "tell_de": "Verchromter ‚Haifisch‘-Kühlergrill, sowjetisches Taxi der 60er"
   },
   {
    "n": "AEC Routemaster (London bus)",
@@ -439,6 +479,7 @@
    "t": 2005,
    "r": "UK",
    "tell": "Red open-back London double-decker (built 1954–68, in service until 2005)",
+   "tell_de": "Roter Londoner Doppeldecker mit offenem Heckeinstieg (gebaut 1954–68, im Einsatz bis 2005)",
    "cats": [
     "AEC Routemaster"
    ]
@@ -450,6 +491,7 @@
    "t": 1975,
    "r": "IT",
    "tell": "Tiny rounded Italian car with suicide doors (until 1965)",
+   "tell_de": "Winziger rundlicher Italiener, Türen hinten angeschlagen (bis 1965)",
    "cats": [
     "Fiat 500"
    ]
@@ -461,6 +503,7 @@
    "t": 2014,
    "r": "IN",
    "tell": "1950s-shaped Indian taxi (Kolkata yellow) until 2014",
+   "tell_de": "Indisches Taxi in Formen der 1950er (in Kolkata gelb), bis 2014",
    "cats": [
     "Hindustan Ambassador"
    ]
@@ -472,6 +515,7 @@
    "t": 1997,
    "r": "UK",
    "tell": "The classic black London cab",
+   "tell_de": "Das klassische schwarze Londoner Taxi",
    "cats": [
     "Austin FX4"
    ]
@@ -483,6 +527,7 @@
    "t": 2000,
    "r": "UK",
    "tell": "Tiny box on 10-inch wheels",
+   "tell_de": "Winziger Kasten auf 10-Zoll-Rädern",
    "cats": [
     "Mini"
    ]
@@ -494,6 +539,7 @@
    "t": 1967,
    "r": "UK",
    "tell": "Reverse-raked rear window",
+   "tell_de": "Nach innen geneigte Heckscheibe",
    "cats": [
     "Ford Anglia"
    ]
@@ -505,6 +551,7 @@
    "t": 1960,
    "r": "US",
    "tell": "The tallest tail fins of all (model year 1959), twin bullet lamps in each fin, lots of chrome",
+   "tell_de": "Die höchsten Heckflossen überhaupt (Modelljahr 1959), zwei Patronen-Rückleuchten pro Flosse, viel Chrom",
    "cats": [
     "1959 Cadillac Series 62"
    ],
@@ -517,6 +564,7 @@
    "t": 1984,
    "r": "JP",
    "tell": "Boxy 4x4, Africa/Middle East/Latin America",
+   "tell_de": "Kantiger Geländewagen, Afrika/Naher Osten/Lateinamerika",
    "cats": [
     "Toyota Land Cruiser (J40)"
    ]
@@ -528,6 +576,7 @@
    "t": 1994,
    "r": "FR",
    "tell": "Tall boxy hatch, very common in France, Spain, Colombia",
+   "tell_de": "Hoher kastiger Wagen mit Heckklappe, sehr häufig in Frankreich, Spanien, Kolumbien",
    "cats": [
     "Renault 4"
    ]
@@ -539,6 +588,7 @@
    "t": 1971,
    "r": "DE",
    "tell": "Small tail fins, vertical stacked headlights",
+   "tell_de": "Kleine Heckflossen, senkrecht stehende Scheinwerfer",
    "cats": [
     "Mercedes-Benz W111"
    ]
@@ -550,6 +600,7 @@
    "t": 1982,
    "r": "US",
    "tell": "Classic boxy yellow NYC cab",
+   "tell_de": "Klassisches kastiges gelbes Taxi in New York",
    "cats": [
     "Checker Marathon"
    ]
@@ -561,6 +612,7 @@
    "t": 1991,
    "r": "AR",
    "tell": "Argentina staple for 30 years",
+   "tell_de": "30 Jahre lang Alltagsauto in Argentinien",
    "cats": [
     "Ford Falcon (Argentina)"
    ]
@@ -572,6 +624,7 @@
    "t": 1972,
    "r": "DE",
    "tell": "Hofmeister kink, slim 60s BMW",
+   "tell_de": "Hofmeister-Knick, schlanker BMW der 60er",
    "cats": [
     "BMW New Class"
    ]
@@ -582,7 +635,8 @@
    "f": 1964,
    "t": 1989,
    "r": "DE",
-   "tell": "Round headlights; impact bumpers from 1974"
+   "tell": "Round headlights; impact bumpers from 1974",
+   "tell_de": "Runde Scheinwerfer; ab 1974 Faltenbalg-Stoßstangen"
   },
   {
    "n": "Ford Mustang (1st gen)",
@@ -590,7 +644,8 @@
    "f": 1964,
    "t": 1973,
    "r": "US",
-   "tell": "Long hood, short deck pony car"
+   "tell": "Long hood, short deck pony car",
+   "tell_de": "Pony-Car mit langer Haube und kurzem Heck"
   },
   {
    "n": "Trabant 601",
@@ -599,6 +654,7 @@
    "t": 1990,
    "r": "DDR",
    "tell": "Boxy East German two-stroke; Berlin Wall fall 1989",
+   "tell_de": "Kastiger DDR-Zweitakter; Mauerfall 1989",
    "cats": [
     "Trabant 601"
    ]
@@ -610,6 +666,7 @@
    "t": 1970,
    "r": "US",
    "tell": "Huge full-size saloon or coupé, four round lamps, three tail lamps per side on many",
+   "tell_de": "Riesige Limousine oder riesiges Coupé, vier runde Scheinwerfer, oft drei Rückleuchten pro Seite",
    "cats": [
     "1965 Chevrolet Impala"
    ]
@@ -621,6 +678,7 @@
    "t": 1973,
    "r": "DE",
    "tell": "Simple boxy 60s German saloon",
+   "tell_de": "Schlichte kastige deutsche Limousine der 60er",
    "cats": [
     "Opel Kadett B"
    ]
@@ -632,6 +690,7 @@
    "t": 1970,
    "r": "JP",
    "tell": "First Corolla",
+   "tell_de": "Der erste Corolla",
    "cats": [
     "Toyota Corolla (E10)"
    ]
@@ -642,7 +701,8 @@
    "f": 1966,
    "t": 1974,
    "r": "SE",
-   "tell": "Boxy Volvo"
+   "tell": "Boxy Volvo",
+   "tell_de": "Kastiger Volvo"
   },
   {
    "n": "Fiat 124 / Lada",
@@ -651,6 +711,7 @@
    "t": 1974,
    "r": "IT",
    "tell": "Basis for the Lada 2101 (Soviet bloc until 2012)",
+   "tell_de": "Basis für den Lada 2101 (Ostblock, bis 2012)",
    "cats": [
     "Fiat 124"
    ]
@@ -661,7 +722,8 @@
    "f": 1967,
    "t": 1997,
    "r": "SU",
-   "tell": "Square Soviet saloon"
+   "tell": "Square Soviet saloon",
+   "tell_de": "Kantige sowjetische Limousine"
   },
   {
    "n": "Volkswagen Bus T2 (bay window)",
@@ -670,6 +732,7 @@
    "t": 1979,
    "r": "DE",
    "tell": "One-piece curved windscreen, sliding side door, flat nose; built in Brazil until 2013",
+   "tell_de": "Einteilige gewölbte Frontscheibe, seitliche Schiebetür, flache Front; in Brasilien bis 2013 gebaut",
    "cats": [
     "Volkswagen T2"
    ],
@@ -682,6 +745,7 @@
    "t": 1976,
    "r": "DE",
    "tell": "'Strich-Acht', Morocco/Africa taxis for decades",
+   "tell_de": "‚Strich-Acht‘, jahrzehntelang Taxi in Marokko und Afrika",
    "cats": [
     "Mercedes-Benz W114"
    ]
@@ -693,6 +757,7 @@
    "t": 1983,
    "r": "FR",
    "tell": "Africa workhorse (built in Nigeria/Kenya into the 2000s)",
+   "tell_de": "Arbeitstier in Afrika (in Nigeria/Kenia bis in die 2000er gebaut)",
    "cats": [
     "Peugeot 504"
    ]
@@ -704,6 +769,7 @@
    "t": 2004,
    "r": "RO",
    "tell": "Romanian Renault 12, the Romanian car of the 70s–90s",
+   "tell_de": "Rumänischer Renault 12, das rumänische Auto der 70er–90er",
    "cats": [
     "Dacia 1300"
    ]
@@ -715,6 +781,7 @@
    "t": 1992,
    "r": "BR",
    "tell": "Brazilian classic",
+   "tell_de": "Brasilianischer Klassiker",
    "cats": [
     "Chevrolet Opala"
    ]
@@ -725,7 +792,8 @@
    "f": 1969,
    "t": 1978,
    "r": "JP",
-   "tell": "Long-nose Japanese sports car"
+   "tell": "Long-nose Japanese sports car",
+   "tell_de": "Japanischer Sportwagen mit langer Haube"
   },
   {
    "n": "Škoda 100/110",
@@ -734,6 +802,7 @@
    "t": 1977,
    "r": "CZ",
    "tell": "Boxy rear-engined saloon with no front grille, two round lamps; Czechoslovakia and the Eastern Bloc",
+   "tell_de": "Kastige Heckmotor-Limousine ohne Kühlergrill vorn, zwei runde Scheinwerfer; Tschechoslowakei und Ostblock",
    "cats": [
     "Škoda 100"
    ]
@@ -745,6 +814,7 @@
    "t": 1985,
    "r": "IT",
    "tell": "Small neat box with two square-framed round lamps; also built as the Zastava in Yugoslavia",
+   "tell_de": "Kleiner, sauber gezeichneter Kasten, zwei runde Scheinwerfer in eckigen Rahmen; in Jugoslawien auch als Zastava gebaut",
    "cats": [
     "Fiat 128"
    ]
@@ -756,6 +826,7 @@
    "t": 1988,
    "r": "SU",
    "tell": "Boxy Soviet Fiat 124; Lada 2105/2107 continue the look until 2012",
+   "tell_de": "Kastiger sowjetischer Fiat 124; Lada 2105/2107 führen den Look bis 2012 fort",
    "cats": [
     "VAZ-2101"
    ]
@@ -766,7 +837,8 @@
    "f": 1970,
    "t": 1992,
    "r": "SU",
-   "tell": "Square Soviet taxi/official car"
+   "tell": "Square Soviet taxi/official car",
+   "tell_de": "Kantiges sowjetisches Taxi und Behördenauto"
   },
   {
    "n": "Range Rover (1st gen)",
@@ -775,6 +847,7 @@
    "t": 1996,
    "r": "UK",
    "tell": "Clamshell bonnet, two-door at first",
+   "tell_de": "Übergreifende Motorhaube (Clamshell), anfangs zweitürig",
    "cats": [
     "Range Rover Classic"
    ]
@@ -786,6 +859,7 @@
    "t": 1978,
    "r": "US",
    "tell": "Chopped-off tail American subcompact",
+   "tell_de": "Amerikanischer Kleinwagen mit abgehacktem Heck",
    "cats": [
     "AMC Gremlin"
    ]
@@ -797,6 +871,7 @@
    "t": 1980,
    "r": "US",
    "tell": "70s US small car",
+   "tell_de": "US-Kleinwagen der 70er",
    "cats": [
     "Ford Pinto"
    ]
@@ -808,6 +883,7 @@
    "t": 2000,
    "r": "PL",
    "tell": "Poland's tiny car, everywhere 1975–2000",
+   "tell_de": "Polens Winzling, 1975–2000 überall",
    "cats": [
     "Fiat 126"
    ]
@@ -818,7 +894,8 @@
    "f": 1972,
    "t": 1979,
    "r": "JP",
-   "tell": "Small two-box Japanese"
+   "tell": "Small two-box Japanese",
+   "tell_de": "Kleiner Japaner mit Schrägheck"
   },
   {
    "n": "Renault 5 / Super 5",
@@ -827,6 +904,7 @@
    "t": 1996,
    "r": "FR",
    "tell": "Plastic bumpers, slanted hatch; Super 5 (1984–96) looks almost the same",
+   "tell_de": "Kunststoff-Stoßstangen, schräge Heckklappe; Super 5 (1984–96) sieht fast gleich aus",
    "cats": [
     "Renault 5"
    ]
@@ -837,7 +915,8 @@
    "f": 1973,
    "t": 1981,
    "r": "DE",
-   "tell": "Giugiaro fastback"
+   "tell": "Giugiaro fastback",
+   "tell_de": "Giugiaro-Fließheck"
   },
   {
    "n": "Volkswagen Brasília",
@@ -845,7 +924,8 @@
    "f": 1973,
    "t": 1982,
    "r": "BR",
-   "tell": "Boxy VW from Brazil, also built in Mexico"
+   "tell": "Boxy VW from Brazil, also built in Mexico",
+   "tell_de": "Kastiger VW aus Brasilien, auch in Mexiko gebaut"
   },
   {
    "n": "Volkswagen Golf Mk1",
@@ -853,7 +933,8 @@
    "f": 1974,
    "t": 1983,
    "r": "DE",
-   "tell": "Round headlights, flat bonnet, sharp straight creases"
+   "tell": "Round headlights, flat bonnet, sharp straight creases",
+   "tell_de": "Runde Scheinwerfer, flache Haube, scharfe gerade Kanten"
   },
   {
    "n": "Volvo 240",
@@ -862,6 +943,7 @@
    "t": 1993,
    "r": "SE",
    "tell": "The brick; Scandinavia until 2000s",
+   "tell_de": "Der ‚Ziegelstein‘; in Skandinavien bis in die 2000er",
    "cats": [
     "Volvo 240"
    ]
@@ -873,6 +955,7 @@
    "t": 1991,
    "r": "FR",
    "tell": "Concave rear window, long nose",
+   "tell_de": "Nach innen gewölbte Heckscheibe, lange Haube",
    "cats": [
     "Citroën CX"
    ]
@@ -883,7 +966,8 @@
    "f": 1975,
    "t": 1983,
    "r": "DE",
-   "tell": "First 3 series, two-door"
+   "tell": "First 3 series, two-door",
+   "tell_de": "Erster 3er, zweitürig"
   },
   {
    "n": "Hyundai Pony",
@@ -892,6 +976,7 @@
    "t": 1990,
    "r": "KR",
    "tell": "First Korean mass car",
+   "tell_de": "Erstes koreanisches Massenauto",
    "cats": [
     "Hyundai Pony"
    ]
@@ -903,6 +988,7 @@
    "t": 1986,
    "r": "DE",
    "tell": "Wide grille, Middle East/Africa taxi icon",
+   "tell_de": "Breiter Kühlergrill, Taxi-Ikone im Nahen Osten und in Afrika",
    "cats": [
     "Mercedes-Benz W123"
    ]
@@ -914,6 +1000,7 @@
    "t": 1987,
    "r": "BR",
    "tell": "Brazilian/Argentine Fiat 127",
+   "tell_de": "Brasilianischer/argentinischer Fiat 127",
    "cats": [
     "Fiat 147"
    ]
@@ -924,7 +1011,8 @@
    "f": 1976,
    "t": 1990,
    "r": "CZ",
-   "tell": "Rear-engined Czechoslovak saloon"
+   "tell": "Rear-engined Czechoslovak saloon",
+   "tell_de": "Tschechoslowakische Limousine mit Heckmotor"
   },
   {
    "n": "Honda Accord (1st gen)",
@@ -933,6 +1021,7 @@
    "t": 1981,
    "r": "JP",
    "tell": "Low three-door hatchback or small saloon, round lamps in square frames (hatchback), black bumpers",
+   "tell_de": "Flacher Dreitürer mit Schrägheck oder kleine Limousine, runde Scheinwerfer in eckigen Rahmen (Schrägheck), schwarze Stoßstangen",
    "cats": [
     "Honda Accord (1976)"
    ],
@@ -945,6 +1034,7 @@
    "t": null,
    "r": "SU",
    "tell": "Small boxy 4x4, still built",
+   "tell_de": "Kleiner kantiger Geländewagen, wird noch gebaut",
    "cats": [
     "Lada Niva"
    ]
@@ -956,6 +1046,7 @@
    "t": 2002,
    "r": "PL",
    "tell": "Polish fastback",
+   "tell_de": "Polnisches Fließheck",
    "cats": [
     "FSO Polonez"
    ]
@@ -967,6 +1058,7 @@
    "t": 1988,
    "r": "US",
    "tell": "Square American coupé with upright rear window, split grille and often a vinyl roof",
+   "tell_de": "Kantiges US-Coupé mit steiler Heckscheibe, geteiltem Kühlergrill und oft Vinyldach",
    "cats": [
     "Oldsmobile Cutlass Supreme coupe (A/G)"
    ],
@@ -979,6 +1071,7 @@
    "t": 1986,
    "r": "US",
    "tell": "Square pick-up, large rectangular lamps beside a grid grille, often two-tone",
+   "tell_de": "Kantiger Pick-up, große rechteckige Scheinwerfer neben einem Gittergrill, oft zweifarbig",
    "cats": [
     "Ford F-Series (1980)"
    ]
@@ -990,6 +1083,7 @@
    "t": 1987,
    "r": "US",
    "tell": "Small plain American box, rectangular lamps, saloon, coupé, hatchback and estate",
+   "tell_de": "Kleiner schlichter US-Kasten, rechteckige Scheinwerfer, als Limousine, Coupé, Schrägheck und Kombi",
    "cats": [
     "Chevrolet Cavalier (first generation)"
    ],
@@ -1002,6 +1096,7 @@
    "t": 1990,
    "r": "US",
    "tell": "First American minivan: box on low wheels, sliding door on one side, often fake wood panels",
+   "tell_de": "Erster US-Minivan: Kasten auf kleinen Rädern, Schiebetür auf einer Seite, oft Holzimitat an den Flanken",
    "cats": [
     "Dodge Caravan (S)"
    ]
@@ -1013,6 +1108,7 @@
    "t": 2002,
    "r": "JP",
    "tell": "Rounded, plain small saloon; one of the most common cars of the 1990s in Asia, Africa and Latin America",
+   "tell_de": "Rundliche, schlichte kleine Limousine; in den 1990ern eines der häufigsten Autos in Asien, Afrika und Lateinamerika",
    "cats": [
     "Toyota Corolla (E100) sedan"
    ]
@@ -1024,6 +1120,7 @@
    "t": 2011,
    "r": "JP",
    "tell": "Plain large saloon, lamps swept back, badge in a bulge of the grille; America's best-selling car, taxis in the Gulf",
+   "tell_de": "Schlichte große Limousine, nach hinten gezogene Scheinwerfer, Logo in einer Ausbuchtung des Kühlergrills; meistverkauftes Auto der USA, Taxis am Golf",
    "cats": [
     "Toyota Camry (XV40, North America, 2009)"
    ]
@@ -1035,6 +1132,7 @@
    "t": 2022,
    "r": "BR",
    "tell": "Brazil's best-seller for 27 years; the Gol nameplate dates from 1980",
+   "tell_de": "27 Jahre lang Brasiliens Bestseller; den Namen Gol gibt es seit 1980",
    "cats": [
     "Volkswagen Gol Mk5",
     "Volkswagen Gol Mk6",
@@ -1049,6 +1147,7 @@
    "t": 2008,
    "r": "YU",
    "tell": "Yugoslav small hatch",
+   "tell_de": "Jugoslawischer Kleinwagen mit Schrägheck",
    "cats": [
     "Zastava Koral"
    ]
@@ -1060,6 +1159,7 @@
    "t": 2012,
    "r": "SU",
    "tell": "Square-light Lada, Russia/ex-USSR until 2010s",
+   "tell_de": "Lada mit eckigen Scheinwerfern, Russland/Ex-UdSSR bis in die 2010er",
    "cats": [
     "Lada Riva"
    ]
@@ -1071,6 +1171,7 @@
    "t": 1993,
    "r": "DE",
    "tell": "Compact 80s Mercedes",
+   "tell_de": "Kompakter Mercedes der 80er",
    "cats": [
     "Mercedes-Benz W201"
    ]
@@ -1081,7 +1182,8 @@
    "f": 1982,
    "t": 1994,
    "r": "DE",
-   "tell": "Boxy 80s BMW with round quad lights"
+   "tell": "Boxy 80s BMW with round quad lights",
+   "tell_de": "Kantiger BMW der 80er mit runden Doppelscheinwerfern"
   },
   {
    "n": "Ford Sierra",
@@ -1090,6 +1192,7 @@
    "t": 1993,
    "r": "UK",
    "tell": "Aero 'jelly mould', no grille on early ones",
+   "tell_de": "Aerodynamische ‚Puddingform‘, frühe Modelle ohne Kühlergrill",
    "cats": [
     "Ford Sierra"
    ]
@@ -1101,6 +1204,7 @@
    "t": 1994,
    "r": "FR",
    "tell": "Wedge hatch, single-spoke wheel",
+   "tell_de": "Keilform mit Heckklappe, Einspeichenlenkrad",
    "cats": [
     "Citroën BX"
    ]
@@ -1111,7 +1215,8 @@
    "f": 1983,
    "t": 1992,
    "r": "DE",
-   "tell": "Rounder than Mk1, round headlights, thick C-pillar"
+   "tell": "Rounder than Mk1, round headlights, thick C-pillar",
+   "tell_de": "Runder als der Golf 1, runde Scheinwerfer, breite C-Säule"
   },
   {
    "n": "Peugeot 205",
@@ -1120,6 +1225,7 @@
    "t": 1998,
    "r": "FR",
    "tell": "Small crisp 80s French hatch",
+   "tell_de": "Kleiner, klar gezeichneter Franzose der 80er mit Schrägheck",
    "cats": [
     "Peugeot 205"
    ]
@@ -1131,6 +1237,7 @@
    "t": 1997,
    "r": "DE",
    "tell": "80s/90s E-class, everywhere as taxi",
+   "tell_de": "E-Klasse der 80er/90er, überall als Taxi",
    "cats": [
     "Mercedes-Benz W124"
    ]
@@ -1142,6 +1249,7 @@
    "t": 2001,
    "r": "US",
    "tell": "Boxy compact SUV",
+   "tell_de": "Kantiger Kompakt-SUV",
    "cats": [
     "Jeep Cherokee (XJ)"
    ]
@@ -1153,6 +1261,7 @@
    "t": 1991,
    "r": "DE",
    "tell": "Aero 80s Opel (Daewoo Nexia/Cielo until 2016)",
+   "tell_de": "Aerodynamischer Opel der 80er (Daewoo Nexia/Cielo bis 2016)",
    "cats": [
     "Opel Kadett E"
    ]
@@ -1164,6 +1273,7 @@
    "t": 2013,
    "r": "SU",
    "tell": "Wedge Lada",
+   "tell_de": "Lada in Keilform",
    "cats": [
     "Lada Samara"
    ]
@@ -1175,6 +1285,7 @@
    "t": 1991,
    "r": "US",
    "tell": "Aero US saloon, flush lights",
+   "tell_de": "Aerodynamische US-Limousine, bündige Scheinwerfer",
    "cats": [
     "Ford Taurus (first generation)"
    ]
@@ -1185,7 +1296,8 @@
    "f": 1991,
    "t": 1999,
    "r": "DE",
-   "tell": "Oval headlights, rounder"
+   "tell": "Oval headlights, rounder",
+   "tell_de": "Ovale Scheinwerfer, runder"
   },
   {
    "n": "BMW 3 Series (E36)",
@@ -1193,7 +1305,8 @@
    "f": 1990,
    "t": 2000,
    "r": "DE",
-   "tell": "Lights under a glass cover"
+   "tell": "Lights under a glass cover",
+   "tell_de": "Scheinwerfer hinter einer Glasabdeckung"
   },
   {
    "n": "Opel Astra F",
@@ -1202,6 +1315,7 @@
    "t": 1998,
    "r": "DE",
    "tell": "Early 90s Opel",
+   "tell_de": "Opel der frühen 90er",
    "cats": [
     "Opel Astra F"
    ]
@@ -1213,6 +1327,7 @@
    "t": 2011,
    "r": "US",
    "tell": "NYC cab/police car until ~2012",
+   "tell_de": "New Yorker Taxi und Polizeiauto bis ~2012",
    "cats": [
     "Ford Crown Victoria"
    ]
@@ -1224,6 +1339,7 @@
    "t": 2014,
    "r": "US",
    "tell": "Big pick-up, thick bars in a large grille, step down in the front side window",
+   "tell_de": "Großer Pick-up, dicke Streben im großen Kühlergrill, Stufe nach unten im vorderen Seitenfenster",
    "cats": [
     "Ford F-150 (twelfth generation)"
    ]
@@ -1235,6 +1351,7 @@
    "t": 2017,
    "r": "JP",
    "tell": "Very tall, short square box on tiny wheels, yellow number plate on most; seen almost only in Japan",
+   "tell_de": "Sehr hoher, kurzer, eckiger Kasten auf winzigen Rädern, meist gelbes Kennzeichen; fast nur in Japan zu sehen",
    "cats": [
     "Honda N-Box (1st generation)"
    ],
@@ -1247,6 +1364,7 @@
    "t": 2024,
    "r": "FR",
    "tell": "Rear-engined small hatch, round lights",
+   "tell_de": "Kleinwagen mit Heckmotor und Schrägheck, runde Scheinwerfer",
    "cats": [
     "Renault Twingo III"
    ]
@@ -1257,7 +1375,8 @@
    "f": 1993,
    "t": 2000,
    "r": "BE",
-   "tell": "Rounded 90s family car"
+   "tell": "Rounded 90s family car",
+   "tell_de": "Rundliches Familienauto der 90er"
   },
   {
    "n": "Peugeot 306",
@@ -1266,6 +1385,7 @@
    "t": 2002,
    "r": "FR",
    "tell": "Mid-90s rounded French",
+   "tell_de": "Rundlicher Franzose der mittleren 90er",
    "cats": [
     "Peugeot 306"
    ]
@@ -1276,7 +1396,8 @@
    "f": 1995,
    "t": 2003,
    "r": "DE",
-   "tell": "Four oval headlights"
+   "tell": "Four oval headlights",
+   "tell_de": "Vier ovale Scheinwerfer"
   },
   {
    "n": "Toyota Prius (1st gen)",
@@ -1285,6 +1406,7 @@
    "t": 2003,
    "r": "JP",
    "tell": "Small hybrid saloon",
+   "tell_de": "Kleine Hybrid-Limousine",
    "cats": [
     "Toyota Prius (XW10)"
    ]
@@ -1295,7 +1417,8 @@
    "f": 1997,
    "t": 2006,
    "r": "DE",
-   "tell": "Clean round arc roof, blue-lit dash"
+   "tell": "Clean round arc roof, blue-lit dash",
+   "tell_de": "Klarer runder Dachbogen, blau beleuchtete Instrumente"
   },
   {
    "n": "Volkswagen New Beetle",
@@ -1304,6 +1427,7 @@
    "t": 2011,
    "r": "DE",
    "tell": "Retro bubble",
+   "tell_de": "Rundlicher Retro-Käfer",
    "cats": [
     "Volkswagen New Beetle"
    ]
@@ -1315,6 +1439,7 @@
    "t": 2012,
    "r": "FR",
    "tell": "Cat-eye headlights; Iran/South America later",
+   "tell_de": "Katzenaugen-Scheinwerfer; später Iran/Südamerika",
    "cats": [
     "Peugeot 206"
    ]
@@ -1325,7 +1450,8 @@
    "f": 1998,
    "t": 2004,
    "r": "US",
-   "tell": "New edge design, triangular lights"
+   "tell": "New edge design, triangular lights",
+   "tell_de": "New-Edge-Design, dreieckige Scheinwerfer"
   },
   {
    "n": "Smart Fortwo (3rd gen)",
@@ -1334,6 +1460,7 @@
    "t": 2024,
    "r": "DE",
    "tell": "Two-seat city car, wider than the 1998 original",
+   "tell_de": "Zweisitziges Stadtauto, breiter als das Original von 1998",
    "cats": [
     "Smart Fortwo (3rd gen)"
    ]
@@ -1345,6 +1472,7 @@
    "t": 2010,
    "r": "US",
    "tell": "Retro 30s-style hatch",
+   "tell_de": "Retro-Schrägheck im Stil der 30er",
    "cats": [
     "Chrysler PT Cruiser"
    ]
@@ -1356,6 +1484,7 @@
    "t": 2021,
    "r": "JP",
    "tell": "Low and sharp, sloping coupé roof, C-shaped tail lamps",
+   "tell_de": "Flach und scharf gezeichnet, abfallendes Coupédach, C-förmige Rückleuchten",
    "cats": [
     "Honda Civic (2015)"
    ]
@@ -1367,6 +1496,7 @@
    "t": null,
    "r": "JP",
    "tell": "Tall pick-up, slim lamps joined to the grille; Africa, Middle East, Southeast Asia, Latin America",
+   "tell_de": "Hoher Pick-up, schmale Scheinwerfer mit dem Kühlergrill verbunden; Afrika, Naher Osten, Südostasien, Lateinamerika",
    "cats": [
     "Toyota HiLux (AN120/AN130, 2015)"
    ],
@@ -1379,6 +1509,7 @@
    "t": 2025,
    "r": "JP",
    "tell": "Angular SUV with cut-off wheel arches and a wide, dark grille",
+   "tell_de": "Kantiger SUV mit abgeschrägten Radläufen und breitem, dunklem Kühlergrill",
    "cats": [
     "Toyota RAV4 (XA50)"
    ],
@@ -1391,6 +1522,7 @@
    "t": null,
    "r": "RO",
    "tell": "Small hatchback with Y-shaped daytime lights and wide rear wings; the Stepway has grey plastic arches",
+   "tell_de": "Kleinwagen mit Y-förmigem Tagfahrlicht und breiten hinteren Kotflügeln; der Stepway hat graue Radläufe aus Kunststoff",
    "cats": [
     "Dacia Sandero III"
    ],
@@ -1403,6 +1535,7 @@
    "t": null,
    "r": "CN",
    "tell": "Smooth mid-size SUV, light bar across the back; very common in China",
+   "tell_de": "Glattflächiger mittelgroßer SUV, durchgehendes Leuchtband am Heck; in China sehr häufig",
    "cats": [
     "BYD Song Plus"
    ]
@@ -1414,6 +1547,7 @@
    "t": null,
    "r": "UK",
    "tell": "Latest retro Mini; the BMW Mini started in 2001",
+   "tell_de": "Neuester Retro-Mini; der BMW-Mini startete 2001",
    "cats": [
     "Mini Hatch (J01)"
    ]
@@ -1425,6 +1559,7 @@
    "t": 2008,
    "r": "FR",
    "tell": "Tall rounded hatch",
+   "tell_de": "Hoher rundlicher Wagen mit Schrägheck",
    "cats": [
     "Peugeot 307"
    ]
@@ -1436,6 +1571,7 @@
    "t": 2009,
    "r": "US",
    "tell": "Huge boxy 2000s SUV",
+   "tell_de": "Riesiger kantiger SUV der 2000er",
    "cats": [
     "Hummer H2"
    ]
@@ -1447,6 +1583,7 @@
    "t": 2009,
    "r": "JP",
    "tell": "Wedge hybrid hatch, Uber/taxi",
+   "tell_de": "Keilförmiger Hybrid mit Schrägheck, Uber/Taxi",
    "cats": [
     "Toyota Prius (XW20)"
    ]
@@ -1457,7 +1594,8 @@
    "f": 2003,
    "t": 2009,
    "r": "DE",
-   "tell": "Round tail-lights, chrome grille on later ones"
+   "tell": "Round tail-lights, chrome grille on later ones",
+   "tell_de": "Runde Rückleuchten, später Kühlergrill mit Chrom"
   },
   {
    "n": "Dacia Logan (3rd gen)",
@@ -1466,6 +1604,7 @@
    "t": null,
    "r": "RO",
    "tell": "Budget saloon with Y-shaped LED lights; the boxy 2004 Logan was everywhere in Eastern Europe",
+   "tell_de": "Billige Limousine mit Y-förmigen LED-Leuchten; der kastige Logan von 2004 war in Osteuropa überall",
    "cats": [
     "Dacia Logan III"
    ]
@@ -1477,6 +1616,7 @@
    "t": 2025,
    "r": "US",
    "tell": "Smooth late-2010s hatch",
+   "tell_de": "Glattflächiges Schrägheck der späten 2010er",
    "cats": [
     "Ford Focus Mk IV"
    ]
@@ -1488,6 +1628,7 @@
    "t": null,
    "r": "DE",
    "tell": "Black 'Vizor' front, 2020s Opel",
+   "tell_de": "Schwarze ‚Vizor‘-Front, Opel der 2020er",
    "cats": [
     "Opel Astra L"
    ]
@@ -1499,6 +1640,7 @@
    "t": 2012,
    "r": "FR",
    "tell": "Big 'mouth' grille",
+   "tell_de": "Großer ‚Mund‘ als Kühlergrill",
    "cats": [
     "Peugeot 207"
    ]
@@ -1509,7 +1651,8 @@
    "f": 2007,
    "t": 2025,
    "r": "IT",
-   "tell": "Retro modern 500"
+   "tell": "Retro modern 500",
+   "tell_de": "Moderner 500 im Retro-Look"
   },
   {
    "n": "Tata Nano",
@@ -1518,6 +1661,7 @@
    "t": 2018,
    "r": "IN",
    "tell": "Tiny Indian car",
+   "tell_de": "Winziges indisches Auto",
    "cats": [
     "Tata Nano"
    ]
@@ -1528,7 +1672,8 @@
    "f": 2008,
    "t": 2012,
    "r": "DE",
-   "tell": "Horizontal slim grille"
+   "tell": "Horizontal slim grille",
+   "tell_de": "Schmaler waagerechter Kühlergrill"
   },
   {
    "n": "Ford Fiesta (6th gen)",
@@ -1536,7 +1681,8 @@
    "f": 2008,
    "t": 2017,
    "r": "US",
-   "tell": "Kinetic design"
+   "tell": "Kinetic design",
+   "tell_de": "Kinetic Design"
   },
   {
    "n": "Toyota Prius (3rd gen)",
@@ -1545,6 +1691,7 @@
    "t": 2015,
    "r": "JP",
    "tell": "Most common hybrid taxi of the 2010s",
+   "tell_de": "Häufigstes Hybrid-Taxi der 2010er",
    "cats": [
     "Toyota Prius (XW30)"
    ]
@@ -1556,6 +1703,7 @@
    "t": 2025,
    "r": "JP",
    "tell": "Common EV in Norway/Japan",
+   "tell_de": "Häufiges E-Auto in Norwegen/Japan",
    "cats": [
     "Nissan Leaf (ZE1)"
    ],
@@ -1568,6 +1716,7 @@
    "t": null,
    "r": "RO",
    "tell": "Boxy budget SUV; earlier Dusters (2010+) everywhere in Eastern Europe",
+   "tell_de": "Kantiger Billig-SUV; frühere Duster (ab 2010) in Osteuropa überall",
    "cats": [
     "Dacia Duster III"
    ]
@@ -1579,6 +1728,7 @@
    "t": null,
    "r": "JP",
    "tell": "Round headlights low, slim lights on top",
+   "tell_de": "Runde Scheinwerfer unten, schmale Leuchten oben",
    "cats": [
     "Nissan Juke (F16)"
    ]
@@ -1590,6 +1740,7 @@
    "t": null,
    "r": "UK",
    "tell": "Coupe-like SUV, flush door handles",
+   "tell_de": "Coupéhafter SUV, bündige Türgriffe",
    "cats": [
     "Range Rover Evoque (L551)"
    ]
@@ -1601,6 +1752,7 @@
    "t": 2026,
    "r": "US",
    "tell": "Smooth nose; grille-less after 2016",
+   "tell_de": "Glatte Front; nach 2016 ohne Kühlergrill",
    "cats": [
     "Tesla Model S"
    ]
@@ -1611,7 +1763,8 @@
    "f": 2012,
    "t": 2019,
    "r": "DE",
-   "tell": "Sharp crease, LED lights on later"
+   "tell": "Sharp crease, LED lights on later",
+   "tell_de": "Scharfe Seitenlinie, später LED-Scheinwerfer"
   },
   {
    "n": "Renault Zoe",
@@ -1620,6 +1773,7 @@
    "t": 2024,
    "r": "FR",
    "tell": "Small French EV",
+   "tell_de": "Kleines französisches E-Auto",
    "cats": [
     "Renault Zoe"
    ]
@@ -1631,6 +1785,7 @@
    "t": null,
    "r": "US",
    "tell": "Boxy small Jeep",
+   "tell_de": "Kleiner kantiger Jeep",
    "cats": [
     "Jeep Renegade"
    ]
@@ -1642,6 +1797,7 @@
    "t": null,
    "r": "JP",
    "tell": "Angular coupe crossover",
+   "tell_de": "Kantiger Coupé-Crossover",
    "cats": [
     "Toyota C-HR"
    ]
@@ -1653,6 +1809,7 @@
    "t": null,
    "r": "US",
    "tell": "Everywhere from ~2019",
+   "tell_de": "Ab ~2019 überall",
    "cats": [
     "Tesla Model 3"
    ]
@@ -1664,6 +1821,7 @@
    "t": null,
    "r": "DE",
    "tell": "VW EV hatch, no grille",
+   "tell_de": "VW-E-Auto mit Schrägheck, kein Kühlergrill",
    "cats": [
     "Volkswagen ID.3"
    ]
@@ -1674,7 +1832,8 @@
    "f": 2019,
    "t": null,
    "r": "DE",
-   "tell": "Slim LED light bar"
+   "tell": "Slim LED light bar",
+   "tell_de": "Schmales LED-Leuchtband"
   },
   {
    "n": "Peugeot 208 (2nd gen)",
@@ -1683,6 +1842,7 @@
    "t": null,
    "r": "FR",
    "tell": "Fang LED daytime lights",
+   "tell_de": "LED-Tagfahrlicht wie Reißzähne",
    "cats": [
     "Peugeot 208 B"
    ]
@@ -1694,6 +1854,7 @@
    "t": null,
    "r": "US",
    "tell": "Best-selling car in the world 2023",
+   "tell_de": "Meistverkauftes Auto der Welt 2023",
    "cats": [
     "Tesla Model Y"
    ]
@@ -1705,6 +1866,7 @@
    "t": null,
    "r": "US",
    "tell": "EV crossover with Mustang lights",
+   "tell_de": "E-Crossover mit Mustang-Leuchten",
    "cats": [
     "Ford Mustang Mach-E"
    ]
@@ -1715,7 +1877,8 @@
    "f": 2020,
    "t": null,
    "r": "SE",
-   "tell": "Frameless EV fastback",
+   "tell": "EV fastback with frameless mirrors",
+   "tell_de": "Elektrisches Fließheck mit rahmenlosen Spiegeln",
    "cats": [
     "Polestar 2"
    ]
@@ -1727,6 +1890,7 @@
    "t": null,
    "r": "KR",
    "tell": "Pixel lights, retro hatch",
+   "tell_de": "Pixel-Leuchten, Retro-Schrägheck",
    "cats": [
     "Hyundai Ioniq 5"
    ]
@@ -1738,6 +1902,7 @@
    "t": null,
    "r": "KR",
    "tell": "Low EV crossover",
+   "tell_de": "Flacher E-Crossover",
    "cats": [
     "Kia EV6"
    ]
@@ -1749,6 +1914,7 @@
    "t": null,
    "r": "RO",
    "tell": "Budget tiny EV",
+   "tell_de": "Winziges Billig-E-Auto",
    "cats": [
     "Dacia Spring"
    ]
@@ -1760,6 +1926,7 @@
    "t": null,
    "r": "CN",
    "tell": "Chinese EV, Europe/Asia from 2022",
+   "tell_de": "Chinesisches E-Auto, Europa/Asien ab 2022",
    "cats": [
     "BYD Atto 3"
    ]
@@ -1771,6 +1938,7 @@
    "t": null,
    "r": "CN",
    "tell": "Chinese-built EV hatch",
+   "tell_de": "In China gebautes E-Auto mit Schrägheck",
    "cats": [
     "MG4 EV"
    ]
@@ -1782,6 +1950,7 @@
    "t": null,
    "r": "US",
    "tell": "Stainless steel wedge",
+   "tell_de": "Keil aus Edelstahl",
    "cats": [
     "Tesla Cybertruck"
    ]
