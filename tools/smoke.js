@@ -112,6 +112,26 @@ async function playToEnd(p, hash, answer) {
     if (!(cities > 30 && tram >= 1 && tram < cities)) throw new Error(`places: ${cities} cities, ${tram} for "tram"`);
   });
 
+  await check('Full round: five different checked photos, credited to their source', async () => {
+    const png = Buffer.from(PIXEL.split(',')[1], 'base64');
+    await ctx.route(/pastvu\.com|wikimedia\.org/, r => r.fulfill({ contentType: 'image/png', body: png }));
+    const seen = new Set();
+    await p.goto(BASE + '#/play/round?n=5');
+    for (let i = 0; i < 5; i++) {
+      await p.waitForSelector('#go', { timeout: 20000 });
+      seen.add(await p.$eval('.media img', im => im.src));
+      await p.evaluate(() => { const b = document.querySelector('#go'); b.disabled = false; b.click(); });
+      if (!(await p.$('#reveal .reveal'))) { await p.click('#map, .leaflet-container'); await p.click('#go'); }
+      await p.waitForSelector('#next', { timeout: 5000 });
+      const href = await p.$eval('.credits a', a => a.href);
+      if (!/^https:\/\/(pastvu\.com\/p\/\d+|commons\.wikimedia\.org|www\.loc\.gov|.*europeana)/.test(href)) throw new Error('no source link: ' + href);
+      await p.click('#next');
+    }
+    if (seen.size !== 5) throw new Error(`only ${seen.size} different photos`);
+    await p.waitForSelector('.result');
+    if (!(await p.$('.foot a[href="https://pastvu.com"]'))) throw new Error('no PastVu notice');
+  });
+
   await check('German interface', async () => {
     await p.evaluate(() => localStorage.setItem('tt_lang', 'de'));
     await p.reload();

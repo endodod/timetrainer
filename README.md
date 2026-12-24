@@ -6,7 +6,7 @@ Picture-based training for **TimeGuessr** (1900–today), made for practising 2v
 
 | Mode | What you see | What you answer |
 |---|---|---|
-| 🌍 Full round | One everyday photo taken in a given year, from real photo archives (see [Photo sources](#photo-sources)): US photos mostly from the Library of Congress, European ones mostly from Europeana's photo archives, the rest of the world from Wikimedia Commons "*year* in *country*" categories. 59 countries and former states (Soviet Union, Yugoslavia, Czechoslovakia, Russian Empire…), 1900 to last year | **Year and place**, like a real TimeGuessr round: drag the time scale and drop a pin. Scored like TimeGuessr, up to 5,000 + 5,000 per round (5 rounds = 50,000). Geotagged photos are scored to the exact spot; US photos to their city (big cities) or state; otherwise anywhere in the country counts as the right place |
+| 🌍 Full round | One everyday photo that was looked at first and has clues for both its year and its place (`data/checked.json`), 1900 to last year. Photos up to 2000 come mostly from PastVu, later ones from Wikimedia Commons (see [Growing the Full round](#growing-the-full-round)) | **Year and place**, like a real TimeGuessr round: drag the time scale and drop a pin. Scored like TimeGuessr, up to 5,000 + 5,000 per round (5 rounds = 50,000). Geotagged photos are scored to the exact spot; US photos to their city (big cities) or state; otherwise anywhere in the country counts as the right place |
 | 🚗 Cars | Photo of a car model (143 everyday models, 1901–2024, incl. Eastern Bloc, Latin America, India) | Launch year (slider) |
 | 👗 Outfits | Thousands of pictures from the Commons *Fashion in 1900 … Fashion in 2025* categories (exact year), or the classic Wikipedia *fashion by decade* set; optional era focus (1900–1945, 1945–1980, 1980–2000, 2000–today) | Year (slider; narrowed to the decade when focusing), from the exact-year set, the classic set or both mixed (default) |
 | 🔤 Languages | Street signs in 54 languages: Spain vs Latin America, Portugal vs Brazil, Nordic, Baltic, Cyrillic, Central/Eastern Europe, East/South/Southeast Asia, Middle East | Mixed (default), language (4 choices from the same family), or **type the language name**: right variant 1000, right language but wrong variant (e.g. Spain vs Latin America) 700, same family 250; aliases and small typos accepted |
@@ -75,8 +75,8 @@ your browser. If nothing loads, check that an ad/privacy blocker isn't blocking 
 
 ## Photo sources
 
-The year-and-place modes (🌍 Full round, 🎞️ Era mix) use photos that were taken in that year, from free archives that
-need no sign-up and allow requests from the browser:
+🎞️ Era mix uses photos that were taken in that year, from free archives that need no sign-up and allow requests from the
+browser:
 
 | Source | What it has | How it's used |
 |---|---|---|
@@ -92,6 +92,24 @@ per-year archive counts are cached in your browser for 30 days.
 The Europeana Search API uses its public demo key (`api2demo`) out of the box. If the site gets a lot of use, get a free
 personal key at <https://pro.europeana.eu/page/get-api> and set it in `js/sources.js` (or, for one browser,
 `localStorage.setItem('tt_eu_key', 'YOUR_KEY')`). Archives are listed in `EU_ARCHIVES` in `js/sources.js`.
+
+## Growing the Full round
+
+Full rounds only play checked photos. `tools/round_pics.py` finds candidates where the collection is thinnest (region and
+decade), puts 12 on a sheet with their answers, and remembers what was kept or rejected, so no photo is looked at twice:
+
+```bash
+python3 tools/round_pics.py status              # checked photos per region and decade
+python3 tools/round_pics.py collect 72          # new batch in tools/.cache/round/bNNN/ (stops after 90 seconds)
+python3 tools/round_pics.py keep b001 2,5,9-12  # keep these, reject the rest, rebuild the bundle
+```
+
+Keep a photo only if it is sharp, shows something that dates it (cars, clothes, shops, street furniture) and something that
+places it (signs, plates, architecture, a landmark), and doesn't print its own year or place as a caption.
+
+[PastVu](https://pastvu.com) photos have no open licence. The site loads them straight from PastVu (never copy one into the
+repo), leaves the watermark on, credits each one with a link to its PastVu page and names PastVu in the footer. To take one
+out, delete its line from `data/checked.json` and rebuild the bundle.
 
 ## Editing content
 

@@ -374,7 +374,7 @@
   const checkedFor = (mode, id) => (checked[mode] || []).filter(x => x.id === id && !Wiki.blocked(x.img)).map(x => x.img);
   const checkedBoost = (mode, id) => checkedFor(mode, id).length ? 4 : 1;
   const checkedOr = (rng, mode, id, live) => { const list = checkedFor(mode, id); return list.length ? pick(rng, list) : live(); };
-  // Modes without items (Full round, Era mix, Outfits): a checked picture for most rounds, when one matches the focus.
+  // Modes without items (Era mix, Outfits): a checked picture for most rounds, when one matches the focus.
   function checkedRound(rng, mode, ok) {
     const list = (checked[mode] || []).filter(x => ok(x) && !Wiki.blocked(x.img));
     return list.length && rng() < 0.7 ? pick(rng, list) : null;
@@ -498,7 +498,7 @@
   const ERA_COUNTRIES = ['Germany', 'France', 'the United Kingdom', 'Italy', 'Japan', 'the Netherlands', 'Spain', 'Sweden', 'Poland', 'Brazil', 'India', 'Australia', 'Canada', 'Mexico', 'Turkey', 'China', 'Egypt', 'Argentina', 'the United States', 'the Soviet Union'];
   const ERA_BAD = /\bmap\b|maps|coat.of.arms|flag|logo|diagram|chart|stamp|coin|banknote|document|letter|newspaper|poster|painting|drawing|scan|signature|seal|sketch|\bplan\b|cover|\bpage\b|certificate|ticket|postcard|\.svg|\.tif/i;
   const eraOk = y => im => /\.(jpe?g|png)$/i.test(im.file) && !ERA_BAD.test(im.file + ' ' + (im.desc || '')) && (!im.year || im.year === y);
-  /* Full rounds: a photo from "<year> in <country>" on Commons. Each place: Commons name, label, centre where
+  /* Places of Full round photos (regions for the focus menu; tools/add_checked.py reads all three tables). Each place: Commons name, label, centre where
    * most photos are taken, km radius of "anywhere in the country" (used when the photo has no coordinates),
    * region, weight (how often TimeGuessr-like photo pools show it), years the name applies. */
   const ROUND_PLACES = [
@@ -556,50 +556,7 @@
     'south carolina': [33.9, -80.9, 160], 'south dakota': [44.2, -99.7, 230], tennessee: [35.9, -86.4, 200], texas: [31.0, -97.5, 450], utah: [40.2, -111.8, 250],
     vermont: [44.2, -72.7, 90], virginia: [37.8, -77.9, 200], 'washington (state)': [47.4, -121.6, 250], 'west virginia': [38.6, -80.6, 140], wisconsin: [43.9, -89.4, 220], wyoming: [42.9, -107.5, 270],
   };
-  const titleCase = s => String(s || '').replace(/\s*\((state|d\.c\.)\)$/i, m => /d\.c/i.test(m) ? ', D.C.' : '').replace(/\b\w/g, c => c.toUpperCase());
-  function usPlace(img, pl) {
-    const c = US_CITIES[img.city + '|' + img.state], st = US_STATES[img.state];
-    if (c) return Object.assign({}, pl, { n: `${titleCase(img.city)}, ${pl.n}`, lat: c[0], lon: c[1], r: c[2] });
-    if (st) return Object.assign({}, pl, { n: `${titleCase(img.state)}, ${pl.n}`, lat: st[0], lon: st[1], r: st[2] });
-    return pl;
-  }
-  // Which archives cover a place, in the order to try them: the photo archives first, Commons as the fallback.
   const wikiDown = () => Wiki.health.fails >= 2;
-  const hasArchive = pl => pl.n === 'United States' || Sources.euCountries.includes(pl.n);
-  function roundSources(pl, r) {
-    const order = pl.n === 'United States' ? (r < 0.75 ? ['loc', 'commons'] : ['commons', 'loc'])
-      : Sources.euCountries.includes(pl.n) ? (r < 0.65 ? ['eu', 'commons'] : ['commons', 'eu']) : ['commons'];
-    return wikiDown() ? order.filter(x => x !== 'commons') : order; // Commons busy or rate-limited: the archives carry on alone
-  }
-  /* One photo of year y in a random country (several tries: small countries have empty years). US photos come
-   * mostly from the Library of Congress, European ones mostly from Europeana's photo archives, the rest of the
-   * world from the Commons "<year> in <country>" categories. */
-  async function roundPic(rng, y, region) {
-    let pool = ROUND_PLACES.filter(x => y >= x.from && y <= x.to && (!region || x.g === region) && (!wikiDown() || hasArchive(x)));
-    for (let i = 0; i < 3 && pool.length; i++) {
-      const pl = weightedPick(rng, pool, x => x.w); pool = pool.filter(x => x !== pl);
-      // Drawn before any network call, so challenge links stay identical.
-      const geoOk = rng(), which = rng(), order = roundSources(pl, rng()), rr = [rng(), rng(), rng(), rng()];
-      for (const src of order) {
-        if (src === 'loc') {
-          let res = await Sources.locYear(y, 1 + Math.floor(rr[0] * 6), { us: true });
-          if (!res.list.length) res = await Sources.locYear(y, 1, { us: true });
-          if (res.list.length) { const img = res.list[Math.floor(which * res.list.length)]; return { img, pl: usPlace(img, pl) }; }
-        } else if (src === 'eu') {
-          const img = await Sources.euPick(rr, y, pl.n);
-          if (img) return { img: img.lat != null && km(img, pl) > pl.r * 2.5 + 600 ? Object.assign({}, img, { lat: null, lon: null }) : img, pl };
-        } else {
-          const list = (await Wiki.category(`${y} in ${pl.cat}`, { pages: 1, sub: 3 })).filter(eraOk(y));
-          if (!list.length) continue;
-          // Prefer geotagged photos (exact spot known); ignore coordinates far outside the country (wrong tags).
-          const geo = list.filter(im => im.lat != null && km(im, pl) <= pl.r * 2.5 + 600);
-          const from = geo.length && geoOk < 0.75 ? geo : list;
-          return { img: from[Math.floor(which * from.length)], pl };
-        }
-      }
-    }
-    return null;
-  }
   async function eraPics(rng, y, n) {
     const out = [], seen = new Set();
     const take = (list, k) => {
@@ -627,6 +584,12 @@
     }
     return out;
   }
+  // Full rounds only play checked photos (data/checked.json, grown with tools/round_pics.py). A focus shows up once it fills a game.
+  const roundKey = img => 'round:' + (img.link || img.file || img.src);
+  const ROUND_FILTERS = DEC_FILTERS.concat(ROUND_REGIONS.map(g => ({ id: 'g:' + g, label: `Whole century: ${g} only` }))).filter(({ id }) => {
+    const ys = yearSpan(id);
+    return id === 'all' || (checked.round || []).filter(x => id.startsWith('g:') ? x.pl.g === id.slice(2) : x.y >= ys[0] && x.y <= ys[ys.length - 1]).length >= 5;
+  });
   /* A Full round question for one photo. Also used to rebuild a photo from the missed-photos pile, so it
    * needs nothing but the year, the photo and its place. */
   function roundQ(y, img, pl, filter) {
@@ -636,7 +599,7 @@
       ${picDesc(img) ? `<p class="thispic"><b>This picture:</b> ${esc(picDesc(img))}</p>` : ''}
       <p class="sub">Scored like TimeGuessr: the year is worth 5,000 (about 4,500 at 4 years off, 2,500 at 12, 1,000 at 24) and the place 5,000 (about 4,600 at 100 km, 3,000 at 1,000 km, 1,750 at 2,000 km).</p>
       ${why(y, y, ['photo', 'people', 'street', 'cars', 'tech', 'build'])}`;
-    return Object.assign({ key: 'round:' + y, label: `${y} · ${pl.n}`, media: figure(img, 'a photo'), img, prompt: 'When and where was this photo taken?', kind: 'full',
+    return Object.assign({ key: roundKey(img), label: `${y} · ${pl.n}`, media: figure(img, 'a photo'), img, prompt: 'When and where was this photo taken?', kind: 'full',
       f: y, t: y, place: pl.n, lat: truth.lat, lon: truth.lon, r: truth.r, reveal,
       photo: { m: 'round', y, pl: { n: pl.n, lat: pl.lat, lon: pl.lon, r: pl.r, g: pl.g }, img } }, sliderFor(filter));
   }
@@ -689,16 +652,19 @@
     },
     round: {
       icon: '🌍', title: 'Full round', hue: 200, cover: 'Times Square', noLearn: true, max: 10000, rounds: '5', archives: true,
-      blurb: 'The real thing: one everyday photo from anywhere in the world, 1900 to today, from real photo archives (Library of Congress, European national and local archives via Europeana, Wikimedia Commons). Guess the year AND drop a pin, scored like TimeGuessr (up to 5,000 + 5,000 per round).',
+      blurb: 'The real thing: one everyday photo from anywhere in the world, 1900 to today. Every photo was checked first: it has clues for both the year and the place. Photos up to 2000 come mostly from PastVu (pastvu.com), later ones from Wikimedia Commons. Guess the year AND drop a pin, scored like TimeGuessr (up to 5,000 + 5,000 per round).',
       types: [{ id: 'full', label: 'Year + place (TimeGuessr scoring)' }],
-      filters: DEC_FILTERS.concat(ROUND_REGIONS.map(g => ({ id: 'g:' + g, label: `Whole century: ${g} only` }))),
+      filters: ROUND_FILTERS,
       async question(rng, s, weight) {
         const f = s.filter || 'all', region = f.startsWith('g:') ? f.slice(2) : null;
-        const span = yearSpan(f), ck = checkedRound(rng, 'round', x => x.y >= span[0] && x.y <= span[span.length - 1] && (!region || x.pl.g === region));
-        if (ck) return roundQ(ck.y, ck.img, ck.pl, f);
-        const y = weightedPick(rng, span, yy => weight('round:' + yy));
-        const r = await roundPic(rng, y, region);
-        return r ? roundQ(y, r.img, r.pl, f) : null;
+        const span = yearSpan(f), all = (checked.round || []).filter(x => !Wiki.blocked(x.img));
+        let pool = all.filter(x => x.y >= span[0] && x.y <= span[span.length - 1] && (!region || x.pl.g === region));
+        if (!pool.length) pool = all; // an old link to a focus that has no photos
+        // Every decade comes up equally often, however many photos it has.
+        const dec = y => Math.floor(y / 10), per = {};
+        pool.forEach(x => { per[dec(x.y)] = (per[dec(x.y)] || 0) + 1; });
+        const x = weightedPick(rng, pool, e => weight(roundKey(e.img)) / per[dec(e.y)]);
+        return roundQ(x.y, x.img, x.pl, f);
       }
     },
     cars: {
