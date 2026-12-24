@@ -378,7 +378,7 @@
   // Modes without items (Era mix, Outfits): a checked picture for most rounds, when one matches the focus.
   function checkedRound(rng, mode, ok) {
     const list = (checked[mode] || []).filter(x => ok(x) && !Wiki.blocked(x.img));
-    return list.length && rng() < 0.7 ? pick(rng, list) : null;
+    return list.length && (rng() < 0.7 || Wiki.health.fails >= 2) ? pick(rng, list) : null;
   }
   // Pictures of one everyday building type: its Wikipedia article plus its Commons categories (and a few of their subcategories).
   async function housePics(h) {
@@ -1221,12 +1221,13 @@
     const prev = g.making || Promise.resolve();
     const job = prev.then(async () => {
       Wiki.health.fails = 0; Sources.health.fails = 0;
-      const down = () => g.m.archives ? Wiki.health.fails >= 2 && Sources.health.fails >= 3 : Wiki.health.fails >= ((checked[g.id] || []).length ? 4 : 2); // checked pictures need no lookup, so go on with those
+      const useChecked = (checked[g.id] || []).length > 0; let nulls = 0; // checked pictures need no lookup, so go on with those for a few tries
+      const down = () => g.m.archives && !useChecked ? Wiki.health.fails >= 2 && Sources.health.fails >= 3 : Wiki.health.fails >= 2 && (!useChecked || nulls >= 4);
       for (let i = 0; i < 16 && !down(); i++) {
         if (game !== g) return null;
         let qn = null;
         try { qn = await g.m.question.call(g.m, g.rng, g.s, g.weight); } catch (e) { console.warn(e); }
-        if (!qn) continue;
+        if (!qn) { nulls++; continue; }
         // No item or picture twice in one game: the same thing asked another way ("Churchill" and "Churchill (when)")
         // counts as a repeat. Once the pool runs dry, start over.
         // Pictures you reported don't come back (except in challenge games, which must stay the same for both players).
