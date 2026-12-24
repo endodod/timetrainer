@@ -52,6 +52,7 @@ Picture-based training for **TimeGuessr** (1900–today), made for practising 2v
 * **Zoom:** in a Full round, zoom into the photo with the mouse wheel, a pinch or the +/− buttons, and drag to look around.
 * **🚩 Report picture:** after any round, report a picture that doesn't fit the mode, doesn't show the item, or has a wrong year or place. It is hidden for you at once
   (not in challenge games) and a pre-filled GitHub issue with the label `report` opens, to be reviewed in the repository's Issues tab.
+  To resolve one, add the picture to `data/blocked.json` and rebuild the bundle: it then disappears for everyone, in every mode.
 * **Timer:** optional 60 / 30 / 15 s per round, to practise under ranked pressure.
 * **Weak spots:** items you miss come back more often (stored in your browser).
 * **📌 Missed photos:** every Full round or Era mix photo you score badly on (under 6,000 of 10,000, or 4+ years off in Era mix) goes

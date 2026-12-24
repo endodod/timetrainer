@@ -436,6 +436,13 @@ def check_offline(D):
                     pl = x.get("pl") or {}
                     need(w, pl, ["n", "g"])
                     latlon(w, pl.get("lat"), pl.get("lon"))
+    # ---- reported pictures that are never shown
+    if "blocked" in D:
+        unique("blocked.json", D["blocked"].get("items", []), lambda x: str(x.get("file")).replace("_", " "), "file")
+        for x in D["blocked"].get("items", []):
+            need(f"blocked.json · {x.get('file')}", x, ["file", "why"])
+            if not re.match(r"File:|https://", str(x.get("file"))):
+                err(f"blocked.json · {x.get('file')}", "file should be 'File:…' or the photo's https:// link")
 
     # ---- the bundle the site actually loads
     try:

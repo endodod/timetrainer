@@ -254,6 +254,8 @@
   }
   // Pictures of one item: its Wikipedia lead photo first, then its Commons categories (and up to 3 subcategories each).
   const ITEM_BAD = /statue|monument|memorial|grave|tomb|signature|stamp|coin|banknote|medal|plaque|bust\b|mural|graffiti|painting|drawing|caricature|cartoon|poster|map\b|diagram|logo|flag|coat.of.arms|interior|museum/i;
+  // A person's categories (and their subcategories) also hold protests against them and their seals.
+  const PERSON_BAD = new RegExp(ITEM_BAD.source + "|\\bseals?\\b|protest|demonstrators|women[’']?s.march", 'i');
   // Commons categories to draw extra pictures from: the item's own list, else the category named like its article
   // (Commons mostly uses the same names: "Ford Model T", "Berlin Wall", "Commodore 64"…).
   // A person's years in power, with a second term when there was one ("2017–2021 and 2025–today").
@@ -369,12 +371,12 @@
   /* Checked pictures (data/checked.json): each one was looked at and confirmed to show its item and fit its mode.
    * Items that have some come up more often and only use those; everything else is still looked up live. */
   const checked = D.checked || {};
-  const checkedFor = (mode, id) => (checked[mode] || []).filter(x => x.id === id).map(x => x.img);
+  const checkedFor = (mode, id) => (checked[mode] || []).filter(x => x.id === id && !Wiki.blocked(x.img)).map(x => x.img);
   const checkedBoost = (mode, id) => checkedFor(mode, id).length ? 4 : 1;
   const checkedOr = (rng, mode, id, live) => { const list = checkedFor(mode, id); return list.length ? pick(rng, list) : live(); };
   // Modes without items (Full round, Era mix, Outfits): a checked picture for most rounds, when one matches the focus.
   function checkedRound(rng, mode, ok) {
-    const list = (checked[mode] || []).filter(ok);
+    const list = (checked[mode] || []).filter(x => ok(x) && !Wiki.blocked(x.img));
     return list.length && rng() < 0.7 ? pick(rng, list) : null;
   }
   // Pictures of one everyday building type: its Wikipedia article plus its Commons categories (and a few of their subcategories).
@@ -849,7 +851,7 @@
           : f.startsWith('k:') ? people.filter(x => x.k === f.slice(2)) : f.startsWith('g:') ? people.filter(x => x.g === f.slice(2)) : people;
         const kp = 'people:' + type + ':';
         const x = weightedPick(rng, pool, y => weight(kp + y.w) * checkedBoost('people', y.w));
-        const img = await checkedOr(rng, 'people', x.w, () => itemPic(rng, x, 0.55, ITEM_BAD));
+        const img = await checkedOr(rng, 'people', x.w, () => itemPic(rng, x, 0.55, PERSON_BAD));
         if (!img) return null;
         const span = personSpan(x);
         const where = (x.places || [x.place]).map(pl => pl[0]).join(' or ');
@@ -1251,6 +1253,7 @@
         // counts as a repeat. Once the pool runs dry, start over.
         // Pictures you reported don't come back (except in challenge games, which must stay the same for both players).
         if (!g.seed && roundImgs(qn).some(isReported)) continue;
+        if (roundImgs(qn).some(Wiki.blocked)) continue; // confirmed reports (data/blocked.json): gone for everyone
         const ids = seenIds(qn);
         if (ids.some(k => g.seen.has(k))) { if (i < 12) continue; g.seen.clear(); }
         // A picture that fails to download (deleted file, blocked host) would leave an empty frame: pick another round.

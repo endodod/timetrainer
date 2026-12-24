@@ -35,7 +35,7 @@ async function collect(mode, want) {
         window.Wiki.health.fails = 0; window.Sources.health.fails = 0;
         const q = await m.question.call(m, rng, { type, filter: 'all' }, k => 1 / (1 + 9 * (used[k] || 0))).catch(() => null);
         const img = q && (q.img || (q.imgs || [])[0]);
-        if (!img || seen.has(img.src)) continue;
+        if (!img || seen.has(img.src) || window.Wiki.blocked(img)) continue;
         seen.add(img.src); used[q.key] = (used[q.key] || 0) + 1;
         if (used[q.key] > perItem && !['round', 'era', 'outfits'].includes(mode)) continue;
         if (!(await loads(img.src))) continue;
