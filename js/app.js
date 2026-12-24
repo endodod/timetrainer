@@ -381,6 +381,14 @@
     const list = (checked[mode] || []).filter(x => ok(x) && !Wiki.blocked(x.img));
     return list.length && (rng() < 0.7 || Wiki.health.fails >= 2) ? pick(rng, list) : null;
   }
+  // Era mix plays from its own checked pictures and those of the Full round: n pictures of one year, null when no year in the focus has that many.
+  function checkedEra(rng, n, ys, weight) {
+    const list = [...(checked.era || []), ...(checked.round || [])].filter(x => x.y >= ys[0] && x.y <= ys[ys.length - 1] && !Wiki.blocked(x.img));
+    const years = groupBy(list, x => x.y).filter(([, l]) => l.length >= n);
+    if (!years.length) return null;
+    const [y, l] = weightedPick(rng, years, ([yy]) => weight('era:' + yy));
+    return { y, imgs: shuffle(rng, l).slice(0, n).map(x => x.img) };
+  }
   // Pictures of one everyday building type: its Wikipedia article plus its Commons categories (and a few of their subcategories).
   async function housePics(h) {
     const [lead, gal, ...cats] = await Promise.all([h.nolead || !h.w ? null : Wiki.lead(h.w), h.w ? Wiki.gallery(h.w) : [],
@@ -997,8 +1005,8 @@
       async question(rng, s, weight) {
         const n = s.type === 'one' ? 1 : s.type === 'four' ? 4 : rng() < 0.5 ? 1 : 4;
         const ys = yearSpan(s.filter);
-        const ck = n === 1 && checkedRound(rng, 'era', x => x.y >= ys[0] && x.y <= ys[ys.length - 1]);
-        if (ck) return eraQ(ck.y, [ck.img], s.filter);
+        const ck = checkedEra(rng, n, ys, weight);
+        if (ck) return eraQ(ck.y, ck.imgs, s.filter);
         const y = weightedPick(rng, ys, yy => weight('era:' + yy));
         const imgs = await eraPics(rng, y, n);
         return imgs.length < n ? null : eraQ(y, imgs, s.filter);
