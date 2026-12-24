@@ -103,6 +103,10 @@ async function playToEnd(p, hash, answer) {
     await p.click('.wm-legend .lchip[data-l="Spanish"]'); await p.click('.wm-legend .lchip[data-l="French"]');
     const fr = await p.$$eval('.wm-row:not([hidden]) .wm-main > b', b => b.map(x => x.textContent));
     if (!fr.includes('Chad')) throw new Error('French does not list Chad: ' + fr.join(', '));
+    await p.click('.wm-modes [data-mode="flags"]'); await p.click('#wmclear'); await p.fill('#wmq', 'Russia');
+    const ru = await p.$$eval('.wm-row:not([hidden]) .wm-main > b', b => b.map(x => x.textContent));
+    if (!(await p.isHidden('#wmlegend')) || ru.join() !== 'Russia') throw new Error('flag map: search for Russia lists ' + ru.join(', '));
+    if (!(await p.evaluate(() => typeof PrintMap === 'function'))) throw new Error('js/printmap.js did not load');
     await p.goto(BASE + '#/sheets/orte');
     const cities = await p.$$eval('.plcity', c => c.length);
     const lonely = await p.$$eval('.plcity', c => c.filter(x => x.querySelectorAll('.plpics .card').length < 2).length);
@@ -115,6 +119,12 @@ async function playToEnd(p, hash, answer) {
     await p.fill('#faq', 'Lillehammer');
     const hits = await p.$$eval('.facard:not([hidden]) h3', h => h.map(x => x.textContent));
     if (hits.length !== 1 || !/Winter/.test(hits[0])) throw new Error('facts search for Lillehammer: ' + hits.join(', '));
+    const groups = await p.$$eval('.faland', l => l.length);
+    const noFlag = await p.$$eval('#fa-colonies .faland img, #fa-multilang .faland img', l => l.filter(i => !/img\/fixed\//.test(i.getAttribute('src'))).map(i => i.nextElementSibling.textContent));
+    if (groups < 20 || noFlag.length) throw new Error(`country lists: ${groups} groups, no local flag for: ${noFlag.join(', ')}`);
+    await p.fill('#faq', 'Gold Coast');
+    const rows = await p.$$eval('.faland li:not([hidden])', l => l.filter(x => x.offsetParent).map(x => x.querySelector('span').textContent));
+    if (rows.join() !== 'Ghana') throw new Error('facts search for Gold Coast: ' + rows.join(', '));
     for (const s of ['kleidung', 'autos']) {
       await p.goto(BASE + '#/sheets/' + s);
       await p.waitForSelector('#ds-2020');
