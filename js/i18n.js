@@ -187,7 +187,14 @@ window.I18N = (function () {
     Mongolia: 'Mongolei', Australia: 'Australien', 'New Zealand': 'Neuseeland', Tuvalu: 'Tuvalu', 'South Africa': 'Südafrika', Kenya: 'Kenia', Nigeria: 'Nigeria',
     Ghana: 'Ghana', Senegal: 'Senegal', Morocco: 'Marokko', Tunisia: 'Tunesien', Egypt: 'Ägypten', Ethiopia: 'Äthiopien', Tanzania: 'Tansania', Uganda: 'Uganda',
     Rwanda: 'Ruanda', Botswana: 'Botswana', Namibia: 'Namibia', Israel: 'Israel', Jordan: 'Jordanien', Lebanon: 'Libanon', 'United Arab Emirates': 'Vereinigte Arabische Emirate',
-    'Saudi Arabia': 'Saudi-Arabien', Qatar: 'Katar', Iran: 'Iran', Iraq: 'Irak'
+    'Saudi Arabia': 'Saudi-Arabien', Qatar: 'Katar', Iran: 'Iran', Iraq: 'Irak',
+    'Vatican City': 'Vatikanstadt', Armenia: 'Armenien', Azerbaijan: 'Aserbaidschan', Jamaica: 'Jamaika', 'Dominican Republic': 'Dominikanische Republik', 'The Bahamas': 'Bahamas', 'Trinidad and Tobago': 'Trinidad und Tobago',
+    'Antigua and Barbuda': 'Antigua und Barbuda', 'Saint Kitts and Nevis': 'St. Kitts und Nevis', 'Saint Lucia': 'St. Lucia', 'Saint Vincent and the Grenadines': 'St. Vincent und die Grenadinen', Cambodia: 'Kambodscha', 'East Timor': 'Osttimor', Fiji: 'Fidschi',
+    Kyrgyzstan: 'Kirgisistan', Maldives: 'Malediven', 'Marshall Islands': 'Marshallinseln', Micronesia: 'Mikronesien', 'North Korea': 'Nordkorea', 'Papua New Guinea': 'Papua-Neuguinea', 'Solomon Islands': 'Salomonen',
+    Tajikistan: 'Tadschikistan', Uzbekistan: 'Usbekistan', Algeria: 'Algerien', Cameroon: 'Kamerun', 'Cape Verde': 'Kap Verde', 'Central African Republic': 'Zentralafrikanische Republik', Chad: 'Tschad',
+    Comoros: 'Komoren', 'Democratic Republic of the Congo': 'DR Kongo', Djibouti: 'Dschibuti', 'Equatorial Guinea': 'Äquatorialguinea', Gabon: 'Gabun', 'Ivory Coast': 'Elfenbeinküste', Libya: 'Libyen',
+    Madagascar: 'Madagaskar', Mauritania: 'Mauretanien', Mozambique: 'Mosambik', Palestine: 'Palästina', 'Republic of the Congo': 'Republik Kongo', 'São Tomé and Príncipe': 'São Tomé und Príncipe', Seychelles: 'Seychellen',
+    'South Sudan': 'Südsudan', Syria: 'Syrien', Yemen: 'Jemen', Zambia: 'Sambia', Zimbabwe: 'Simbabwe'
   };
 
   // t('Round {r}', { r: 3 }): the German text if there is one, with {name} filled in.
