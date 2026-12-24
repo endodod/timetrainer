@@ -168,6 +168,7 @@ async function playToEnd(p, hash, answer) {
     await p.goto(BASE + '#/'); await p.reload();
     const nav = await p.textContent('header nav');
     if (!/Spickzettel/.test(nav)) throw new Error('header is not German: ' + nav);
+    if (!await p.evaluate(() => { const c = window.TT_DATA.cars.items[0]; return c.tell === c.tell_de; })) throw new Error('clue texts are not German');
     await playToEnd(p, '#/play/domains?type=which&filter=all&n=2', p => p.click('.choice'));
     if (!/Nochmal spielen/.test(await p.textContent('.result'))) throw new Error('results screen is not German');
     await p.evaluate(() => localStorage.setItem('tt_lang', 'en'));
