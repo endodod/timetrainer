@@ -366,6 +366,17 @@
   const KIND_ICON = { House: '🏠', Apartments: '🏢', Street: '🛣️' };
   const HOUSE_BAD = /painting|gemälde|interior|kitchen|living.?room|bedroom|bathroom|floor.?plan|\bplan\b|diagram|drawing|sketch|elevation|furniture|chair|table|lamp|portrait|advert|catalog|cover|book|stamp/i;
   const normFile = f => (f || '').replace(/^File:/, '').replace(/_/g, ' ');
+  /* Checked pictures (data/checked.json): each one was looked at and confirmed to show its item and fit its mode.
+   * Items that have some come up more often and only use those; everything else is still looked up live. */
+  const checked = D.checked || {};
+  const checkedFor = (mode, id) => (checked[mode] || []).filter(x => x.id === id).map(x => x.img);
+  const checkedBoost = (mode, id) => checkedFor(mode, id).length ? 4 : 1;
+  const checkedOr = (rng, mode, id, live) => { const list = checkedFor(mode, id); return list.length ? pick(rng, list) : live(); };
+  // Modes without items (Full round, Era mix, Outfits): a checked picture for most rounds, when one matches the focus.
+  function checkedRound(rng, mode, ok) {
+    const list = (checked[mode] || []).filter(ok);
+    return list.length && rng() < 0.7 ? pick(rng, list) : null;
+  }
   // Pictures of one everyday building type: its Wikipedia article plus its Commons categories (and a few of their subcategories).
   async function housePics(h) {
     const [lead, gal, ...cats] = await Promise.all([h.nolead || !h.w ? null : Wiki.lead(h.w), h.w ? Wiki.gallery(h.w) : [],
@@ -625,7 +636,7 @@
       ${why(y, y, ['photo', 'people', 'street', 'cars', 'tech', 'build'])}`;
     return Object.assign({ key: 'round:' + y, label: `${y} · ${pl.n}`, media: figure(img, 'a photo'), img, prompt: 'When and where was this photo taken?', kind: 'full',
       f: y, t: y, place: pl.n, lat: truth.lat, lon: truth.lon, r: truth.r, reveal,
-      photo: { m: 'round', y, pl: { n: pl.n, lat: pl.lat, lon: pl.lon, r: pl.r }, img } }, sliderFor(filter));
+      photo: { m: 'round', y, pl: { n: pl.n, lat: pl.lat, lon: pl.lon, r: pl.r, g: pl.g }, img } }, sliderFor(filter));
   }
   // An Era mix question: one picture, or four from the same year.
   function eraQ(y, imgs, filter) {
@@ -681,7 +692,9 @@
       filters: DEC_FILTERS.concat(ROUND_REGIONS.map(g => ({ id: 'g:' + g, label: `Whole century: ${g} only` }))),
       async question(rng, s, weight) {
         const f = s.filter || 'all', region = f.startsWith('g:') ? f.slice(2) : null;
-        const y = weightedPick(rng, yearSpan(f), yy => weight('round:' + yy));
+        const span = yearSpan(f), ck = checkedRound(rng, 'round', x => x.y >= span[0] && x.y <= span[span.length - 1] && (!region || x.pl.g === region));
+        if (ck) return roundQ(ck.y, ck.img, ck.pl, f);
+        const y = weightedPick(rng, span, yy => weight('round:' + yy));
         const r = await roundPic(rng, y, region);
         return r ? roundQ(y, r.img, r.pl, f) : null;
       }
@@ -693,8 +706,8 @@
       async question(rng, s, weight) {
         const lim = { all: [0, 9999], pre45: [0, 1945], '45-80': [1945, 1980], '80-00': [1980, 2000], post00: [2000, 9999] }[s.filter || 'all'];
         const pool = cars.filter(c => c.f >= lim[0] && c.f < lim[1]);
-        const c = weightedPick(rng, pool, x => weight('cars:' + x.w));
-        const img = await itemPic(rng, c, 0.7);
+        const c = weightedPick(rng, pool, x => weight('cars:' + x.w) * checkedBoost('cars', x.w));
+        const img = await checkedOr(rng, 'cars', c.w, () => itemPic(rng, c, 0.7));
         if (!img) return null;
         const row = carRow(c.f);
         const reveal = `<b>${esc(c.n)}</b> · built ${range(c.f, c.t)} · ${esc(c.r)}<br><span class="tell">${esc(c.tell)}</span>
@@ -710,7 +723,9 @@
       async question(rng, s, weight) {
         let it = null, source = '';
         const type = !s.type || s.type === 'mix' ? (rng() < 0.7 ? 'year' : 'articles') : s.type;
-        if (type !== 'articles') {
+        const ys = yearSpan(s.filter), ck = checkedRound(rng, 'outfits', x => x.t >= ys[0] && x.f <= ys[ys.length - 1]);
+        if (ck) { it = ck; source = ck.source; }
+        if (!it && type !== 'articles') {
           const r = await yearPicture('outfits', rng, s.filter, weight);
           if (r) { it = { img: r.img, f: r.y, t: r.y }; source = `Commons: ${r.cat}`; }
         }
@@ -753,10 +768,9 @@
         const type = !s.type || s.type === 'mix' ? (rng() < 0.5 ? 'where' : 'country') : s.type;
         const kp = type === 'where' ? 'plates:map:' : 'plates:';
         const pool = (s.filter && s.filter !== 'all' ? plates.filter(p => p.g === s.filter) : plates).filter(p => type !== 'where' || plateCountry(p));
-        const p = weightedPick(rng, pool, x => weight(kp + x.c));
-        const gal = await Wiki.gallery(p.w, { allowSvg: true });
-        if (!gal.length) return null;
-        const img = pick(rng, gal);
+        const p = weightedPick(rng, pool, x => weight(kp + x.c) * checkedBoost('plates', x.c));
+        const img = await checkedOr(rng, 'plates', p.c, async () => { const gal = await Wiki.gallery(p.w, { allowSvg: true }); return gal.length ? pick(rng, gal) : null; });
+        if (!img) return null;
         let others = shuffle(rng, plates.filter(x => x !== p && x.g === p.g));
         const opts = shuffle(rng, [p, ...others.slice(0, 3)]);
         const reveal = `<b>${esc(p.c)}</b>${img.year ? ` · image year ${img.year}` : ''}<br><span class="tell">Now: ${esc(p.now)}<br>${esc(p.tell)}</span>${img.desc ? `<br><span class="desc">${esc(img.desc)}</span>` : ''}`;
@@ -775,8 +789,8 @@
         const where = !s.type || s.type === 'mix' ? rng() < 0.6 : s.type === 'where';
         const pool = (s.filter && s.filter !== 'all' ? marks.filter(l => l.g === s.filter) : marks).filter(l => !where || l.lat != null);
         const kp = where ? 'landmarks:map:' : 'landmarks:';
-        const l = weightedPick(rng, pool, x => weight(kp + x.w));
-        const img = await itemPic(rng, l, 0.7);
+        const l = weightedPick(rng, pool, x => weight(kp + x.w) * checkedBoost('landmarks', x.w));
+        const img = await checkedOr(rng, 'landmarks', l.w, () => itemPic(rng, l, 0.7));
         if (!img) return null;
         if (where) {
           const reveal = `<b>${esc(l.n)}</b> · ${esc(l.city)} <small>(${esc(l.g)})</small><br><span class="tell">${esc(l.tell)}</span>
@@ -804,8 +818,8 @@
         const sts = stylesFor((s.filter || '').startsWith('r:') ? 'all' : s.filter);
         const pool = builds.filter(b => sts.some(st => st.id === b.s));
         if (type === 'where') {
-          const b = weightedPick(rng, pool.filter(x => x.lat != null), x => weight('architecture:map:' + x.w));
-          const img = b && await itemPic(rng, b, 0.6, BUILD_BAD);
+          const b = weightedPick(rng, pool.filter(x => x.lat != null), x => weight('architecture:map:' + x.w) * checkedBoost('architecture', x.w));
+          const img = b && await checkedOr(rng, 'architecture', b.w, () => itemPic(rng, b, 0.6, BUILD_BAD));
           if (!img) return null;
           return { key: 'architecture:map:' + b.w, label: `${b.n} (where)`, media: figure(img, 'a building'), img, prompt: 'Where is this building?', kind: 'map', lat: b.lat, lon: b.lon, place: `${b.n}, ${b.city}`, reveal: buildExplain(b) };
         }
@@ -814,10 +828,9 @@
       // Everyday homes, apartment blocks and streets (data/houses.json).
       async everyday(rng, filter, weight) {
         const pool = housesFor(filter);
-        const h = weightedPick(rng, pool, x => weight('houses:' + x.id));
-        const pics = await housePics(h);
-        if (!pics.length) return null;
-        const img = pick(rng, pics);
+        const h = weightedPick(rng, pool, x => weight('houses:' + x.id) * checkedBoost('houses', x.id));
+        const img = await checkedOr(rng, 'houses', h.id, async () => { const pics = await housePics(h); return pics.length ? pick(rng, pics) : null; });
+        if (!img) return null;
         const noun = { House: 'houses', Apartments: 'buildings', Street: 'streets' }[h.k] || 'buildings';
         const base = { key: 'houses:' + h.id, label: h.n, media: figure(img, 'an everyday building'), img, reveal: houseExplain(h, img) };
         const opts = shuffle(rng, [h.g, ...shuffle(rng, H.regions.filter(g => g !== h.g)).slice(0, 3)]);
@@ -835,8 +848,8 @@
         const pool = f === 'must' ? people.filter(x => MUST_PEOPLE.includes(x.n)) : f === 'us' ? people.filter(isUSPresident)
           : f.startsWith('k:') ? people.filter(x => x.k === f.slice(2)) : f.startsWith('g:') ? people.filter(x => x.g === f.slice(2)) : people;
         const kp = 'people:' + type + ':';
-        const x = weightedPick(rng, pool, y => weight(kp + y.w));
-        const img = await itemPic(rng, x, 0.55, ITEM_BAD);
+        const x = weightedPick(rng, pool, y => weight(kp + y.w) * checkedBoost('people', y.w));
+        const img = await checkedOr(rng, 'people', x.w, () => itemPic(rng, x, 0.55, ITEM_BAD));
         if (!img) return null;
         const span = personSpan(x);
         const where = (x.places || [x.place]).map(pl => pl[0]).join(' or ');
@@ -863,9 +876,9 @@
         const pool = f === 'must' ? events.filter(x => MUST_EVENTS.includes(x.n)) : f.startsWith('k:') ? events.filter(x => x.k === f.slice(2)) : f.startsWith('g:') ? events.filter(x => x.g === f.slice(2)) : events;
         const type = !s.type || s.type === 'mix' ? pick(rng, ['year', 'year', 'where', 'which']) : s.type;
         const kp = 'events:' + type + ':';
-        const x = weightedPick(rng, pool, y => weight(kp + y.w));
+        const x = weightedPick(rng, pool, y => weight(kp + y.w) * checkedBoost('events', y.w));
         const which = rng(), others = shuffle(rng, events.filter(y => y !== x)); // drawn before any network call, so challenge links stay identical
-        const pics = await eventPics(x);
+        const ck = checkedFor('events', x.w), pics = ck.length ? ck : await eventPics(x);
         if (!pics.length) return null;
         const img = pics[Math.floor(which * pics.length)];
         const base = { key: kp + x.w, label: x.n + (type === 'which' ? '' : ` (${type})`), media: figure(img, 'an event'), img, reveal: eventReveal(x, img) };
@@ -887,8 +900,8 @@
         const pool = f.startsWith('k:') ? techs.filter(x => x.k === f.slice(2)) : techs;
         const type = !s.type || s.type === 'mix' ? pick(rng, ['year', 'year', 'name']) : s.type;
         const kp = 'tech:' + type + ':';
-        const x = weightedPick(rng, pool, y => weight(kp + y.n));
-        const img = await photoOf(rng, x, 0.7);
+        const x = weightedPick(rng, pool, y => weight(kp + y.n) * checkedBoost('tech', y.n));
+        const img = await checkedOr(rng, 'tech', x.n, () => photoOf(rng, x, 0.7));
         if (!img) return null;
         const reveal = `<b>${esc(x.n)}</b> · first on sale ${x.f} · ${esc(x.k)}<br><span class="tell">${esc(x.tell)}</span>
           ${why(x.f, x.f, ['tech', 'street'], { closed: true, sum: 'Its time:' })}`;
@@ -910,9 +923,9 @@
         const pool = f.startsWith('k:') ? hairs.filter(x => x.k === f.slice(2)) : hairs;
         const type = !s.type || s.type === 'mix' ? pick(rng, ['year', 'year', 'name']) : s.type;
         const kp = 'hair:' + type + ':';
-        const x = weightedPick(rng, pool, y => weight(kp + y.n));
+        const x = weightedPick(rng, pool, y => weight(kp + y.n) * checkedBoost('hair', y.n));
         const which = rng(); // drawn before any network call, so challenge links stay identical
-        const pics = await hairPics(x);
+        const ck = checkedFor('hair', x.n), pics = ck.length ? ck : await hairPics(x);
         if (!pics.length) return null;
         const img = pics[Math.floor(which * pics.length)];
         const reveal = `<b>${esc(x.n)}</b> · in fashion ${hairSpan(x)} · ${esc(x.k)}<br><span class="tell">${esc(x.tell)}</span>
@@ -986,10 +999,12 @@
         const type = !s.type || s.type === 'mix' ? (rng() < 0.6 ? 'which' : 'where') : s.type;
         const kp = 'traffic:' + type + ':';
         const pool = traffic.filter(x => x.co && (!s.filter || s.filter === 'all' || x.co.g === s.filter));
-        const x = weightedPick(rng, pool, y => weight(kp + y.c));
+        const x = weightedPick(rng, pool, y => weight(kp + y.c) * checkedBoost('traffic', y.c));
         const which = rng(), others = shuffle(rng, traffic.filter(y => y !== x && y.co)); // drawn before any network call, so challenge links stay identical
-        let gal = (await Wiki.category(trafficCat(x), { pages: 2, sub: 4 })).filter(im => !TRAFFIC_BAD.test(im.file));
-        if (gal.length < 3) gal = gal.concat((await Wiki.gallery(x.w)).filter(im => !TRAFFIC_BAD.test(im.file)));
+        let gal = checkedFor('traffic', x.c);
+        const live = !gal.length;
+        if (live) gal = (await Wiki.category(trafficCat(x), { pages: 2, sub: 4 })).filter(im => !TRAFFIC_BAD.test(im.file));
+        if (live && gal.length < 3) gal = gal.concat((await Wiki.gallery(x.w)).filter(im => !TRAFFIC_BAD.test(im.file)));
         if (!gal.length) return null;
         const img = gal[Math.floor(which * gal.length)];
         const reveal = `<b>${esc(x.c)}</b><br><span class="tell">${esc(x.tell)}</span>${picDesc(img) ? `<p class="thispic"><b>This picture:</b> ${esc(picDesc(img))}</p>` : ''}`;
@@ -1008,12 +1023,15 @@
       async question(rng, s, weight) {
         const n = s.type === 'one' ? 1 : s.type === 'four' ? 4 : rng() < 0.5 ? 1 : 4;
         const ys = yearSpan(s.filter);
+        const ck = n === 1 && checkedRound(rng, 'era', x => x.y >= ys[0] && x.y <= ys[ys.length - 1]);
+        if (ck) return eraQ(ck.y, [ck.img], s.filter);
         const y = weightedPick(rng, ys, yy => weight('era:' + yy));
         const imgs = await eraPics(rng, y, n);
         return imgs.length < n ? null : eraQ(y, imgs, s.filter);
       }
     },
   };
+  window.TT_TOOLS = { MODES, checked, rngFrom }; // for tools/collect_pics.js
   I.modes(MODES); // German names, descriptions and question types when the page is in German
 
   /* ------------------------------------------------------------ views */
