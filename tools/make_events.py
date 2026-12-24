@@ -78,7 +78,7 @@ E = [
     ("Berlin Airlift", "Berlin Blockade", ["Berlin Blockade", "Berlin Airlift"], 1948, 1949, "Berlin (Tempelhof)", 52.47, 13.4, 20, "Europe", "Politics",
      "C-47 and C-54 planes swooping low over bombed apartment blocks, children watching on rubble heaps."),
     ("London Olympics (Austerity Games)", "1948 Summer Olympics", ["1948 Summer Olympics"], 1948, 1948, "London (Wembley)", 51.56, -0.28, 20, "Europe", "Sport",
-     "Old Wembley's twin towers, cinder track, spectators in post-war coats and trilbies, black-and-white."),
+     "Old Wembley's twin towers, cinder track, spectators in post-war coats and trilbies, mostly black-and-white photos."),
     # 1950s
     ("Korean War", "Korean War", ["Korean War"], 1950, 1953, "Korea", 37.6, 127.0, 300, "Asia", "War",
      "Snowy hills, US soldiers in pile caps and parkas, refugees with A-frame back carriers, Jeeps."),
