@@ -375,6 +375,23 @@
   const checkedFor = (mode, id) => (checked[mode] || []).filter(x => x.id === id && !Wiki.blocked(x.img)).map(x => x.img);
   // While Wikipedia doesn't answer, practically only the items with a checked picture are asked.
   const checkedBoost = (mode, id) => checkedFor(mode, id).length ? 4 : Wiki.health.fails >= 2 ? 1e-6 : 1;
+  /* Why this year and place: a description of each checked picture, [English, German], keyed like roundKey (data/why/<mode>.json).
+   * Loaded when a game of the mode starts, as a script so that it also works from a local file. */
+  const whyReq = {};
+  const loadWhy = mode => whyReq[mode] || (whyReq[mode] = !(D.why || []).includes(mode) ? Promise.resolve({}) : new Promise(res => {
+    const s = document.createElement('script'); s.src = `data/why/${mode}.js`;
+    s.onload = () => res((window.TT_WHY || {})[mode] || {}); s.onerror = () => { delete whyReq[mode]; res({}); };
+    document.head.append(s);
+  }));
+  // Some modes also play the checked pictures of another list.
+  const WHY_ALSO = { architecture: ['houses'], era: ['round'], review: ['era', 'round'] };
+  const loadWhyFor = mode => Promise.all([mode, ...(WHY_ALSO[mode] || [])].map(loadWhy));
+  async function showWhy(q, mode, el) {
+    const notes = Object.assign({}, ...await loadWhyFor(mode)), imgs = q.imgs || [q.img];
+    const texts = imgs.map(im => im && notes[im.link || im.file || im.src]).filter(Boolean);
+    if (texts.length && el.isConnected) el.innerHTML = `<p class="thispic whypic"><b>${t('How to tell:')}</b> ${texts.map(x => esc(x[I.lang === 'de' ? 1 : 0])).join('<br>')}</p>`;
+  }
+  const whyMode = (q, g) => (q.photo && q.photo.m) || q.sub || g.id;
   const checkedOr = (rng, mode, id, live) => { const list = checkedFor(mode, id); return list.length ? pick(rng, list) : live(); };
   // Modes without items (Era mix, Outfits): a checked picture for most rounds, when one matches the focus.
   function checkedRound(rng, mode, ok) {
@@ -1206,6 +1223,7 @@
     // Items already shown in this game are very unlikely to be picked again.
     const seen = game.seen = new Set();
     game.weight = k => seen.has(k) ? 0.01 : baseWeight(k);
+    loadWhyFor(id);
     nextRound();
   }
   const cls = (pts, max = 1000) => pts >= max * .9 ? 'good' : pts >= max * .4 ? 'ok' : 'bad';
@@ -1521,8 +1539,10 @@
       <div class="scorebar"><i style="width:${pts / g.max * 100}%"></i></div>`;
     $('#reveal').innerHTML = `<div class="reveal ${cls(pts, g.max)}">
         <p class="eyebrow">${t('The answer')}</p>
+        <div id="whypic"></div>
         <div class="explain">${q.reveal}</div>${credits}
         <div class="row"><a class="btn ghost sm" href="#/mode/${g.id}">${t('Quit game')}</a><button class="btn ghost sm" type="button" id="report">${t('🚩 Report picture')}</button></div></div>`;
+    showWhy(q, whyMode(q, g), $('#whypic'));
     countUp($('#pts'), pts);
     $('#next').onclick = nextRound;
     $('#report').onclick = () => openReport(g, q);

@@ -27,7 +27,7 @@ from PIL import Image, ImageDraw, ImageFont
 OUT = os.path.join(ROOT, "tools", ".cache", "round")
 SEEN = os.path.join(ROOT, "tools", "round_seen.txt")
 CITIES = os.path.join(ROOT, "tools", "round_cities.json")
-PERIODS = [(1900, 1919), (1920, 1939), (1940, 1949), (1950, 1959), (1960, 1969), (1970, 1979), (1980, 1989), (1990, 2000), (2001, 2009), (2010, 2019), (2020, cc.NOW - 1)]
+PERIODS = [(1900, 1909), (1910, 1919), (1920, 1929), (1930, 1939), (1940, 1949), (1950, 1959), (1960, 1969), (1970, 1979), (1980, 1989), (1990, 2000), (2001, 2009), (2010, 2019), (2020, cc.NOW - 1)]
 DEJAVU = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"  # has Cyrillic, Greek…
 BAD = re.compile(r"statue|monument\b|memorial|grave|tomb|cemetery|signature|stamp|coin|banknote|medal|plaque|\bbust\b|mural|graffiti|painting|drawing|caricature|cartoon|poster|\bmaps?\b|diagram|logo|\bflag\b|coat.of.arms|interior|museum|portrait|\bplan\b|sketch|postcard|engraving|lithograph|newspaper|document|aerial|satellite|panorama|\bfood\b|\bdish\b|plant\b|flower|insect|bird\b|specimen|screenshot|render|crop|logo|locomotive|aircraft|airport|\bship\b|stadium|concert|conference|sculpture|sunset|night|view from|skyline|unidentified|scan of|book|magazine|church|cathedral|certificate|embassy|summit|close.?up|\bdoor\b|\bsign\b|house number", re.I)
 VAGUE = re.compile(r"circa|\bca?\.|between|before|after|unknown|early|late|\d0s|\?|century|/19|/20", re.I)
@@ -84,7 +84,7 @@ def pastvu(city, a, b):
     rows = call("photo.giveNearestPhotos", geo=spot, distance=15000, year=a, year2=b, limit=30).get("photos", [])
     rows = [r for r in rows if r.get("dir") != "aero" and not BAD.search(r.get("title", "")) and not PV_BAD.search(r.get("title", ""))]
     random.shuffle(rows)
-    for r in sorted(rows, key=lambda r: not GOOD.search(r.get("title", "")))[:9]:
+    for r in sorted(rows, key=lambda r: not GOOD.search(r.get("title", "")))[:14 if b < 1950 else 9]:  # few old photos have an exact year
         p = call("photo.giveForPage", cid=r["cid"]).get("photo") or {}
         # An exact year, a real photo, and big enough.
         if p.get("type") != 1 or p.get("year") != p.get("year2") or not p.get("geo") or max(p.get("w", 0), p.get("h", 0)) < 1000: continue

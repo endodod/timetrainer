@@ -110,6 +110,11 @@ python3 tools/add_checked.py /tmp/pics cars 1,4,7-12   # keep these and rebuild 
 
 Wrong pictures go into `data/blocked.json`.
 
+After an answer the site says how to tell the year and the place in that very picture. These texts are in `data/why/<mode>.json`
+(same mode names as in `data/checked.json`), one line per picture: `"<link, file or src of the picture>": ["English", "German"]`.
+Write them only after looking at the picture, and only about what it shows. `python3 tools/build_data.py` turns them into the
+`.js` files the page loads.
+
 Full rounds only play checked photos. `tools/round_pics.py` finds candidates where the collection is thinnest (region and
 decade), puts 20 on a sheet with their answers, and remembers what was kept or rejected, so no photo is looked at twice:
 

@@ -459,6 +459,19 @@ def check_offline(D):
                     pl = x.get("pl") or {}
                     need(w, pl, ["n", "g"])
                     latlon(w, pl.get("lat"), pl.get("lon"))
+        # ---- why this year and place: one description per checked picture (data/why/<mode>.json)
+        for m in build_data.why_modes():
+            with open(os.path.join(DATA, "why", m + ".json"), encoding="utf-8") as f:
+                notes = json.load(f)
+            keys = {i.get("link") or i.get("file") or i.get("src") for i in (x.get("img", {}) for x in D["checked"].get(m, []))}
+            for k, v in notes.items():
+                if not (isinstance(v, list) and len(v) == 2 and all(isinstance(t, str) and t.strip() for t in v)):
+                    err(f"why/{m}.json · {k}", "needs [English text, German text]")
+                if k not in keys:
+                    warn(f"why/{m}.json · {k}", "describes a picture that is not in checked.json")
+            js = os.path.join(DATA, "why", m + ".js")
+            if not os.path.exists(js) or open(js, encoding="utf-8").read() != build_data.render_why(m):
+                err(f"data/why/{m}.js", "is out of date: run python3 tools/build_data.py")
     # ---- reported pictures that are never shown
     if "blocked" in D:
         unique("blocked.json", D["blocked"].get("items", []), lambda x: str(x.get("file")).replace("_", " "), "file")

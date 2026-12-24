@@ -71,7 +71,7 @@ window.I18N = (function () {
     'No pin dropped': 'Kein Pin gesetzt', 'Spot on: <b>{d}</b> from {p}': 'Volltreffer: <b>{d}</b> von {p}', '<b>{d}</b> from {p}': '<b>{d}</b> von {p}',
     ', {n} off': ', {n} daneben', ', spot on': ', Volltreffer', ' (in the country)': ' (im Land)', 'no pin': 'kein Pin', 'under 1 km': 'unter 1 km',
     'Correct!': 'Richtig!', 'No answer': 'Keine Antwort', 'Not quite': 'Nicht ganz', "⏱ Time's up. ": '⏱ Zeit um. ',
-    'Why? See the answer ↓': 'Warum? Zur Antwort ↓', 'Results': 'Ergebnis', 'Next': 'Weiter', 'The answer': 'Die Antwort', 'Quit game': 'Spiel beenden',
+    'How to tell:': 'Daran erkennst du es:', 'Why? See the answer ↓': 'Warum? Zur Antwort ↓', 'Results': 'Ergebnis', 'Next': 'Weiter', 'The answer': 'Die Antwort', 'Quit game': 'Spiel beenden',
     'Nothing to replay': 'Nichts zu wiederholen',
     // questions
     'When was this model launched?': 'Wann kam dieses Modell auf den Markt?', 'Which year is this outfit from?': 'Aus welchem Jahr ist dieses Outfit?',
