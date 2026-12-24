@@ -110,12 +110,17 @@ async function playToEnd(p, hash, answer) {
     await p.fill('#plq', 'tram');
     const tram = await p.$$eval('.plcity:not([hidden])', c => c.length);
     if (!(cities > 30 && tram >= 1 && tram < cities)) throw new Error(`places: ${cities} cities, ${tram} for "tram"`);
+    await p.goto(BASE + '#/sheets/fakten');
+    if ((await p.$$eval('#fa-sports .farows', l => l.filter(x => x.children.length >= 20).length)) !== 4) throw new Error('sports section lacks a year list');
+    await p.fill('#faq', 'Lillehammer');
+    const hits = await p.$$eval('.facard:not([hidden]) h3', h => h.map(x => x.textContent));
+    if (hits.length !== 1 || !/Winter/.test(hits[0])) throw new Error('facts search for Lillehammer: ' + hits.join(', '));
   });
 
   await check('German interface', async () => {
     await p.evaluate(() => localStorage.setItem('tt_lang', 'de'));
     await p.reload();
-    for (const h of ['#/', '#/mode/cars', '#/sheets/zeitstrahl', '#/sheets/karte', '#/sheets/orte', '#/stats']) {
+    for (const h of ['#/', '#/mode/cars', '#/sheets/zeitstrahl', '#/sheets/karte', '#/sheets/orte', '#/sheets/fakten', '#/stats']) {
       await p.goto(BASE + h); await p.waitForSelector('main#app > *', { timeout: 5000 });
     }
     await p.goto(BASE + '#/'); await p.reload();

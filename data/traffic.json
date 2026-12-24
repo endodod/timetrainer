@@ -30,7 +30,7 @@
   {
    "c": "Argentina",
    "w": "Road signs in Argentina",
-   "tell": "Stop sign says PARE. Yellow diamond warning signs, green motorway signs, Spanish text, km/h."
+   "tell": "Stop sign says PARE. White centre lines (yellow = no overtaking), yellow diamond warning signs, green motorway signs, Spanish text, km/h."
   },
   {
    "c": "United Kingdom",
@@ -95,12 +95,12 @@
   {
    "c": "Norway",
    "w": "Road signs in Norway",
-   "tell": "Yellow centre lines (rare in Europe), yellow warning signs, tunnels and ferries signposted everywhere, white edge lines."
+   "tell": "Yellow centre lines (rare in Europe), white warning signs with a red border (yellow ones are only temporary), tunnels and ferries signposted everywhere, white edge lines."
   },
   {
    "c": "Finland",
    "w": "Road signs in Finland",
-   "tell": "Yellow centre lines on two-way roads, yellow-background warning signs with elk and reindeer, signs in Finnish and Swedish."
+   "tell": "White centre lines (yellow only marked no overtaking, white since 2023), yellow-background warning signs with elk and reindeer, signs in Finnish and Swedish."
   },
   {
    "c": "Poland",
@@ -115,7 +115,7 @@
   {
    "c": "Greece",
    "w": "Road signs in Greece",
-   "tell": "Direction signs in Greek with the Latin spelling underneath, blue for motorways, white lines, stop sign says STOP (often with ΣΤΟΠ)."
+   "tell": "Direction signs in Greek with the Latin spelling underneath, green for motorways, blue for national roads, white lines, stop sign says STOP."
   },
   {
    "c": "Turkey",
@@ -175,12 +175,12 @@
   {
    "c": "Indonesia",
    "w": "Road signs in Indonesia",
-   "tell": "Drives on the left. Green direction signs, white lines, Indonesian text, crowds of motorbikes."
+   "tell": "Drives on the left. Green direction signs, white lines (yellow centre lines on national roads in recent years), Indonesian text, crowds of motorbikes."
   },
   {
    "c": "Philippines",
    "w": "Road signs in the Philippines",
-   "tell": "Drives on the right (unlike most neighbours). Yellow centre lines, jeepneys and tricycles, English signs."
+   "tell": "Drives on the right (unlike most neighbours). Mostly white centre lines (yellow = no overtaking), jeepneys and tricycles, English signs."
   },
   {
    "c": "India",
