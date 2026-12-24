@@ -99,6 +99,16 @@ personal key at <https://pro.europeana.eu/page/get-api> and set it in `js/source
 
 ## Growing the Full round
 
+Every picture mode has a baseline of 50 or more pictures that were looked at one by one (`data/checked.json`; flags use fixed
+files). Items with a checked picture come up more often and use only those; the rest is still looked up live. To add more:
+
+```
+python3 tools/collect_checked.py /tmp/pics cars        # numbered contact sheets (--cats: from the Commons categories)
+python3 tools/add_checked.py /tmp/pics cars 1,4,7-12   # keep these and rebuild the bundle
+```
+
+Wrong pictures go into `data/blocked.json`.
+
 Full rounds only play checked photos. `tools/round_pics.py` finds candidates where the collection is thinnest (region and
 decade), puts 12 on a sheet with their answers, and remembers what was kept or rejected, so no photo is looked at twice:
 

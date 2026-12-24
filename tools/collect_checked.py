@@ -86,7 +86,7 @@ def files(q):
     out = []
     for p in q.get("pages", []):
         ii = (p.get("imageinfo") or [{}])[0]
-        if not ii.get("thumburl"): continue
+        if not ii.get("thumburl") or "/thumb/" not in ii["thumburl"]: continue  # originals (small files) are often refused
         em = ii.get("extmetadata") or {}
         desc, date = strip(em.get("ImageDescription", {}).get("value")), strip(em.get("DateTimeOriginal", {}).get("value"))
         y = next((int(m.group(1)) for m in (YEAR.search(s) for s in (date, p["title"])) if m), None)
@@ -361,7 +361,7 @@ def scaled(src):
 def picture(src):
     r = None
     for u in dict.fromkeys((src.replace("/960px-", "/500px-"), src)):
-        for _ in range(4):  # wait as long as the server asks, unless it asks for minutes
+        for _ in range(2):  # wait as long as the server asks, unless it asks for minutes
             try: r = S.get(u, timeout=30)
             except requests.RequestException: break
             wait = int(r.headers.get("retry-after") or 0)
