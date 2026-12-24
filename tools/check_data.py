@@ -411,6 +411,22 @@ def check_offline(D):
                 o = c.get("old")
                 if o is not None and not (isinstance(o, dict) and str(o.get("file", "")).startswith("File:") and o.get("y")):
                     err(f"{w} · {c.get('n')}", "old picture needs file ('File:…') and y")
+    # ---- Kleidung and Autos (clothes and cars cheat sheets): every decade in detail, in both languages
+    for sid, s in D.get("sheets", {}).items():
+        w = f"sheets.json · {sid}"
+        if sid not in [st["id"] for st in D["timeline"]["strands"]]:
+            err(w, "has no timeline strand of the same id (its pictures come from there)")
+        texts = [("title", s["title"]), ("about", s["about"]), ("clues", s["clues"]["title"]), ("clues", s["clues"]["lead"])]
+        texts += [(f"part {k}", v) for k, v in s["parts"].items()] + [(x["n"], x) for x in s["clues"]["items"]]
+        for e in s["eras"]:
+            texts += [(f"{e['d']}s", e)] + [(f"{e['d']}s · {p['k']}", p) for p in e["parts"]]
+            for p in e["parts"]:
+                if p["k"] not in s["parts"]:
+                    err(f"{w} · {e['d']}s", f"unknown part '{p['k']}'")
+        for where, x in texts:
+            need(f"{w} · {where}", x, ["en", "de"])
+        if [e["d"] for e in s["eras"]] != want:
+            err(w, f"decades should be {want[0]}…{want[-1]} in order")
     if "countries" in D:
         for x in D["countries"]["items"]:
             if not (isinstance(x.get("langs"), list) and x["langs"] and all(isinstance(l, str) and l for l in x["langs"])):

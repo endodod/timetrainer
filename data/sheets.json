@@ -1,0 +1,1425 @@
+{
+ "clothes": {
+  "icon": "👗",
+  "title": {
+   "en": "Clothes",
+   "de": "Kleidung"
+  },
+  "about": {
+   "en": "What people wear, decade by decade, in more detail than on the timeline. The years are for Western Europe and North America; elsewhere fashions can arrive years later or differ.",
+   "de": "Was Menschen tragen, Jahrzehnt für Jahrzehnt und ausführlicher als im Zeitstrahl. Die Jahre gelten für Westeuropa und Nordamerika; anderswo kommen Moden oft Jahre später an oder sehen anders aus."
+  },
+  "src": {
+   "en": "Idea and several of these clues: the TimeGuessr time guide by dursus on Reddit",
+   "de": "Idee und mehrere dieser Hinweise: der TimeGuessr-Zeitguide von dursus auf Reddit",
+   "url": "https://www.reddit.com/r/timeguessr/comments/1t19jlf/timeguessr_ultimate_time_guide_or_how_to_date_an/"
+  },
+  "clues": {
+   "title": {
+    "en": "Quick clues",
+    "de": "Schnelle Hinweise"
+   },
+   "lead": {
+    "en": "Hats, waistlines and trouser legs work even when faces and colours are hard to see.",
+    "de": "Hüte, Taillen und Hosenbeine helfen auch dann, wenn Gesichter und Farben kaum zu erkennen sind."
+   },
+   "items": [
+    {
+     "n": "Date the young people",
+     "n_de": "Die Jungen datieren das Bild",
+     "w": "1960s in fashion",
+     "en": "Older people often keep the look of their youth: hats, suits and set hair stay on the street for years. In a mixed crowd, go by the most modern-looking young person.",
+     "de": "Ältere behalten oft den Stil ihrer Jugend: Hüte, Anzüge und gelegte Haare bleiben noch jahrelang im Straßenbild. In einer gemischten Menge zählt die am modernsten gekleidete junge Person."
+    },
+    {
+     "n": "Men's hats",
+     "n_de": "Männerhüte",
+     "w": "Fedora",
+     "en": "Nearly every man in a hat: before about 1950. A mix of hats and bare heads: 1950s to early 1960s. Almost none: late 1960s or later. The fade was gradual; the story that Kennedy ended it by going bareheaded in 1961 is a myth. Hot cities can mislead: a 1942 crowd in Rio is almost hatless.",
+     "de": "Fast jeder Mann mit Hut: vor etwa 1950. Hüte und bloße Köpfe gemischt: 1950er bis frühe 1960er. Fast keine mehr: ab den späten 1960ern. Der Hut verschwand langsam; dass Kennedy ihn 1961 ohne Hut abgeschafft habe, ist ein Mythos. Heiße Städte täuschen: In Rio ist eine Menge schon 1942 fast hutlos."
+    },
+    {
+     "n": "Beards & moustaches",
+     "n_de": "Bärte & Schnurrbärte",
+     "w": "Handlebar moustache",
+     "en": "Big moustaches and older men with full beards: before the First World War. Then the smooth shave wins (razors and gas masks in the war helped); small moustaches last into the 1940s. Many long-haired or bearded young men: late 1960s or later. Not a rule for the Middle East, North Africa or South Asia.",
+     "de": "Große Schnurrbärte und ältere Männer mit Vollbart: vor dem Ersten Weltkrieg. Danach setzt sich die Glattrasur durch (Rasierer und Gasmasken im Krieg halfen mit); kleine Schnurrbärte halten sich bis in die 1940er. Viele junge Männer mit langem Haar oder Bart: ab den späten 1960ern. Gilt nicht für Nahost, Nordafrika und Südasien."
+    },
+    {
+     "n": "Set or loose hair",
+     "n_de": "Gelegtes oder offenes Haar",
+     "w": "Victory rolls",
+     "en": "From the 1920s to the early 1960s women's hair is usually waved, rolled or curled. Long, straight, loose hair on young women points to the late 1960s or 1970s. After the big perms of the 1980s, a straight middle parting suggests the 1990s.",
+     "de": "Von den 1920ern bis in die frühen 1960er ist Frauenhaar meist gewellt, gerollt oder gelockt. Langes, glattes, offenes Haar bei jungen Frauen spricht für die späten 1960er oder 1970er. Nach den großen Dauerwellen der 1980er deutet glattes Haar mit Mittelscheitel auf die 1990er."
+    },
+    {
+     "n": "Boys in short trousers",
+     "n_de": "Jungen in kurzen Hosen",
+     "w": "Knickerbockers (clothing)",
+     "en": "Schoolboys with bare knees or knee-length trousers and long socks: before about 1950. In the US boys wore knickerbockers, buckled below the knee, until the 1930s; in Britain and much of Europe shorts stayed normal through the 1940s, even in winter.",
+     "de": "Schuljungen mit nackten Knien oder knielangen Hosen und langen Strümpfen: vor etwa 1950. In den USA trugen Jungen bis in die 1930er Knickerbocker, die unter dem Knie schließen; in Großbritannien und weiten Teilen Europas blieben kurze Hosen die ganzen 1940er üblich, auch im Winter."
+    },
+    {
+     "n": "American teens of the 1940s",
+     "n_de": "US-Jugend der 1940er",
+     "w": "Zoot suit",
+     "en": "Girls in rolled white ankle socks and two-tone saddle shoes: 1940s to mid-1950s. Boys in very wide, high trousers. The extreme version is the zoot suit with its long, padded jacket: late 1930s to mid-1940s (riots in Los Angeles in 1943).",
+     "de": "Mädchen mit umgeschlagenen weißen Söckchen und zweifarbigen Saddle Shoes: 1940er bis Mitte der 1950er. Jungen in sehr weiten, hohen Hosen. Die Extremform ist der Zoot Suit mit langer, gepolsterter Jacke: späte 1930er bis Mitte der 1940er (Unruhen in Los Angeles 1943)."
+    },
+    {
+     "n": "Early or late 1990s?",
+     "n_de": "Frühe oder späte 1990er?",
+     "w": "Grunge fashion",
+     "en": "Windbreakers and prints in bright purple, turquoise and yellow: late 1980s to about 1993. Flannel shirts, plain T-shirts, long basketball shorts and calmer colours: mid to late 1990s.",
+     "de": "Windjacken und Muster in kräftigem Lila, Türkis und Gelb: späte 1980er bis etwa 1993. Flanellhemden, schlichte T-Shirts, lange Basketballshorts und ruhigere Farben: Mitte bis Ende der 1990er."
+    },
+    {
+     "n": "Leggings & joggers as streetwear",
+     "n_de": "Leggings & Jogginghosen im Alltag",
+     "w": "Athleisure",
+     "en": "Sportswear worn as normal clothes spreads from the mid-2010s and becomes even more common after the 2020 lockdowns. With skinny jeans around: 2010s. With wide trousers around: 2020s.",
+     "de": "Sportkleidung als Alltagskleidung verbreitet sich ab Mitte der 2010er und wird nach den Lockdowns 2020 noch üblicher. Daneben Skinny Jeans: 2010er. Daneben weite Hosen: 2020er."
+    },
+    {
+     "n": "Women's hats",
+     "n_de": "Damenhüte",
+     "en": "Size and brim move quickly between 1907 and 1940.",
+     "de": "Größe und Krempe ändern sich zwischen 1907 und 1940 schnell.",
+     "rows": [
+      [
+       "1907–14",
+       "Huge, wide brim, flowers and feathers (Merry Widow hat, peak to about 1911)",
+       "Riesig, breite Krempe, Blumen und Federn (Merry-Widow-Hut, Höhepunkt bis etwa 1911)"
+      ],
+      [
+       [
+        "c. 1920–24",
+        "ca. 1920–24"
+       ],
+       "Bell shape, but still with a clear brim",
+       "Glockenform, aber noch mit deutlicher Krempe"
+      ],
+      [
+       [
+        "c. 1925–33",
+        "ca. 1925–33"
+       ],
+       "Tight cloche down to the eyebrows, little or no brim",
+       "Enger Glockenhut bis zu den Augenbrauen, kaum oder keine Krempe"
+      ],
+      [
+       [
+        "c. 1934–40",
+        "ca. 1934–40"
+       ],
+       "Brims and higher crowns return; small hats sit tilted on top of the head",
+       "Krempen und höhere Köpfe kehren zurück; kleine Hüte sitzen schräg oben auf dem Kopf"
+      ]
+     ]
+    },
+    {
+     "n": "Where is the waist?",
+     "n_de": "Wo sitzt die Taille?",
+     "en": "The waistline of women's dresses is one of the best clues from the 1910s to the 1960s.",
+     "de": "Die Taille der Damenkleider ist von den 1910ern bis in die 1960er einer der besten Hinweise.",
+     "rows": [
+      [
+       [
+        "c. 1910–14",
+        "ca. 1910–14"
+       ],
+       "High, narrow skirt to the ankle",
+       "Hoch, schmaler Rock bis zum Knöchel"
+      ],
+      [
+       [
+        "c. 1922–29",
+        "ca. 1922–29"
+       ],
+       "Dropped to the hips, straight shape",
+       "Auf die Hüfte gerutscht, gerade Form"
+      ],
+      [
+       [
+        "1930s",
+        "1930er"
+       ],
+       "Back in its natural place, longer skirt",
+       "Wieder an der natürlichen Stelle, längerer Rock"
+      ],
+      [
+       "1947–57",
+       "Tightly cinched, very full skirt or slim pencil skirt",
+       "Eng geschnürt, sehr weiter Rock oder schmaler Bleistiftrock"
+      ],
+      [
+       [
+        "c. 1964–69",
+        "ca. 1964–69"
+       ],
+       "No waist at all: short, straight shift dress",
+       "Gar keine Taille: kurzes, gerades Hängerkleid"
+      ]
+     ]
+    },
+    {
+     "n": "Trouser legs",
+     "n_de": "Hosenbeine",
+     "en": "Works even in a blurry crowd or from behind.",
+     "de": "Funktioniert sogar in einer unscharfen Menge oder von hinten.",
+     "rows": [
+      [
+       [
+        "1930s–40s",
+        "1930er–40er"
+       ],
+       "Wide, pleated, very high waist",
+       "Weit, mit Bundfalten, sehr hoher Bund"
+      ],
+      [
+       [
+        "1960s",
+        "1960er"
+       ],
+       "Slim and tapered, short jackets",
+       "Schmal und eng zulaufend, kurze Jacken"
+      ],
+      [
+       [
+        "c. 1967–77",
+        "ca. 1967–77"
+       ],
+       "Flared, tight at the thigh",
+       "Schlaghose, am Oberschenkel eng"
+      ],
+      [
+       [
+        "1980s",
+        "1980er"
+       ],
+       "Straight or tapered, high waist",
+       "Gerade oder nach unten enger, hoher Bund"
+      ],
+      [
+       [
+        "1990s",
+        "1990er"
+       ],
+       "Loose and baggy",
+       "Locker und weit"
+      ],
+      [
+       [
+        "2000s",
+        "2000er"
+       ],
+       "Low-rise, bootcut",
+       "Tiefer Bund, Bootcut"
+      ],
+      [
+       [
+        "c. 2008–18",
+        "ca. 2008–18"
+       ],
+       "Skinny",
+       "Hauteng (Skinny)"
+      ],
+      [
+       [
+        "2020s",
+        "2020er"
+       ],
+       "Straight or wide again, high waist",
+       "Wieder gerade oder weit, hoher Bund"
+      ]
+     ]
+    }
+   ]
+  },
+  "parts": {
+   "women": {
+    "en": "Women",
+    "de": "Frauen"
+   },
+   "men": {
+    "en": "Men",
+    "de": "Männer"
+   },
+   "kids": {
+    "en": "Children & teenagers",
+    "de": "Kinder & Jugendliche"
+   },
+   "shoes": {
+    "en": "Shoes & accessories",
+    "de": "Schuhe & Accessoires"
+   },
+   "mix": {
+    "en": "Don't confuse with",
+    "de": "Nicht verwechseln mit"
+   }
+  },
+  "eras": [
+   {
+    "d": 1900,
+    "y": "1900–1909",
+    "en": "Everyone is covered from chin to floor, and nobody goes out without a hat.",
+    "de": "Alle sind vom Kinn bis zum Boden bedeckt, und niemand geht ohne Hut aus dem Haus.",
+    "parts": [
+     {
+      "k": "women",
+      "en": "S-shaped figure: the corset pushes the chest forward and the hips back until about 1908. High lace collars, floor-length skirts. Working women wear a white blouse with a long dark skirt.",
+      "de": "S-förmige Silhouette: Das Korsett drückt bis etwa 1908 die Brust nach vorn und die Hüfte nach hinten. Hohe Spitzenkragen, bodenlange Röcke. Berufstätige tragen weiße Bluse und langen dunklen Rock."
+     },
+     {
+      "k": "men",
+      "en": "Dark three-piece suits buttoned high, stiff white collars, watch chain. Long frock coats and top hats mark wealth or formal occasions; workers wear flat caps and waistcoats.",
+      "de": "Dunkle, hoch geknöpfte dreiteilige Anzüge, steife weiße Kragen, Uhrkette. Lange Gehröcke und Zylinder stehen für Reichtum oder feierliche Anlässe; Arbeiter tragen Schiebermütze und Weste."
+     },
+     {
+      "k": "kids",
+      "en": "Sailor suits for boys and girls, knee-length trousers with dark stockings, pinafores over dresses. Very small boys may still wear dresses.",
+      "de": "Matrosenanzüge für Jungen und Mädchen, knielange Hosen mit dunklen Strümpfen, Schürzen über Kleidern. Ganz kleine Jungen tragen teils noch Kleider."
+     },
+     {
+      "k": "shoes",
+      "en": "High buttoned or laced boots, gloves, parasols, straw boaters in summer.",
+      "de": "Hohe Knopf- oder Schnürstiefel, Handschuhe, Sonnenschirme, im Sommer Strohhüte (Kreissäge)."
+     },
+     {
+      "k": "mix",
+      "en": "The 1910s: there the figure is straight and narrow, not S-shaped, and hats reach their greatest width.",
+      "de": "Den 1910ern: Dort ist die Figur gerade und schmal statt S-förmig, und die Hüte werden am breitesten."
+     }
+    ]
+   },
+   {
+    "d": 1910,
+    "y": "1910–1919",
+    "en": "Two halves: narrow and elegant before the war, shorter and practical during it.",
+    "de": "Zwei Hälften: vor dem Krieg schmal und elegant, im Krieg kürzer und praktisch.",
+    "parts": [
+     {
+      "k": "women",
+      "en": "1910–14: high waist, very narrow ankle-length skirts (hobble skirt), often a tunic on top. From about 1915: fuller skirts at calf length, so boots and ankles show. Women in work clothes and transport uniforms appear.",
+      "de": "1910–14: hohe Taille, sehr enge knöchellange Röcke (Humpelrock), oft mit Tunika darüber. Ab etwa 1915: weitere, wadenlange Röcke, Stiefel und Knöchel sind zu sehen. Frauen in Arbeitskleidung und Verkehrsuniformen tauchen auf."
+     },
+     {
+      "k": "men",
+      "en": "Slimmer suits, narrower trousers. The ordinary suit replaces the long frock coat. From 1914 to 1919 uniforms are everywhere, also on leave in the street.",
+      "de": "Schmalere Anzüge, engere Hosen. Der normale Anzug verdrängt den langen Gehrock. Von 1914 bis 1919 überall Uniformen, auch auf Heimaturlaub in der Stadt."
+     },
+     {
+      "k": "kids",
+      "en": "Knee-length trousers and long stockings for boys; girls' skirts get shorter during the war.",
+      "de": "Knielange Hosen und lange Strümpfe für Jungen; die Röcke der Mädchen werden im Krieg kürzer."
+     },
+     {
+      "k": "shoes",
+      "en": "Enormous hats until about 1914, then smaller ones. Laced boots with a heel. Black mourning dress is common in Europe during the war.",
+      "de": "Riesige Hüte bis etwa 1914, danach kleinere. Schnürstiefel mit Absatz. In Europa sieht man im Krieg viel schwarze Trauerkleidung."
+     },
+     {
+      "k": "mix",
+      "en": "The early 1920s: if skirts end at mid-calf and hats are small, look for a dropped waist. If it is there, the photo is from about 1922 or later.",
+      "de": "Den frühen 1920ern: Enden die Röcke an der Wade und sind die Hüte klein, achte auf eine tiefe Taille. Ist sie da, stammt das Foto von etwa 1922 oder später."
+     }
+    ]
+   },
+   {
+    "d": 1920,
+    "y": "1920–1929",
+    "en": "Straight lines, short hair, small hats. The hem tells you the year.",
+    "de": "Gerade Linien, kurzes Haar, kleine Hüte. Der Saum verrät das Jahr.",
+    "parts": [
+     {
+      "k": "women",
+      "en": "Hem near the ankle in 1920, mid-shin around 1922, just below the knee from about 1925. The waist slides to the hips around 1922–23. Flat, tube-like dresses; bobbed hair.",
+      "de": "Saum 1920 nahe am Knöchel, um 1922 an der halben Wade, ab etwa 1925 knapp unter dem Knie. Die Taille rutscht um 1922–23 auf die Hüfte. Flache, röhrenförmige Kleider; Bubikopf."
+     },
+     {
+      "k": "men",
+      "en": "Early on, slim jackets with a high waist; from 1925 wider lapels and the very wide 'Oxford bags'. Soft collars replace stiff ones. Baggy knee breeches (plus fours) for golf and outings.",
+      "de": "Anfangs schmale Sakkos mit hoher Taille; ab 1925 breitere Revers und die sehr weiten „Oxford Bags“. Weiche Kragen lösen steife ab. Weite Kniehosen (Plus Fours) für Golf und Ausflüge."
+     },
+     {
+      "k": "kids",
+      "en": "Boys in short trousers or knickerbockers, pullovers and caps; girls in loose, straight dresses with a bob like their mothers.",
+      "de": "Jungen in kurzen Hosen oder Knickerbockern, Pullover und Mütze; Mädchen in lockeren, geraden Kleidern mit Bubikopf wie die Mütter."
+     },
+     {
+      "k": "shoes",
+      "en": "Strapped low-heeled shoes, light stockings instead of black ones, long bead necklaces, cloche hats, coats with a fur collar held closed by hand.",
+      "de": "Spangenschuhe mit niedrigem Absatz, helle statt schwarze Strümpfe, lange Perlenketten, Glockenhüte, Mäntel mit Pelzkragen, die mit der Hand zugehalten werden."
+     },
+     {
+      "k": "mix",
+      "en": "The early 1930s: cloche hats linger until about 1933, but the hem falls to mid-calf and the waist returns.",
+      "de": "Den frühen 1930ern: Glockenhüte halten sich bis etwa 1933, aber der Saum fällt auf die Wade und die Taille kehrt zurück."
+     }
+    ]
+   },
+   {
+    "d": 1930,
+    "y": "1930–1939",
+    "en": "Long and slim for women, wide and square for men.",
+    "de": "Frauen lang und schmal, Männer breit und kantig.",
+    "parts": [
+     {
+      "k": "women",
+      "en": "Mid-calf hems, natural waist, soft fabric cut on the bias so that it clings and flows. Shoulders widen toward 1939 and hems rise again to just below the knee. Trousers are still rare outside beach and sport.",
+      "de": "Wadenlange Säume, natürliche Taille, weicher, schräg geschnittener Stoff, der fließt. Bis 1939 werden die Schultern breiter und die Säume steigen wieder bis knapp unters Knie. Hosen sind außerhalb von Strand und Sport noch selten."
+     },
+     {
+      "k": "men",
+      "en": "Broad shoulders, often double-breasted, high wide trousers with pleats and turn-ups, fedora. Workers in flat caps, sleeveless pullovers under the jacket.",
+      "de": "Breite Schultern, oft Zweireiher, hohe weite Hosen mit Bundfalten und Aufschlag, Fedora. Arbeiter mit Schiebermütze, Pullunder unter dem Sakko."
+     },
+     {
+      "k": "kids",
+      "en": "Shorts and knee socks in Europe, knickerbockers fading in the US. Political youth uniforms in Germany, Italy and the Soviet Union.",
+      "de": "Kurze Hosen und Kniestrümpfe in Europa, in den USA verschwinden die Knickerbocker. Politische Jugenduniformen in Deutschland, Italien und der Sowjetunion."
+     },
+     {
+      "k": "shoes",
+      "en": "Small tilted hats, tall crowns around 1936; two-tone shoes; fox furs over the shoulder; waved hair.",
+      "de": "Kleine schräge Hüte, um 1936 hohe Hutköpfe; zweifarbige Schuhe; Fuchspelze über der Schulter; gewelltes Haar."
+     },
+     {
+      "k": "mix",
+      "en": "The 1940s: there the skirt is knee-length and narrow, and the shoulders are clearly square.",
+      "de": "Den 1940ern: Dort ist der Rock knielang und schmal, und die Schultern sind deutlich eckig."
+     }
+    ]
+   },
+   {
+    "d": 1940,
+    "y": "1940–1949",
+    "en": "Uniforms and rationing first, then a sudden return of long, wide skirts in 1947.",
+    "de": "Erst Uniformen und Rationierung, dann 1947 plötzlich wieder lange, weite Röcke.",
+    "parts": [
+     {
+      "k": "women",
+      "en": "Square padded shoulders, narrow knee-length skirts, few pleats and buttons. Britain rations clothes from June 1941 to 1949. Overalls and slacks at work. Dior's 'New Look' (February 1947): soft shoulders, tiny waist, long full skirt.",
+      "de": "Eckige Schulterpolster, schmale knielange Röcke, wenig Falten und Knöpfe. Großbritannien rationiert Kleidung von Juni 1941 bis 1949. Overalls und Hosen bei der Arbeit. Diors „New Look“ (Februar 1947): weiche Schultern, enge Taille, langer weiter Rock."
+     },
+     {
+      "k": "men",
+      "en": "Uniforms until 1945–46. Civilians in worn prewar suits; afterwards loose, wide suits and, in the US, broad patterned ties.",
+      "de": "Uniformen bis 1945–46. Zivilisten in abgetragenen Vorkriegsanzügen; danach weite, lockere Anzüge und in den USA breite gemusterte Krawatten."
+     },
+     {
+      "k": "kids",
+      "en": "Hand-me-downs, knitted pullovers, shorts. American girls in white ankle socks and saddle shoes.",
+      "de": "Aufgetragene Sachen, Strickpullover, kurze Hosen. US-Mädchen in weißen Söckchen und Saddle Shoes."
+     },
+     {
+      "k": "shoes",
+      "en": "Headscarves and turbans, rolled hair, thick wedge soles of cork or wood, bare legs because stockings were scarce, shoulder bags.",
+      "de": "Kopftücher und Turbane, gerollte Haare, dicke Keilsohlen aus Kork oder Holz, nackte Beine wegen Strumpfmangels, Umhängetaschen."
+     },
+     {
+      "k": "mix",
+      "en": "The 1950s: a long wide skirt can be 1947 or 1957. Check the cars, and the men's trousers: very wide legs point to the 1940s.",
+      "de": "Den 1950ern: Ein langer weiter Rock kann 1947 oder 1957 sein. Achte auf Autos und Männerhosen: Sehr weite Beine sprechen für die 1940er."
+     }
+    ]
+   },
+   {
+    "d": 1950,
+    "y": "1950–1959",
+    "en": "Neat and dressed up, while teenagers get their own style for the first time.",
+    "de": "Ordentlich und herausgeputzt, während Jugendliche erstmals einen eigenen Stil haben.",
+    "parts": [
+     {
+      "k": "women",
+      "en": "Tiny waist with either a wide swinging skirt or a tight pencil skirt; both last all decade. Loose 'sack' dresses appear around 1957. Gloves and a small hat in town, headscarf otherwise.",
+      "de": "Sehr schmale Taille mit weit schwingendem Rock oder engem Bleistiftrock; beides hält das ganze Jahrzehnt. Lockere „Sackkleider“ kommen um 1957. In der Stadt Handschuhe und kleiner Hut, sonst Kopftuch."
+     },
+     {
+      "k": "men",
+      "en": "Grey or dark suits, still wide in the early years, clearly slimmer by the end. Hats are normal but no longer universal.",
+      "de": "Graue oder dunkle Anzüge, anfangs noch weit, am Ende deutlich schmaler. Hüte sind normal, aber nicht mehr überall."
+     },
+     {
+      "k": "kids",
+      "en": "Teen style: jeans with turned-up hems, white T-shirts and leather jackets (after films of 1953 and 1955), full skirts with ankle socks. In Britain, Teddy Boys with long jackets and very narrow trousers from about 1954.",
+      "de": "Teenager-Stil: Jeans mit Umschlag, weiße T-Shirts und Lederjacken (nach Filmen von 1953 und 1955), weite Röcke mit Söckchen. In Großbritannien ab etwa 1954 Teddy Boys mit langen Jacken und sehr engen Hosen."
+     },
+     {
+      "k": "shoes",
+      "en": "Pointed stiletto heels, cat-eye glasses, short pearl necklaces, stiff handbags carried on the arm.",
+      "de": "Spitze Pfennigabsätze, Cat-Eye-Brillen, kurze Perlenketten, steife Handtaschen am Arm."
+     },
+     {
+      "k": "mix",
+      "en": "The early 1960s: street fashion hardly changes until about 1963. Few hats and very thin ties point to the 1960s.",
+      "de": "Den frühen 1960ern: Bis etwa 1963 ändert sich auf der Straße wenig. Wenige Hüte und sehr schmale Krawatten sprechen für die 1960er."
+     }
+    ]
+   },
+   {
+    "d": 1960,
+    "y": "1960–1969",
+    "en": "The fastest change of the century: it starts like the 1950s and ends with hippies.",
+    "de": "Der schnellste Wandel des Jahrhunderts: Es beginnt wie die 1950er und endet mit Hippies.",
+    "parts": [
+     {
+      "k": "women",
+      "en": "1960–63: neat suits, knee-length skirts, puffed-up hair. From 1965: miniskirts and straight dresses without a waist, bold prints, coloured tights. By 1968 the shortest hems end well above mid-thigh.",
+      "de": "1960–63: adrette Kostüme, knielange Röcke, toupiertes Haar. Ab 1965: Miniröcke und gerade Kleider ohne Taille, kräftige Muster, bunte Strumpfhosen. 1968 enden die kürzesten Säume weit über der Mitte des Oberschenkels."
+     },
+     {
+      "k": "men",
+      "en": "Slim dark suits, narrow lapels, thin ties. Hats fade out. Late in the decade longer hair, polo necks, patterned shirts and the first flares.",
+      "de": "Schmale dunkle Anzüge, schmale Revers, dünne Krawatten. Hüte verschwinden. Gegen Ende längeres Haar, Rollkragen, gemusterte Hemden und erste Schlaghosen."
+     },
+     {
+      "k": "kids",
+      "en": "Jeans spread among young people. Hippie look from about 1967: beads, fringes, embroidery, long hair for both sexes.",
+      "de": "Jeans verbreiten sich unter Jugendlichen. Hippie-Look ab etwa 1967: Perlen, Fransen, Stickereien, lange Haare bei beiden Geschlechtern."
+     },
+     {
+      "k": "shoes",
+      "en": "White or shiny low-heeled boots, square toes, big round sunglasses, pillbox hats early in the decade.",
+      "de": "Weiße oder glänzende flache Stiefel, eckige Schuhspitzen, große runde Sonnenbrillen, am Anfang Pillbox-Hüte."
+     },
+     {
+      "k": "mix",
+      "en": "The early 1970s: minis and flares appear in both. Wide lapels, platform soles and lots of brown mean the 1970s.",
+      "de": "Den frühen 1970ern: Mini und Schlaghose gibt es in beiden. Breite Revers, Plateausohlen und viel Braun heißen 1970er."
+     }
+    ]
+   },
+   {
+    "d": 1970,
+    "y": "1970–1979",
+    "en": "Everything gets wider: trouser legs, collars, ties and soles.",
+    "de": "Alles wird breiter: Hosenbeine, Kragen, Krawatten und Sohlen.",
+    "parts": [
+     {
+      "k": "women",
+      "en": "Any length is possible: hot pants around 1971, mini, midi and ankle-length maxi. Flared jeans, tight knitted tops, peasant blouses. Wrap dresses and softer suits later on.",
+      "de": "Jede Länge ist möglich: Hotpants um 1971, Mini, Midi und knöchellanges Maxi. Schlagjeans, enge Strickoberteile, Bauernblusen. Später Wickelkleider und weichere Kostüme."
+     },
+     {
+      "k": "men",
+      "en": "Wide lapels and ties, big pointed shirt collars, long hair and sideburns. Leisure suits from about 1975. Flares shrink from 1976 on; by the end of the decade legs are straight.",
+      "de": "Breite Revers und Krawatten, große spitze Hemdkragen, lange Haare und Koteletten. Freizeitanzüge ab etwa 1975. Ab 1976 werden Schlaghosen schmaler; am Ende des Jahrzehnts sind die Beine gerade."
+     },
+     {
+      "k": "kids",
+      "en": "Corduroy flares, striped knitwear, parkas. Punk from 1976–77: ripped clothes, safety pins, spiky hair.",
+      "de": "Cordschlaghosen, Ringelpullis, Parkas. Punk ab 1976–77: zerrissene Kleidung, Sicherheitsnadeln, Stachelhaare."
+     },
+     {
+      "k": "shoes",
+      "en": "Platform soles for women and men, clogs, large tinted glasses, neck scarves, shoulder bags.",
+      "de": "Plateausohlen für Frauen und Männer, Clogs, große getönte Brillen, Halstücher, Umhängetaschen."
+     },
+     {
+      "k": "mix",
+      "en": "The early 1980s: straight jeans and tracksuits exist in both. Strong shoulders and bright colours point to the 1980s.",
+      "de": "Den frühen 1980ern: Gerade Jeans und Trainingsanzüge gibt es in beiden. Betonte Schultern und kräftige Farben sprechen für die 1980er."
+     }
+    ]
+   },
+   {
+    "d": 1980,
+    "y": "1980–1989",
+    "en": "Big on top, narrow at the bottom, and sportswear goes to town.",
+    "de": "Oben weit, unten schmal, und Sportkleidung geht in die Stadt.",
+    "parts": [
+     {
+      "k": "women",
+      "en": "Padded shoulders, strongest around 1984–86, over narrow skirts or tapered trousers. Oversized jumpers with leggings, high-waisted jeans, wide belts.",
+      "de": "Schulterpolster, am stärksten um 1984–86, über schmalen Röcken oder Karottenhosen. Übergroße Pullover mit Leggings, hoch geschnittene Jeans, breite Gürtel."
+     },
+     {
+      "k": "men",
+      "en": "Boxy jackets with sleeves pushed up, polo shirts, bomber and denim jackets. Office suits with wide shoulders and bright ties.",
+      "de": "Kastige Sakkos mit hochgeschobenen Ärmeln, Poloshirts, Bomber- und Jeansjacken. Büroanzüge mit breiten Schultern und bunten Krawatten."
+     },
+     {
+      "k": "kids",
+      "en": "Tracksuits, high-top trainers (Air Jordan from 1985), short sports shorts, long striped socks. Acid-washed jeans in the late 1980s.",
+      "de": "Trainingsanzüge, hohe Turnschuhe (Air Jordan ab 1985), kurze Sporthosen, lange Ringelsocken. Moonwashed-Jeans in den späten 1980ern."
+     },
+     {
+      "k": "shoes",
+      "en": "Leg warmers and headbands (early 1980s), big plastic earrings, Walkman headphones, large glasses, trainers with everything.",
+      "de": "Stulpen und Stirnbänder (frühe 1980er), große Plastikohrringe, Walkman-Kopfhörer, große Brillen, Turnschuhe zu allem."
+     },
+     {
+      "k": "mix",
+      "en": "The early 1990s: bright colours last until about 1993. Look at the jeans: tight at the ankle means 1980s, loose all the way down means 1990s.",
+      "de": "Den frühen 1990ern: Knallfarben halten bis etwa 1993. Achte auf die Jeans: am Knöchel eng heißt 1980er, durchgehend locker heißt 1990er."
+     }
+    ]
+   },
+   {
+    "d": 1990,
+    "y": "1990–1999",
+    "en": "Clothes get loose, simple and casual.",
+    "de": "Die Kleidung wird locker, schlicht und lässig.",
+    "parts": [
+     {
+      "k": "women",
+      "en": "Early: leggings, bright tops, denim jackets. Middle: slip dresses, flannel shirts, floral dresses with heavy boots. Late: short tops, slim trousers with a slight flare, plain black, white and grey.",
+      "de": "Anfang: Leggings, bunte Oberteile, Jeansjacken. Mitte: Slipdresses, Flanellhemden, Blumenkleider mit schweren Stiefeln. Ende: kurze Tops, schmale Hosen mit leichtem Schlag, schlichtes Schwarz, Weiß und Grau."
+     },
+     {
+      "k": "men",
+      "en": "Loose straight jeans, oversized T-shirts and check shirts, wide suits with long jackets. Grunge peaks around 1993–94.",
+      "de": "Lockere gerade Jeans, übergroße T-Shirts und Karohemden, weite Anzüge mit langen Sakkos. Grunge hat seinen Höhepunkt um 1993–94."
+     },
+     {
+      "k": "kids",
+      "en": "Hip-hop style: very baggy jeans, sports jerseys, caps worn backwards. Basketball shorts grow from short to knee-length around 1993.",
+      "de": "Hip-Hop-Stil: sehr weite Jeans, Trikots, Caps verkehrt herum. Basketballshorts wachsen um 1993 von kurz auf knielang."
+     },
+     {
+      "k": "shoes",
+      "en": "Bum bags, chokers, small oval sunglasses, heavy lace-up boots, platform trainers in the late 1990s, backpacks on one shoulder.",
+      "de": "Bauchtaschen, Choker, kleine ovale Sonnenbrillen, schwere Schnürstiefel, Plateau-Turnschuhe Ende der 1990er, Rucksack über einer Schulter."
+     },
+     {
+      "k": "mix",
+      "en": "The 2020s: baggy jeans and 1990s looks are back. A smartphone or wireless earbuds settle it.",
+      "de": "Den 2020ern: Weite Jeans und 90er-Looks sind zurück. Ein Smartphone oder kabellose Kopfhörer entscheiden."
+     }
+    ]
+   },
+   {
+    "d": 2000,
+    "y": "2000–2009",
+    "en": "Low waists, visible logos and many layers.",
+    "de": "Tiefer Bund, sichtbare Logos und viele Lagen.",
+    "parts": [
+     {
+      "k": "women",
+      "en": "Low-rise jeans with a bootcut, short tops and bare midriffs from about 2001; velour tracksuits; dresses or skirts over jeans. Skinny jeans arrive in 2005–06.",
+      "de": "Hüftjeans mit Bootcut, kurze Tops und nackter Bauch ab etwa 2001; Nicki-Anzüge; Kleider oder Röcke über Jeans. Skinny Jeans kommen 2005–06."
+     },
+     {
+      "k": "men",
+      "en": "Wide or bootcut jeans in light washes, long shirts worn untucked, polo shirts, some with raised collars, cargo shorts to below the knee.",
+      "de": "Weite Jeans oder Bootcut in hellen Waschungen, lange Hemden über der Hose, Poloshirts, teils mit hochgestelltem Kragen, Cargoshorts bis unters Knie."
+     },
+     {
+      "k": "kids",
+      "en": "Skater style with zip hoodies and wide shoes; emo style with side fringe and tight black jeans from about 2005.",
+      "de": "Skater-Stil mit Kapuzenjacken und breiten Schuhen; Emo-Stil mit Seitenpony und engen schwarzen Jeans ab etwa 2005."
+     },
+     {
+      "k": "shoes",
+      "en": "Sheepskin boots, trucker caps, very large sunglasses, flip-flops in town, rubber charity wristbands (yellow Livestrong from 2004).",
+      "de": "Lammfellstiefel, Trucker-Caps, sehr große Sonnenbrillen, Flip-Flops in der Stadt, Gummi-Armbänder für gute Zwecke (gelbes Livestrong ab 2004)."
+     },
+     {
+      "k": "mix",
+      "en": "The early 2010s: if trousers are tight and phones have large touch screens, it is after about 2009.",
+      "de": "Den frühen 2010ern: Sind die Hosen eng und haben die Handys große Touchscreens, ist es nach etwa 2009."
+     }
+    ]
+   },
+   {
+    "d": 2010,
+    "y": "2010–2019",
+    "en": "Tight trousers for everyone and trainers with everything.",
+    "de": "Enge Hosen für alle und Sneaker zu allem.",
+    "parts": [
+     {
+      "k": "women",
+      "en": "Skinny jeans or leggings with a longer top, short flared skirts early on, high waists from about 2012. Ripped knees in the middle of the decade; straight, cropped legs at the end.",
+      "de": "Skinny Jeans oder Leggings mit längerem Oberteil, anfangs kurze ausgestellte Röcke, hoher Bund ab etwa 2012. Zerrissene Knie Mitte des Jahrzehnts; am Ende gerade, verkürzte Beine."
+     },
+     {
+      "k": "men",
+      "en": "Slim chinos and jeans, often rolled up to show the ankle; check shirts, full beards, narrow suits with short jackets; joggers from about 2013.",
+      "de": "Schmale Chinos und Jeans, oft hochgekrempelt mit freiem Knöchel; Karohemden, Vollbärte, enge Anzüge mit kurzem Sakko; Jogginghosen ab etwa 2013."
+     },
+     {
+      "k": "kids",
+      "en": "Hoodies, leggings, snapback caps early in the decade, big brand logos and thick-soled trainers late in it.",
+      "de": "Hoodies, Leggings, anfangs Snapback-Caps, gegen Ende große Markenlogos und klobige Sneaker."
+     },
+     {
+      "k": "shoes",
+      "en": "Ballet flats, ankle boots, white trainers, thin quilted jackets, white cable earphones, wireless ones from about 2017.",
+      "de": "Ballerinas, Stiefeletten, weiße Sneaker, dünne Steppjacken, weiße Kabelkopfhörer, kabellose ab etwa 2017."
+     },
+     {
+      "k": "mix",
+      "en": "The 2000s: skinny jeans start in both. Low waist and bare midriff mean 2000s, high waist means 2010s.",
+      "de": "Den 2000ern: Skinny Jeans gibt es in beiden. Tiefer Bund und nackter Bauch heißen 2000er, hoher Bund heißt 2010er."
+     }
+    ]
+   },
+   {
+    "d": 2020,
+    "y": "2020–today",
+    "en": "Comfort first: wide trousers, big jackets, soft fabrics.",
+    "de": "Bequem zuerst: weite Hosen, große Jacken, weiche Stoffe.",
+    "parts": [
+     {
+      "k": "women",
+      "en": "Wide or straight high-waisted jeans, short tops with big blazers or shirts, matching lounge sets. Skinny jeans fade among the young first.",
+      "de": "Weite oder gerade Jeans mit hohem Bund, kurze Oberteile mit großen Blazern oder Hemden, passende Jogginganzüge. Skinny Jeans verschwinden zuerst bei den Jungen."
+     },
+     {
+      "k": "men",
+      "en": "Loose trousers, boxy T-shirts, overshirts, thick puffer jackets. Suits become wider again, ties rarer.",
+      "de": "Weite Hosen, kastige T-Shirts, Hemdjacken, dicke Pufferjacken. Anzüge werden wieder weiter, Krawatten seltener."
+     },
+     {
+      "k": "kids",
+      "en": "Oversized hoodies, baggy jeans, crocs or chunky trainers, small bags worn across the chest.",
+      "de": "Übergroße Hoodies, Baggy Jeans, Crocs oder klobige Sneaker, kleine Taschen quer vor der Brust."
+     },
+     {
+      "k": "shoes",
+      "en": "Face masks in most countries 2020–22 (in East Asia also before and after), wireless earbuds, claw clips, bucket hats.",
+      "de": "Masken in den meisten Ländern 2020–22 (in Ostasien auch davor und danach), kabellose Kopfhörer, Haarkrallen, Fischerhüte."
+     },
+     {
+      "k": "mix",
+      "en": "The late 2010s: wide trousers on most young people mean 2021 or later.",
+      "de": "Den späten 2010ern: Tragen die meisten Jungen weite Hosen, ist es 2021 oder später."
+     }
+    ]
+   }
+  ]
+ },
+ "cars": {
+  "icon": "🚗",
+  "title": {
+   "en": "Cars",
+   "de": "Autos"
+  },
+  "about": {
+   "en": "How cars change, decade by decade, in more detail than on the timeline. Date the newest car in the picture; the photo is from that year or later.",
+   "de": "Wie sich Autos verändern, Jahrzehnt für Jahrzehnt und ausführlicher als im Zeitstrahl. Datiere das neueste Auto im Bild; das Foto stammt aus diesem Jahr oder später."
+  },
+  "clues": {
+   "title": {
+    "en": "Quick clues",
+    "de": "Schnelle Hinweise"
+   },
+   "lead": {
+    "en": "Lamps, bumpers and windows often give a tighter date than the model itself.",
+    "de": "Lampen, Stoßstangen und Scheiben datieren oft genauer als das Modell selbst."
+   },
+   "items": [
+    {
+     "n": "Cars that look too old",
+     "n_de": "Autos, die zu alt aussehen",
+     "w": "Citroën Traction Avant",
+     "en": "Bulging separate mudguards, a long bonnet and a tall grille mean a design from the mid to late 1930s, but in Europe such cars were still sold new in the 1950s (Fiat 1100 E until 1953, Citroën Traction Avant until 1957). If the clothes look newer than the cars, trust the clothes.",
+     "de": "Bauchige freistehende Kotflügel, lange Haube und hoher Grill stehen für einen Entwurf aus der Mitte oder dem Ende der 1930er; in Europa gab es solche Autos aber noch in den 1950ern neu (Fiat 1100 E bis 1953, Citroën Traction Avant bis 1957). Wirkt die Kleidung neuer als die Autos, gilt die Kleidung."
+    },
+    {
+     "n": "Details with a date",
+     "n_de": "Details mit Datum",
+     "en": "Small parts that were introduced, required or dropped in a known year.",
+     "de": "Kleine Teile, die in einem bekannten Jahr kamen, Pflicht wurden oder verschwanden.",
+     "rows": [
+      [
+       "1953–60",
+       "US: windscreen wraps around the corner",
+       "USA: Frontscheibe reicht um die Ecke"
+      ],
+      [
+       [
+        "1957+",
+        "ab 1957"
+       ],
+       "US: four round headlights",
+       "USA: vier runde Scheinwerfer"
+      ],
+      [
+       [
+        "1968+",
+        "ab 1968"
+       ],
+       "US: small lights or reflectors on the sides",
+       "USA: kleine Leuchten oder Reflektoren an den Seiten"
+      ],
+      [
+       [
+        "1973–74+",
+        "ab 1973–74"
+       ],
+       "US: heavy bumpers that stand away from the body",
+       "USA: schwere, abstehende Stoßstangen"
+      ],
+      [
+       [
+        "to 1983",
+        "bis 1983"
+       ],
+       "Japan: mirrors on the front wings",
+       "Japan: Spiegel auf den vorderen Kotflügeln"
+      ],
+      [
+       [
+        "1986+",
+        "ab 1986"
+       ],
+       "US: third brake light (Europe: new models from 1998)",
+       "USA: dritte Bremsleuchte (Europa: neue Modelle ab 1998)"
+      ],
+      [
+       [
+        "to 1992",
+        "bis 1992"
+       ],
+       "France: yellow headlights on new cars",
+       "Frankreich: gelbe Scheinwerfer an Neuwagen"
+      ],
+      [
+       [
+        "to 2004",
+        "bis 2004"
+       ],
+       "Pop-up headlights",
+       "Klappscheinwerfer"
+      ],
+      [
+       [
+        "2011+",
+        "ab 2011"
+       ],
+       "EU: daytime running lights on new models",
+       "EU: Tagfahrlicht an neuen Modellen"
+      ]
+     ]
+    },
+    {
+     "n": "Beetle and VW bus by window",
+     "n_de": "Käfer und VW-Bus am Fenster erkennen",
+     "en": "Both were built for decades, but the glass gives the period away.",
+     "de": "Beide wurden jahrzehntelang gebaut, aber die Scheiben verraten die Zeit.",
+     "rows": [
+      [
+       [
+        "to 1953",
+        "bis 1953"
+       ],
+       "Beetle: small rear window split in two",
+       "Käfer: kleines, geteiltes Heckfenster (Brezel)"
+      ],
+      [
+       "1953–57",
+       "Beetle: small oval rear window",
+       "Käfer: kleines ovales Heckfenster"
+      ],
+      [
+       [
+        "1958+",
+        "ab 1958"
+       ],
+       "Beetle: larger rectangular rear window",
+       "Käfer: größeres rechteckiges Heckfenster"
+      ],
+      [
+       "1950–67",
+       "Bus: windscreen split in two, V on the nose",
+       "Bus: geteilte Frontscheibe, V auf der Front"
+      ],
+      [
+       "1967–79",
+       "Bus: one large curved windscreen (Brazil to 2013)",
+       "Bus: eine große gewölbte Frontscheibe (Brasilien bis 2013)"
+      ],
+      [
+       [
+        "to 2003",
+        "bis 2003"
+       ],
+       "Beetle still new in Mexico (Germany: to 1978)",
+       "Käfer in Mexiko noch neu (Deutschland: bis 1978)"
+      ]
+     ]
+    },
+    {
+     "n": "Cars that name the country",
+     "n_de": "Autos, die das Land verraten",
+     "en": "Many of the same model in one street point to where it was built.",
+     "de": "Viele gleiche Modelle in einer Straße zeigen, wo sie gebaut wurden.",
+     "rows": [
+      [
+       [
+        "India",
+        "Indien"
+       ],
+       "Hindustan Ambassador, Premier Padmini (Mumbai taxis)",
+       "Hindustan Ambassador, Premier Padmini (Taxis in Mumbai)"
+      ],
+      [
+       "Iran",
+       "Paykan (1967–2005)"
+      ],
+      [
+       [
+        "GDR",
+        "DDR"
+       ],
+       "Trabant, Wartburg"
+      ],
+      [
+       [
+        "Poland",
+        "Polen"
+       ],
+       "Fiat 126p (1973–2000), FSO Polonez"
+      ],
+      [
+       [
+        "Romania",
+        "Rumänien"
+       ],
+       "Dacia 1300 and its successors to 2004",
+       "Dacia 1300 und Nachfolger bis 2004"
+      ],
+      [
+       [
+        "USSR",
+        "UdSSR"
+       ],
+       "Lada, Volga, Moskvitch",
+       "Lada, Wolga, Moskwitsch"
+      ],
+      [
+       [
+        "Brazil",
+        "Brasilien"
+       ],
+       "VW Beetle, Brasília, Gol, Chevrolet Opala",
+       "VW Käfer, Brasília, Gol, Chevrolet Opala"
+      ],
+      [
+       [
+        "Argentina",
+        "Argentinien"
+       ],
+       "Ford Falcon (1962–91)"
+      ],
+      [
+       [
+        "Mexico",
+        "Mexiko"
+       ],
+       "VW Beetle as green and white taxi, to the 2000s",
+       "VW Käfer als grün-weißes Taxi, bis in die 2000er"
+      ],
+      [
+       [
+        "Cuba",
+        "Kuba"
+       ],
+       "US cars from the 1950s, whatever the year",
+       "US-Autos der 1950er, egal in welchem Jahr"
+      ],
+      [
+       "Japan",
+       "Small, tall box-shaped cars, some with yellow plates",
+       "Kleine, hohe, kastige Autos, teils mit gelbem Kennzeichen"
+      ]
+     ]
+    }
+   ]
+  },
+  "parts": {
+   "shape": {
+    "en": "Body shape",
+    "de": "Karosserie"
+   },
+   "front": {
+    "en": "Grille & lights",
+    "de": "Grill & Licht"
+   },
+   "details": {
+    "en": "Small details",
+    "de": "Kleine Details"
+   },
+   "colour": {
+    "en": "Colours",
+    "de": "Farben"
+   },
+   "where": {
+    "en": "Typical cars by country",
+    "de": "Typische Autos nach Land"
+   },
+   "mix": {
+    "en": "Don't confuse with",
+    "de": "Nicht verwechseln mit"
+   }
+  },
+  "eras": [
+   {
+    "d": 1900,
+    "y": "1900–1909",
+    "en": "Cars are a rare sight and still look like carriages without a horse.",
+    "de": "Autos sind selten und sehen noch aus wie Kutschen ohne Pferd.",
+    "parts": [
+     {
+      "k": "shape",
+      "en": "Open and tall, passengers sit on top of the car rather than in it. By the end of the decade the engine is usually in front under a bonnet.",
+      "de": "Offen und hoch, man sitzt eher auf dem Auto als darin. Am Ende des Jahrzehnts liegt der Motor meist vorn unter einer Haube."
+     },
+     {
+      "k": "front",
+      "en": "Brass lamps burning oil or gas, brass radiator, often no windscreen at all.",
+      "de": "Messinglampen mit Öl oder Gas, Messingkühler, oft gar keine Frontscheibe."
+     },
+     {
+      "k": "details",
+      "en": "Thin tyres, wooden or wire spokes, hand crank below the radiator, steering by tiller on early cars.",
+      "de": "Dünne Reifen, Holz- oder Drahtspeichen, Handkurbel unter dem Kühler, frühe Autos mit Lenkhebel."
+     },
+     {
+      "k": "where",
+      "en": "US: Oldsmobile Curved Dash (1901–07), Ford Model T from October 1908. Europe: France and Germany lead; cars belong to the rich.",
+      "de": "USA: Oldsmobile Curved Dash (1901–07), Ford Model T ab Oktober 1908. Europa: Frankreich und Deutschland führen; Autos gehören den Reichen."
+     },
+     {
+      "k": "mix",
+      "en": "The 1910s: several cars in one street, with doors and folding tops, mean 1910 or later.",
+      "de": "Den 1910ern: Mehrere Autos in einer Straße, mit Türen und Klappverdeck, heißen 1910 oder später."
+     }
+    ]
+   },
+   {
+    "d": 1910,
+    "y": "1910–1919",
+    "en": "The car becomes a tool: US streets fill up, while Europe still runs on horses and trams.",
+    "de": "Das Auto wird zum Gebrauchsgegenstand: In den USA füllen sich die Straßen, Europa fährt noch mit Pferd und Straßenbahn.",
+    "parts": [
+     {
+      "k": "shape",
+      "en": "Open tourers with a folding top, a straight bonnet line and doors on the side. Closed cars are the exception (about one in ten in the US in 1919).",
+      "de": "Offene Tourenwagen mit Klappverdeck, gerader Haubenlinie und Türen. Geschlossene Autos sind die Ausnahme (in den USA 1919 etwa jedes zehnte)."
+     },
+     {
+      "k": "front",
+      "en": "Upright radiator, flat upright windscreen, electric lamps replace gas lamps.",
+      "de": "Senkrechter Kühler, flache senkrechte Frontscheibe, elektrische Lampen ersetzen Gaslampen."
+     },
+     {
+      "k": "details",
+      "en": "Running boards, separate mudguards, spare tyre strapped to the side or back. Electric starters slowly replace the crank.",
+      "de": "Trittbretter, freistehende Kotflügel, Ersatzrad an der Seite oder hinten. Elektrische Anlasser lösen langsam die Kurbel ab."
+     },
+     {
+      "k": "where",
+      "en": "US: Ford Model T almost everywhere, only in black from 1914 to 1925. Europe 1914–18: mostly army lorries, ambulances and staff cars.",
+      "de": "USA: fast überall Ford Model T, von 1914 bis 1925 nur in Schwarz. Europa 1914–18: vor allem Militärlaster, Sanitäts- und Stabswagen."
+     },
+     {
+      "k": "mix",
+      "en": "The early 1920s: hard to tell by the car alone. Use skirts and hats.",
+      "de": "Den frühen 1920ern: allein am Auto kaum zu unterscheiden. Achte auf Röcke und Hüte."
+     }
+    ]
+   },
+   {
+    "d": 1920,
+    "y": "1920–1929",
+    "en": "The box on wheels: cars get a roof, and ordinary people start to buy them.",
+    "de": "Der Kasten auf Rädern: Autos bekommen ein Dach, und normale Leute kaufen die ersten.",
+    "parts": [
+     {
+      "k": "shape",
+      "en": "Upright closed boxes with a flat roof and vertical windows. In the US closed cars overtake open ones around 1925 and reach over 80 percent by 1927.",
+      "de": "Senkrechte geschlossene Kästen mit flachem Dach und steilen Fenstern. In den USA überholen geschlossene Autos um 1925 die offenen und erreichen 1927 über 80 Prozent."
+     },
+     {
+      "k": "front",
+      "en": "Tall flat radiator with a badge or cap on top, two round lamps on a bar between the mudguards.",
+      "de": "Hoher flacher Kühler mit Emblem oder Figur, zwei runde Lampen auf einer Stange zwischen den Kotflügeln."
+     },
+     {
+      "k": "details",
+      "en": "Running boards, thicker tyres, steel disc or wooden wheels, simple bumpers on some American cars.",
+      "de": "Trittbretter, dickere Reifen, Scheiben- oder Holzräder, bei manchen US-Autos einfache Stoßstangen."
+     },
+     {
+      "k": "where",
+      "en": "US: Ford Model T until 1927, then Model A. UK: Austin 7 from 1922. Germany: Opel 'Laubfrosch' from 1924. France: Citroën.",
+      "de": "USA: Ford Model T bis 1927, dann Model A. Großbritannien: Austin 7 ab 1922. Deutschland: Opel „Laubfrosch“ ab 1924. Frankreich: Citroën."
+     },
+     {
+      "k": "mix",
+      "en": "The early 1930s: a windscreen that leans back and a sloping grille mean 1930s.",
+      "de": "Den frühen 1930ern: Schräge Frontscheibe und schräger Grill heißen 1930er."
+     }
+    ]
+   },
+   {
+    "d": 1930,
+    "y": "1930–1939",
+    "en": "Curves arrive: mudguards swell, noses get long, backs start to slope.",
+    "de": "Die Kurven kommen: Kotflügel wölben sich, Schnauzen werden lang, Hecks fallen schräg ab.",
+    "parts": [
+     {
+      "k": "shape",
+      "en": "Lower and rounder. Streamlining from 1934 (Chrysler Airflow). From the middle of the decade the boot grows out of the body instead of being a separate trunk.",
+      "de": "Tiefer und runder. Stromlinie ab 1934 (Chrysler Airflow). Ab Mitte des Jahrzehnts wächst der Kofferraum aus der Karosserie, statt als Koffer angehängt zu sein."
+     },
+     {
+      "k": "front",
+      "en": "Radiator hidden behind a tall, sloping, often V-shaped grille. Bullet-shaped lamps, moving onto or into the mudguards by the end of the decade.",
+      "de": "Kühler hinter einem hohen, schrägen, oft V-förmigen Grill versteckt. Torpedoförmige Lampen, die gegen Ende auf oder in die Kotflügel wandern."
+     },
+     {
+      "k": "details",
+      "en": "Windscreen often in two flat panes meeting in a V. Running boards get narrower. Small arms that swing out as turn signals in Europe.",
+      "de": "Frontscheibe oft aus zwei flachen Scheiben in V-Form. Trittbretter werden schmaler. In Europa Winker, die seitlich ausklappen."
+     },
+     {
+      "k": "where",
+      "en": "France: Citroën Traction Avant (from 1934, no running boards). Germany: Opel, Mercedes 170 V. Italy: Fiat 500 Topolino (1936). USSR: GAZ-M1.",
+      "de": "Frankreich: Citroën Traction Avant (ab 1934, ohne Trittbretter). Deutschland: Opel, Mercedes 170 V. Italien: Fiat 500 Topolino (1936). UdSSR: GAZ-M1."
+     },
+     {
+      "k": "mix",
+      "en": "The late 1940s and early 1950s in Europe: prewar cars were still driven and some still built. Check the clothes.",
+      "de": "Den späten 1940ern und frühen 1950ern in Europa: Vorkriegsautos fuhren weiter und wurden teils noch gebaut. Achte auf die Kleidung."
+     }
+    ]
+   },
+   {
+    "d": 1940,
+    "y": "1940–1949",
+    "en": "First hardly any new cars, then the mudguards melt into the body.",
+    "de": "Erst kaum neue Autos, dann verschmelzen die Kotflügel mit der Karosserie.",
+    "parts": [
+     {
+      "k": "shape",
+      "en": "US production for civilians stops from early 1942 to 1945. New shape after the war: smooth full-width sides without separate mudguards (Kaiser and GAZ Pobeda 1946, Ford 1949).",
+      "de": "Die US-Produktion für Zivilisten ruht von Anfang 1942 bis 1945. Neue Form nach dem Krieg: glatte, durchgehende Seiten ohne freistehende Kotflügel (Kaiser und GAZ Pobeda 1946, Ford 1949)."
+     },
+     {
+      "k": "front",
+      "en": "Lamps sit inside the front wings; wide, low chrome grilles in the US. From 1940 all new US cars have two identical 7-inch round lamps.",
+      "de": "Lampen sitzen in den vorderen Kotflügeln; in den USA breite, niedrige Chromgrills. Ab 1940 haben alle neuen US-Autos zwei gleiche runde Lampen."
+     },
+     {
+      "k": "details",
+      "en": "Wartime Britain: masks with slits over the headlights and white-painted bumpers, running boards and mudguard edges.",
+      "de": "Großbritannien im Krieg: Schlitzmasken über den Scheinwerfern und weiß gestrichene Stoßstangen, Trittbretter und Kotflügelkanten."
+     },
+     {
+      "k": "where",
+      "en": "Everywhere: Jeeps and army lorries, after 1945 also in civilian hands. New small cars: Renault 4CV (1947), Morris Minor and Citroën 2CV (1948).",
+      "de": "Überall: Jeeps und Militärlaster, nach 1945 auch in ziviler Hand. Neue Kleinwagen: Renault 4CV (1947), Morris Minor und Citroën 2CV (1948)."
+     },
+     {
+      "k": "mix",
+      "en": "The early 1950s: a one-piece curved windscreen and two-tone paint mean 1950s.",
+      "de": "Den frühen 1950ern: Einteilige gewölbte Frontscheibe und Zweifarblack heißen 1950er."
+     }
+    ]
+   },
+   {
+    "d": 1950,
+    "y": "1950–1959",
+    "en": "America goes for chrome and fins, Europe for tiny round cars.",
+    "de": "Amerika setzt auf Chrom und Flossen, Europa auf winzige runde Autos.",
+    "parts": [
+     {
+      "k": "shape",
+      "en": "US: long, low and wide; tail fins grow from small bumps (1948) to their peak around 1959. Europe: small, round, often with the engine in the back.",
+      "de": "USA: lang, tief und breit; Heckflossen wachsen von kleinen Höckern (1948) bis zum Höhepunkt um 1959. Europa: klein, rund, oft mit Heckmotor."
+     },
+     {
+      "k": "front",
+      "en": "Big chrome mouths. Two round lamps until 1957; four round lamps on US cars from 1957–58.",
+      "de": "Große Chrommäuler. Zwei runde Lampen bis 1957; vier runde Lampen bei US-Autos ab 1957–58."
+     },
+     {
+      "k": "details",
+      "en": "Wraparound windscreen that bends into the doors (US, 1953 to 1960). Wide white tyre walls. Lots of chrome strips.",
+      "de": "Panoramascheibe, die um die Ecke bis zur Tür reicht (USA, 1953 bis 1960). Breite Weißwandreifen. Viele Chromleisten."
+     },
+     {
+      "k": "colour",
+      "en": "Two-tone paint in pastels: turquoise, pink, cream. In Europe still a lot of black, grey and beige.",
+      "de": "Zweifarbig in Pastell: Türkis, Rosa, Creme. In Europa noch viel Schwarz, Grau und Beige."
+     },
+     {
+      "k": "where",
+      "en": "Germany: Beetle, BMW Isetta, Opel. Italy: Fiat 600 (1955), Fiat 500 (1957). France: 2CV, 4CV, Citroën DS (1955). USSR: Pobeda, Volga (1956).",
+      "de": "Deutschland: Käfer, BMW Isetta, Opel. Italien: Fiat 600 (1955), Fiat 500 (1957). Frankreich: 2CV, 4CV, Citroën DS (1955). UdSSR: Pobeda, Wolga (1956)."
+     },
+     {
+      "k": "mix",
+      "en": "The early 1960s: count the fins. Tall and sharp means 1957–60, low and shrinking means 1961–64.",
+      "de": "Den frühen 1960ern: Achte auf die Flossen. Hoch und spitz heißt 1957–60, niedrig und schrumpfend 1961–64."
+     }
+    ]
+   },
+   {
+    "d": 1960,
+    "y": "1960–1969",
+    "en": "Straight lines replace curves, and chrome is reduced.",
+    "de": "Gerade Linien ersetzen Kurven, das Chrom wird weniger.",
+    "parts": [
+     {
+      "k": "shape",
+      "en": "Flat bonnet and boot, thin roof pillars, large windows. US: long bonnet and short tail from 1964 (Mustang). Europe: small cars with a tailgate (Renault 4, 1961).",
+      "de": "Flache Haube und flaches Heck, dünne Dachsäulen, große Fenster. USA: lange Haube, kurzes Heck ab 1964 (Mustang). Europa: Kleinwagen mit Heckklappe (Renault 4, 1961)."
+     },
+     {
+      "k": "front",
+      "en": "Full-width grille with the lamps inside it. Round lamps are standard in the US; first rectangular ones in Europe from 1960.",
+      "de": "Grill über die ganze Breite mit den Lampen darin. In den USA sind runde Lampen Pflicht; in Europa ab 1960 die ersten rechteckigen."
+     },
+     {
+      "k": "details",
+      "en": "Narrow white tyre stripe instead of the wide one from about 1962. Small lamps or reflectors on the sides of US cars from 1968.",
+      "de": "Ab etwa 1962 schmaler statt breiter Weißwandstreifen. Kleine Leuchten oder Reflektoren an den Seiten von US-Autos ab 1968."
+     },
+     {
+      "k": "where",
+      "en": "UK: Mini (1959), Ford Anglia. GDR: Trabant 601 (1964). Japan: Toyota Corolla (1966). USSR: Volga, Moskvitch. VW bus with split windscreen until 1967.",
+      "de": "Großbritannien: Mini (1959), Ford Anglia. DDR: Trabant 601 (1964). Japan: Toyota Corolla (1966). UdSSR: Wolga, Moskwitsch. VW-Bus mit geteilter Scheibe bis 1967."
+     },
+     {
+      "k": "mix",
+      "en": "The early 1970s: black plastic, orange or brown paint and thick bumpers mean 1970s.",
+      "de": "Den frühen 1970ern: Schwarzer Kunststoff, Orange oder Braun und dicke Stoßstangen heißen 1970er."
+     }
+    ]
+   },
+   {
+    "d": 1970,
+    "y": "1970–1979",
+    "en": "Wedges and boxes in loud, earthy colours.",
+    "de": "Keile und Kästen in kräftigen Erdfarben.",
+    "parts": [
+     {
+      "k": "shape",
+      "en": "Folded-paper edges. The compact hatchback takes over in Europe (Renault 5 1972, VW Golf 1974). US cars are huge until the oil crisis, then slowly shrink.",
+      "de": "Kanten wie gefaltetes Papier. In Europa übernimmt der Kompaktwagen mit Heckklappe (Renault 5 1972, VW Golf 1974). US-Autos sind riesig bis zur Ölkrise und schrumpfen dann langsam."
+     },
+     {
+      "k": "front",
+      "en": "Rectangular lamps spread; in the US they are allowed from about 1974. Black plastic grilles replace chrome.",
+      "de": "Rechteckige Lampen verbreiten sich; in den USA sind sie ab etwa 1974 erlaubt. Schwarze Kunststoffgrills ersetzen Chrom."
+     },
+     {
+      "k": "details",
+      "en": "US: heavy bumpers standing away from the body (front from model year 1973, rear from 1974). Europe: first plastic bumpers (Renault 5). Vinyl roofs, headrests.",
+      "de": "USA: schwere, abstehende Stoßstangen (vorn ab Modelljahr 1973, hinten ab 1974). Europa: erste Kunststoffstoßstangen (Renault 5). Vinyldächer, Kopfstützen."
+     },
+     {
+      "k": "colour",
+      "en": "Orange, mustard, lime green, brown, beige.",
+      "de": "Orange, Senfgelb, Hellgrün, Braun, Beige."
+     },
+     {
+      "k": "where",
+      "en": "USSR and Eastern Bloc: Lada 2101 (1970), Dacia 1300. Poland: Fiat 126p (1973). Sweden: Volvo 240 (1974). Brazil: VW Beetle, Brasília. Japan exports Datsun, Toyota and Honda worldwide.",
+      "de": "UdSSR und Ostblock: Lada 2101 (1970), Dacia 1300. Polen: Fiat 126p (1973). Schweden: Volvo 240 (1974). Brasilien: Käfer, Brasília. Japan exportiert Datsun, Toyota und Honda in alle Welt."
+     },
+     {
+      "k": "mix",
+      "en": "The early 1980s: many models run on. Look for third brake lights, bigger plastic bumpers and paler colours.",
+      "de": "Den frühen 1980ern: Viele Modelle laufen weiter. Achte auf dritte Bremsleuchten, größere Kunststoffstoßstangen und blassere Farben."
+     }
+    ]
+   },
+   {
+    "d": 1980,
+    "y": "1980–1989",
+    "en": "Square outside, grey plastic everywhere, aerodynamic by the end.",
+    "de": "Außen eckig, überall graues Plastik, am Ende windschnittig.",
+    "parts": [
+     {
+      "k": "shape",
+      "en": "Straight-edged boxes at first; smoother shapes from 1982 (Ford Sierra, Audi 100) and 1985 (Ford Taurus). First modern people carriers in 1983–84 (Chrysler minivans, Renault Espace).",
+      "de": "Anfangs geradlinige Kästen; ab 1982 (Ford Sierra, Audi 100) und 1985 (Ford Taurus) glattere Formen. 1983–84 die ersten modernen Vans (Chrysler-Minivans, Renault Espace)."
+     },
+     {
+      "k": "front",
+      "en": "Large rectangular lamps next to a black grille. US lamps shaped to fit the body only from 1984. Pop-up lamps on sports cars.",
+      "de": "Große rechteckige Lampen neben schwarzem Grill. In den USA erst ab 1984 Lampen, die der Karosserieform folgen. Klappscheinwerfer bei Sportwagen."
+     },
+     {
+      "k": "details",
+      "en": "Unpainted grey or black plastic bumpers and side strips. Third brake light in the rear window: US cars from model year 1986. Japan: mirrors out on the front wings until 1983.",
+      "de": "Unlackierte graue oder schwarze Stoßstangen und Seitenleisten. Dritte Bremsleuchte in der Heckscheibe: US-Autos ab Modelljahr 1986. Japan: Spiegel vorn auf den Kotflügeln bis 1983."
+     },
+     {
+      "k": "colour",
+      "en": "White, red, light blue, beige; metallic silver on better cars.",
+      "de": "Weiß, Rot, Hellblau, Beige; bei besseren Autos Silbermetallic."
+     },
+     {
+      "k": "where",
+      "en": "West Germany: Golf Mk2 (1983), BMW E30, Mercedes 190. France: Peugeot 205, Citroën BX. Italy: Fiat Uno, Panda. Yugoslavia: Yugo. US: Taurus, Caravan, Jeep Cherokee.",
+      "de": "Westdeutschland: Golf II (1983), BMW E30, Mercedes 190. Frankreich: Peugeot 205, Citroën BX. Italien: Fiat Uno, Panda. Jugoslawien: Yugo. USA: Taurus, Caravan, Jeep Cherokee."
+     },
+     {
+      "k": "mix",
+      "en": "The early 1990s: bumpers in the colour of the car and rounded corners mean 1990s.",
+      "de": "Den frühen 1990ern: Stoßstangen in Wagenfarbe und runde Ecken heißen 1990er."
+     }
+    ]
+   },
+   {
+    "d": 1990,
+    "y": "1990–1999",
+    "en": "Everything is rounded, as if washed by water.",
+    "de": "Alles ist rund, wie vom Wasser geschliffen.",
+    "parts": [
+     {
+      "k": "shape",
+      "en": "Soft, bulging bodies with small windows at the back. People carriers and the first soft off-roaders (Toyota RAV4, 1994).",
+      "de": "Weiche, gewölbte Karosserien mit kleinen Heckfenstern. Vans und die ersten zahmen Geländewagen (Toyota RAV4, 1994)."
+     },
+     {
+      "k": "front",
+      "en": "Oval or slim curved lamps with ribbed glass; smooth clear glass only at the end of the decade. Small grilles.",
+      "de": "Ovale oder schmale gebogene Lampen mit geriffeltem Glas; glattes Klarglas erst gegen Ende. Kleine Grills."
+     },
+     {
+      "k": "details",
+      "en": "Bumpers painted in the body colour, plastic wheel covers, long thin aerials. France: yellow headlights on cars from before 1993, white ones after. Europe: third brake light required on new models from 1998.",
+      "de": "Stoßstangen in Wagenfarbe, Radkappen aus Kunststoff, lange dünne Antennen. Frankreich: gelbe Scheinwerfer bei Autos von vor 1993, danach weiße. Europa: dritte Bremsleuchte bei neuen Modellen ab 1998 Pflicht."
+     },
+     {
+      "k": "colour",
+      "en": "Dark green (a top colour in North America in the late 1990s), teal, burgundy, dark blue.",
+      "de": "Dunkelgrün (Ende der 1990er in Nordamerika ganz vorn), Petrol, Weinrot, Dunkelblau."
+     },
+     {
+      "k": "where",
+      "en": "Germany: Golf Mk3 and Mk4, Opel Astra. France: Twingo, Peugeot 306. US: Ford Explorer, pick-ups, Crown Victoria taxis and police cars. Eastern Europe: used Western cars beside Ladas.",
+      "de": "Deutschland: Golf III und IV, Opel Astra. Frankreich: Twingo, Peugeot 306. USA: Ford Explorer, Pick-ups, Crown Victoria als Taxi und Polizeiauto. Osteuropa: gebrauchte Westautos neben Ladas."
+     },
+     {
+      "k": "mix",
+      "en": "The early 2000s: large clear lamps and silver paint mean 2000s.",
+      "de": "Den frühen 2000ern: Große klare Lampen und Silberlack heißen 2000er."
+     }
+    ]
+   },
+   {
+    "d": 2000,
+    "y": "2000–2009",
+    "en": "Taller, heavier and mostly silver.",
+    "de": "Höher, schwerer und meist silbern.",
+    "parts": [
+     {
+      "k": "shape",
+      "en": "High roofs and high waistlines, short bonnets. Retro cars: PT Cruiser, Mini (2001), Fiat 500 (2007). Large SUVs in the US.",
+      "de": "Hohe Dächer und hohe Fensterlinien, kurze Hauben. Retro-Autos: PT Cruiser, Mini (2001), Fiat 500 (2007). Große SUVs in den USA."
+     },
+     {
+      "k": "front",
+      "en": "Big lamps with clear glass and visible reflectors, stretched back along the bonnet. No daytime light strips yet on most cars. The last pop-up lamps are gone by 2004.",
+      "de": "Große Lampen mit Klarglas und sichtbaren Reflektoren, weit in die Kotflügel gezogen. Bei den meisten noch keine Tagfahrlicht-Leisten. Die letzten Klappscheinwerfer verschwinden bis 2004."
+     },
+     {
+      "k": "details",
+      "en": "Short roof aerials and shark-fin aerials, larger alloy wheels, round clear or LED rear lamps. Stick-on sat-navs behind the windscreen.",
+      "de": "Kurze Dachantennen und Haifischflossen, größere Alufelgen, runde klare oder LED-Rückleuchten. Navis mit Saugnapf an der Frontscheibe."
+     },
+     {
+      "k": "colour",
+      "en": "Silver is the most common colour in North America from 2000 to about 2006, and very common elsewhere.",
+      "de": "Silber ist in Nordamerika von 2000 bis etwa 2006 die häufigste Farbe und auch anderswo sehr verbreitet."
+     },
+     {
+      "k": "where",
+      "en": "Europe: Golf Mk5, Peugeot 206 and 207, Ford Focus. US: Toyota Camry, Prius (2003), big pick-ups. India: Tata Nano (2008). Romania: Dacia Logan (2004).",
+      "de": "Europa: Golf V, Peugeot 206 und 207, Ford Focus. USA: Toyota Camry, Prius (2003), große Pick-ups. Indien: Tata Nano (2008). Rumänien: Dacia Logan (2004)."
+     },
+     {
+      "k": "mix",
+      "en": "The early 2010s: bright white light strips in daylight mean 2011 or later on most models.",
+      "de": "Den frühen 2010ern: Helle weiße Lichtleisten bei Tag heißen bei den meisten Modellen 2011 oder später."
+     }
+    ]
+   },
+   {
+    "d": 2010,
+    "y": "2010–2019",
+    "en": "Angry faces, light strips and an SUV on every corner.",
+    "de": "Böse Blicke, Lichtleisten und SUVs an jeder Ecke.",
+    "parts": [
+     {
+      "k": "shape",
+      "en": "SUVs and crossovers push out estates and people carriers. Sharp creases along the doors, rising window line, roofs in a second colour.",
+      "de": "SUVs und Crossover verdrängen Kombis und Vans. Scharfe Kanten in den Türen, ansteigende Fensterlinie, Dächer in zweiter Farbe."
+     },
+     {
+      "k": "front",
+      "en": "Daytime running lights on all newly approved EU models from February 2011, often LED strips. Large grilles, slim lamps.",
+      "de": "Tagfahrlicht bei allen neu zugelassenen EU-Modelltypen ab Februar 2011, oft als LED-Leiste. Große Grills, schmale Lampen."
+     },
+     {
+      "k": "details",
+      "en": "Black plastic around the wheel arches, black wheels, cameras and sensors in the bumpers. Charging cables on the first mass electric cars.",
+      "de": "Schwarzes Plastik um die Radkästen, schwarze Felgen, Kameras und Sensoren in den Stoßstangen. Ladekabel an den ersten E-Autos in Serie."
+     },
+     {
+      "k": "colour",
+      "en": "White is the world's most common car colour from 2011, followed by black and grey.",
+      "de": "Weiß ist ab 2011 weltweit die häufigste Autofarbe, dazu Schwarz und Grau."
+     },
+     {
+      "k": "where",
+      "en": "Europe: Golf Mk7, Renault Clio, Nissan Juke (2010), Dacia Duster. US: F-150 and other pick-ups, Tesla Model S (2012). Japan: tall, square Honda N-Box (from 2011).",
+      "de": "Europa: Golf VII, Renault Clio, Nissan Juke (2010), Dacia Duster. USA: F-150 und andere Pick-ups, Tesla Model S (2012). Japan: hoher, eckiger Honda N-Box (ab 2011)."
+     },
+     {
+      "k": "mix",
+      "en": "The 2020s: light bars across the full width of the car and closed noses mean 2020s.",
+      "de": "Den 2020ern: Lichtbänder über die ganze Breite und geschlossene Fronten heißen 2020er."
+     }
+    ]
+   },
+   {
+    "d": 2020,
+    "y": "2020–today",
+    "en": "Smooth electric cars with a closed nose and one long line of light.",
+    "de": "Glatte Elektroautos mit geschlossener Front und einem langen Lichtband.",
+    "parts": [
+     {
+      "k": "shape",
+      "en": "SUVs make up more than half of new cars in Europe since 2023. Smooth sides, coupé-like roofs, long wheelbase with short ends on electric cars.",
+      "de": "SUVs stellen in Europa seit 2023 mehr als die Hälfte der Neuwagen. Glatte Seiten, coupéhafte Dächer, bei E-Autos langer Radstand mit kurzen Überhängen."
+     },
+     {
+      "k": "front",
+      "en": "Closed panel instead of a grille on many electric cars, very thin lamps, light bar across the front or back.",
+      "de": "Bei vielen E-Autos eine geschlossene Fläche statt Grill, sehr dünne Lampen, Lichtband über Front oder Heck."
+     },
+     {
+      "k": "details",
+      "en": "Door handles flush with the body, illuminated badges, large flat wheels. Some US cities: driverless taxis with spinning sensors on the roof (public in Phoenix since 2020).",
+      "de": "Bündig versenkte Türgriffe, beleuchtete Logos, große flächige Felgen. In einigen US-Städten: fahrerlose Taxis mit rotierenden Sensoren auf dem Dach (in Phoenix seit 2020 öffentlich)."
+     },
+     {
+      "k": "colour",
+      "en": "White, black and many shades of flat grey.",
+      "de": "Weiß, Schwarz und viele matte Grautöne."
+     },
+     {
+      "k": "where",
+      "en": "Worldwide: Tesla Model 3 and Y. Europe: Dacia Sandero (best-seller 2024), VW ID models. China: BYD and other local electric brands, now also exported.",
+      "de": "Weltweit: Tesla Model 3 und Y. Europa: Dacia Sandero (Bestseller 2024), VW-ID-Modelle. China: BYD und andere heimische E-Marken, inzwischen auch im Export."
+     },
+     {
+      "k": "mix",
+      "en": "The late 2010s: if you can't find a newer car, look for masks (2020–22) or wide trousers.",
+      "de": "Den späten 2010ern: Findest du kein neueres Auto, achte auf Masken (2020–22) oder weite Hosen."
+     }
+    ]
+   }
+  ]
+ }
+}
