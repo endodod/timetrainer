@@ -453,6 +453,8 @@
   }
   // Domain endings & flags (data/countries.json, data/flags.json)
   const CO = D.countries, countries = CO.items, oldFlags = D.flags.items;
+  // The Flags mode has every country; the ones marked "nodom" are left out of the Domain endings mode and its cheat sheet.
+  const domainCountries = countries.filter(x => !x.nodom);
   // A plate's country on the map (capital and "anywhere in the country" radius from data/countries.json).
   const PLATE_ALIAS = { 'Czech Republic': 'Czechia' };
   // Traffic: road signs, markings and lights by country (data/traffic.json); flags, maps and logos in the articles are skipped.
@@ -473,13 +475,13 @@
   }
   const tldList = x => x.tld.map(t => `<code>${esc(t)}</code>`).join(' ');
   const countryReveal = x => `<b>${esc(x.c)}</b> · ${tldList(x)}<br>${x.dtell ? `<span class="tell">${esc(x.dtell)}</span><br>` : ''}<span class="sub">Flag: ${esc(x.ftell || '')}</span>`;
-  const flagReveal = x => `<b>${esc(x.c)}</b><br><span class="tell">${esc(x.ftell || '')}</span><p class="sub">Domain ending: ${tldList(x)}</p>`;
+  const flagReveal = x => `<b>${esc(x.c)}</b><br><span class="tell">${esc(x.ftell || '')}</span>${x.tld.length ? `<p class="sub">Domain ending: ${tldList(x)}</p>` : ''}`;
   const oldFlagReveal = x => `<b>${esc(x.n)}</b> · flag in use ${x.f}–${x.t}<br><span class="tell">${esc(x.tell)}</span>
     <p class="sub">In a photo this flag means ${x.f < MIN_YEAR ? `${x.t} or earlier` : `${x.f}–${x.t}`}.</p>${why(Math.max(x.f, MIN_YEAR), x.t, ['events', 'photo'], { closed: true, sum: 'Its time:' })}`;
   // Three other countries for a 4-choice question: same region first, never one that shares the shown ending.
-  function otherCountries(rng, x, ok = () => true) {
-    let others = countries.filter(o => o !== x && o.g === x.g && ok(o));
-    if (others.length < 3) others = countries.filter(o => o !== x && ok(o));
+  function otherCountries(rng, x, list, ok = () => true) {
+    let others = list.filter(o => o !== x && o.g === x.g && ok(o));
+    if (others.length < 3) others = list.filter(o => o !== x && ok(o));
     return shuffle(rng, others).slice(0, 3);
   }
   // Era mix: everyday photos of one year from several free archives (Library of Congress, Europeana photo
@@ -935,20 +937,20 @@
       types: [{ id: 'mix', label: 'Mixed: country, map & ending' }, { id: 'which', label: 'Which country? (4 choices)' }, { id: 'where', label: 'Where is it? (pin the country on the map)' }, { id: 'tld', label: 'What is the ending? (country → 4 endings)' }],
       filters: [{ id: 'all', label: 'Whole world' }].concat(CO.regions.map(g => ({ id: g, label: g }))),
       async question(rng, s, weight) {
-        const pool = s.filter && s.filter !== 'all' ? countries.filter(x => x.g === s.filter) : countries;
+        const pool = s.filter && s.filter !== 'all' ? domainCountries.filter(x => x.g === s.filter) : domainCountries;
         const type = !s.type || s.type === 'mix' ? pick(rng, ['which', 'which', 'where', 'tld']) : s.type;
         const kp = 'domains:' + type + ':';
         const x = weightedPick(rng, pool, y => weight(kp + y.c));
         const reveal = countryReveal(x);
         if (type === 'tld') {
-          const opts = shuffle(rng, [x, ...otherCountries(rng, x)]);
+          const opts = shuffle(rng, [x, ...otherCountries(rng, x, domainCountries)]);
           return { key: kp + x.c, label: `${x.c} (ending)`, media: `<div class="media yearcard"><span>Website ending for</span><b class="name">${esc(x.c)}</b></div>`,
             prompt: `What is the domain ending of <em>${esc(x.c)}</em>?`, kind: 'choice', options: opts.map(o => ({ id: o.c, label: o.tld[0] })), answer: x.c, reveal };
         }
         const tld = rng() < 0.6 || x.tld.length === 1 ? x.tld[0] : pick(rng, x.tld.slice(1));
         const base = { key: kp + x.c, label: x.c + (type === 'where' ? ' (where)' : ''), media: domainSign(rng, tld), reveal };
         if (type === 'where') return Object.assign(base, { prompt: 'Which country is this website from? Pin it on the map', kind: 'map', place: x.c, lat: x.cap[1], lon: x.cap[2], r: x.r });
-        const opts = shuffle(rng, [x, ...otherCountries(rng, x, o => !o.tld.includes(tld))]);
+        const opts = shuffle(rng, [x, ...otherCountries(rng, x, domainCountries, o => !o.tld.includes(tld))]);
         return Object.assign(base, { prompt: 'Which country does this web address point to?', kind: 'choice', options: opts.map(o => ({ id: o.c, label: o.c })), answer: x.c });
       }
     },
@@ -970,12 +972,13 @@
           const opts = shuffle(rng, [x, ...shuffle(rng, oldFlags.filter(o => o !== x)).slice(0, 3)]);
           return Object.assign(base, { prompt: 'Whose flag was this?', kind: 'choice', options: opts.map(o => ({ id: o.n, label: o.n })), answer: x.n });
         }
-        const pool = region ? countries.filter(x => x.g === region) : countries;
+        // Romania and Chad fly practically the same flag, so neither can be pinned on the map from the picture ("twin").
+        const pool = countries.filter(x => (!region || x.g === region) && !(type === 'where' && x.twin));
         const x = weightedPick(rng, pool, y => weight(kp + y.c));
         const img = flagImg(x.flag);
         const base = { key: kp + x.c, label: `${x.c} flag` + (type === 'where' ? ' (where)' : ''), media: flagMedia(img), img, reveal: flagReveal(x) };
         if (type === 'where') return Object.assign(base, { prompt: 'Where is this flag flown? Pin the country', kind: 'map', place: x.c, lat: x.cap[1], lon: x.cap[2], r: x.r });
-        const opts = shuffle(rng, [x, ...otherCountries(rng, x)]);
+        const opts = shuffle(rng, [x, ...otherCountries(rng, x, countries, o => o.c !== x.twin)]);
         return Object.assign(base, { prompt: 'Whose flag is this?', kind: 'choice', options: opts.map(o => ({ id: o.c, label: o.c })), answer: x.c });
       }
     },
@@ -1731,7 +1734,7 @@
     } else if (id === 'domains') {
       app.innerHTML = `<section>${head('Domain endings', `<p class="sub">${esc(CO.about)}</p>`)}
         <div class="chips">${CO.regions.map((g, i) => `<a class="chip" href="#dg${i}" data-jump="dg${i}">${esc(g)}</a>`).join('')}</div>
-        ${CO.regions.map((g, i) => `<h2 id="dg${i}" class="dechead">${esc(g)}</h2><div class="grid tldgrid">${countries.filter(x => x.g === g).sort((a, b) => a.tld[0].localeCompare(b.tld[0])).map(x =>
+        ${CO.regions.map((g, i) => `<h2 id="dg${i}" class="dechead">${esc(g)}</h2><div class="grid tldgrid">${domainCountries.filter(x => x.g === g).sort((a, b) => a.tld[0].localeCompare(b.tld[0])).map(x =>
           `<div class="card tldcard"><b class="tld">${esc(x.tld[0])}</b><div><h3>${esc(x.c)}</h3>${x.tld.length > 1 ? `<p class="sub small">also ${x.tld.slice(1).map(esc).join(' · ')}</p>` : ''}${x.dtell ? `<p class="small">${esc(x.dtell)}</p>` : ''}</div></div>`).join('')}</div>`).join('')}</section>`;
       $$('[data-jump]').forEach(a => a.onclick = ev => { ev.preventDefault(); document.getElementById(a.dataset.jump).scrollIntoView({ behavior: 'smooth' }); });
     } else if (id === 'flags') {
@@ -1739,7 +1742,7 @@
       app.innerHTML = `<section>${head('Flags', `<p class="sub">${esc(D.flags.about)}</p>`)}
         <div class="chips"><a class="chip" href="#fgold" data-jump="fgold">Old flags</a>${CO.regions.map((g, i) => `<a class="chip" href="#fg${i}" data-jump="fg${i}">${esc(g)}</a>`).join('')}</div>
         <h2 id="fgold" class="dechead">Old flags that date a photo</h2><div class="grid gallery">${oldFlags.slice().sort((a, b) => a.t - b.t).map(x => card(flagImg(x.file, 330), x.n, `${x.f}–${x.t}`, x.tell)).join('')}</div>
-        ${CO.regions.map((g, i) => `<h2 id="fg${i}" class="dechead">${esc(g)}</h2><div class="grid gallery">${countries.filter(x => x.g === g).map(x => card(flagImg(x.flag, 330), x.c, x.tld[0], x.ftell)).join('')}</div>`).join('')}</section>`;
+        ${CO.regions.map((g, i) => `<h2 id="fg${i}" class="dechead">${esc(g)}</h2><div class="grid gallery">${countries.filter(x => x.g === g).map(x => card(flagImg(x.flag, 330), x.c, x.tld[0] || '', x.ftell)).join('')}</div>`).join('')}</section>`;
       $$('[data-jump]').forEach(a => a.onclick = ev => { ev.preventDefault(); document.getElementById(a.dataset.jump).scrollIntoView({ behavior: 'smooth' }); });
     } else if (id === 'hair') {
       const card = (x, i) => {
@@ -2080,7 +2083,7 @@
       list.forEach((c, i) => {
         stripes('wms' + i, c.langs || []);
         const geo = W && W[c.c] && W[c.c].length ? W[c.c] : null;
-        const tip = `<b>${esc(CN(c.c))}</b> · ${esc(c.tld.join(' '))}<br>${(c.langs || []).map(LN).map(esc).join(', ')}`;
+        const tip = `<b>${esc(CN(c.c))}</b>${c.tld.length ? ` · ${esc(c.tld.join(' '))}` : ''}<br>${(c.langs || []).map(LN).map(esc).join(', ')}`;
         if (geo) {
           const latlngs = geo.map(poly => poly.map(ring => ring.map(([x, y]) => [y, x])));
           const s = shapes[i] = L.polygon(latlngs, { renderer, smoothFactor: 1 }).addTo(map).bindTooltip(tip, { sticky: true }).bindPopup(popup(c), { maxWidth: 260 });
