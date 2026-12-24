@@ -49,7 +49,7 @@ async function playToEnd(p, hash, answer) {
   const modes = await p.$$eval('.card.mode', as => as.map(a => a.getAttribute('href').split('/').pop()));
   if (modes.length < 10) fail(`home page lists only ${modes.length} modes`);
   const learn = ['cars', 'outfits', 'plates', 'landmarks', 'architecture', 'houses', 'people', 'events', 'tech', 'hair', 'domains', 'flags', 'languages'];
-  const pages = ['#/', '#/sheets/zeitstrahl', '#/sheets/karte', '#/sheets/orte', '#/sheets/kleidung', '#/sheets/autos', '#/sheets/eras', '#/stats', '#/mode/review'].concat(modes.map(m => '#/mode/' + m), learn.map(m => '#/learn/' + m));
+  const pages = ['#/', '#/sheets/zeitstrahl', '#/sheets/karte', '#/sheets/orte', '#/sheets/kleidung', '#/sheets/autos', '#/sheets/technik', '#/sheets/eras', '#/stats', '#/mode/review'].concat(modes.map(m => '#/mode/' + m), learn.map(m => '#/learn/' + m));
   for (const h of pages) {
     await check(h, async () => {
       await p.goto(BASE + h);
@@ -125,7 +125,7 @@ async function playToEnd(p, hash, answer) {
     await p.fill('#faq', 'Gold Coast');
     const rows = await p.$$eval('.faland li:not([hidden])', l => l.filter(x => x.offsetParent).map(x => x.querySelector('span').textContent));
     if (rows.join() !== 'Ghana') throw new Error('facts search for Gold Coast: ' + rows.join(', '));
-    for (const s of ['kleidung', 'autos']) {
+    for (const s of ['kleidung', 'autos', 'technik']) {
       await p.goto(BASE + '#/sheets/' + s);
       await p.waitForSelector('#ds-2020');
       const n = await p.$$eval('.dsparts', d => d.filter(x => x.children.length >= 5).length);
@@ -136,6 +136,8 @@ async function playToEnd(p, hash, answer) {
       const bare = await p.$$eval('summary + .dspics', d => d.filter(x => x.children.length < 3).length);
       if (n !== 13 || bare) throw new Error(`${s}: ${n} detailed decades, ${bare} without pictures`);
     }
+    await p.goto(BASE + '#/sheets/autos');
+    await p.waitForSelector('#ds-2020');
     await p.fill('#dsq', 'Trabant');
     const trab = await p.$$eval('.dstable tbody tr:not([hidden]) button', h => h.map(x => x.textContent));
     if (!trab.includes('1960s') || trab.includes('1920s')) throw new Error('cars sheet search for Trabant: ' + trab.join(', '));
@@ -162,7 +164,7 @@ async function playToEnd(p, hash, answer) {
   await check('German interface', async () => {
     await p.evaluate(() => localStorage.setItem('tt_lang', 'de'));
     await p.reload();
-    for (const h of ['#/', '#/mode/cars', '#/sheets/zeitstrahl', '#/sheets/karte', '#/sheets/orte', '#/sheets/fakten', '#/sheets/kleidung', '#/sheets/autos', '#/stats']) {
+    for (const h of ['#/', '#/mode/cars', '#/sheets/zeitstrahl', '#/sheets/karte', '#/sheets/orte', '#/sheets/fakten', '#/sheets/kleidung', '#/sheets/autos', '#/sheets/technik', '#/stats']) {
       await p.goto(BASE + h); await p.waitForSelector('main#app > *', { timeout: 5000 });
     }
     await p.goto(BASE + '#/'); await p.reload();

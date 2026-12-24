@@ -417,11 +417,21 @@ def check_offline(D):
                 o = c.get("old")
                 if o is not None and not (isinstance(o, dict) and str(o.get("file", "")).startswith("File:") and o.get("y")):
                     err(f"{w} · {c.get('n')}", "old picture needs file ('File:…') and y")
-    # ---- Kleidung and Autos (clothes and cars cheat sheets): every decade in detail, in both languages
+    # ---- Kleidung, Autos and Technik (clothes, cars and technology cheat sheets): every decade in detail, in both languages
     for sid, s in D.get("sheets", {}).items():
         w = f"sheets.json · {sid}"
-        if sid not in [st["id"] for st in D["timeline"]["strands"]]:
-            err(w, "has no timeline strand of the same id (its pictures come from there)")
+        if sid not in [st["id"] for st in D["timeline"]["strands"]]:  # then the sheet brings its own pictures and delays
+            for e in s["eras"]:
+                if len(e.get("items", [])) < 3:
+                    err(f"{w} · {e['d']}s", "needs 3 or more pictures (items), as there is no timeline strand of the same id")
+                for x in e.get("items", []):
+                    need(f"{w} · {e['d']}s", x, ["n", "file"])
+                    if x.get("id") and x["id"] not in {y["n"] for y in D[sid]["items"]}:
+                        err(f"{w} · {e['d']}s", f"unknown item '{x['id']}'")
+            for l in s.get("lag", []) or [{}]:
+                need(f"{w} · delay", l, ["v", "en", "de"])
+                if not (l.get("r", {}).get("en") and l.get("r", {}).get("de")):
+                    err(f"{w} · delay", "region needs en and de")
         texts = [("title", s["title"]), ("about", s["about"]), ("clues", s["clues"]["title"]), ("clues", s["clues"]["lead"])]
         texts += [(f"part {k}", v) for k, v in s["parts"].items()] + [(f"column {k}", v) for k, v in s["table"].items()] + [(x["n"], x) for x in s["clues"]["items"]]
         for e in s["eras"]:

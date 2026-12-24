@@ -115,6 +115,13 @@
    "licurl": "https://creativecommons.org/licenses/by/4.0",
    "page": "https://commons.wikimedia.org/wiki/File:1200x680_24mai68.jpg"
   },
+  "12in-Vinyl-LP-Record-Angle.jpg": {
+   "by": "Evan-Amos",
+   "img": "img/fixed/12in-vinyl-lp-record-angle-b63fe9.webp",
+   "lic": "Public domain",
+   "licurl": "",
+   "page": "https://commons.wikimedia.org/wiki/File:12in-Vinyl-LP-Record-Angle.jpg"
+  },
   "1352667 II BARBICAN, John Trundle Court, Bunyan Court City of London London 20250613 0001.jpg": {
    "by": "Tilman2007",
    "img": "img/fixed/1352667-ii-barbican-john-trundle-court-bunyan-cour-7f6b27.webp",
@@ -913,6 +920,13 @@
    "licurl": "https://creativecommons.org/licenses/by-sa/3.0",
    "page": "https://commons.wikimedia.org/wiki/File:88_105_Iphone_6_(154330417).jpeg"
   },
+  "8track inside.JPG": {
+   "by": "User Isis on en.wikipedia",
+   "img": "img/fixed/8track-inside-7ec98f.webp",
+   "lic": "CC BY-SA 3.0",
+   "licurl": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:8track_inside.JPG"
+  },
   "A Hrescsatik sugárút a Tarasz Sevcsenko sugárút közelében. Fortepan 62350.jpg": {
    "by": "FOTO:Fortepan — ID 62350 : Adományozó/Donor: A R. archive copy at the Wayback Machine",
    "img": "img/fixed/a-hrescsatik-sug-r-t-a-tarasz-sevcsenko-sug-r-t-k--eceab4.webp",
@@ -976,6 +990,13 @@
    "licurl": "https://creativecommons.org/licenses/by-sa/3.0",
    "page": "https://commons.wikimedia.org/wiki/File:ADAMELLO_-_PAPA_-_Giovanni_Paolo_II_-_panoramio_(cropped).jpg"
   },
+  "ASUS Eee White Alt.jpg": {
+   "by": "Red at English Wikipedia",
+   "img": "img/fixed/asus-eee-white-alt-170003.webp",
+   "lic": "CC BY 3.0",
+   "licurl": "https://creativecommons.org/licenses/by/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:ASUS_Eee_White_Alt.jpg"
+  },
   "AT&T push button telephone western electric model 2500 dmg black.jpg": {
    "by": "Jonathan Mauer",
    "img": "img/fixed/at-t-push-button-telephone-western-electric-model--1302e6.webp",
@@ -989,6 +1010,13 @@
    "lic": "CC0",
    "licurl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
    "page": "https://commons.wikimedia.org/wiki/File:Aankomst_Beatles_op_Schiphol,_de_Beatles_op_de_vliegtuigtrap_met_aan_hun_voeten_,_Bestanddeelnr_916-5123.jpg"
+  },
+  "Abbaye de Collonges 0039.JPG": {
+   "by": "Arnaud 25",
+   "img": "img/fixed/abbaye-de-collonges-0039-492107.webp",
+   "lic": "CC BY-SA 3.0",
+   "licurl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Abbaye_de_Collonges_0039.JPG"
   },
   "Abraj Al Bait Tower 2017.jpg": {
    "by": "King Eliot",
@@ -1011,12 +1039,12 @@
    "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
    "page": "https://commons.wikimedia.org/wiki/File:Aerial_view_of_Apple_Park_dllu.jpg"
   },
-  "AirPods 5.jpg": {
-   "by": "Arnaud",
-   "img": "img/fixed/airpods-5-ce9146.webp",
-   "lic": "CC0",
-   "licurl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-   "page": "https://commons.wikimedia.org/wiki/File:AirPods_5.jpg"
+  "AirPods (2).jpg": {
+   "by": "LWYang from USA",
+   "img": "img/fixed/airpods-2-e4a3dc.webp",
+   "lic": "CC BY 2.0",
+   "licurl": "https://creativecommons.org/licenses/by/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:AirPods_(2).jpg"
   },
   "Akihabara Freight Station circa 1960.jpg": {
    "by": "Unknown author Unknown author",
@@ -1060,12 +1088,26 @@
    "licurl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
    "page": "https://commons.wikimedia.org/wiki/File:Altstadt_Z%C3%BCrich_2015.jpg"
   },
+  "Amazon Echo (49383182891).jpg": {
+   "by": "bfishadow from Beijing, China",
+   "img": "img/fixed/amazon-echo-49383182891-bd3340.webp",
+   "lic": "CC BY 2.0",
+   "licurl": "https://creativecommons.org/licenses/by/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Amazon_Echo_(49383182891).jpg"
+  },
   "American Embassy in Warsaw 1939 (cropped).jpg": {
    "by": "Julien Bryan",
    "img": "img/fixed/american-embassy-in-warsaw-1939-cropped-9f3b0e.webp",
    "lic": "Public domain",
    "licurl": "",
    "page": "https://commons.wikimedia.org/wiki/File:American_Embassy_in_Warsaw_1939_(cropped).jpg"
+  },
+  "Amiga500 system.jpg": {
+   "by": "Bill Bertram",
+   "img": "img/fixed/amiga500-system-6f1419.webp",
+   "lic": "CC BY-SA 2.5",
+   "licurl": "https://creativecommons.org/licenses/by-sa/2.5",
+   "page": "https://commons.wikimedia.org/wiki/File:Amiga500_system.jpg"
   },
   "Ampelmann.svg": {
    "by": "German Democratic Republic / Karl Peglau (original design); Matthew Gates (SVG version)",
@@ -1109,6 +1151,13 @@
    "licurl": "https://creativecommons.org/licenses/by-sa/2.0/fr/deed.en",
    "page": "https://commons.wikimedia.org/wiki/File:Apple_II-IMG_7064.jpg"
   },
+  "Apple Watch Series 10.jpg": {
+   "by": "KK IN HK",
+   "img": "img/fixed/apple-watch-series-10-6311d5.webp",
+   "lic": "Public domain",
+   "licurl": "",
+   "page": "https://commons.wikimedia.org/wiki/File:Apple_Watch_Series_10.jpg"
+  },
   "Apple iPhone X and included accessories (8127).jpg": {
    "by": "Gregory Varnum",
    "img": "img/fixed/apple-iphone-x-and-included-accessories-8127-976acb.webp",
@@ -1122,6 +1171,13 @@
    "lic": "Public domain",
    "licurl": "",
    "page": "https://commons.wikimedia.org/wiki/File:April9victims.jpg"
+  },
+  "Argus C3 - 1.JPG": {
+   "by": "Jarek Tuszyński",
+   "img": "img/fixed/argus-c3-1-5c84d5.webp",
+   "lic": "CC BY-SA 4.0",
+   "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Argus_C3_-_1.JPG"
   },
   "Armisticetrain (slight crop).jpg": {
    "by": "Unknown author Unknown author",
@@ -1319,6 +1375,13 @@
    "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
    "page": "https://commons.wikimedia.org/wiki/File:Bb-curve-8520(1).jpg"
   },
+  "Beam e-scooters in Forster, New South Wales.jpg": {
+   "by": "JaredMcKenzie",
+   "img": "img/fixed/beam-e-scooters-in-forster-new-south-wales-ed444c.webp",
+   "lic": "CC0",
+   "licurl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Beam_e-scooters_in_Forster,_New_South_Wales.jpg"
+  },
   "Beijing China Beijing-National-Stadium-01.jpg": {
    "by": "CEphoto, Uwe Aranas",
    "img": "img/fixed/beijing-china-beijing-national-stadium-01-94443a.webp",
@@ -1409,6 +1472,13 @@
    "lic": "Public domain",
    "licurl": "",
    "page": "https://commons.wikimedia.org/wiki/File:Bird%27s-eye_views_of_Woolworth_Bldg._under_construction,_New_York_City_-_June_22,_1912_LCCN2002705857.jpg"
+  },
+  "Black and white Playstation 5 base edition with controller.png": {
+   "by": "Howardcorn33",
+   "img": "img/fixed/black-and-white-playstation-5-base-edition-with-co-882f58.webp",
+   "lic": "CC0",
+   "licurl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Black_and_white_Playstation_5_base_edition_with_controller.png"
   },
   "Black x2 and white i2.jpg": {
    "by": "Source: aleehk82 [1] Derivative work: 丁 ( talk )",
@@ -1738,6 +1808,13 @@
    "lic": "CC BY-SA 4.0",
    "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
    "page": "https://commons.wikimedia.org/wiki/File:Casa_Mil%C3%A0,_general_view.jpg"
+  },
+  "Casio F-91W 5051.jpg": {
+   "by": "Ashley Pomeroy",
+   "img": "img/fixed/casio-f-91w-5051-ea933b.webp",
+   "lic": "CC BY-SA 3.0",
+   "licurl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Casio_F-91W_5051.jpg"
   },
   "Casque de Marcel Hébrard.jpg": {
    "by": "Europeana staff photographer",
@@ -2124,6 +2201,13 @@
    "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
    "page": "https://commons.wikimedia.org/wiki/File:Decimal_Day_Coins.jpg"
   },
+  "Del Tilt al Byte - 9.jpeg": {
+   "by": "Coentor",
+   "img": "img/fixed/del-tilt-al-byte-9-e5ea8c.webp",
+   "lic": "CC BY-SA 3.0",
+   "licurl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Del_Tilt_al_Byte_-_9.jpeg"
+  },
   "Deng Xiaoping at the arrival ceremony for the Vice Premier of China (cropped).jpg": {
    "by": "Unknown author Unknown author",
    "img": "img/fixed/deng-xiaoping-at-the-arrival-ceremony-for-the-vice-884647.webp",
@@ -2299,6 +2383,13 @@
    "licurl": "",
    "page": "https://commons.wikimedia.org/wiki/File:England_vs_germany_hurst_heads_to_goal.jpg"
   },
+  "Eos 300d v sst.jpg": {
+   "by": "Sven Storbeck",
+   "img": "img/fixed/eos-300d-v-sst-1d6bf7.webp",
+   "lic": "CC BY-SA 3.0",
+   "licurl": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Eos_300d_v_sst.jpg"
+  },
   "Errol Flynn 1936.jpg": {
    "by": "Unknown photographer",
    "img": "img/fixed/errol-flynn-1936-00dbbc.webp",
@@ -2411,6 +2502,13 @@
    "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
    "page": "https://commons.wikimedia.org/wiki/File:Falcon_1970.jpg"
   },
+  "Family watching television 1958.jpg": {
+   "by": "Evert F. Baumgardner",
+   "img": "img/fixed/family-watching-television-1958-1126a0.webp",
+   "lic": "Public domain",
+   "licurl": "",
+   "page": "https://commons.wikimedia.org/wiki/File:Family_watching_television_1958.jpg"
+  },
   "Fan fest Brasília.jpg": {
    "by": "Portal da Copa",
    "img": "img/fixed/fan-fest-bras-lia-2c37b4.webp",
@@ -2424,6 +2522,13 @@
    "lic": "Public domain",
    "licurl": "",
    "page": "https://commons.wikimedia.org/wiki/File:Farmer_walking_in_dust_storm_Cimarron_County_Oklahoma2.jpg"
+  },
+  "Farnham PO Postbox and Telephone Box - geograph.org.uk - 1406552.jpg": {
+   "by": "Adrian Cable",
+   "img": "img/fixed/farnham-po-postbox-and-telephone-box-geograph-org--5b1da8.webp",
+   "lic": "CC BY-SA 2.0",
+   "licurl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Farnham_PO_Postbox_and_Telephone_Box_-_geograph.org.uk_-_1406552.jpg"
   },
   "Farrah Fawcett 1977.JPG": {
    "by": "ABC Television",
@@ -4448,6 +4553,13 @@
    "licurl": "http://creativecommons.org/licenses/by-sa/3.0/",
    "page": "https://commons.wikimedia.org/wiki/File:Fr%C3%BCher_Bankautomat_von_Nixdorf.jpg"
   },
+  "Fujifilm QuickSnap Flash.jpg": {
+   "by": "Jud McCranie",
+   "img": "img/fixed/fujifilm-quicksnap-flash-6dd43d.webp",
+   "lic": "CC BY-SA 4.0",
+   "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Fujifilm_QuickSnap_Flash.jpg"
+  },
   "GAZ-24 Volga IMG 2816.jpg": {
    "by": "Alexander Migl",
    "img": "img/fixed/gaz-24-volga-img-2816-7f5b38.webp",
@@ -4574,12 +4686,26 @@
    "licurl": "https://creativecommons.org/licenses/by/2.5",
    "page": "https://commons.wikimedia.org/wiki/File:GoldenGateBridge-001.jpg"
   },
+  "Google Street View Car (9460110336).jpg": {
+   "by": "Shane Simmons",
+   "img": "img/fixed/google-street-view-car-9460110336-6a948a.webp",
+   "lic": "CC BY-SA 2.0",
+   "licurl": "https://creativecommons.org/licenses/by-sa/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Google_Street_View_Car_(9460110336).jpg"
+  },
   "Graflex speedgraphic medium format, 1.jpg": {
    "by": "David",
    "img": "img/fixed/graflex-speedgraphic-medium-format-1-e22ffe.webp",
    "lic": "CC BY-SA 2.0",
    "licurl": "https://creativecommons.org/licenses/by-sa/2.0",
    "page": "https://commons.wikimedia.org/wiki/File:Graflex_speedgraphic_medium_format,_1.jpg"
+  },
+  "Gramophone, Monumen Pers Nasional, Surakarta.jpg": {
+   "by": "Crisco 1492",
+   "img": "img/fixed/gramophone-monumen-pers-nasional-surakarta-27d334.webp",
+   "lic": "CC BY-SA 3.0",
+   "licurl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Gramophone,_Monumen_Pers_Nasional,_Surakarta.jpg"
   },
   "Grand Place Bruselas 2.jpg": {
    "by": "Francisco Conde Sánchez",
@@ -4657,6 +4783,13 @@
    "lic": "CC BY-SA 3.0",
    "licurl": "https://creativecommons.org/licenses/by-sa/3.0",
    "page": "https://commons.wikimedia.org/wiki/File:HONDA_N_BOX_JF1_01.jpg"
+  },
+  "HP-35 Red Dot.jpg": {
+   "by": "Mister rf",
+   "img": "img/fixed/hp-35-red-dot-c0c91d.webp",
+   "lic": "CC BY-SA 4.0",
+   "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:HP-35_Red_Dot.jpg"
   },
   "HTC Dream Orange FR.jpeg": {
    "by": "Akela NDE",
@@ -4987,6 +5120,13 @@
    "licurl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
    "page": "https://commons.wikimedia.org/wiki/File:Invasion_of_Czechoslovakia_collage.jpg"
   },
+  "Ipod 5th Generation white.jpg": {
+   "by": "Stahlkocher",
+   "img": "img/fixed/ipod-5th-generation-white-7742f4.webp",
+   "lic": "CC BY-SA 3.0",
+   "licurl": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Ipod_5th_Generation_white.jpg"
+  },
   "Iran road sign - stop.svg": {
    "by": "Government of Iran",
    "img": "img/fixed/iran-road-sign-stop-507474.webp",
@@ -5218,6 +5358,13 @@
    "licurl": "https://creativecommons.org/licenses/by/4.0",
    "page": "https://commons.wikimedia.org/wiki/File:Kim_Jong-un_and_Vladimir_Putin_(2023-09-13)_12_(cropped_2).jpg"
   },
+  "Kindle-Reader-Front-view-with-battery-empty-error-01.jpg": {
+   "by": "CEphoto, Uwe Aranas",
+   "img": "img/fixed/kindle-reader-front-view-with-battery-empty-error--28d054.webp",
+   "lic": "CC BY-SA 3.0",
+   "licurl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Kindle-Reader-Front-view-with-battery-empty-error-01.jpg"
+  },
   "King Charles III (July 2023).jpg": {
    "by": "White House",
    "img": "img/fixed/king-charles-iii-july-2023-0f71b0.webp",
@@ -5260,6 +5407,13 @@
    "licurl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
    "page": "https://commons.wikimedia.org/wiki/File:Knickerbockers_MET_56.55.10_CP4.jpg"
   },
+  "Kodak Carousel 4400 projector with 140-slide tray.jpg": {
+   "by": "Steve Morgan",
+   "img": "img/fixed/kodak-carousel-4400-projector-with-140-slide-tray-730d4a.webp",
+   "lic": "CC BY-SA 4.0",
+   "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Kodak_Carousel_4400_projector_with_140-slide_tray.jpg"
+  },
   "Kodak Vest Pocket BW 2015-02-21 14-45-57.jpg": {
    "by": "Berthold Werner",
    "img": "img/fixed/kodak-vest-pocket-bw-2015-02-21-14-45-57-36d9c3.webp",
@@ -5273,6 +5427,13 @@
    "lic": "CC BY-SA 3.0",
    "licurl": "http://creativecommons.org/licenses/by-sa/3.0/",
    "page": "https://commons.wikimedia.org/wiki/File:Kodak_front_up.jpg"
+  },
+  "Kristallradio.JPG": {
+   "by": "Holger.Ellgaard",
+   "img": "img/fixed/kristallradio-3baafc.webp",
+   "lic": "CC BY-SA 3.0",
+   "licurl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Kristallradio.JPG"
   },
   "Kuala Lumpur Twin Towers(2023).jpg": {
    "by": "NoVaEarthWiki11",
@@ -5392,6 +5553,13 @@
    "lic": "CC BY-SA 2.0",
    "licurl": "https://creativecommons.org/licenses/by-sa/2.0",
    "page": "https://commons.wikimedia.org/wiki/File:Legwarmers1.jpg"
+  },
+  "Leica 1 model A (6659021655).jpg": {
+   "by": "Jelle from The Netherlands",
+   "img": "img/fixed/leica-1-model-a-6659021655-e99118.webp",
+   "lic": "CC BY 2.0",
+   "licurl": "https://creativecommons.org/licenses/by/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Leica_1_model_A_(6659021655).jpg"
   },
   "Leica M3 mg 3848.jpg": {
    "by": "Rama",
@@ -5792,6 +5960,20 @@
    "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
    "page": "https://commons.wikimedia.org/wiki/File:Mini_Hatch_(J01)_Ditzingen_Mobil_IMG_9772_(cropped).jpg"
   },
+  "MiniDisc 9147.jpg": {
+   "by": "User:Amada44",
+   "img": "img/fixed/minidisc-9147-f11ac9.webp",
+   "lic": "CC BY-SA 4.0",
+   "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:MiniDisc_9147.jpg"
+  },
+  "Minitel1.jpg": {
+   "by": "Tieum",
+   "img": "img/fixed/minitel1-37a7e9.webp",
+   "lic": "CC BY-SA 3.0",
+   "licurl": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Minitel1.jpg"
+  },
   "Minneapolis 05-28-20 (49947863357).jpg": {
    "by": "Dan Aasland",
    "img": "img/fixed/minneapolis-05-28-20-49947863357-44b7ef.webp",
@@ -6051,12 +6233,40 @@
    "licurl": "",
    "page": "https://commons.wikimedia.org/wiki/File:Nicolae_Ceau%C8%99escu_(3x4_cropped).jpg"
   },
+  "Nikon D1 8373.jpg": {
+   "by": "Ashley Pomeroy",
+   "img": "img/fixed/nikon-d1-8373-423a28.webp",
+   "lic": "CC BY 3.0",
+   "licurl": "https://creativecommons.org/licenses/by/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Nikon_D1_8373.jpg"
+  },
   "Nikonf.jpg": {
    "by": "The original uploader was Jeff dean at English Wikipedia .",
    "img": "img/fixed/nikonf-da5007.webp",
    "lic": "Attribution",
    "licurl": "",
    "page": "https://commons.wikimedia.org/wiki/File:Nikonf.jpg"
+  },
+  "Nintendo-64-wController-L.jpg": {
+   "by": "Evan-Amos",
+   "img": "img/fixed/nintendo-64-wcontroller-l-e9b8e8.webp",
+   "lic": "Public domain",
+   "licurl": "",
+   "page": "https://commons.wikimedia.org/wiki/File:Nintendo-64-wController-L.jpg"
+  },
+  "Nintendo-DS-Fat-Blue.png": {
+   "by": "Evan-Amos",
+   "img": "img/fixed/nintendo-ds-fat-blue-a3a467.webp",
+   "lic": "Public domain",
+   "licurl": "",
+   "page": "https://commons.wikimedia.org/wiki/File:Nintendo-DS-Fat-Blue.png"
+  },
+  "Nintendo-Switch-Console-Docked-wJoyConRB.jpg": {
+   "by": "Evan-Amos",
+   "img": "img/fixed/nintendo-switch-console-docked-wjoyconrb-76d7ab.webp",
+   "lic": "Public domain",
+   "licurl": "",
+   "page": "https://commons.wikimedia.org/wiki/File:Nintendo-Switch-Console-Docked-wJoyConRB.jpg"
   },
   "Nissan Juke (F16) IMG 4903.jpg": {
    "by": "Alexander Migl",
@@ -6079,6 +6289,13 @@
    "licurl": "http://artlibre.org/licence/lal/en",
    "page": "https://commons.wikimedia.org/wiki/File:Nokia_3310_Blue_R7309170_(retouch).png"
   },
+  "Nokia 3310 grey all sides.jpg": {
+   "by": "Multicherry",
+   "img": "img/fixed/nokia-3310-grey-all-sides-0632b3.webp",
+   "lic": "CC BY-SA 4.0",
+   "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Nokia_3310_grey_all_sides.jpg"
+  },
   "Nokia 5110.jpg": {
    "by": "Soltys0",
    "img": "img/fixed/nokia-5110-56b741.webp",
@@ -6092,6 +6309,13 @@
    "lic": "CC0",
    "licurl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
    "page": "https://commons.wikimedia.org/wiki/File:Nokia_6600_front_side_back.jpg"
+  },
+  "Nokia Communicator 9000 Opened 01.jpg": {
+   "by": "textlad",
+   "img": "img/fixed/nokia-communicator-9000-opened-01-876ae0.webp",
+   "lic": "CC BY 2.0",
+   "licurl": "https://creativecommons.org/licenses/by/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Nokia_Communicator_9000_Opened_01.jpg"
   },
   "Nokia N95 Front 1.jpg": {
    "by": "Asim18",
@@ -6114,6 +6338,13 @@
    "licurl": "https://creativecommons.org/licenses/by-sa/2.0",
    "page": "https://commons.wikimedia.org/wiki/File:O2_Arena_(9499773307).jpg"
   },
+  "Oculus-Rift-CV1-Headset-Front.jpg": {
+   "by": "Evan-Amos",
+   "img": "img/fixed/oculus-rift-cv1-headset-front-092688.webp",
+   "lic": "Public domain",
+   "licurl": "",
+   "page": "https://commons.wikimedia.org/wiki/File:Oculus-Rift-CV1-Headset-Front.jpg"
+  },
   "Official Portrait of President Reagan 1981.jpg": {
    "by": "Michael Evans",
    "img": "img/fixed/official-portrait-of-president-reagan-1981-d3b91d.webp",
@@ -6135,6 +6366,13 @@
    "licurl": "https://creativecommons.org/licenses/by-sa/3.0",
    "page": "https://commons.wikimedia.org/wiki/File:Olimpiai_Stadion,_az_olimpia_megnyit%C3%B3%C3%BCnneps%C3%A9ge._Fortepan_73767.jpg"
   },
+  "Olivetti Lettera 22 by LjL.jpeg": {
+   "by": "unknown",
+   "img": "img/fixed/olivetti-lettera-22-by-ljl-4b3f0c.webp",
+   "lic": "Public domain",
+   "licurl": "",
+   "page": "https://commons.wikimedia.org/wiki/File:Olivetti_Lettera_22_by_LjL.jpeg"
+  },
   "Olympic Torch Tower of the Los Angeles Coliseum.jpg": {
    "by": "unknown, U.S. Air Force",
    "img": "img/fixed/olympic-torch-tower-of-the-los-angeles-coliseum-e1a42a.webp",
@@ -6148,6 +6386,13 @@
    "lic": "Public domain",
    "licurl": "",
    "page": "https://commons.wikimedia.org/wiki/File:Olympic-flag-Victoria.jpg"
+  },
+  "Olympus Trip 35 2.jpg": {
+   "by": "user:Marc Lacoste",
+   "img": "img/fixed/olympus-trip-35-2-ea9fe6.webp",
+   "lic": "CC BY 2.5",
+   "licurl": "https://creativecommons.org/licenses/by/2.5",
+   "page": "https://commons.wikimedia.org/wiki/File:Olympus_Trip_35_2.jpg"
   },
   "One World Trade Center, New York (33224081040).jpg": {
    "by": "Pedro Szekely from Los Angeles, USA",
@@ -6254,6 +6499,13 @@
    "licurl": "https://creativecommons.org/licenses/by/2.0",
    "page": "https://commons.wikimedia.org/wiki/File:Pachuco.jpg"
   },
+  "Packstation 165, Wiesbaden (P1200975).jpg": {
+   "by": "Matti Blume",
+   "img": "img/fixed/packstation-165-wiesbaden-p1200975-935108.webp",
+   "lic": "CC BY-SA 4.0",
+   "licurl": "https://creativecommons.org/licenses/by-sa/4.0/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Packstation_165,_Wiesbaden_(P1200975).jpg"
+  },
   "Palacio Barolo 10.jpg": {
    "by": "Eugenio Hansen, OFS",
    "img": "img/fixed/palacio-barolo-10-e9b645.webp",
@@ -6274,6 +6526,13 @@
    "lic": "CC BY 2.0",
    "licurl": "https://creativecommons.org/licenses/by/2.0",
    "page": "https://commons.wikimedia.org/wiki/File:Palazzo_della_civilt%C3%A0_del_lavoro_(EUR,_Rome)_(5904657870).jpg"
+  },
+  "Palm-IMG 7025.jpg": {
+   "by": "Rama & Musée Bolo",
+   "img": "img/fixed/palm-img-7025-864238.webp",
+   "lic": "CC BY-SA 2.0 fr",
+   "licurl": "https://creativecommons.org/licenses/by-sa/2.0/fr/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Palm-IMG_7025.jpg"
   },
   "Panasonic TX-P55ST60E late era plasma TV.jpg": {
    "by": "TwentyEighteen",
@@ -6323,6 +6582,13 @@
    "lic": "CC0",
    "licurl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
    "page": "https://commons.wikimedia.org/wiki/File:Parking_Meter_Front.JPG"
+  },
+  "ParkingMeter.JPG": {
+   "by": "Marlith",
+   "img": "img/fixed/parkingmeter-67c3a7.webp",
+   "lic": "CC BY-SA 3.0",
+   "licurl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:ParkingMeter.JPG"
   },
   "PattiKensit23 (cropped) (cropped).JPG": {
    "by": "Roland Godefroy",
@@ -6492,6 +6758,13 @@
    "licurl": "https://creativecommons.org/licenses/by-sa/3.0",
    "page": "https://commons.wikimedia.org/wiki/File:Praha_1989-11-25,_Letn%C3%A1,_dav_(01).jpg"
   },
+  "Predicta model television 1958-59 DMA.jpg": {
+   "by": "Photo: User:FA2010",
+   "img": "img/fixed/predicta-model-television-1958-59-dma-a1d9bc.webp",
+   "lic": "Public domain",
+   "licurl": "",
+   "page": "https://commons.wikimedia.org/wiki/File:Predicta_model_television_1958-59_DMA.jpg"
+  },
   "President Barack Obama.jpg": {
    "by": "Official White House Photo by Pete Souza",
    "img": "img/fixed/president-barack-obama-a240c8.webp",
@@ -6540,6 +6813,13 @@
    "lic": "CC BY 2.0",
    "licurl": "https://creativecommons.org/licenses/by/2.0",
    "page": "https://commons.wikimedia.org/wiki/File:Q18_Quebec_City_1964_(51186018022).jpg"
+  },
+  "QR Code Damaged.jpg": {
+   "by": "QR code for mobile English Wikipedia.svg : brdall. Original uploader was Brdall at en.wikipedia . Later version(s) were uploaded by Sertion , Johndrinkwater , Ke4roh at en.wikipedia . derivative work:",
+   "img": "img/fixed/qr-code-damaged-7196bd.webp",
+   "lic": "CC0",
+   "licurl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:QR_Code_Damaged.jpg"
   },
   "Quebec City in September 2026.jpg": {
    "by": "Hayden Soloviev",
@@ -6723,6 +7003,13 @@
    "licurl": "https://creativecommons.org/licenses/by/4.0",
    "page": "https://commons.wikimedia.org/wiki/File:Rom_(IT),_Kolosseum_--_2024_--_0610.jpg"
   },
+  "Roomba original.jpg": {
+   "by": "Larry D. Moore",
+   "img": "img/fixed/roomba-original-51e545.webp",
+   "lic": "CC BY 4.0",
+   "licurl": "https://creativecommons.org/licenses/by/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Roomba_original.jpg"
+  },
   "Rosa Parks 1956.jpg": {
    "by": "UPI",
    "img": "img/fixed/rosa-parks-1956-8d6686.webp",
@@ -6807,6 +7094,13 @@
    "licurl": "",
    "page": "https://commons.wikimedia.org/wiki/File:SLNSW_130747_CH_Fawcett_Australian_Open_pro_amateur.jpg"
   },
+  "SNES-Mod1-Console-Set.png": {
+   "by": "Evan-Amos",
+   "img": "img/fixed/snes-mod1-console-set-362226.webp",
+   "lic": "CC BY-SA 3.0",
+   "licurl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:SNES-Mod1-Console-Set.png"
+  },
   "SSh-40 helmet.jpg": {
    "by": "Sumek101",
    "img": "img/fixed/ssh-40-helmet-ad7205.webp",
@@ -6870,12 +7164,26 @@
    "licurl": "https://creativecommons.org/licenses/by-sa/3.0",
    "page": "https://commons.wikimedia.org/wiki/File:Samsung_Galaxy_S_White.png"
   },
+  "Samsung Galaxy Z Flip fold cr.jpg": {
+   "by": "Grace R. Samson",
+   "img": "img/fixed/samsung-galaxy-z-flip-fold-cr-857f05.webp",
+   "lic": "CC BY 4.0",
+   "licurl": "https://creativecommons.org/licenses/by/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Samsung_Galaxy_Z_Flip_fold_cr.jpg"
+  },
   "Scan of back of iPhone 11 Pro Max Space Grey.jpg": {
    "by": "Dllu",
    "img": "img/fixed/scan-of-back-of-iphone-11-pro-max-space-grey-fe02ee.webp",
    "lic": "CC BY-SA 4.0",
    "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
    "page": "https://commons.wikimedia.org/wiki/File:Scan_of_back_of_iPhone_11_Pro_Max_Space_Grey.jpg"
+  },
+  "Schreibmaschine Seelackenmuseum.jpg": {
+   "by": "Seelackenmuseum",
+   "img": "img/fixed/schreibmaschine-seelackenmuseum-d80d79.webp",
+   "lic": "CC BY-SA 4.0",
+   "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Schreibmaschine_Seelackenmuseum.jpg"
   },
   "Seagram Building (35098307116).jpg": {
    "by": "Ken OHYAMA from FUNABASHI, Japan",
@@ -6898,6 +7206,13 @@
    "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
    "page": "https://commons.wikimedia.org/wiki/File:Seattle_Library_01.jpg"
   },
+  "Sega-Mega-Drive-JP-Mk1-Console-Set.jpg": {
+   "by": "Evan-Amos",
+   "img": "img/fixed/sega-mega-drive-jp-mk1-console-set-a14023.webp",
+   "lic": "Public domain",
+   "licurl": "",
+   "page": "https://commons.wikimedia.org/wiki/File:Sega-Mega-Drive-JP-Mk1-Console-Set.jpg"
+  },
   "Selfridges Building, Birmingham (2012).jpg": {
    "by": "Bs0u10e0",
    "img": "img/fixed/selfridges-building-birmingham-2012-f1a156.webp",
@@ -6918,6 +7233,13 @@
    "lic": "CC BY 4.0",
    "licurl": "https://creativecommons.org/licenses/by/4.0",
    "page": "https://commons.wikimedia.org/wiki/File:Shanghai_World_Financial_Center_(March_9th_2024)_(cropped2).jpg"
+  },
+  "Sharp GF-9494 (22W) Ghetto Blaster (edited).jpg": {
+   "by": "Stephen Michael Barnett from Adelaide, Australia",
+   "img": "img/fixed/sharp-gf-9494-22w-ghetto-blaster-edited-0fa72f.webp",
+   "lic": "CC BY 2.0",
+   "licurl": "https://creativecommons.org/licenses/by/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Sharp_GF-9494_(22W)_Ghetto_Blaster_(edited).jpg"
   },
   "Shibuya Crossing, Aerial.jpg": {
    "by": "David Kernan",
@@ -7052,6 +7374,20 @@
    "licurl": "https://creativecommons.org/licenses/by/2.0",
    "page": "https://commons.wikimedia.org/wiki/File:Sony_Ericsson_T610_(6144638049).jpg"
   },
+  "Sony Handycam Video8 kasettipesä.png": {
+   "by": "Drefer",
+   "img": "img/fixed/sony-handycam-video8-kasettipes-b6966e.webp",
+   "lic": "CC BY-SA 4.0",
+   "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Sony_Handycam_Video8_kasettipes%C3%A4.png"
+  },
+  "Sony PlayStation 2.png": {
+   "by": "Perchybits",
+   "img": "img/fixed/sony-playstation-2-c6a37f.webp",
+   "lic": "CC0",
+   "licurl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Sony_PlayStation_2.png"
+  },
   "SouthBeachMiamiBeach.jpg": {
    "by": "Massimo Catarinella",
    "img": "img/fixed/southbeachmiamibeach-2e4f99.webp",
@@ -7094,6 +7430,13 @@
    "licurl": "",
    "page": "https://commons.wikimedia.org/wiki/File:Spice_Girls_in_Toronto,_Ontario.jpg"
   },
+  "Spying quadcopter (cropped).jpg": {
+   "by": "succo",
+   "img": "img/fixed/spying-quadcopter-cropped-cfc830.webp",
+   "lic": "CC0",
+   "licurl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Spying_quadcopter_(cropped).jpg"
+  },
   "St Louis night expblend cropped.jpg": {
    "by": "St_Louis_night_expblend.jpg : Daniel Schwen derivative work: ← fetch comms",
    "img": "img/fixed/st-louis-night-expblend-cropped-704f7b.webp",
@@ -7121,6 +7464,13 @@
    "lic": "CC BY-SA 2.0",
    "licurl": "https://creativecommons.org/licenses/by-sa/2.0",
    "page": "https://commons.wikimedia.org/wiki/File:StateTheaterAuburnCA.jpg"
+  },
+  "Steam Deck (front).png": {
+   "by": "Liam Dawe/GamingOnLinux, PNG version by VulcanSphere",
+   "img": "img/fixed/steam-deck-front-3a8688.webp",
+   "lic": "CC BY-SA 4.0",
+   "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Steam_Deck_(front).png"
   },
   "Stephane Prefontaine, Sandra Henderson 1976b.jpg": {
    "by": "Associated Press",
@@ -7213,6 +7563,13 @@
    "licurl": "",
    "page": "https://commons.wikimedia.org/wiki/File:Taiwan_road_sign_f1.svg"
   },
+  "Tamagotchi 0124 ubt.jpeg": {
+   "by": "Tomasz Sienicki [user: tsca , mail: tomasz.sienicki at gmail.com]",
+   "img": "img/fixed/tamagotchi-0124-ubt-b96507.webp",
+   "lic": "CC BY-SA 3.0",
+   "licurl": "http://creativecommons.org/licenses/by-sa/3.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Tamagotchi_0124_ubt.jpeg"
+  },
   "Tanzendes Haus 2023.jpg": {
    "by": "Danny Alexander Lettkemann, Architekt",
    "img": "img/fixed/tanzendes-haus-2023-b5df87.webp",
@@ -7226,6 +7583,20 @@
    "lic": "CC BY 3.0",
    "licurl": "https://creativecommons.org/licenses/by/3.0",
    "page": "https://commons.wikimedia.org/wiki/File:Tata_-_Nano_-_Kolkata_2011-09-15_5184.JPG"
+  },
+  "Telephone operator, Tekoa, Washington, circa 1900 - DPLA - 7d8d288e2fdaf588a61306c205bb62ea.jpg": {
+   "by": "Catalog record",
+   "img": "img/fixed/telephone-operator-tekoa-washington-circa-1900-dpl-5dd937.webp",
+   "lic": "Public domain",
+   "licurl": "",
+   "page": "https://commons.wikimedia.org/wiki/File:Telephone_operator,_Tekoa,_Washington,_circa_1900_-_DPLA_-_7d8d288e2fdaf588a61306c205bb62ea.jpg"
+  },
+  "Telephone operators at Weiss Collection.jpg": {
+   "by": "Donated by Anamosa Library and Learning Center",
+   "img": "img/fixed/telephone-operators-at-weiss-collection-6933d8.webp",
+   "lic": "CC BY-SA 4.0",
+   "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Telephone_operators_at_Weiss_Collection.jpg"
   },
   "Telstar Durlast.jpg": {
    "by": "shine2010",
@@ -7479,6 +7850,20 @@
    "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
    "page": "https://commons.wikimedia.org/wiki/File:Trilingual_warning_signs_in_Vanuatu.jpg"
   },
+  "Trimline phone.jpg": {
+   "by": "Donald Genaro",
+   "img": "img/fixed/trimline-phone-5a00c3.webp",
+   "lic": "CC BY-SA 3.0",
+   "licurl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Trimline_phone.jpg"
+  },
+  "Trinitron KV-1320UB front.jpg": {
+   "by": "The Science Museum UK",
+   "img": "img/fixed/trinitron-kv-1320ub-front-02e760.webp",
+   "lic": "CC BY 4.0",
+   "licurl": "https://creativecommons.org/licenses/by/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Trinitron_KV-1320UB_front.jpg"
+  },
   "Truckerhat.jpg": {
    "by": "Iainf 02:56, 4 November 2006 (UTC)",
    "img": "img/fixed/truckerhat-509dea.webp",
@@ -7717,6 +8102,13 @@
    "licurl": "https://creativecommons.org/licenses/by/4.0",
    "page": "https://commons.wikimedia.org/wiki/File:Vladimir_Putin_(2026_02_23)_(cropped).jpg"
   },
+  "Volksempfänger.jpg": {
+   "by": "Chantal02 Chantal Albert",
+   "img": "img/fixed/volksempf-nger-4ea3e0.webp",
+   "lic": "CC BY-SA 3.0",
+   "licurl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Volksempf%C3%A4nger.jpg"
+  },
   "Volkswagen Gol Highline 2023 (53708009248) (cropped).jpg": {
    "by": "RL GNZLZ from Chile",
    "img": "img/fixed/volkswagen-gol-highline-2023-53708009248-cropped-61ced1.webp",
@@ -7822,6 +8214,13 @@
    "licurl": "https://creativecommons.org/licenses/by-sa/3.0",
    "page": "https://commons.wikimedia.org/wiki/File:West_and_East_Germans_at_the_Brandenburg_Gate_in_1989.jpg"
   },
+  "Western Electric deskstand-Candlestick-telephone-w-subset-kbrose-2022-11-22.jpg": {
+   "by": "unknown",
+   "img": "img/fixed/western-electric-deskstand-candlestick-telephone-w-8de1eb.webp",
+   "lic": "CC BY-SA 4.0",
+   "licurl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Western_Electric_deskstand-Candlestick-telephone-w-subset-kbrose-2022-11-22.jpg"
+  },
   "Western Front (World War I) 2.jpg": {
    "by": "At_close_grips2.jpg : H.D. Gridwood The Battle of the Somme film image2.jpg : Geoffrey Malins Bundesarchiv_Bild_183-R05148, Westfront, deutscher Soldat.jpg : Unknown author Unknown author File:America",
    "img": "img/fixed/western-front-world-war-i-2-7e3174.webp",
@@ -7836,12 +8235,26 @@
    "licurl": "",
    "page": "https://commons.wikimedia.org/wiki/File:WesternElectric302.jpg"
   },
+  "Wii-Console.png": {
+   "by": "Evan-Amos",
+   "img": "img/fixed/wii-console-f333a0.webp",
+   "lic": "Public domain",
+   "licurl": "",
+   "page": "https://commons.wikimedia.org/wiki/File:Wii-Console.png"
+  },
   "Winston Churchill waves to crowds in Whitehall in London as they celebrate VE Day, 8 May 1945. H41849.jpg": {
    "by": "War Office official photographer, Major W. G. Horton",
    "img": "img/fixed/winston-churchill-waves-to-crowds-in-whitehall-in--ce8065.webp",
    "lic": "Public domain",
    "licurl": "",
    "page": "https://commons.wikimedia.org/wiki/File:Winston_Churchill_waves_to_crowds_in_Whitehall_in_London_as_they_celebrate_VE_Day,_8_May_1945._H41849.jpg"
+  },
+  "Wittenburg - Supercharger - 2021.jpg": {
+   "by": "Avda",
+   "img": "img/fixed/wittenburg-supercharger-2021-bc4b9e.webp",
+   "lic": "CC BY-SA 3.0",
+   "licurl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Wittenburg_-_Supercharger_-_2021.jpg"
   },
   "Wm-oly-de-cr.jpg": {
    "by": "René Stark",
@@ -7906,12 +8319,26 @@
    "licurl": "https://creativecommons.org/licenses/by-sa/2.0",
    "page": "https://commons.wikimedia.org/wiki/File:Wrigley_Building_1_(31887261212).jpg"
   },
+  "Xbox-360-Arcade-wController.jpg": {
+   "by": "Evan-Amos",
+   "img": "img/fixed/xbox-360-arcade-wcontroller-ab63c9.webp",
+   "lic": "Public domain",
+   "licurl": "",
+   "page": "https://commons.wikimedia.org/wiki/File:Xbox-360-Arcade-wController.jpg"
+  },
   "Xiaomi M365 blanche.jpg": {
    "by": "Axel.206",
    "img": "img/fixed/xiaomi-m365-blanche-e60dc8.webp",
    "lic": "CC0",
    "licurl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
    "page": "https://commons.wikimedia.org/wiki/File:Xiaomi_M365_blanche.jpg"
+  },
+  "ZXSpectrum48k.jpg": {
+   "by": "Bill Bertram",
+   "img": "img/fixed/zxspectrum48k-33d40c.webp",
+   "lic": "CC BY-SA 2.5",
+   "licurl": "https://creativecommons.org/licenses/by-sa/2.5",
+   "page": "https://commons.wikimedia.org/wiki/File:ZXSpectrum48k.jpg"
   },
   "Zappa 16011977 01 300.jpg": {
    "by": "Helge Øverås",
@@ -8093,6 +8520,7 @@
   "30 St Mary Axe": "30 St Mary Axe, 'Gherkin'.JPG",
   "432 Park Avenue": "432 Park Avenue, NY (cropped)2.jpg",
   "550 Madison Avenue": "Sony Building by David Shankbone crop.jpg",
+  "8-track cartridge": "8track inside.JPG",
   "860–880 Lake Shore Drive": "860-880 Lake Shore Drive.jpg",
   "AEC Routemaster": "RM8 AEC Routemaster.jpg",
   "AMC Gremlin": "Gremlin side (5903000893).jpg",
@@ -8100,17 +8528,23 @@
   "Adolf Hitler": "Hitler portrait crop (cropped)(2).jpg",
   "Adrian helmet": "Casque de Marcel Hébrard.jpg",
   "Advanced Combat Helmet": "ACH side view.jpg",
-  "AirPods": "AirPods 5.jpg",
+  "AirPods": "AirPods (2).jpg",
   "Allianz Arena": "Allianz Arena 2008-02-09.jpg",
+  "Amazon Echo": "Amazon Echo (49383182891).jpg",
+  "Amazon Kindle": "Kindle-Reader-Front-view-with-battery-empty-error-01.jpg",
+  "Amiga 500": "Amiga500 system.jpg",
   "Amsterdam": "Imagen de los canales concéntricos en Ámsterdam.png",
   "Angela Merkel": "Angela Merkel 2019 cropped.jpg",
   "Ankara": "Ankara from bus station.jpg",
   "Apollo 11": "A Man on the Moon, AS11-40-5903 (cropped).jpg",
   "Apple II": "Apple II-IMG 7064.jpg",
   "Apple Park": "Aerial view of Apple Park dllu.jpg",
+  "Apple Watch": "Apple Watch Series 10.jpg",
+  "Argus C3": "Argus C3 - 1.JPG",
   "Armistice of 11 November 1918": "Armisticetrain (slight crop).jpg",
   "Assassination of Archduke Franz Ferdinand": "DC-1914-27-d-Sarajevo-cropped.jpg",
   "Assassination of John F. Kennedy": "JFK Motorcade GettyImages-517330536.jpg",
+  "Asus Eee PC": "ASUS Eee White Alt.jpg",
   "Atari 2600": "Atari-2600-Wood-4Sw-Set.png",
   "Athens": "Athens Acropolis at Daybreak.jpg",
   "Athleisure": "Athleisure-wear.jpg",
@@ -8154,6 +8588,7 @@
   "Boater": "Connie Mack, Philadelphia Athletics manager, by Paul Thompson, 1911.jpg",
   "Bob cut": "Shingle bob, Louise Brooks.jpg",
   "Bombing of Dresden in World War II": "Bundesarchiv Bild 146-1994-041-07, Dresden, zerstörtes Stadtzentrum.jpg",
+  "Boombox": "Sharp GF-9494 (22W) Ghetto Blaster (edited).jpg",
   "Boris Yeltsin": "Борис Николаевич Ельцин-1 (cropped).jpg",
   "Bosco Verticale": "Panorama milano porta Nuova.jpg",
   "Boston City Hall": "Boston City Hall (54958978424).jpg",
@@ -8176,14 +8611,18 @@
   "COVID-19 lockdowns": "MCO covid19 Penang Malaysia (49687038551).jpg",
   "Cadillac Model A": "Cadillac Model A 1902 (6829587611).jpg",
   "Cairo Tower": "Cairo Tower (14795997855).jpg",
+  "Camcorder": "Sony Handycam Video8 kasettipesä.png",
   "Camille Clifford": "Evelyn Nesbit.jpg",
   "Canon AE-1": "Canon AE-1 with 50mm f1.8 S.C. II.jpg",
+  "Canon EOS 300D": "Eos 300d v sst.jpg",
   "Canon PowerShot": "Canon PowerShot 600 CP+ 2011.jpg",
   "Cargo pants": "Cargo pants 001.jpg",
   "Carnation Revolution": "Revolução dos Cravos.jpg",
+  "Carousel slide projector": "Kodak Carousel 4400 projector with 140-slide tray.jpg",
   "Cary Grant": "Cary-grant-lead.jpg",
   "Casa Batlló": "Casa Batllo Overview Barcelona Spain cut.jpg",
   "Casa Milà": "Casa Milà, general view.jpg",
+  "Casio F-91W": "Casio F-91W 5051.jpg",
   "Cassette tape": "Compactcassette.jpg",
   "Cat eye glasses": "1950sGlasses.jpg",
   "Cathedral of Brasília": "Catedral Metropolitana de Brasilia.jpg",
@@ -8337,6 +8776,7 @@
   "GoPro": "GoProHero3BlackEdition.jpg",
   "Golda Meir": "Golda Meir (1964) cropped.jpg",
   "Golden Gate Bridge": "Golden Gate Bridge as seen from Battery East.jpg",
+  "Google Street View": "Google Street View Car (9460110336).jpg",
   "Grand Central Terminal": "Image-Grand central Station Outside Night 2.jpg",
   "Grande Arche": "GrandeArche.jpg",
   "Great Hanshin earthquake": "Hanshin-Awaji earthquake 1995 337.jpg",
@@ -8344,6 +8784,7 @@
   "Grunge fashion": "Grunge Outfit.jpg",
   "Guardian Building": "Guardian Building 2025.jpg",
   "Guggenheim Museum Bilbao": "Museo Guggenheim, Bilbao (31273245344).jpg",
+  "HP-35": "HP-35 Red Dot.jpg",
   "HSBC Main Building": "HK HSBC Main Building 2008.jpg",
   "HTC Dream": "HTC Dream Orange FR.jpeg",
   "Habitat 67": "Habitat 67 2019 dllu 01.jpg",
@@ -8400,6 +8841,8 @@
   "Josip Broz Tito": "Josip Broz Tito uniform portrait.jpg",
   "Juan Carlos I": "Rey Juan Carlos 2013.jpg",
   "Juan Perón": "Juan Domingo Perón 1973.jpg",
+  "Jukebox": "Abbaye de Collonges 0039.JPG",
+  "KX telephone boxes": "Farnham PO Postbox and Telephone Box - geograph.org.uk - 1406552.jpg",
   "KamAZ-5350": "Interpolitex 2011 (402-27).jpg",
   "Kansai International Airport": "関西国際空港全体写真20220811.jpg",
   "Karl-Marx-Allee": "View Berlin TV Tower Jan2015 img3.jpg",
@@ -8418,12 +8861,14 @@
   "Kuwait Towers": "Kuwait towers.jpg",
   "Kuwaiti oil fires": "Kuwaiti oil fires in Al-Maqwa.tif",
   "Kyiv": "Kiev, la maison aux Chimères.jpg",
+  "LP record": "12in-Vinyl-LP-Record-Angle.jpg",
   "Lada Niva": "1987 Lada Niva 1600.jpg",
   "Lada Riva": "Lada 2107 aka Lada Riva October 1995 1452cc.jpg",
   "Lada Samara": "Lada (7906566374) (2).jpg",
   "Lakhta Center": "Лахта центр 2021.jpg",
   "Land Camera": "Polaroid Land Camera Model 95 - MIT Museum - DSC03766.JPG",
   "Land Rover Series I": "Land Rover Series I 1948 (HUE 166).jpg",
+  "LaserDisc": "LaserDisc.jpg",
   "Latvian Academy of Sciences": "Riga - 36242016865.jpg",
   "Lech Wałęsa": "03.17 總統接見「波蘭前總統華勒沙乙行」 - 55151702432 (cropped).jpg",
   "Left- and right-hand traffic": "M1 motorway from a footbridge - geograph.org.uk - 3058021.jpg",
@@ -8481,7 +8926,9 @@
   "Millau Viaduct": "Creissels et Viaduct de Millau.jpg",
   "Mini": "Morris Mini-Minor 1959 (621 AOK).jpg",
   "Mini Hatch": "Mini Hatch (J01) Ditzingen Mobil IMG 9772 (cropped).jpg",
+  "MiniDisc": "MiniDisc 9147.jpg",
   "Miniskirt": "PattiKensit23 (cropped) (cropped).JPG",
+  "Minitel": "Minitel1.jpg",
   "Mk 6 helmet": "Mk6helmet.JPG",
   "Mobile phone": "Mobile Phone Evolution 1992 - 2014.jpg",
   "Model 302 telephone": "WesternElectric302.jpg",
@@ -8512,8 +8959,12 @@
   "New York Public Library Main Branch": "New York Public Library - Main Branch (51396225599).jpg",
   "Nicolae Ceaușescu": "Nicolae Ceaușescu (3x4 cropped).jpg",
   "Nikita Khrushchev": "1956 Press Photo Communist Party Secretary Nikita S. Khrushchev in Moscow (cropped).jpg",
+  "Nikon D1": "Nikon D1 8373.jpg",
   "Nikon F": "Nikonf.jpg",
+  "Nintendo 64": "Nintendo-64-wController-L.jpg",
+  "Nintendo DS": "Nintendo-DS-Fat-Blue.png",
   "Nintendo Entertainment System": "NES-Console-Set.png",
+  "Nintendo Switch": "Nintendo-Switch-Console-Docked-wJoyConRB.jpg",
   "Nissan Juke": "Nissan Juke (F16) IMG 4903.jpg",
   "Nissan S30": "1970-1973 Nissan Fairlady Z.jpg",
   "No 1 Poultry": "No 1 Poultry (15481592400).jpg",
@@ -8524,11 +8975,15 @@
   "Nokia 5110": "Nokia 5110.jpg",
   "Nokia 6600": "Nokia 6600 front side back.jpg",
   "Nokia 8110": "Matrixphone.jpg",
+  "Nokia 9000 Communicator": "Nokia Communicator 9000 Opened 01.jpg",
   "Nokia N95": "Nokia N95 Front 1.jpg",
   "Normandy landings": "Into the Jaws of Death 23-0455M edit.jpg",
   "Notre-Dame de Paris fire": "Incendie Notre Dame de Paris.jpg",
   "Obelisco de Buenos Aires": "Panorama Obelisco de Buenos Aires 2019.jpg",
+  "Oculus Rift": "Oculus-Rift-CV1-Headset-Front.jpg",
   "Oldsmobile Curved Dash": "Ford Piquette Avenue Plant - Oldsmobile Curved Dash.jpg",
+  "Olivetti Lettera 22": "Olivetti Lettera 22 by LjL.jpeg",
+  "Olympus Trip 35": "Olympus Trip 35 2.jpg",
   "One Central Park": "(1)Central building Broadway Sydney-1.jpg",
   "One World Trade Center": "One World Trade Center, New York (33224081040).jpg",
   "Opel 1,2 Liter": "Opel 1,2 Liter, Bj. 1932 (2011-09-24 Mayen B).JPG",
@@ -8546,7 +9001,9 @@
   "Palacio Barolo": "Palacio Barolo 10.jpg",
   "Palau de la Música Catalana": "22 11 01 Palau DSCF2611 52502512616 cc1e7db845 k.jpg",
   "Palazzo della Civiltà Italiana": "Palazzo della civiltà del lavoro (EUR, Rome) (5904657870).jpg",
+  "PalmPilot": "Palm-IMG 7025.jpg",
   "Panelák": "Paneláky.jpg",
+  "Parcel locker": "Packstation 165, Wiesbaden (P1200975).jpg",
   "Paris": "La Tour Eiffel vue de la Tour Saint-Jacques, Paris août 2014 (2).jpg",
   "Park Hill, Sheffield": "Park Hill flats - geograph.org.uk - 7048848.jpg",
   "Park Hotel Shanghai": "Shanghai Park Hotel 2007.jpg",
@@ -8564,6 +9021,7 @@
   "Peugeot 307": "2002 Peugeot 307 Rapier 16V 1.6 Front.jpg",
   "Peugeot 402": "2016-06-26 14-23-09 belfort-retro-festival.jpg",
   "Peugeot 504": "1978 Peugeot 504 Ti Automatic 2.0 Front.jpg",
+  "Phantom (UAV)": "Spying quadcopter (cropped).jpg",
   "Pickelhaube": "Bayrische Pickelhaube.jpg",
   "Picture hat": "RPPC Carte postale 1 A.jpg",
   "Pillbox hat": "Cap, forage (AM 2007.14.3-1).jpg",
@@ -8571,6 +9029,8 @@
   "Plasma display": "Panasonic TX-P55ST60E late era plasma TV.jpg",
   "Platform shoe": "Platform boots.png",
   "PlayStation (console)": "PSX-Console-wController.jpg",
+  "PlayStation 2": "Sony PlayStation 2.png",
+  "PlayStation 5": "Black and white Playstation 5 base edition with controller.png",
   "Plus fours": "SLNSW 130747 CH Fawcett Australian Open pro amateur.jpg",
   "Polaroid SX-70": "Polaroid SX-70 (4462345243).jpg",
   "Polestar 2": "Polestar 2 – f 02042021.jpg",
@@ -8579,6 +9039,7 @@
   "Pope John Paul II": "ADAMELLO - PAPA - Giovanni Paolo II - panoramio (cropped).jpg",
   "Porsche 911 (classic)": "Porsche 911E ca 1969.jpg",
   "Prague": "Prague (6365119737).jpg",
+  "Predicta": "Predicta model television 1958-59 DMA.jpg",
   "Push-button telephone": "AT&T push button telephone western electric model 2500 dmg black.jpg",
   "QR code": "2 150 150DPI ty oerny 08 2011.jpg",
   "Quebec City": "Quebec City in September 2026.jpg",
@@ -8600,6 +9061,7 @@
   "Rolls-Royce Silver Ghost": "Rolls-Royce Silver Ghost at Centenary.jpg",
   "Rome": "Rom (IT), Kolosseum -- 2024 -- 0610.jpg",
   "Ronald Reagan": "Official Portrait of President Reagan 1981.jpg",
+  "Roomba": "Roomba original.jpg",
   "Royal National Theatre": "The National Theatre, South Bank, London - geograph.org.uk - 1861458.jpg",
   "Rudolph Valentino": "Rudolph-Valentino-by-Donald-Biddle-Keyes-1922.png",
   "Ruhollah Khomeini": "Ruhollah Khomeini by Jamaran 1.jpg",
@@ -8614,10 +9076,12 @@
   "Samsung Galaxy Fold": "Samsung Galaxy Fold.png",
   "Samsung Galaxy Note (original)": "Samsung Galaxy Note.png",
   "Samsung Galaxy S": "Samsung Galaxy S White.png",
+  "Samsung Galaxy Z Flip": "Samsung Galaxy Z Flip fold cr.jpg",
   "San Francisco": "Golden Gate Bridge as seen from Battery East.jpg",
   "Scrunchie": "Chouchou.jpg",
   "Seagram Building": "Seagram Building (35098307116).jpg",
   "Seattle Central Library": "Seattle Library 01.jpg",
+  "Sega Genesis": "Sega-Mega-Drive-JP-Mk1-Console-Set.jpg",
   "Segway": "Black x2 and white i2.jpg",
   "Selfie stick": "Tourist taking selfie with stick atop Pyramid of the Sun, Teotihuacán.jpg",
   "Selfridges Building, Birmingham": "Selfridges Building, Birmingham (2012).jpg",
@@ -8638,26 +9102,31 @@
   "Solidarity (Polish trade union)": "Priester deelt hosties uit aan stakende arbeiders van de Leninwerf tijdens openl, Bestanddeelnr 253-8306.jpg",
   "Sony Ericsson T610": "Sony Ericsson T610 (6144638049).jpg",
   "Soul patch": "Howie Mandel soul patch.JPG",
+  "Space Invaders": "Del Tilt al Byte - 9.jpeg",
   "Space Needle": "Space Needle 2011-07-04.jpg",
   "Spanish Civil War": "Испанская 11 интербригада в бою под Бельчите. 1937-edit.jpg",
   "Spanish flu": "Emergency hospital during Influenza epidemic, Camp Funston, Kansas - NCP 1603.jpg",
   "Speed Graphic": "Graflex speedgraphic medium format, 1.jpg",
   "Spice Girls": "Spice Girls in Toronto, Ontario.jpg",
   "Stahlhelm": "Duitse militaire Stahlhelm M.35, grijsgroen met rijkswapen, leren binnenhelm en kinriem met gesp 050551.JPG",
+  "Steam Deck": "Steam Deck (front).png",
   "Stockholm": "Munkbroleden with Kornhamstorg at Gamla Stan, Stockholm, Sweden 01.jpg",
   "Stop sign": "STOP sign.jpg",
   "Sun Yat-sen": "孙中山肖像.jpg",
   "Super 8 film": "Canon 310XL Super 8 camera.jpg",
+  "Super Nintendo Entertainment System": "SNES-Mod1-Console-Set.png",
   "Sydney": "Sydney Opera House and Harbour Bridge Dusk (2) 2019-06-21.jpg",
   "Sydney Harbour Bridge": "Sydney Harbour Bridge-16 October 2025.jpg",
   "Sydney Opera House": "Sydney opera house side view.jpg",
   "TWA Flight Center": "Ehemaliges TWA-Terminal am John F. Kennedy International Airport in New York.JPG",
   "Taipei 101": "101.portrait.altonthompson.jpg",
+  "Tamagotchi": "Tamagotchi 0124 ubt.jpeg",
   "Tata Nano": "Tata - Nano - Kolkata 2011-09-15 5184.JPG",
   "Tesla Cybertruck": "2024 Tesla Cybertruck Foundation Series, front left (Greenwich).jpg",
   "Tesla Model 3": "Tesla Model 3 (2023) Autofrühling Ulm IMG 9282.jpg",
   "Tesla Model S": "Tesla Model S (Facelift ab 04-2016) (cropped).jpg",
   "Tesla Model Y": "Tesla Model Y Premium (Facelift) – f 05052026.jpg",
+  "Tesla Supercharger": "Wittenburg - Supercharger - 2021.jpg",
   "The Beatles": "The Beatles 1963 Dezo Hoffman Capitol Records press photo 2.jpg",
   "The Blitz": "Heinkel He 111 over Wapping, East London.jpg",
   "The Jackson 5": "The Jacksons 1976 2.jpg",
@@ -8690,9 +9159,12 @@
   "Trellick Tower": "Trellick Tower front view (colour brightness adjust).jpg",
   "Tribune Tower": "Tribune Tower, Chicago, Illinois (9181667444) (cropped).jpg",
   "Trilby": "Leonard Cohen-0013.jpg",
+  "Trimline telephone": "Trimline phone.jpg",
+  "Trinitron": "Trinitron KV-1320UB front.jpg",
   "Trucker hat": "Truckerhat.jpg",
   "Turning Torso": "Turning Torso2.jpg",
   "Ugg boots": "UggBoots SMC.JPG",
+  "Underwood Typewriter Company": "Schreibmaschine Seelackenmuseum.jpg",
   "Union Station (Washington, D.C.)": "Union Station Washington DC.jpg",
   "Unisphere": "Unisphere-2 (27835155267).jpg",
   "Ural-4320": "Ural-4320.jpg",
@@ -8710,6 +9182,7 @@
   "Vienna": "Palais Schwarzenberg Wien Sept 2020 1.jpg",
   "Vladimir Lenin": "Lenin in 1920 (cropped).jpg",
   "Vladimir Putin": "Vladimir Putin (2026 02 23) (cropped).jpg",
+  "Volksempfänger": "Volksempfänger.jpg",
   "Volkswagen Beetle": "VW Käfer Baujahr 1966.jpg",
   "Volkswagen Brasília": "VW Brasilia.jpg",
   "Volkswagen Gol": "Volkswagen Gol Highline 2023 (53708009248) (cropped).jpg",
@@ -8744,6 +9217,7 @@
   "Western City Gate": "Genex Tower 18.jpg",
   "Western Front (World War I)": "Western Front (World War I) 2.jpg",
   "White City (Tel Aviv)": "Zina Dizengoff Circle in the 1940s.jpg",
+  "Wii": "Wii-Console.png",
   "Wilhelm II, German Emperor": "Kaiser Wilhelm II of Germany - 1902 (3x4 cropped).jpg",
   "Willis Tower": "Sears Tower, Wacker Drive and Jackson Boulevard, Chicago, IL - 54189600901.jpg",
   "Willy Brandt": "Bundesarchiv B 145 Bild-F057884-0009, Willy Brandt.jpg",
@@ -8754,8 +9228,10 @@
   "Woolworth Building": "Bird's-eye views of Woolworth Bldg. under construction, New York City - June 22, 1912 LCCN2002705857.jpg",
   "World Trade Center (1973–2001)": "World Trade Center, New York City - aerial view (March 2001)-v2.jpg",
   "Wrigley Building": "Wrigley Building 1 (31887261212).jpg",
+  "Xbox 360": "Xbox-360-Arcade-wController.jpg",
   "Xi Jinping": "Prime Minister Keir Starmer visits China (55066713683) (cropped+angle).jpg",
   "ZIL-157": "Czechoslovak 130mm rocket launcher Raketomet vz. 51.jpg",
+  "ZX Spectrum": "ZXSpectrum48k.jpg",
   "Zastava Koral": "1987 Yugo GV in Burgundy, front right.jpg",
   "Zoot suit": "Pachuco.jpg",
   "Zurich": "Altstadt Zürich 2015.jpg",
