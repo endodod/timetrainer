@@ -169,6 +169,22 @@
   {"file": "File:Escuela de enfermeras de la Fundación Eva Perón.jpg", "why": "People: a nursing school group (Eva Perón)"},
   {"file": "File:Portal da Igreja de São Vicente em Abrantes.jpg", "why": "People: a church door (Pope Francis)"},
   {"file": "https://www.europeana.eu/item/1417/https___archief_nl_id_foto_ae9f7c82_d0b4_102d_bcf8_003048976d84", "why": "Era mix: taken in Paris, listed under the Netherlands (1936)"},
-  {"file": "File:Lady Bird Johnson, photo portrait, standing at rear of White House, color, crop (cropped).jpg", "why": "Haircuts: wrong year (1963-1969, not 1960) (Bouffant)"}
+  {"file": "File:Lady Bird Johnson, photo portrait, standing at rear of White House, color, crop (cropped).jpg", "why": "Haircuts: wrong year (1963-1969, not 1960) (Bouffant)"},
+  {"file": "File:Austintaxi in Alsdorf 5.jpg", "why": "Cars: only the inside of a taxi (Austin FX4)"},
+  {"file": "File:Ford Anglia E04A.jpg", "why": "Cars: a 1940s Ford Anglia, not the 105E (Ford Anglia 105E)"},
+  {"file": "File:Mercedes Benz 220 SE coupe mfd 1962 with lights adapted for north american regs and wheels apprently from an S Class of the arly 1970s.JPG", "why": "Cars: a W111 coupe without tail fins (Mercedes-Benz Fintail)"},
+  {"file": "File:Renault pickup - cars in Belarus (11071465023).jpg", "why": "Cars: a Renault Express van, not a Renault 5 (Renault 5 / Super 5)"},
+  {"file": "File:Toyota C-HR+ IMG 6000.jpg", "why": "Cars: a C-HR+, a different newer car (Toyota C-HR)"},
+  {"file": "File:Kia EV6 GT-Line Leonberg 2022 1X7A0531.jpg", "why": "Cars: only the inside (Kia EV6)"},
+  {"file": "File:Trooping the Colour 2006 - P1110032 (169148677).jpg", "why": "Outfits: distant mounted guards (clothes of 2006)"},
+  {"file": "File:Trooping the Colour 2009 087.jpg", "why": "Outfits: jets, no people (clothes of 2009)"},
+  {"file": "File:South Florida January 2018 - Lauderdale by the Sea 08.jpg", "why": "Outfits: a shop front (clothes of 2018)"},
+  {"file": "File:Nappa-Bueno-Lammfell Wendejacke (2).jpg", "why": "Outfits: a coat on a mannequin (clothes of 2003)"},
+  {"file": "File:HK TKO 將軍澳 Tseung Kwan O PopCorn mall shop Uniqlo Clothing Store January 2022 Px3 03.jpg", "why": "Outfits: shop shelves (clothes of 2022)"},
+  {"file": "File:Queen's Platinum Jubilee 2022-0654 (52118363920).jpg", "why": "Outfits: a horse parade (clothes of 2022)"},
+  {"file": "File:Uniformdas uniform Deltaziekenhuis, objectnr 80730.JPG", "why": "Outfits: a tie on a dummy (clothes of 2000)"},
+  {"file": "File:Portrait of some love.jpg", "why": "Outfits: a painted collage (clothes of 2004)"},
+  {"file": "File:Woven mink fur shawls, 2011.jpg", "why": "Outfits: only scarves (clothes of 2011)"},
+  {"file": "File:Pelzstudio Barbara Janssen, Gütersloh, Januar 2022 (01) 12.jpg", "why": "Outfits: a fur rug (clothes of 2022)"}
  ]
 }
