@@ -77,8 +77,8 @@
     {
      "n": "Yellow centre lines",
      "n_de": "Gelbe Mittellinien",
-     "en": "Yellow centre lines: the Americas, Norway, Finland, China, South Korea, Thailand, the Philippines. White centre lines: almost all of Europe, Japan, Australia, Africa.",
-     "de": "Gelbe Mittellinien: Amerika, Norwegen, Finnland, China, Südkorea, Thailand, Philippinen. Weiße Mittellinien: fast ganz Europa, Japan, Australien, Afrika.",
+     "en": "Yellow centre lines: USA, Canada, Mexico, Brazil, Colombia, Norway, China, South Korea, Thailand. White centre lines: almost all of Europe (Finland too), Chile, Venezuela, Japan, Australia, Africa. In Argentina, Uruguay and the Philippines yellow only marks no overtaking. Finland used yellow for no overtaking until it switched to white from 2023.",
+     "de": "Gelbe Mittellinien: USA, Kanada, Mexiko, Brasilien, Kolumbien, Norwegen, China, Südkorea, Thailand. Weiße Mittellinien: fast ganz Europa (auch Finnland), Chile, Venezuela, Japan, Australien, Afrika. In Argentinien, Uruguay und auf den Philippinen bedeutet Gelb nur Überholverbot. Finnland nutzte Gelb für Überholverbote, bis es ab 2023 auf Weiß umstellte.",
      "pics": [
       [
        "Colours of Centre Line.svg",
@@ -86,7 +86,7 @@
       ],
       [
        "@road-yellow",
-       "Americas, China, Korea, Norway, Finland"
+       "USA, Canada, Brazil, China, Korea, Norway"
       ],
       [
        "@road-white",
@@ -105,8 +105,8 @@
     {
      "n": "Kerbs and edge lines",
      "n_de": "Bordsteine und Randlinien",
-     "en": "Black-and-white kerbs: Russia, Eastern Europe, Thailand. Yellow-and-black: India. Double yellow lines at the kerb: UK and Malaysia (no parking). Yellow edge lines: South Africa and Ireland. Raised Botts' dots instead of paint: California.",
-     "de": "Schwarz-weiße Bordsteine: Russland, Osteuropa, Thailand. Gelb-schwarz: Indien. Doppelte gelbe Linien am Rand: UK und Malaysia (Parkverbot). Gelbe Randlinien: Südafrika und Irland. Botts' Dots statt Farbe: Kalifornien.",
+     "en": "Black-and-white kerbs: Russia, Eastern Europe, Thailand. Yellow-and-black: India. Double yellow lines at the kerb: UK and Malaysia (no parking). Yellow edge lines: South Africa and Ireland. Raised Botts' dots instead of paint: California (being phased out since 2017).",
+     "de": "Schwarz-weiße Bordsteine: Russland, Osteuropa, Thailand. Gelb-schwarz: Indien. Doppelte gelbe Linien am Rand: UK und Malaysia (Parkverbot). Gelbe Randlinien: Südafrika und Irland. Botts' Dots statt Farbe: Kalifornien (seit 2017 auf dem Rückzug).",
      "pics": [
       [
        "@kerb-bw",
@@ -138,8 +138,8 @@
      "n": "Stop signs",
      "n_de": "Stoppschilder",
      "w": "Stop sign",
-     "en": "STOP in most of Europe and Asia; ALTO in Mexico and Central America; PARE in Brazil, Colombia, Argentina; ARRÊT in Quebec; DUR in Turkey; 停 in China and Taiwan. Japan uses a red downward triangle (止まれ).",
-     "de": "STOP in fast ganz Europa und Asien; ALTO in Mexiko und Mittelamerika; PARE in Brasilien, Kolumbien, Argentinien; ARRÊT in Quebec; DUR in der Türkei; 停 in China und Taiwan. Japan nutzt ein rotes, nach unten zeigendes Dreieck (止まれ).",
+     "en": "STOP in most of Europe and in India; ALTO in Mexico and Central America; PARE in Brazil, Colombia, Argentina; ARRÊT in Quebec; DUR in Turkey; 停 in China and Taiwan; 정지 in South Korea, หยุด in Thailand, BERHENTI in Malaysia; a raised hand without text in Israel. Japan uses a red downward triangle (止まれ).",
+     "de": "STOP in fast ganz Europa und in Indien; ALTO in Mexiko und Mittelamerika; PARE in Brasilien, Kolumbien, Argentinien; ARRÊT in Quebec; DUR in der Türkei; 停 in China und Taiwan; 정지 in Südkorea, หยุด in Thailand, BERHENTI in Malaysia; eine erhobene Hand ohne Text in Israel. Japan nutzt ein rotes, nach unten zeigendes Dreieck (止まれ).",
      "pics": [
       [
        "MUTCD R1-1.svg",
@@ -182,8 +182,8 @@
     {
      "n": "Traffic lights",
      "n_de": "Ampeln",
-     "en": "Hanging on wires over the junction: USA. Horizontal: Japan and South Korea. Small repeater lights at eye level: France. Countdown timers: Russia, Asia, Latin America. Ampelmännchen: former East Germany.",
-     "de": "An Drähten über der Kreuzung: USA. Waagerecht: Japan und Südkorea. Kleine Wiederholungsampeln auf Augenhöhe: Frankreich. Countdown-Anzeigen: Russland, Asien, Lateinamerika. Ampelmännchen: ehemalige DDR.",
+     "en": "Hanging on wires over the junction: USA. Horizontal: Japan (green on the left) and South Korea (red on the left). Small repeater lights at eye level: France. Countdown timers: Russia, Asia, Latin America. Ampelmännchen: former East Germany.",
+     "de": "An Drähten über der Kreuzung: USA. Waagerecht: Japan (Grün links) und Südkorea (Rot links). Kleine Wiederholungsampeln auf Augenhöhe: Frankreich. Countdown-Anzeigen: Russland, Asien, Lateinamerika. Ampelmännchen: ehemalige DDR.",
      "pics": [
       [
        "@tl-wire",
@@ -191,7 +191,11 @@
       ],
       [
        "@tl-horiz",
-       "Japan, South Korea · horizontal"
+       "Japan · horizontal, green on the left"
+      ],
+      [
+       "@tl-horiz-kr",
+       "South Korea · horizontal, red on the left"
       ],
       [
        "@tl-repeat",
@@ -316,15 +320,15 @@
      "n": "France & Italy: two blue strips",
      "n_de": "Frankreich & Italien: zwei blaue Streifen",
      "w": "Vehicle registration plates of France",
-     "en": "France since 2009 and Italy since 1999 have blue strips on both ends (France: region logo on the right). Old French plates: white front, yellow rear, or black.",
-     "de": "Frankreich seit 2009 und Italien seit 1999 mit blauen Streifen an beiden Enden (Frankreich: Regionslogo rechts). Alte französische: vorne weiß, hinten gelb oder schwarz."
+     "en": "France since 2009 and Italy since 1999 have blue strips on both ends (France: region logo on the right). Old French plates (until 2007–2009): white front, yellow rear, or black.",
+     "de": "Frankreich seit 2009 und Italien seit 1999 mit blauen Streifen an beiden Enden (Frankreich: Regionslogo rechts). Alte französische (bis 2007–2009): vorne weiß, hinten gelb oder schwarz."
     },
     {
      "n": "Spain, Portugal, Belgium",
      "n_de": "Spanien, Portugal, Belgien",
      "w": "Vehicle registration plates of Spain",
-     "en": "Spain since 2000: 4 digits + 3 letters, no province. Portugal: yellow strip on the right with the year. Belgium: red letters on white.",
-     "de": "Spanien seit 2000: 4 Ziffern + 3 Buchstaben, keine Provinz. Portugal: gelber Streifen rechts mit Jahr. Belgien: rote Schrift auf Weiß.",
+     "en": "Spain since 2000: 4 digits + 3 letters, no province. Portugal: yellow strip on the right with the year (only plates from 1998–2020). Belgium: red letters on white.",
+     "de": "Spanien seit 2000: 4 Ziffern + 3 Buchstaben, keine Provinz. Portugal: gelber Streifen rechts mit Jahr (nur Kennzeichen von 1998–2020). Belgien: rote Schrift auf Weiß.",
      "file": "Matrícula automovilística España 1971 A 0849 CS banda UE.jpg"
     },
     {
@@ -371,8 +375,8 @@
     {
      "n": "Sydney Opera House · 1973",
      "w": "Sydney Opera House",
-     "en": "Shells finished 1973; the Harbour Bridge is from 1932.",
-     "de": "Muscheldach fertig 1973; die Harbour Bridge ist von 1932."
+     "en": "Shells built 1963–67, opened 1973; the Harbour Bridge is from 1932.",
+     "de": "Muscheldach gebaut 1963–67, eröffnet 1973; die Harbour Bridge ist von 1932."
     },
     {
      "n": "CN Tower · 1976",
@@ -395,8 +399,8 @@
     {
      "n": "Shanghai Pudong · 1990s",
      "w": "Oriental Pearl Tower",
-     "en": "Pudong was fields until the 1990s: Oriental Pearl Tower 1994, Jin Mao 1999, Shanghai Tower 2015.",
-     "de": "Pudong war bis in die 1990er Feld: Oriental Pearl Tower 1994, Jin Mao 1999, Shanghai Tower 2015."
+     "en": "Pudong had no skyline until the 1990s, mostly farmland, wharves and factories: Oriental Pearl Tower 1994, Jin Mao 1999, Shanghai Tower 2015.",
+     "de": "Pudong hatte bis in die 1990er keine Skyline, vor allem Felder, Kais und Fabriken: Oriental Pearl Tower 1994, Jin Mao 1999, Shanghai Tower 2015."
     }
    ]
   },
@@ -472,8 +476,8 @@
      "n": "Euro cash · 2002",
      "n_de": "Euro-Bargeld · 2002",
      "w": "Euro",
-     "en": "Prices in € only from 2002 (Slovenia 2007, Slovakia 2009, Baltics 2011–15, Croatia 2023). Before: marks, francs, lira, pesetas…",
-     "de": "Preise in € erst ab 2002 (Slowenien 2007, Slowakei 2009, Baltikum 2011–15, Kroatien 2023). Davor: Mark, Franc, Lira, Peseta…"
+     "en": "Prices in € only from 2002 (Slovenia 2007, Slovakia 2009, Baltics 2011–15, Croatia 2023, Bulgaria 2026). Before: marks, francs, lira, pesetas…",
+     "de": "Preise in € erst ab 2002 (Slowenien 2007, Slowakei 2009, Baltikum 2011–15, Kroatien 2023, Bulgarien 2026). Davor: Mark, Franc, Lira, Peseta…"
     },
     {
      "n": "Germany reunited · 1990",
@@ -513,8 +517,8 @@
      "n": "Currency signs on prices",
      "n_de": "Währungszeichen auf Preisen",
      "w": "Euro",
-     "en": "€ on price tags means 1999 (cards) or 2002 (cash) and later. Before that: DM, FF (francs), Lire, Ptas, hfl. £ for the UK, Kč in Czechia, zł in Poland, Ft in Hungary, лв in Bulgaria, ₽ (Russia, sign from 2013), ₺ (Turkey, from 2012), ₹ (India, from 2010).",
-     "de": "€ auf Preisschildern heißt 1999 (bargeldlos) bzw. 2002 (Bargeld) oder später. Davor: DM, FF, Lire, Ptas, hfl. £ für UK, Kč in Tschechien, zł in Polen, Ft in Ungarn, лв in Bulgarien, ₽ (Russland, Zeichen ab 2013), ₺ (Türkei, ab 2012), ₹ (Indien, ab 2010)."
+     "en": "€ on price tags means 1999 (cards) or 2002 (cash) and later. Before that: DM, FF (francs), Lire, Ptas, hfl. £ for the UK, Kč in Czechia, zł in Poland, Ft in Hungary, лв in Bulgaria (until the euro in 2026), ₽ (Russia, sign from 2013), ₺ (Turkey, from 2012), ₹ (India, from 2010).",
+     "de": "€ auf Preisschildern heißt 1999 (bargeldlos) bzw. 2002 (Bargeld) oder später. Davor: DM, FF, Lire, Ptas, hfl. £ für UK, Kč in Tschechien, zł in Polen, Ft in Ungarn, лв in Bulgarien (bis zum Euro 2026), ₽ (Russland, Zeichen ab 2013), ₺ (Türkei, ab 2012), ₹ (Indien, ab 2010)."
     }
    ]
   },
@@ -550,8 +554,8 @@
      "n": "Mobile phones",
      "n_de": "Handys",
      "w": "Mobile phone",
-     "en": "Brick phones in the late 1980s, small phones by the late 1990s, smartphones everywhere from 2007–2010.",
-     "de": "Knochen-Handys Ende der 1980er, kleine Handys Ende der 1990er, Smartphones überall ab 2007–2010."
+     "en": "Brick phones in the late 1980s, small phones by the late 1990s, first modern smartphones from 2007, everywhere from about 2010–2013.",
+     "de": "Knochen-Handys Ende der 1980er, kleine Handys Ende der 1990er, erste moderne Smartphones ab 2007, überall ab etwa 2010–2013."
     },
     {
      "n": "Flat screens & LED",

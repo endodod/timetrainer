@@ -82,7 +82,7 @@
    "f": 1934,
    "t": 1937,
    "r": "US",
-   "tell": "First streamlined US car, waterfall grille",
+   "tell": "First full-size streamlined US production car, waterfall grille",
    "cats": [
     "Chrysler Airflow"
    ]
@@ -132,7 +132,7 @@
    "n": "Mercedes-Benz 170 V (W136)",
    "w": "Mercedes-Benz W136",
    "f": 1936,
-   "t": 1955,
+   "t": 1953,
    "r": "DE",
    "tell": "Separate fenders, upright grille; still common in post-war Germany",
    "cats": [
@@ -356,7 +356,7 @@
    "f": 1956,
    "t": 2005,
    "r": "UK",
-   "tell": "Red open-back London double-decker (built 1956–68, in service until 2005)",
+   "tell": "Red open-back London double-decker (built 1954–68, in service until 2005)",
    "cats": [
     "AEC Routemaster"
    ]
@@ -375,7 +375,7 @@
   {
    "n": "Hindustan Ambassador",
    "w": "Hindustan Ambassador",
-   "f": 1958,
+   "f": 1957,
    "t": 2014,
    "r": "IN",
    "tell": "1950s-shaped Indian taxi (Kolkata yellow) until 2014",
@@ -475,7 +475,7 @@
    "n": "BMW New Class",
    "w": "BMW New Class",
    "f": 1962,
-   "t": 1977,
+   "t": 1972,
    "r": "DE",
    "tell": "Hofmeister kink, slim 60s BMW",
    "cats": [
@@ -696,7 +696,7 @@
    "n": "Volkswagen Passat (B1)",
    "w": "Volkswagen Passat (B1)",
    "f": 1973,
-   "t": 1980,
+   "t": 1981,
    "r": "DE",
    "tell": "Giugiaro fastback"
   },
@@ -706,7 +706,7 @@
    "f": 1973,
    "t": 1982,
    "r": "BR",
-   "tell": "Brazil-only boxy VW"
+   "tell": "Boxy VW from Brazil, also built in Mexico"
   },
   {
    "n": "Volkswagen Golf Mk1",
@@ -1207,7 +1207,7 @@
    "n": "Fiat 500 (2007)",
    "w": "Fiat 500 (2007)",
    "f": 2007,
-   "t": null,
+   "t": 2025,
    "r": "IT",
    "tell": "Retro modern 500"
   },
@@ -1298,7 +1298,7 @@
    "n": "Tesla Model S",
    "w": "Tesla Model S",
    "f": 2012,
-   "t": null,
+   "t": 2026,
    "r": "US",
    "tell": "Smooth nose; grille-less after 2016",
    "cats": [
