@@ -417,9 +417,12 @@ def check_offline(D):
         if sid not in [st["id"] for st in D["timeline"]["strands"]]:
             err(w, "has no timeline strand of the same id (its pictures come from there)")
         texts = [("title", s["title"]), ("about", s["about"]), ("clues", s["clues"]["title"]), ("clues", s["clues"]["lead"])]
-        texts += [(f"part {k}", v) for k, v in s["parts"].items()] + [(x["n"], x) for x in s["clues"]["items"]]
+        texts += [(f"part {k}", v) for k, v in s["parts"].items()] + [(f"column {k}", v) for k, v in s["table"].items()] + [(x["n"], x) for x in s["clues"]["items"]]
         for e in s["eras"]:
             texts += [(f"{e['d']}s", e)] + [(f"{e['d']}s · {p['k']}", p) for p in e["parts"]]
+            texts += [(f"{e['d']}s · table {k}", v) for k, v in e.get("short", {}).items()]
+            if list(e.get("short", {})) != list(s["table"]):
+                err(f"{w} · {e['d']}s", f"short should have the table's columns: {', '.join(s['table'])}")
             for p in e["parts"]:
                 if p["k"] not in s["parts"]:
                     err(f"{w} · {e['d']}s", f"unknown part '{p['k']}'")
