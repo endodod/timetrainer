@@ -33,7 +33,7 @@ Picture-based training for **TimeGuessr** (1900–today), made for practising 2v
   * *📅 Timeline (Zeitstrahl):* one strand each for cars, hairstyles, clothes and the military (helmet, uniform, main rifle and truck),
     with 2–4 pictures stacked per decade (1900s → 2020s) and a short note. Click and drag a strand to move through time; the chapters (cars, hair, clothes, military) sit in a third header bar. Each strand ends with an estimate of how
     many years late a look reaches other regions (e.g. cars +10–20 years in the Eastern Bloc).
-  * *👗 Clothes* and *🚗 Cars:* quick dating clues, then every decade in detail (who wears what, body shapes, lights, bumpers, colours,
+  * *👗 Clothes* and *🚗 Cars:* one table with a row per decade, then every decade to fold out in detail (who wears what, body shapes, lights, bumpers, colours,
     typical cars by country and what to confuse it with), with the timeline's pictures and every model from the car gallery.
   * *🗺️ Map (Karte):* flags, domain endings and languages of 198 countries on a zoomable map, with a searchable list
     (Enter flies to the country). Two modes: each country filled with its flag, or each country coloured by language (a language
