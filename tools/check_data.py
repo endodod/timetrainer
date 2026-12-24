@@ -412,7 +412,7 @@ def check_offline(D):
             if not (isinstance(x.get("langs"), list) and x["langs"] and all(isinstance(l, str) and l for l in x["langs"])):
                 err(f"countries.json · {x.get('c')}", "langs should be a non-empty list of language names (main language first)")
 
-    # ---- checked pictures (tools/collect_pics.js): every one belongs to an item that still exists
+    # ---- checked pictures (tools/collect_checked.py): every one belongs to an item that still exists
     if "checked" in D:
         ids = {m: {x[k] for x in D[m]["items"]} for m, k in
                {"cars": "w", "landmarks": "w", "architecture": "w", "people": "w", "events": "w", "plates": "c",

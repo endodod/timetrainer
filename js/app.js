@@ -1033,7 +1033,6 @@
       }
     },
   };
-  window.TT_TOOLS = { MODES, checked, rngFrom }; // for tools/collect_pics.js
   I.modes(MODES); // German names, descriptions and question types when the page is in German
 
   /* ------------------------------------------------------------ views */
