@@ -77,6 +77,39 @@
    "tell": "Successor of the T: lower, rounder, still separate fenders"
   },
   {
+   "n": "Opel 1,2 Liter / P4",
+   "w": "Opel 1,2 Liter",
+   "f": 1931,
+   "t": 1937,
+   "r": "DE",
+   "tell": "Small upright box with flat windscreen and separate round lamps; Germany's common cheap car before the war",
+   "cats": [
+    "Opel 1,2 Liter"
+   ]
+  },
+  {
+   "n": "Citroën Rosalie",
+   "w": "Citroën Rosalie",
+   "f": 1932,
+   "t": 1938,
+   "r": "FR",
+   "tell": "Upright 1930s saloon, from 1934 with a slightly sloping radiator and a big double chevron",
+   "cats": [
+    "Citroën Rosalie"
+   ]
+  },
+  {
+   "n": "Chevrolet Master",
+   "w": "Chevrolet Master",
+   "f": 1933,
+   "t": 1942,
+   "r": "US",
+   "tell": "Fat rounded mudguards, long nose, tall narrow grille; everywhere in the US in the late 1930s",
+   "cats": [
+    "Chevrolet Master"
+   ]
+  },
+  {
    "n": "Chrysler Airflow",
    "w": "Chrysler Airflow",
    "f": 1934,
@@ -159,6 +192,18 @@
    "tell": "Headlights behind the grille",
    "cats": [
     "Peugeot 402"
+   ]
+  },
+  {
+   "n": "Fiat 1100 (508 C / B / E)",
+   "w": "Fiat 1100 (1937)",
+   "f": 1937,
+   "t": 1953,
+   "r": "IT",
+   "tell": "Late-1930s look kept until 1953: pointed grille, separate mudguards, sloping back",
+   "cats": [
+    "Fiat 1100 B",
+    "Fiat 1100 E"
    ]
   },
   {
@@ -277,6 +322,18 @@
    ]
   },
   {
+   "n": "Volkswagen Bus T1 (split windscreen)",
+   "w": "Volkswagen Type 2",
+   "f": 1950,
+   "t": 1967,
+   "r": "DE",
+   "tell": "Windscreen in two halves, big VW badge on a V-shaped nose, often two-tone; built in Brazil until 1975",
+   "cats": [
+    "Volkswagen T1"
+   ],
+   "nolead": true
+  },
+  {
    "n": "Mercedes-Benz Ponton (W120)",
    "w": "Mercedes-Benz W120",
    "f": 1953,
@@ -286,6 +343,19 @@
    "cats": [
     "Mercedes-Benz W120"
    ]
+  },
+  {
+   "n": "Buick Skylark (1953)",
+   "w": "Buick Skylark",
+   "f": 1953,
+   "t": 1954,
+   "r": "US",
+   "tell": "Low open cruiser, chrome strip dipping along the side, wire wheels; rare and expensive",
+   "cats": [
+    "Buick Skylark Series 70",
+    "1954 Buick Skylark"
+   ],
+   "nolead": true
   },
   {
    "n": "Citroën DS",
@@ -319,6 +389,18 @@
    "cats": [
     "Fiat 600"
    ]
+  },
+  {
+   "n": "Toyota Crown (1st gen)",
+   "w": "Toyota Crown",
+   "f": 1955,
+   "t": 1962,
+   "r": "JP",
+   "tell": "Small, tall American-style saloon with rounded roof; Tokyo taxis of the late 1950s",
+   "cats": [
+    "Toyopet Crown (S20/S30)"
+   ],
+   "nolead": true
   },
   {
    "n": "Volvo Amazon",
@@ -417,6 +499,18 @@
    ]
   },
   {
+   "n": "Cadillac (1959–60)",
+   "w": "1959 Cadillac",
+   "f": 1959,
+   "t": 1960,
+   "r": "US",
+   "tell": "The tallest tail fins of all (model year 1959), twin bullet lamps in each fin, lots of chrome",
+   "cats": [
+    "1959 Cadillac Series 62"
+   ],
+   "nolead": true
+  },
+  {
    "n": "Toyota Land Cruiser (J40)",
    "w": "Toyota Land Cruiser (J40)",
    "f": 1960,
@@ -510,6 +604,17 @@
    ]
   },
   {
+   "n": "Chevrolet Impala (4th gen)",
+   "w": "Chevrolet Impala (fourth generation)",
+   "f": 1964,
+   "t": 1970,
+   "r": "US",
+   "tell": "Huge full-size saloon or coupé, four round lamps, three tail lamps per side on many",
+   "cats": [
+    "1965 Chevrolet Impala"
+   ]
+  },
+  {
    "n": "Opel Kadett B",
    "w": "Opel Kadett B",
    "f": 1965,
@@ -557,6 +662,18 @@
    "t": 1997,
    "r": "SU",
    "tell": "Square Soviet saloon"
+  },
+  {
+   "n": "Volkswagen Bus T2 (bay window)",
+   "w": "Volkswagen Type 2 (T2)",
+   "f": 1967,
+   "t": 1979,
+   "r": "DE",
+   "tell": "One-piece curved windscreen, sliding side door, flat nose; built in Brazil until 2013",
+   "cats": [
+    "Volkswagen T2"
+   ],
+   "nolead": true
   },
   {
    "n": "Mercedes-Benz W114/W115",
@@ -609,6 +726,28 @@
    "t": 1978,
    "r": "JP",
    "tell": "Long-nose Japanese sports car"
+  },
+  {
+   "n": "Škoda 100/110",
+   "w": "Škoda 100",
+   "f": 1969,
+   "t": 1977,
+   "r": "CZ",
+   "tell": "Boxy rear-engined saloon with no front grille, two round lamps; Czechoslovakia and the Eastern Bloc",
+   "cats": [
+    "Škoda 100"
+   ]
+  },
+  {
+   "n": "Fiat 128",
+   "w": "Fiat 128",
+   "f": 1969,
+   "t": 1985,
+   "r": "IT",
+   "tell": "Small neat box with two square-framed round lamps; also built as the Zastava in Yugoslavia",
+   "cats": [
+    "Fiat 128"
+   ]
   },
   {
    "n": "VAZ-2101 (Lada)",
@@ -788,6 +927,18 @@
    "tell": "Rear-engined Czechoslovak saloon"
   },
   {
+   "n": "Honda Accord (1st gen)",
+   "w": "Honda Accord",
+   "f": 1976,
+   "t": 1981,
+   "r": "JP",
+   "tell": "Low three-door hatchback or small saloon, round lamps in square frames (hatchback), black bumpers",
+   "cats": [
+    "Honda Accord (1976)"
+   ],
+   "nolead": true
+  },
+  {
    "n": "Lada Niva",
    "w": "Lada Niva",
    "f": 1977,
@@ -807,6 +958,74 @@
    "tell": "Polish fastback",
    "cats": [
     "FSO Polonez"
+   ]
+  },
+  {
+   "n": "Oldsmobile Cutlass Supreme (4th gen)",
+   "w": "Oldsmobile Cutlass Supreme",
+   "f": 1978,
+   "t": 1988,
+   "r": "US",
+   "tell": "Square American coupé with upright rear window, split grille and often a vinyl roof",
+   "cats": [
+    "Oldsmobile Cutlass Supreme coupe (A/G)"
+   ],
+   "nolead": true
+  },
+  {
+   "n": "Ford F-Series (7th gen)",
+   "w": "Ford F-Series (seventh generation)",
+   "f": 1979,
+   "t": 1986,
+   "r": "US",
+   "tell": "Square pick-up, large rectangular lamps beside a grid grille, often two-tone",
+   "cats": [
+    "Ford F-Series (1980)"
+   ]
+  },
+  {
+   "n": "Chevrolet Cavalier (1st gen)",
+   "w": "Chevrolet Cavalier",
+   "f": 1981,
+   "t": 1987,
+   "r": "US",
+   "tell": "Small plain American box, rectangular lamps, saloon, coupé, hatchback and estate",
+   "cats": [
+    "Chevrolet Cavalier (first generation)"
+   ],
+   "nolead": true
+  },
+  {
+   "n": "Dodge Caravan / Plymouth Voyager (1st gen)",
+   "w": "Chrysler minivans (S)",
+   "f": 1983,
+   "t": 1990,
+   "r": "US",
+   "tell": "First American minivan: box on low wheels, sliding door on one side, often fake wood panels",
+   "cats": [
+    "Dodge Caravan (S)"
+   ]
+  },
+  {
+   "n": "Toyota Corolla (E100)",
+   "w": "Toyota Corolla (E100)",
+   "f": 1991,
+   "t": 2002,
+   "r": "JP",
+   "tell": "Rounded, plain small saloon; one of the most common cars of the 1990s in Asia, Africa and Latin America",
+   "cats": [
+    "Toyota Corolla (E100) sedan"
+   ]
+  },
+  {
+   "n": "Toyota Camry (XV40)",
+   "w": "Toyota Camry (XV40)",
+   "f": 2006,
+   "t": 2011,
+   "r": "JP",
+   "tell": "Plain large saloon, lamps swept back, badge in a bulge of the grille; America's best-selling car, taxis in the Gulf",
+   "cats": [
+    "Toyota Camry (XV40, North America, 2009)"
    ]
   },
   {
@@ -999,6 +1218,29 @@
    ]
   },
   {
+   "n": "Ford F-150 (12th gen)",
+   "w": "Ford F-Series (twelfth generation)",
+   "f": 2008,
+   "t": 2014,
+   "r": "US",
+   "tell": "Big pick-up, thick bars in a large grille, step down in the front side window",
+   "cats": [
+    "Ford F-150 (twelfth generation)"
+   ]
+  },
+  {
+   "n": "Honda N-Box (1st gen)",
+   "w": "Honda N-Box",
+   "f": 2011,
+   "t": 2017,
+   "r": "JP",
+   "tell": "Very tall, short square box on tiny wheels, yellow number plate on most; seen almost only in Japan",
+   "cats": [
+    "Honda N-Box (1st generation)"
+   ],
+   "nolead": true
+  },
+  {
    "n": "Renault Twingo (3rd gen)",
    "w": "Renault Twingo",
    "f": 2014,
@@ -1105,6 +1347,64 @@
    "tell": "Retro 30s-style hatch",
    "cats": [
     "Chrysler PT Cruiser"
+   ]
+  },
+  {
+   "n": "Honda Civic (10th gen)",
+   "w": "Honda Civic (tenth generation)",
+   "f": 2015,
+   "t": 2021,
+   "r": "JP",
+   "tell": "Low and sharp, sloping coupé roof, C-shaped tail lamps",
+   "cats": [
+    "Honda Civic (2015)"
+   ]
+  },
+  {
+   "n": "Toyota Hilux (8th gen)",
+   "w": "Toyota Hilux",
+   "f": 2015,
+   "t": null,
+   "r": "JP",
+   "tell": "Tall pick-up, slim lamps joined to the grille; Africa, Middle East, Southeast Asia, Latin America",
+   "cats": [
+    "Toyota HiLux (AN120/AN130, 2015)"
+   ],
+   "nolead": true
+  },
+  {
+   "n": "Toyota RAV4 (5th gen)",
+   "w": "Toyota RAV4",
+   "f": 2018,
+   "t": 2025,
+   "r": "JP",
+   "tell": "Angular SUV with cut-off wheel arches and a wide, dark grille",
+   "cats": [
+    "Toyota RAV4 (XA50)"
+   ],
+   "nolead": true
+  },
+  {
+   "n": "Dacia Sandero (3rd gen)",
+   "w": "Dacia Sandero",
+   "f": 2020,
+   "t": null,
+   "r": "RO",
+   "tell": "Small hatchback with Y-shaped daytime lights and wide rear wings; the Stepway has grey plastic arches",
+   "cats": [
+    "Dacia Sandero III"
+   ],
+   "nolead": true
+  },
+  {
+   "n": "BYD Song Plus",
+   "w": "BYD Song Plus",
+   "f": 2020,
+   "t": null,
+   "r": "CN",
+   "tell": "Smooth mid-size SUV, light bar across the back; very common in China",
+   "cats": [
+    "BYD Song Plus"
    ]
   },
   {
