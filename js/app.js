@@ -1922,7 +1922,7 @@
     Dutch: ['Latin', 'ij, double vowels (aa, ee, oo, uu)', 'straat, uitgang, ingang, apotheek, fietspad, gesloten, te koop', 'Belgium (Flemish) looks the same; "-straat" and "-weg" everywhere'],
     Swahili: ['Latin', 'no special letters, many words start with ki-, wa-, m-', 'karibu (welcome), duka (shop), hoteli, barabara (road), soko (market)', 'East Africa: Kenya, Tanzania, Uganda; signs often mixed with English'],
     Afrikaans: ['Latin', 'ê ë ô, "die" for "the"', 'straat, uitgang, apteek, winkel, verbode, welkom', 'Close to Dutch: "uitgang" but "apteek", "nie ... nie"'],
-    Irish: ['Latin', 'á é í ó ú (síneadh fada), bh, mh', 'sráid (street), fáilte (welcome), oifig an phoist (post office), amach (exit)', 'Always shown next to English on Irish road signs'],
+    Irish: ['Latin', 'á é í ó ú (síneadh fada), bh, mh', 'sráid (street), fáilte (welcome), oifig an phoist (post office), amach (exit)', 'Shown above English on Irish road signs; Irish only in the Gaeltacht areas'],
     Welsh: ['Latin', 'll, dd, w and y as vowels', 'stryd (street), croeso (welcome), allanfa (exit), araf (slow)', 'Bilingual signs in Wales, Welsh usually first'],
     Maltese: ['Latin', 'ħ ġ ż ċ, "għ"', 'triq (street), ħanut (shop), spiżerija (pharmacy), merħba (welcome)', 'Arabic grammar in Latin letters, plenty of Italian and English loanwords'],
     Basque: ['Latin', 'tx, tz, k where Spanish has c, -ak plurals', 'kalea (street), irteera (exit), ongi etorri (welcome), udala (town hall)', 'Next to Spanish on signs in the Basque Country and Navarre'],
@@ -2154,6 +2154,7 @@
       'kerb-bw': kerb(alt('#111', '#f5f5f5')), 'kerb-yb': kerb(alt('#f2c232', '#111')), 'kerb-rw': kerb(alt('#d6343a', '#f5f5f5')), 'kerb-blw': kerb(alt('#2f6fd6', '#f5f5f5')),
       'tl-wire': sky('<line x1="0" y1="14" x2="160" y2="22" stroke="#222" stroke-width="2"/>' + `<rect x="0" y="10" width="6" height="90" fill="#555"/><rect x="154" y="18" width="6" height="82" fill="#555"/>` + head(46, 18, 'r') + head(96, 20, 'g')),
       'tl-horiz': sky('<rect x="10" y="20" width="6" height="80" fill="#888"/><rect x="10" y="26" width="90" height="5" fill="#888"/>' + head(94, 18, 'g', true)),
+      'tl-horiz-kr': sky('<rect x="10" y="20" width="6" height="80" fill="#888"/><rect x="10" y="26" width="90" height="5" fill="#888"/><rect x="94" y="18" width="52" height="20" rx="4" fill="#111"/>' + lamp(104, 28, '#e5484d', true) + lamp(120, 28, '#f2b134', false) + lamp(136, 28, '#3fcf6b', false)),
       'tl-repeat': sky('<rect x="76" y="10" width="6" height="90" fill="#555"/>' + head(82, 10, 'r') + `<rect x="84" y="66" width="12" height="28" rx="3" fill="#111"/>${lamp(90, 73, '#e5484d', true).replace('r="7"', 'r="4"')}${lamp(90, 81, '#f2b134', false).replace('r="7"', 'r="4"')}${lamp(90, 89, '#3fcf6b', false).replace('r="7"', 'r="4"')}`),
       'tl-count': sky('<rect x="56" y="20" width="6" height="80" fill="#555"/>' + head(62, 18, 'r') + '<rect x="86" y="30" width="34" height="24" rx="3" fill="#111"/><text x="103" y="49" font-size="18" font-family="monospace" fill="#e5484d" text-anchor="middle">27</text>'),
       'tl-redamber': sky('<rect x="72" y="40" width="6" height="60" fill="#555"/>' + head(65, 6, 'ra'))
@@ -2176,6 +2177,9 @@
           // Several pictures (e.g. every country's stop sign): a wide tile with a captioned strip.
           if (x.pics) return `<div class="plcity facard wide" data-city><div class="fapics">${x.pics.map(([f, c]) => f[0] === '@' ? `<div class="card pic diag">${DIAG[f.slice(1)] || ''}<small class="facap">${esc(c)}</small></div>` : picCard({ file: 'File:' + f }, `<small class="facap">${esc(c)}</small>`, () => ({ title: `${esc(name(x))} · ${esc(c)}`, body: `<p>${esc(P(x))}</p>` }))).join('')}</div>
           <div class="pltext"><h3>${esc(name(x))}</h3><p>${esc(P(x))}</p></div></div>`;
+          // A list of years (hosts, winners): a wide tile with a compact table. Row: [year, English, German if different].
+          if (x.rows) return `<div class="plcity facard wide" data-city><div class="pltext"><h3>${esc(name(x))}</h3><p>${esc(P(x))}</p>
+          <ul class="farows">${x.rows.map(([y, en, de]) => `<li><b>${esc(y)}</b> <span>${esc(LANG === 'de' && de ? de : en)}</span></li>`).join('')}</ul></div></div>`;
           return `<div class="plcity facard" data-city>${x.w || x.file || x.cat ? picCard({ file: x.file, w: x.w, cat: x.cat }, '', lbox) : ''}
           <div class="pltext"><h3>${esc(name(x))}</h3><p>${esc(P(x))}</p></div></div>`; }).join('')}</div>
       </section>`).join('')}

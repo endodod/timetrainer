@@ -92,7 +92,7 @@
   {"n": "Augusto Pinochet", "w": "Augusto Pinochet", "k": "Leader", "f": 1973, "t": 1990, "g": "Latin America", "place": ["Chile", -33.5, -70.7], "r": 600, "tell": "Dark glasses, cap and cape, grey moustache", "cats": ["Augusto Pinochet"]},
   {"n": "Getúlio Vargas", "w": "Getúlio Vargas", "k": "Leader", "f": 1930, "t": 1954, "g": "Latin America", "place": ["Brazil", -14.2, -51.9], "r": 1500, "tell": "Short and round with a smile and cigar", "cats": ["Getúlio Vargas"]},
   {"n": "Luiz Inácio Lula da Silva", "w": "Luiz Inácio Lula da Silva", "k": "Leader", "f": 2003, "t": 2010, "g": "Latin America", "place": ["Brazil", -14.2, -51.9], "r": 1500, "tell": "Grey beard, missing finger; president 2003–2010 and again from 2023", "cats": ["Luiz Inácio Lula da Silva"], "also": [2023, null]},
-  {"n": "Pope John Paul II", "w": "Pope John Paul II", "k": "Leader", "f": 1978, "t": 2005, "g": "Europe", "place": ["Vatican", 41.9, 12.45], "r": 400, "tell": "White cassock, kissing the ground; 'popemobile' from 1981", "cats": ["Ioannes Paulus II"]},
+  {"n": "Pope John Paul II", "w": "Pope John Paul II", "k": "Leader", "f": 1978, "t": 2005, "g": "Europe", "place": ["Vatican", 41.9, 12.45], "r": 400, "tell": "White cassock, kissing the ground; 'popemobile' from 1979", "cats": ["Ioannes Paulus II"]},
   {"n": "Pope Francis", "w": "Pope Francis", "k": "Leader", "f": 2013, "t": 2025, "g": "Europe", "place": ["Vatican", 41.9, 12.45], "r": 400, "tell": "Simple white cassock, glasses, warm smile", "cats": ["Franciscus"]}
  ]
 }

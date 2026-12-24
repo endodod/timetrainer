@@ -26,7 +26,7 @@ DATA, OUT = os.path.join(ROOT, 'data'), os.path.join(ROOT, 'img', 'fixed')
 CACHE = os.path.join(ROOT, 'tools', '.cache')
 MANIFEST = os.path.join(OUT, 'sources.json')
 WP, COMMONS = 'https://en.wikipedia.org/w/api.php', 'https://commons.wikimedia.org/w/api.php'
-UA = {'User-Agent': 'TimeTrainer/1.0 (personal study tool; python urllib)'}
+UA = {'User-Agent': 'TimeTrainer/1.0 (https://github.com/endodod/timetrainer) python-urllib'}  # Wikimedia answers faster when it knows which project asks
 FETCH_W = 960              # a thumbnail width Wikimedia keeps ready
 MAX_W, MAX_H = 640, 900    # size of the local copies
 # The same filters as js/wiki.js, so the local picture is the one the site would pick.
@@ -50,7 +50,7 @@ def get(url, tries=60):
         except urllib.error.HTTPError as e:
             if e.code not in (429, 500, 502, 503, 504) or i == tries - 1: raise
             wait = e.headers.get('retry-after') or ''
-            time.sleep(min(int(wait) + 0.2 if wait.isdigit() else delay, 120))
+            time.sleep(min(int(wait) + 0.2 if wait.isdigit() else delay, 30))
             if e.code != 429 and i >= 5: raise
         except (urllib.error.URLError, TimeoutError, ConnectionError):
             if i >= 5: raise
@@ -168,16 +168,25 @@ def text(em, key):
     return re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', (em.get(key) or {}).get('value') or ''))).strip()
 
 
+def urls(ii):
+    """Addresses to try for one file, best first. Originals (files narrower than FETCH_W) are strictly limited, thumbnails are not."""
+    first = ii.get('thumburl') or ii['url']
+    m = re.match(r'https://upload\.wikimedia\.org/wikipedia/commons/(\w/\w\w)/([^/?]+)', first)
+    if not m or '/thumb/' in first: return [first]
+    small = [f'https://thumb.wikimedia.org/wikipedia/commons/thumb/{m[1]}/{m[2]}/{w}px-{m[2]}' for w in (500, 330, 250) if w < ii.get('width', 0)][:1]
+    return small + [first] if ii.get('width', 0) > 500 else [first] + small
+
+
 def file_info(names):
-    """{name: {url, page, by, lic, licurl}} for the names that exist on Commons."""
+    """{name: {urls, page, by, lic, licurl}} for the names that exist on Commons."""
     out = {}
-    pages = by_title(COMMONS, ['File:' + n for n in names], prop='imageinfo', iiprop='url|extmetadata', iiurlwidth=FETCH_W,
+    pages = by_title(COMMONS, ['File:' + n for n in names], prop='imageinfo', iiprop='url|size|extmetadata', iiurlwidth=FETCH_W,
                      iiextmetadatafilter='Artist|Credit|LicenseShortName|LicenseUrl')
     for n in names:
         ii = (pages['File:' + n].get('imageinfo') or [None])[0]
         if not ii: continue
         em = ii.get('extmetadata') or {}
-        out[n] = {'url': ii.get('thumburl') or ii['url'], 'page': ii['descriptionurl'], 'by': (text(em, 'Artist') or text(em, 'Credit') or 'unknown')[:200],
+        out[n] = {'urls': urls(ii), 'page': ii['descriptionurl'], 'by': (text(em, 'Artist') or text(em, 'Credit') or 'unknown')[:200],
                   'lic': text(em, 'LicenseShortName') or 'see source page', 'licurl': text(em, 'LicenseUrl')}
     return out
 
@@ -187,9 +196,14 @@ def copy(item):
     n, r = item
     stem = re.sub(r'[^a-z0-9]+', '-', os.path.splitext(n)[0].lower()).strip('-')[:50]
     r['img'] = f"img/fixed/{stem}-{hashlib.md5(n.encode()).hexdigest()[:6]}.webp".replace('/-', '/')
-    try: save(get(r.pop('url')), os.path.join(ROOT, r['img']), 'flag' in n.lower() and n.lower().endswith('.svg'))
-    except Exception as e: return e
-    time.sleep(0.3)
+    links = r.pop('urls'); error = None
+    for i, u in enumerate(links):
+        try:
+            save(get(u, tries=25 if i == len(links) - 1 else 6 if 'thumb' in u else 2), os.path.join(ROOT, r['img']), 'flag' in n.lower() and n.lower().endswith('.svg'))
+            return None
+        except Exception as e: error = e
+        finally: time.sleep(0.3)
+    return error
 
 
 def dump(path, obj):
