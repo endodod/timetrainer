@@ -119,7 +119,7 @@ After an answer the site says how to tell the year and the place in that very pi
 (same mode names as in `data/checked.json`), one line per picture: `"<link, file or src of the picture>": ["English", "German"]`.
 Write them only after looking at the picture, and only about what it shows. `python3 tools/build_data.py` turns them into the
 `.js` files the page loads.
-`python3 tools/why_pics.py sheets round 60` makes large sheets of the pictures that have no text yet, and `add` takes the texts over.
+`python3 tools/why_pics.py sheets round 60` makes large sheets of the pictures that have no text yet, and `add` takes the texts over. `recheck round 60` makes the same sheets for texts that were not yet compared a second time, and `fix` takes the corrections over (`tools/why_checked.txt` remembers what was compared).
 
 Full rounds only play checked photos. `tools/round_pics.py` finds candidates where the collection is thinnest (region and
 decade), puts 20 on a sheet with their answers, and remembers what was kept or rejected, so no photo is looked at twice:
@@ -127,6 +127,7 @@ decade), puts 20 on a sheet with their answers, and remembers what was kept or r
 ```bash
 python3 tools/round_pics.py status              # checked photos per region and decade
 python3 tools/round_pics.py collect 72          # new batch in tools/.cache/round/bNNN/ (stops after 90 seconds)
+python3 tools/round_pics.py collect 72 --free   # only freely licensed photos, also for the years up to 2000
 python3 tools/round_pics.py keep b001 2,5,9-12  # keep these, reject the rest, rebuild the bundle
 ```
 
