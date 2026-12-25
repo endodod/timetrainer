@@ -903,3 +903,14 @@ h2.grouphead small { color: var(--mute); font-size: .88rem; font-weight: 400; }
   .vpts { display: none; }
 }
 @media (max-width: 385px) { .top > nav:not(.subnav) a { padding: 5px 7px; font-size: .77rem; } }
+
+/* ---------------------------------------------------------------- results: open a round again */
+@media (min-width: 761px) { .lbbox { grid-template-rows: minmax(0, 1fr); } } /* long texts scroll beside the picture instead of pushing it out of sight */
+.reshint { margin: 22px 0 -16px; }
+.results li[data-round] { cursor: pointer; border-radius: 6px; }
+.results li[data-round]:hover { background: #ffffff0a; }
+.yourans { margin: 0 0 12px; color: var(--mute); }
+.yourans > b { font-size: 1.15rem; margin-right: 6px; color: var(--ok); } .yourans > b.good { color: var(--good); } .yourans > b.bad { color: var(--bad); }
+.lbmedia { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-bottom: 14px; }
+.lbmedia > img { width: 100%; aspect-ratio: 4 / 3; object-fit: contain; background: #000; border-radius: 8px; }
+.lbmedia > .signs, .lbmedia > .media { grid-column: 1 / -1; min-height: 160px; border-radius: 10px; }

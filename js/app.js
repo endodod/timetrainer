@@ -1245,7 +1245,7 @@
     return `<div class="hud" style="--h:${g.m.hue}">
       <a class="hud-mode" href="#/mode/${g.id}"><span class="ic">${g.m.icon}</span><span>${g.m.title}${q && q.sub ? `<small>${MODES[q.sub].title}</small>` : ''}</span></a>
       ${g.seed ? `<span class="pill">challenge ${esc(g.seed)}</span>` : ''}
-      <span class="hud-r">${g.limit && clock ? `<span class="clock" id="clock">⏱ ${g.limit}s</span>` : ''}<span id="score">${scoreHtml(g)}</span></span>
+      <span class="hud-r">${!g.n && g.log.length ? `<button class="btn sm" type="button" data-finish>${t('Finish')}</button>` : ''}${g.limit && clock ? `<span class="clock" id="clock">⏱ ${g.limit}s</span>` : ''}<span id="score">${scoreHtml(g)}</span></span>
     </div>${pips(g)}${g.limit && clock ? `<div class="timebar"><i style="animation-duration:${g.limit}s"></i></div>` : ''}`;
   }
   const scoreHtml = g => `<span class="rd">${t('Round {r}', { r: g.round })}${g.n ? ' / ' + g.n : ''}</span><b>${g.total.toLocaleString(I.locale)}</b><small>${t('pts')}</small>`;
@@ -1549,7 +1549,7 @@
     }
     if (timedOut) verdict = t("⏱ Time's up. ") + verdict;
     g.total += pts;
-    g.log.push({ label: q.label, pts, sub: q.sub });
+    g.log.push({ label: q.label, pts, sub: q.sub, q, verdict });
     recordRound(q.sub || g.id, q.key, q.label, Math.round(pts * 1000 / g.max)); // stats stay on the 1000 scale
     const pile = reviewTrack(q, pts * 1000 / g.max, last);
     if (pile > 0) g.added++; else if (pile < 0) g.cleared++;
@@ -1567,7 +1567,7 @@
         <p class="eyebrow">${t('The answer')}</p>
         <div id="whypic"></div>
         <div class="explain">${q.reveal}</div>${credits}
-        <div class="row"><a class="btn ghost sm" href="#/mode/${g.id}">${t('Quit game')}</a><button class="btn ghost sm" type="button" id="report">${t('🚩 Report picture')}</button></div></div>`;
+        <div class="row">${g.n ? '' : `<button class="btn sm" type="button" data-finish>${t('Finish and see the results')}</button>`}<a class="btn ghost sm" href="#/mode/${g.id}">${t('Quit game')}</a><button class="btn ghost sm" type="button" id="report">${t('🚩 Report picture')}</button></div></div>`;
     showWhy(q, whyMode(q, g), $('#whypic'));
     countUp($('#pts'), pts);
     $('#next').onclick = nextRound;
@@ -1604,10 +1604,20 @@
     if (!g.added) return '';
     return `<p class="pilenote">📌 <b>${g.added}</b> photo${g.added === 1 ? '' : 's'} you missed went into your pile. <a href="#/mode/review">Replay ${g.added === 1 ? 'it' : 'them'} →</a></p>`;
   }
+  // One round of the finished game again: picture, your answer and the explanation.
+  function openRound(g, l) {
+    const q = l.q, imgs = roundImgs(q);
+    openLB({ src: imgs.length === 1 ? imgs[0].src : '', hi: imgs.length === 1 ? imgs[0].hi : '', title: esc(l.label),
+      body: `${imgs.length === 1 ? '' : `<div class="lbmedia">${imgs.length ? imgs.map(im => `<img src="${esc(im.src)}" alt="">`).join('') : q.media}</div>`}
+        <p class="yourans"><b class="${cls(l.pts, g.max)}">+${l.pts.toLocaleString(I.locale)}</b> ${l.verdict}</p><div id="lbwhy"></div><div class="explain">${q.reveal}</div><div class="credits">${imgs.map(credit).join('')}</div>` });
+    showWhy(q, whyMode(q, g), $('#lbwhy'));
+  }
   function endGame() {
-    const g = game; const max = g.log.length * g.max;
+    const g = game; g.token = Symbol(); clearInterval(g.timerId); dropMap(g); LB = []; // an endless game can end in the middle of a round
+    const max = g.log.length * g.max;
     const spot = g.log.filter(l => l.pts >= g.max * .9).length;
     const text = `TimeTrainer · ${g.m.title}${g.seed ? ' · challenge ' + g.seed : ''}: ${g.total}/${max} pts (${spot}/${g.log.length} perfect)`;
+    window.scrollTo(0, 0);
     recordGame({ mode: g.id, pts: g.total, max, seed: g.seed || null, at: Date.now() });
     const p = max ? g.total / max : 0;
     app.innerHTML = `<section class="panel result" style="--h:${g.m.hue}">
@@ -1618,10 +1628,13 @@
         ${pileNote(g)}
         <div class="row"><button class="btn primary" id="again">${t('Play again ▶')}</button><button class="btn" id="share">${t('Copy result')}</button><a class="btn ghost" href="#/mode/${g.id}">${t('Settings')}</a><a class="btn ghost" href="#/sheets/${sheetFor(g.id)}">${t('Cheat sheet')}</a></div></div>
       </div>
-      <ol class="results">${g.log.map(l => `<li class="${cls(l.pts, g.max)}"><span class="lab">${l.sub ? MODES[l.sub].icon + ' ' : ''}${esc(l.label)}</span><span class="bar"><i style="width:${l.pts / g.max * 100}%"></i></span><b>${l.pts.toLocaleString(I.locale)}</b></li>`).join('')}</ol></section>`;
+      <p class="sub small reshint">${t('Click a round to see its picture and explanation again.')}</p>
+      <ol class="results">${g.log.map((l, i) => `<li class="${cls(l.pts, g.max)}" role="button" tabindex="0" data-round="${i}"><span class="lab">${l.sub ? MODES[l.sub].icon + ' ' : ''}${esc(l.label)}</span><span class="bar"><i style="width:${l.pts / g.max * 100}%"></i></span><b>${l.pts.toLocaleString(I.locale)}</b></li>`).join('')}</ol></section>`;
+    $$('[data-round]').forEach(li => { li.onclick = () => openRound(g, g.log[+li.dataset.round]); li.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); li.click(); } }; });
     $('#share').onclick = () => copyText(text + (g.seed ? '\n' + location.href : ''));
     $('#again').onclick = () => { const q = new URLSearchParams(location.hash.split('?')[1] || ''); q.delete('seed'); location.hash = `#/play/${g.id}?${q}&r=${Date.now() % 1e5}`; };
   }
+  app.addEventListener('click', e => { if (e.target.closest('[data-finish]') && game && game.log.length) endGame(); });
   document.addEventListener('keydown', e => {
     if (e.key === 'Enter' && e.target.matches && e.target.matches('[data-lb]')) { e.target.click(); return; }
     if (!game || !$('.play') || $('.lightbox') || e.repeat) return;
@@ -1672,8 +1685,9 @@
   }
   let LB = [];
   const lb = fn => LB.push(fn) - 1;
+  let lbFrom = null; // what had the focus before, so closing gives it back
   function openLB(o) {
-    closeLB();
+    closeLB(); lbFrom = document.activeElement;
     const el = document.createElement('div'); el.className = 'lightbox';
     el.innerHTML = `<div class="lbbox" role="dialog" aria-modal="true" aria-label="${esc(o.title.replace(/<[^>]+>/g, ''))}"><button class="lbx" aria-label="Close">✕</button>
       ${o.src ? `<div class="lbimg"><img src="${esc(o.src)}" alt=""></div>` : ''}<div class="lbtext"><h2>${o.title}</h2>${o.body}${o.file ? `<div class="credits">${credit({ file: o.file })}</div>` : ''}</div></div>`;
@@ -1682,7 +1696,10 @@
     $('.lbx', el).focus();
     if (o.hi && o.hi !== o.src) { const pre = new Image(); pre.onload = () => { const im = $('.lbimg img', el); if (im && pre.naturalWidth > im.naturalWidth) im.src = o.hi; }; pre.src = o.hi; }
   }
-  function closeLB() { const l = $('.lightbox'); if (l) l.remove(); document.body.classList.remove('noscroll'); }
+  function closeLB() {
+    const l = $('.lightbox'); document.body.classList.remove('noscroll'); if (!l) return;
+    l.remove(); if (lbFrom && lbFrom.isConnected) lbFrom.focus({ preventScroll: true }); lbFrom = null;
+  }
   document.addEventListener('keydown', e => { if (e.key !== 'Escape') return; if ($('.lightbox')) closeLB(); else if (game) bigMap(game, false); });
   app.addEventListener('click', e => {
     const c = e.target.closest('[data-lb]'); if (!c || !LB[+c.dataset.lb]) return;

@@ -79,6 +79,19 @@ async function playToEnd(p, hash, answer) {
     await p.goto(BASE + '#/stats');
   });
 
+  await check('endless game: finish it and open a round again', async () => {
+    await p.goto(BASE + '#/play/languages?type=lang&filter=all&n=0');
+    await p.waitForSelector('.choice');
+    if (await p.$('[data-finish]')) throw new Error('nothing to finish before the first answer');
+    await p.click('.choice'); await p.click('#next'); await p.waitForSelector('.choice:not([disabled])');
+    await p.click('.hud [data-finish]');
+    if ((await p.$$('.results li')).length !== 1) throw new Error('the results do not list the one round played');
+    await p.press('.results li', 'Enter');
+    if (!(await p.$('.lightbox .explain')) || !(await p.$('.lightbox .sign'))) throw new Error('the round does not open again');
+    await p.keyboard.press('Escape');
+    if (await p.$('.lightbox')) throw new Error('Escape does not close it');
+  });
+
   await check('missed-photos pile', async () => {
     await p.evaluate(px => localStorage.setItem('tt_review_v1', JSON.stringify([
       { id: 'era|test', m: 'era', y: 1955, imgs: [{ src: px, file: '', link: 'https://example.org/photo', desc: 'Test photo', year: 1955, source: 'Test' }], miss: 1, at: Date.now(), last: { year: 1990 } }])), PIXEL);
