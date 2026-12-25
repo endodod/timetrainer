@@ -61,9 +61,14 @@ def api(base, **p):
     if not os.path.exists(cp):
         with open(os.path.join(CACHE, "queue"), "w") as q:
             fcntl.flock(q, fcntl.LOCK_EX)
-            r = get(base, p, GAP)
-        if not r or "error" in r.json(): return {}
-        with open(cp, "w", encoding="utf-8") as f: json.dump(r.json().get("query", {}), f)
+            for k in range(6):  # a busy search answers with an error, or with nothing at all
+                r = get(base, p, GAP)
+                if not r: return {}
+                j = r.json()
+                if "error" not in j and ("query" in j or p.get("generator") != "search" or k > 1): break
+                time.sleep(5 * (k + 1))
+        if "error" in j: return {}
+        with open(cp, "w", encoding="utf-8") as f: json.dump(j.get("query", {}), f)
     return json.load(open(cp, encoding="utf-8"))
 
 
@@ -415,7 +420,7 @@ def sheets(out, mode, rows):
 
 
 def by_search(P, path):
-    """--queries FILE: {mode: {item id or year: ["Commons search", ...]}}, for items the articles and categories have no good picture of."""
+    """--queries FILE: {mode: {item id or year: ["Commons search" or "Category:Name", ...]}}, for items the articles and categories have no good picture of."""
     for m, qs in json.load(open(path, encoding="utf-8")).items():
         id_ = {"tech": "n", "hair": "n", "plates": "c", "traffic": "c", "houses": "id"}.get(m, "w")
         items = {x[id_]: x for x in load(m)["items"]} if m != "outfits" else {}
@@ -427,7 +432,8 @@ def by_search(P, path):
             else: expect = f"{x['n']} ({x.get('f') or x.get('y')}-{x.get('t') or ''}{', ' + str((x.get('place') or [x.get('city')])[0]) if m not in ('cars', 'tech', 'hair') else ''}): {x['tell']}"
             if m == "architecture": key = "b:" + k
             for w in words:
-                l = [i for i in files(api(COMMONS, generator="search", gsrsearch=w + " filetype:bitmap", gsrnamespace=6, gsrlimit=40, prop="imageinfo|coordinates", colimit="max", **II)) if PHOTO.search(i["file"])]
+                if w.startswith("Category:"): l = shuf(category(w[9:]))
+                else: l = [i for i in files(api(COMMONS, generator="search", gsrsearch=w + " filetype:bitmap", gsrnamespace=6, gsrlimit=40, prop="imageinfo|coordinates", colimit="max", **II)) if PHOTO.search(i["file"])]
                 P.first(mode, key, expect, [i for i in l if (m != "outfits" or i["year"] == int(k)) and (m not in ("events", "people") or i["year"] is None or x["f"] <= i["year"] <= x["t"])], PER_ITEM, **extra)
 
 
