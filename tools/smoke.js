@@ -62,6 +62,17 @@ async function playToEnd(p, hash, answer) {
   await check('play Languages (typed) to the end', () => playToEnd(p, '#/play/languages?type=type&filter=all&n=2', async p => { await p.fill('#ta', 'Spanish'); await p.click('#go'); }));
   await check('play Domain endings to the end', () => playToEnd(p, '#/play/domains?type=which&filter=all&n=3', p => p.click('.choice')));
 
+  await check('keys and leaving mid-round', async () => {
+    await p.goto(BASE + '#/play/languages?type=lang&filter=all&n=5');
+    await p.click('.choice'); await p.click('#report');
+    await p.fill('.repform textarea', 'line one'); await p.press('.repform textarea', 'Enter');
+    if (!(await p.$('.repform')) || !/Round 1/.test(await p.textContent('#score .rd'))) throw new Error('Enter in the report form skips to the next round');
+    await p.keyboard.press('Escape');
+    await p.focus('#next'); await p.keyboard.press('Enter');
+    await p.waitForFunction(() => /Round 2/.test((document.querySelector('#score .rd') || {}).textContent), null, { timeout: 5000 });
+    await p.goto(BASE + '#/play/cars?n=5'); await p.goto(BASE + '#/'); await p.waitForTimeout(500);
+  });
+
   await check('missed-photos pile', async () => {
     await p.evaluate(px => localStorage.setItem('tt_review_v1', JSON.stringify([
       { id: 'era|test', m: 'era', y: 1955, imgs: [{ src: px, file: '', link: 'https://example.org/photo', desc: 'Test photo', year: 1955, source: 'Test' }], miss: 1, at: Date.now(), last: { year: 1990 } }])), PIXEL);

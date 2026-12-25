@@ -169,7 +169,8 @@
   const tgYear = off => Math.round(5000 / (1 + (off / 12) ** 2));
   const tgGeo = dkm => { const d = Math.max(dkm - 0.05, 0); return Math.round(5000 * Math.exp(-((d / 6000) ** 0.62) - (d / 3000) ** 1.5)); };
   const fmtKm = d => d < 1 ? t('under 1 km') : `${Math.round(d).toLocaleString(I.locale)} km`;
-  function dropMap(g) { if (g && g.map) { try { g.map.remove(); } catch (e) { } g.map = null; g.pinM = null; } }
+  // Leaflet finishes a running zoom animation a moment after it started, even on a map that is gone by then, and trips over it.
+  function dropMap(g) { if (g && g.map) { try { g.map.remove(); } catch (e) { } g.map._animatingZoom = false; g.map = null; g.pinM = null; } }
   function credit(img) {
     if (img && !img.file && img.link) return `<a class="credit" href="${esc(img.link)}" target="_blank" rel="noopener">${esc(img.desc || 'Photo')} · ${esc(img.source || 'source')}</a>`;
     if (!img || !img.file) return '';
@@ -306,6 +307,9 @@
       ${rows ? `<ul class="whylist">${rows}</ul>` : ''}${vs ? `<p class="vshead">Telling it apart from the neighbours</p><ul class="whylist vs">${vs}</ul>` : ''}</details>`;
   }
   const picDesc = img => img && img.desc && img.desc.length > 8 && !/^(own work|unknown|photo|image)\.?$/i.test(img.desc) ? img.desc : '';
+
+  // "This picture (1986): description", or only the year when the archive has no description.
+  const datedPic = img => { const d = picDesc(img); return !d && !img.year ? '' : `<p class="thispic"><b>${t('This picture:')}</b> ${esc([img.year, d].filter(Boolean).join(' · '))}</p>`; };
 
   /* ---------- per-year pictures from Commons (thousands of exactly dated images) ---------- */
   const DEC_FILTERS = [{ id: 'all', label: 'All decades' }].concat(eras.map(e => ({ id: 'd' + e.d, label: `Focus: ${e.d}s` })));
@@ -465,7 +469,7 @@
   function eventReveal(x, img) {
     const y = img && img.year ? img.year : x.f;
     return `<b>${esc(x.n)}</b> · ${evSpan(x)} · ${esc(evWhere(x))} · ${esc(x.k)}<br><span class="tell">${esc(x.tell)}</span>
-      ${img && (picDesc(img) || img.year) ? `<p class="thispic"><b>This picture${img.year ? ` (${img.year})` : ''}:</b> ${esc(picDesc(img) || '')}</p>` : ''}
+      ${img ? datedPic(img) : ''}
       <p class="sub">Recognise the event and you have the year and the city in one go. Crowds, uniforms, cars and banners around it confirm the date.</p>
       ${why(y, y, ['events', 'photo'], { closed: true, sum: `The world in ${y}:` })}`;
   }
@@ -844,7 +848,7 @@
       icon: '🧑‍💼', title: 'People', hue: 28, cover: 'Winston Churchill',
       blurb: 'Leaders, royals, revolutionaries and icons: a face on a poster or at a rally dates a photo to a few years and pins the country. Who is it, when were they in power, and where?',
       types: [{ id: 'mix', label: 'Mixed: who, when & where' }, { id: 'who', label: 'Who is this? (4 choices)' }, { id: 'when', label: 'When were they in power? (slider)' }, { id: 'where', label: 'Which country? (pin it on the map)' }],
-      filters: [{ id: 'all', label: 'Everyone' }, { id: 'must', label: 'Must know (Stalin, Churchill, JFK…)' }, { id: 'us', label: 'US presidents' }].concat(PE.kinds.map(k => ({ id: 'k:' + k, label: `${k}s` }))),
+      filters: [{ id: 'all', label: 'Everyone' }, { id: 'must', label: 'Must know (Stalin, Churchill, JFK…)' }, { id: 'us', label: 'US presidents' }].concat(PE.kinds.map(k => ({ id: 'k:' + k, label: { Revolutionary: 'Revolutionaries' }[k] || k + 's' }))),
       async question(rng, s, weight) {
         const type = !s.type || s.type === 'mix' ? pick(rng, ['who', 'when', 'when', 'where']) : s.type;
         const f = s.filter || 'all';
@@ -932,7 +936,7 @@
         if (!pics.length) return null;
         const img = pics[Math.floor(which * pics.length)];
         const reveal = `<b>${esc(x.n)}</b> · in fashion ${hairSpan(x)} · ${esc(x.k)}<br><span class="tell">${esc(x.tell)}</span>
-          ${picDesc(img) || img.year ? `<p class="thispic"><b>This picture${img.year ? ` (${img.year})` : ''}:</b> ${esc(picDesc(img) || '')}</p>` : ''}
+          ${datedPic(img)}
           <p class="sub">People keep a haircut for years after it peaks, and older people keep the styles of their youth: date a photo by the newest hairstyle in it, on the youngest people.</p>
           ${why(x.f, x.t == null ? NOW : x.t, ['people', 'photo'], { closed: true, sum: 'Its time:' })}`;
         const base = { key: kp + x.n, label: x.n + (type === 'year' ? ' (year)' : ''), media: figure(img, 'a hairstyle'), img, reveal };
@@ -1214,7 +1218,7 @@
   async function viewPlay(id, q) {
     const m = MODES[id]; if (!m) return viewHome();
     setNav('home');
-    let n = +(q.get('n') || 10);
+    let n = Math.max(0, Math.floor(+(q.get('n') || 10))) || 0; // 0: no end
     const seed = q.get('seed');
     const s = { type: m.types.some(t => t.id === q.get('type')) ? q.get('type') : m.types[0].id, filter: q.get('filter') || 'all' };
     if (m.count) { // the missed-photos pile: never more rounds than photos in it
@@ -1222,7 +1226,7 @@
       if (!c) { app.innerHTML = `<section class="panel narrow empty-state"><h2>${m.icon} ${t('Nothing to replay')}</h2><p class="sub">No ${s.type === 'era' ? 'Era mix' : 'Full round'} photos in your pile right now. Photos you score badly on in ${s.type === 'era' ? 'Era mix' : 'Full round'} land here.</p><div class="row"><a class="btn primary" href="#/mode/${s.type === 'era' ? 'era' : 'round'}">Play ${s.type === 'era' ? 'Era mix' : 'a Full round'} ▶</a><a class="btn ghost" href="#/">Home</a></div></section>`; game = null; return; }
       n = n ? Math.min(n, c) : c;
     }
-    game = { id, m, n, seed, limit: +(q.get('t') || 0), rng: rngFrom(seed || Math.random()), s, round: 0, total: 0, log: [], token: Symbol(), max: m.maxFor ? m.maxFor(s) : m.max || 1000, added: 0, cleared: 0 };
+    game = { id, m, n, seed, limit: Math.max(0, Math.floor(+q.get('t'))) || 0, rng: rngFrom(seed || Math.random()), s, round: 0, total: 0, log: [], token: Symbol(), max: m.maxFor ? m.maxFor(s) : m.max || 1000, added: 0, cleared: 0 };
     const baseWeight = seed ? NO_WEIGHT : missWeight(id);
     // Items already shown in this game are very unlikely to be picked again.
     const seen = game.seen = new Set();
@@ -1284,7 +1288,7 @@
     g.round++;
     app.innerHTML = `<section class="play"><div class="fit">${hud(g, null, false)}<div class="loading"><span class="spinner"></span>${t('Developing the next picture…')}</div></div></section>`;
     const qn = await (g.next || prepare(g)); g.next = null;
-    if (tok !== game.token) return;
+    if (game !== g || tok !== g.token) return; // left the game while the picture was loading
     if (!qn) {
       app.innerHTML = `<section class="panel narrow"><h2>${t("Couldn't load pictures")}</h2><p>${t(Wiki.health.fails || Sources.health.fails ? 'The picture archives (Wikimedia Commons, Library of Congress, Europeana) are not answering right now (busy or rate-limited). Wait a minute and try again.' : 'No usable picture was found for these settings.')} ${t('If it keeps happening, check your connection or whether an ad/privacy blocker blocks wikimedia.org, loc.gov or europeana.eu.')}</p>
         <div class="row"><button class="btn primary" id="retry">${t('Try again')}</button><a class="btn" href="#/mode/${g.id}">${t('Back')}</a></div></section>`;
@@ -1602,8 +1606,9 @@
   }
   document.addEventListener('keydown', e => {
     if (e.key === 'Enter' && e.target.matches && e.target.matches('[data-lb]')) { e.target.click(); return; }
-    if (!game || !$('.play')) return;
-    if (e.target.tagName === 'INPUT' && e.target.type !== 'range') return;
+    if (!game || !$('.play') || $('.lightbox') || e.repeat) return;
+    if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+    if (e.key === 'Enter' && e.target.closest && e.target.closest('a, button, summary')) return; // it does its own thing (Report picture, a credit link…)
     if (e.key === 'Enter') { const n = $('#next'); if (n) { e.preventDefault(); n.click(); } else if ($('#go')) { e.preventDefault(); $('#go').click(); } }
     if (/^[1-4]$/.test(e.key)) { const b = $$('.choice')[+e.key - 1]; if (b && !b.disabled) b.click(); }
   });
