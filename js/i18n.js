@@ -35,10 +35,7 @@ window.I18N = (function () {
     '🏙️ Places: tell look-alike cities apart': '🏙️ Orte: ähnliche Städte unterscheiden', 'Places': 'Orte', '🏙️ Places': '🏙️ Orte', 'Facts': 'Fakten', '💡 Facts': '💡 Fakten',
     'How to tell them apart': 'So unterscheidest du sie', 'Filter… (e.g. trams, tiles, left)': 'Filtern… (z. B. Straßenbahn, Fliesen, Linksverkehr)',
     '🗺️ Map: flags, domains & languages': '🗺️ Karte: Flaggen, Domains & Sprachen',
-    '🏴 Other flags': '🏴 Andere Flaggen', '🏴 Other flags: states, regions, cities & clubs': '🏴 Andere Flaggen: Bundesstaaten, Regionen, Städte & Vereine',
-    'since {y}': 'seit {y}', 'Filter… (e.g. Spain, lion, green)': 'Filtern… (z. B. Spanien, Löwe, grün)',
-    'Where is this flag flown? Pin the place': 'Wo weht diese Flagge? Markiere den Ort', 'Where does this football club play? Pin the city': 'Wo spielt dieser Verein? Markiere die Stadt',
-    'Which football club has these colours?': 'Welcher Fußballverein hat diese Farben?', 'Everything': 'Alles', 'Without football clubs': 'Ohne Fußballvereine',
+    'Everything': 'Alles',
     // missed-photos pile
     '📌 {n} missed photo to replay': '📌 {n} verpasstes Foto zum Wiederholen', '📌 {n} missed photos to replay': '📌 {n} verpasste Fotos zum Wiederholen',
     'The Full round and Era mix photos you got wrong. Get one right and it leaves the pile.': 'Die Fotos aus Ganze Runde und Epochen-Mix, die du falsch hattest. Richtig beantwortet verlässt eins den Stapel.',
@@ -169,7 +166,6 @@ window.I18N = (function () {
     tech: { title: 'Technik & Geräte', blurb: 'Telefone, Kameras, Fernseher, Computer und Straßentechnik: ein Gerät im Foto setzt ein festes „nicht vor“-Datum. Wann kam es heraus und was ist es?', types: { mix: 'Gemischt: Jahr & Name', year: 'Wann kam es heraus? (Schieberegler)', name: 'Was ist das? (4 Optionen)' } },
     hair: { title: 'Frisuren', blurb: 'Bubikopf, Victory Rolls, Bienenkorb, Vokuhila, gefärbte Spitzen: Frisuren datieren Menschen im Foto auf wenige Jahre. Wann war diese Frisur in Mode und wie heißt sie? Auch Schnurr- und Vollbärte.', types: { mix: 'Gemischt: Jahr & Name', year: 'Wann in Mode? (Schieberegler)', name: 'Frisur benennen (4 Optionen)' } },
     domains: { title: 'Domainendungen', blurb: 'Eine Webadresse auf Ladenschild, Lieferwagen oder Plakat verrät das Land: .de, .ch, .co.uk, .com.br, .co.jp… Welches Land, wo ist es und wie lautet seine Endung?', types: { mix: 'Gemischt: Land, Karte & Endung', which: 'Welches Land? (4 Optionen)', where: 'Wo ist es? (Land auf der Karte markieren)', tld: 'Wie lautet die Endung? (Land → 4 Endungen)' } },
-    otherflags: { title: 'Andere Flaggen', blurb: 'Keine Länder, aber genauso nützlich: US-Bundesstaaten, Provinzen, Regionen, Inseln, Städte, Organisationen und Fußballvereine. Wem gehören Flagge oder Farben?', types: { mix: 'Gemischt: Auswahl & Karte', which: 'Wessen Flagge ist das? (4 Antworten)', where: 'Wo weht sie? (auf der Karte markieren)' } },
     flags: { title: 'Flaggen', blurb: 'Flaggen an Gebäuden, Autos und Uniformen: wessen ist sie, wo weht sie, und bei alten Flaggen (Sowjetunion, DDR, USA mit 48 Sternen, Francos Spanien, Zaire…) wann wehte sie?', types: { mix: 'Gemischt: heutige & alte Flaggen', which: 'Wessen Flagge ist das? (4 Optionen)', where: 'Wo weht sie? (auf der Karte markieren)', old: 'Alte Flaggen: wann in Gebrauch? (Zeitskala)', oldwhich: 'Alte Flaggen: wessen war sie? (4 Optionen)' } },
     era: { title: 'Epochen-Mix', blurb: 'Alltagsfotos aus einem Jahr, aus der Library of Congress, europäischen Fotoarchiven (Fortepan, niederländisches Nationalarchiv, Skandinavien, Baltikum, Griechenland… über Europeana) und Wikimedia Commons: Straßen, Menschen, Mode, Ereignisse. Rate das Jahr aus einem Bild oder aus vier zugleich.', types: { mix: 'Gemischt: 1 oder 4 Bilder', one: 'Ein Bild (Zeitskala)', four: 'Vier Bilder aus demselben Jahr (Zeitskala)' } }
   };
