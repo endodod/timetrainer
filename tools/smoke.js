@@ -5,6 +5,7 @@
  *
  *     npm install --no-save playwright && npx playwright install chromium   (once)
  *     node tools/smoke.js
+ *     node tools/smoke.js challenge     (only the checks whose name matches)
  */
 const path = require('path');
 const { chromium } = require('playwright');
@@ -37,7 +38,11 @@ async function playToEnd(p, hash, answer) {
   const p = await ctx.newPage();
   let errors = [];
   p.on('pageerror', e => errors.push(e.message));
+  // A question that throws is skipped quietly by the game, so its error only shows up as a console warning.
+  p.on('console', m => { if (/^(Type|Reference|Range)Error/.test(m.text())) errors.push(m.text().split('\n')[0]); });
+  const only = process.argv[2] && new RegExp(process.argv[2], 'i');
   const check = async (label, fn) => {
+    if (only && !only.test(label)) return;
     errors = [];
     try { await fn(); } catch (e) { fail(`${label}: ${e.message.split('\n')[0]}`); }
     await p.waitForTimeout(300);
@@ -71,6 +76,7 @@ async function playToEnd(p, hash, answer) {
     await p.focus('#next'); await p.keyboard.press('Enter');
     await p.waitForFunction(() => /Round 2/.test((document.querySelector('#score .rd') || {}).textContent), null, { timeout: 5000 });
     await p.goto(BASE + '#/play/cars?n=5'); await p.goto(BASE + '#/'); await p.waitForTimeout(500);
+    await p.goto(BASE + '#/stats');
   });
 
   await check('missed-photos pile', async () => {
@@ -170,6 +176,33 @@ async function playToEnd(p, hash, answer) {
     if (seen.size !== 5) throw new Error(`only ${seen.size} different photos`);
     await p.waitForSelector('.result');
     if (!(await p.$('.foot a[href="https://pastvu.com"]'))) throw new Error('no PastVu notice');
+  });
+
+  await check('map questions without a map: the round can still be answered', async () => {
+    for (const m of ['round', 'flags']) {
+      await p.goto(BASE + `#/play/${m}?type=${m === 'round' ? 'full' : 'where'}&n=2`);
+      await p.waitForSelector('#go', { timeout: 20000 }); await p.click('#go', { timeout: 3000 }); await p.waitForSelector('#next');
+    }
+  });
+
+  await check('challenge link: both players get the same rounds', async () => {
+    // The second player's browser fails one more picture lookup than the first; the photo server answers both.
+    await Promise.all(['cars', 'outfits', 'events', 'people'].map(async m => {
+      const plays = await Promise.all([0, 1].map(async k => {
+        const c2 = await browser.newContext(), q = await c2.newPage(); const srcs = [];
+        await c2.route(/^https?:/, r => r.abort());
+        await c2.route(/(pastvu\.com|fortepan\.download|tile\.loc\.gov|api\.europeana\.eu|upload\.wikimedia\.org|thumb\.wikimedia\.org)\//, r => r.fulfill({ contentType: 'image/png', body: Buffer.from(PIXEL.split(',')[1], 'base64') }));
+        if (k) await c2.route(/w\/api\.php/, r => r.fulfill({ contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: '{}' }));
+        await q.goto(BASE + `#/play/${m}?n=4&t=1&seed=smoke`);
+        for (let i = 0; i < 4; i++) {
+          await q.waitForSelector('#go, .choice', { timeout: 20000 });
+          srcs.push(await q.$eval('.media img', im => im.src) + ' ' + await q.textContent('.prompt'));
+          await q.click('#next', { timeout: 8000 });
+        }
+        await c2.close(); return srcs.join('\n');
+      }));
+      if (plays[0] !== plays[1]) throw new Error(`${m}: the rounds differ`);
+    }));
   });
 
   await check('German interface', async () => {

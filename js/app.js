@@ -37,7 +37,7 @@
   }
   const decade = y => Math.floor(y / 10) * 10;
   function groupBy(arr, key) { const m = new Map(); arr.forEach(x => { const k = key(x); if (!m.has(k)) m.set(k, []); m.get(k).push(x); }); return [...m]; }
-  const range = (f, t) => t == null ? `${f}–today` : (f === t ? `${f}` : `${f}–${t}`);
+  const range = (f, to) => to == null ? `${f}–${t('today')}` : (f === to ? `${f}` : `${f}–${to}`);
   // also: an optional second [from, to] range that also scores full (a leader with two separate terms).
   function yearScore(guess, f, t, also) {
     const off = (a, b) => { const hi = b == null ? NOW : b; return guess < a ? a - guess : guess > hi ? guess - hi : 0; };
@@ -293,8 +293,8 @@
   const EX = { photo: '📷 Photo', people: '🧍 People & clothes', street: '🛣️ Street', cars: '🚗 Cars', tech: '📱 Tech', build: '🏛️ Buildings', events: '📜 History' };
   /* A learning block for any dated picture: what this picture shows, what the decade looks like
    * in the fields that matter for this mode, and how the neighbouring decades differ. */
-  function why(f, t, fields, o = {}) {
-    const hi = t == null ? NOW : t, e = eraOf(Math.round((f + hi) / 2));
+  function why(f, to, fields, o = {}) {
+    const hi = to == null ? NOW : to, e = eraOf(Math.round((f + hi) / 2));
     const rows = fields.filter(k => e[k]).map(k => `<li><b>${EX[k]}:</b> ${esc(e[k])}</li>`).join('');
     // Neighbouring decades, compared on the round's own topic (its first field): clothes for outfits,
     // car shapes for cars, buildings for architecture, photo look for photo rounds…
@@ -302,7 +302,7 @@
     const nb = d => (eras.find(x => x.d === d) || {})[main] || '';
     const prev = nb(e.d - 10), next = e.d + 10 <= decade(NOW) ? nb(e.d + 10) : '';
     const vs = [prev && `<li><b>⬅ ${e.d - 10}s instead?</b> ${esc(prev)}</li>`, next && `<li><b>➡ ${e.d + 10}s instead?</b> ${esc(next)}</li>`].filter(Boolean).join('');
-    return `<details class="why"${o.closed ? '' : ' open'}><summary>💡 ${o.sum ? esc(o.sum) + ' ' : `Why ${f === hi ? f : `${f}–${t == null ? 'today' : hi}`}? `}Learn the ${e.d}s</summary>
+    return `<details class="why"${o.closed ? '' : ' open'}><summary>💡 ${o.sum ? esc(o.sum) + ' ' : `Why ${f === hi ? f : `${f}–${to == null ? 'today' : hi}`}? `}Learn the ${e.d}s</summary>
       ${o.pic ? `<p class="thispic"><b>${t('This picture:')}</b> ${esc(o.pic)}</p>` : ''}${o.lead || ''}
       ${rows ? `<ul class="whylist">${rows}</ul>` : ''}${vs ? `<p class="vshead">Telling it apart from the neighbours</p><ul class="whylist vs">${vs}</ul>` : ''}</details>`;
   }
@@ -383,7 +383,9 @@
   const checked = D.checked || {};
   const checkedFor = (mode, id) => (checked[mode] || []).filter(x => x.id === id && !Wiki.blocked(x.img)).map(x => x.img);
   // While Wikipedia doesn't answer, practically only the items with a checked picture are asked.
-  const checkedBoost = (mode, id) => checkedFor(mode, id).length ? 4 : Wiki.health.fails >= 2 ? 1e-6 : 1;
+  // A challenge link asks only those too: live lookups differ from one browser to the next, checked pictures don't.
+  const inChallenge = () => !!(game && game.seed);
+  const checkedBoost = (mode, id) => checkedFor(mode, id).length ? 4 : inChallenge() || Wiki.health.fails >= 2 ? 1e-6 : 1;
   /* Why this year and place: a description of each checked picture, [English, German], keyed like roundKey (data/why/<mode>.json).
    * Loaded when a game of the mode starts, as a script so that it also works from a local file. */
   const whyReq = {};
@@ -405,7 +407,7 @@
   // Modes without items (Era mix, Outfits): a checked picture for most rounds, when one matches the focus.
   function checkedRound(rng, mode, ok) {
     const list = (checked[mode] || []).filter(x => ok(x) && !Wiki.blocked(x.img));
-    return list.length && (rng() < 0.7 || Wiki.health.fails >= 2) ? pick(rng, list) : null;
+    return list.length && (inChallenge() || rng() < 0.7 || Wiki.health.fails >= 2) ? pick(rng, list) : null;
   }
   // Era mix plays from its own checked pictures and those of the Full round: n pictures of one year, null when no year in the focus has that many.
   function checkedEra(rng, n, ys, weight) {
@@ -1226,7 +1228,7 @@
       if (!c) { app.innerHTML = `<section class="panel narrow empty-state"><h2>${m.icon} ${t('Nothing to replay')}</h2><p class="sub">No ${s.type === 'era' ? 'Era mix' : 'Full round'} photos in your pile right now. Photos you score badly on in ${s.type === 'era' ? 'Era mix' : 'Full round'} land here.</p><div class="row"><a class="btn primary" href="#/mode/${s.type === 'era' ? 'era' : 'round'}">Play ${s.type === 'era' ? 'Era mix' : 'a Full round'} ▶</a><a class="btn ghost" href="#/">Home</a></div></section>`; game = null; return; }
       n = n ? Math.min(n, c) : c;
     }
-    game = { id, m, n, seed, limit: Math.max(0, Math.floor(+q.get('t'))) || 0, rng: rngFrom(seed || Math.random()), s, round: 0, total: 0, log: [], token: Symbol(), max: m.maxFor ? m.maxFor(s) : m.max || 1000, added: 0, cleared: 0 };
+    game = { id, m, n, seed, limit: Math.max(0, Math.floor(+q.get('t'))) || 0, rng: rngFrom(seed || Math.random()), s, round: 0, total: 0, log: [], token: Symbol(), max: m.maxFor ? m.maxFor(s) : m.max || 1000, added: 0, cleared: 0, made: 0 };
     const baseWeight = seed ? NO_WEIGHT : missWeight(id);
     // Items already shown in this game are very unlikely to be picked again.
     const seen = game.seen = new Set();
@@ -1256,12 +1258,14 @@
     const prev = g.making || Promise.resolve();
     const job = prev.then(async () => {
       Wiki.health.fails = 0; Sources.health.fails = 0;
+      // Each round of a challenge has its own random numbers, so a picture that fails for one player doesn't shift all later rounds.
+      const rng = g.seed ? rngFrom(`${g.seed}:${g.made}`) : g.rng;
       const useChecked = (checked[g.id] || []).length > 0; let nulls = 0; // checked pictures need no lookup, so go on with those for a few tries
       const down = () => g.m.archives && !useChecked ? Wiki.health.fails >= 2 && Sources.health.fails >= 3 : Wiki.health.fails >= 2 && (!useChecked || nulls >= 4);
       for (let i = 0; i < 16 && !down(); i++) {
         if (game !== g) return null;
         let qn = null;
-        try { qn = await g.m.question.call(g.m, g.rng, g.s, g.weight); } catch (e) { console.warn(e); }
+        try { qn = await g.m.question.call(g.m, rng, g.s, g.weight); } catch (e) { console.warn(e); }
         if (!qn) { nulls++; continue; }
         // No item or picture twice in one game: the same thing asked another way ("Churchill" and "Churchill (when)")
         // counts as a repeat. Once the pool runs dry, start over.
@@ -1273,7 +1277,7 @@
         // A picture that fails to download (deleted file, blocked host) would leave an empty frame: pick another round.
         if ((await Promise.all(roundImgs(qn).map(im => preload(im.src)))).every(Boolean)) {
           roundImgs(qn).forEach(im => { if (im.hi) new Image().src = im.hi; }); // sharper version: background download, swapped in when ready
-          ids.forEach(k => g.seen.add(k)); return qn;
+          ids.forEach(k => g.seen.add(k)); g.made++; return qn;
         }
       }
       return null;
@@ -1295,7 +1299,7 @@
       g.round--; g.next = null; $('#retry').onclick = () => { app.innerHTML = '<section class="play"></section>'; nextRound(); };
       return;
     }
-    g.q = qn;
+    g.q = qn; g.pin = null;
     renderQuestion();
     // Prepare the following round in the background (question + downloaded picture), so "Next" is instant.
     if (!g.n || g.round < g.n) g.next = prepare(g);
@@ -1435,15 +1439,14 @@
       $('#go').onclick = () => answer(tape.value);
       if (canHover()) $('#tape').focus({ preventScroll: true });
     } else if (q.kind === 'map') {
-      if (!hasMap()) return;
-      pinMap(g);
-      $('#go').onclick = () => { if (g.pin) answer(g.pin); };
+      $('#go').onclick = () => { if (g.pin || !g.map) answer(g.pin); };
+      if (hasMap()) pinMap(g); else $('#go').disabled = false; // no map: go on without a pin
     } else if (q.kind === 'full') {
       zoomable($('.stage figure.media'));
       const yv = $('#yv');
       const tape = g.tape = tapeInit($('#tape'), lo, hi, start, y => { yv.textContent = y; });
-      $('#go').onclick = () => { if (g.pin) answer({ year: tape.value, pin: g.pin }); };
-      if (hasMap()) pinMap(g);
+      $('#go').onclick = () => { if (g.pin || !g.map) answer({ year: tape.value, pin: g.pin }); };
+      if (hasMap()) pinMap(g); else $('#go').disabled = false;
     } else if (q.kind === 'text') {
       $('#tform').onsubmit = e => { e.preventDefault(); answer($('#ta').value); };
       langSuggest($('#ta'), $('#acl'), () => answer($('#ta').value));
@@ -1573,11 +1576,11 @@
       map.flyToBounds(L.latLngBounds([g.pinM.getLatLng(), [near.lat, tl]]).pad(0.35), { maxZoom: 11, duration: 0.8 });
     } else map.flyTo([near.lat, tl], 6, { duration: 0.8 });
   }
-  function yearLine(guess, f, t, also) {
+  function yearLine(guess, f, to, also) {
     const pos = y => ((y - MIN_YEAR) / (NOW - MIN_YEAR) * 100).toFixed(2) + '%';
-    const hi = t == null ? NOW : t;
+    const hi = to == null ? NOW : to;
     const band2 = also ? `<div class="band" style="left:${pos(also[0])};width:calc(${pos(also[1] == null ? NOW : also[1])} - ${pos(also[0])} + 4px)"></div>` : '';
-    return `<div class="track"><div class="band" style="left:${pos(f)};width:calc(${pos(hi)} - ${pos(f)} + 4px)"></div>${band2}<div class="mark guess" style="left:${pos(guess)}"><span>${guess}</span></div><div class="mark truth" style="left:${pos(f)}"><span>${f === hi ? f : f + '–' + (t == null ? 'now' : hi)}</span></div></div><div class="axis">${[1900, 1925, 1950, 1975, 2000].map(y => `<span style="left:${pos(y)}">${y}</span>`).join('')}<span style="left:100%">${NOW}</span></div>`;
+    return `<div class="track"><div class="band" style="left:${pos(f)};width:calc(${pos(hi)} - ${pos(f)} + 4px)"></div>${band2}<div class="mark guess" style="left:${pos(guess)}"><span>${guess}</span></div><div class="mark truth" style="left:${pos(f)}"><span>${f === hi ? f : f + '–' + (to == null ? t('today') : hi)}</span></div></div><div class="axis">${[1900, 1925, 1950, 1975, 2000].map(y => `<span style="left:${pos(y)}">${y}</span>`).join('')}<span style="left:100%">${NOW}</span></div>`;
   }
   // End of a game: what happened to the missed-photos pile.
   function pileNote(g) {
