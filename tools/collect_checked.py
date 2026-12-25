@@ -334,7 +334,7 @@ def eu(y, start):
                   "desc": strip((it.get("title") or [""])[0]), "year": y, "source": "Europeana · " + a, "place": c, "country": c}
             u = (it.get("edmIsShownBy") or [""])[0]
             m = re.search(r"/(\d+)\.jpe?g$", u, re.I)
-            if a == "Fortepan" and m: im["hi"] = f"https://fortepan.download/file/fortepan-eu/1600/fortepan_{m[1]}.jpg"
+            if a == "Fortepan" and m: im["hi"] = f"https://fortepan.download/file/fortepan-eu/2560/fortepan_{m[1]}.jpg"
             elif re.match(r"https://pdms\.dimu\.org/image/[\w-]+", u): im["hi"] = re.sub(r"\?.*$", "", u) + "?dimension=1200x1200"
             out.append(im)
         if out: return out
@@ -380,7 +380,7 @@ def scaled(src):
 
 def picture(src):
     r = None
-    for u in dict.fromkeys((src.replace("/960px-", "/500px-"), src)):
+    for u in dict.fromkeys((src.replace("/960px-", "/500px-").replace("fortepan-eu/2560/", "fortepan-eu/480/"), src)):
         for _ in range(2):  # wait as long as the server asks, unless it asks for minutes
             try: r = S.get(u, timeout=30)
             except requests.RequestException: break

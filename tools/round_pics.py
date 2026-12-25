@@ -37,16 +37,6 @@ GOOD = re.compile(r"street|\bst\b|avenue|\bave\b|road|square|market|boulevard|co
 ident = lambda im: cc.norm(im.get("file")) or im.get("link")
 
 
-# Big freely licensed archives on Wikimedia with dated street photos up to 2000: Fortepan (Hungarian private photos from all over the
-# world), Willem van de Poll's travel photos in the Dutch National Archives (the rest of that archive is mostly portraits and sport) and
-# the German Federal Archives. They are searched as a whole: lookups are scarce, and the city is found in the title afterwards.
-THEMES = {"Fortepan": ["street", "square", "tram", "bus", "car", "market", "shop", "bridge", "traffic"], "Bestanddeelnr": ["straatbeeld", "straat", "plein", "markt", "tram", "winkels", "verkeer", "voetgangers", "auto"],
-          "Bundesarchiv": ["Straße", "Platz", "Markt", "Straßenbahn", "Verkehr", "Passanten", "Geschäft"]}
-ELSEWHERE = re.compile(r"schiphol|voetbal|elftal|wedstrijd|aankomst|vertrek|minister|prins|koningin|interview|naar\b.*vertrokken|terug uit|porträt|fußball|besuch|tagung", re.I)
-DUTCH = {"London": "Londen", "Paris": "Parijs", "Berlin": "Berlijn", "Copenhagen": "Kopenhagen", "Warsaw": "Warschau", "Prague": "Praag", "Moscow": "Moskou", "Vienna": "Wenen",
-         "Lisbon": "Lissabon", "Brussels": "Brussel", "Antwerp": "Antwerpen", "Athens": "Athene", "Milan": "Milaan", "Venice": "Venetië", "Cologne": "Keulen", "Budapest": "Boedapest",
-         "Belgrade": "Belgrado", "Bucharest": "Boekarest", "Jerusalem": "Jeruzalem", "Damascus": "Damascus", "Beirut": "Beiroet", "Havana": "Havanna", "Tehran": "Teheran", "Baghdad": "Bagdad"}
-
 
 def commons(city, a, b):
     """50 random hits per lookup from the city's categories for streets, markets and road traffic. Wikimedia only allows
@@ -60,25 +50,6 @@ def commons(city, a, b):
         name = city.get("cat", city["q"]); dec = random.randint(a, b) // 10 * 10
         where = random.choice([f'deepcat:"{name} in the {dec}s"'] * 3 + [f'deepcat:"Historical images of {name}" {random.randint(a, b)}', f'deepcat:"Black and white photographs of {name}"', where])
     yield from hits(where, city)
-
-
-GERMAN = {"Cologne": "Köln", "Munich": "München", "Vienna": "Wien", "Prague": "Prag", "Warsaw": "Warschau", "Rome": "Rom", "Moscow": "Moskau", "Kyiv": "Kiew", "Belgrade": "Belgrad", "Athens": "Athen", "Bucharest": "Bukarest", "Kraków": "Krakau"}
-
-
-def names(c):
-    return [c["q"], GERMAN.get(c["q"], c["q"]), c.get("cat", c["q"]), c["n"].split(",")[0], DUTCH.get(c["q"], c["q"])]
-
-
-def archives(cities, a, b):
-    """50 random photos of one archive, of whichever of our cities they show. Yields (city, photo)."""
-    arc = random.choice(["Fortepan", "Fortepan", "Bestanddeelnr", "Bestanddeelnr", "Bundesarchiv"])
-    where = arc + " " + random.choice(THEMES[arc]) + {"Fortepan": ' -Budapest -Magyarország', "Bestanddeelnr": ' "van de Poll" -Amsterdam'}.get(arc, "")
-    if random.random() < .5: where += f" {random.randint(a, b)}"
-    find = [(c, re.compile(r"\b(" + "|".join(re.escape(n) for n in names(c)) + r")\b", re.I)) for c in cities]
-    for im in hits(where):
-        if ELSEWHERE.search(im["file"]): continue
-        c = next((c for c, rx in find if rx.search(im["file"])), None)
-        if c: yield c, im
 
 
 def hits(where, city=None):
@@ -130,8 +101,28 @@ def pastvu(city, a, b):
                "source": "PastVu" + (f" · {cc.strip(p['author'])[:60]}" if p.get("author") and not re.search("неизвест|unknown", p["author"], re.I) else ""), "lat": p["geo"][0], "lon": p["geo"][1]}
 
 
+FP_GOOD = ["street view", "automobile", "bus", "tram", "trolley bus", "traffic", "crosswalk", "pedestrian", "market", "store", "Show window", "department store", "bicycle", "neon sign", "number plate", "Cyrillic alphabet", "Horse-drawn carriage", "cop", "standing in line", "taxi", "motorcycle", "double-decker", "train station", "sign-board", "Arabic script", "Volkswagen Beetle", "ad pillar", "bridge", "demonstration", "marketplace", "vendor"]
+FP_BAD = ["bird's eye view", "museum", "portrait", "painting", "picture", "night", "stereophoto", "exhibition", "interior", "airplane", "sculpture", "relief", "celebrity", "stadium", "plan view", "airport", "wedding", "restaurant", "office", "theater"]
+
+
+def fortepan(city, a, b):
+    """Fortepan (fortepan.hu): private photos from all over the world, up to about 1990, one year each. Free licence (CC BY-SA 3.0),
+    credit "FORTEPAN / donor". The site only links to the pictures (the 2560 px files are smaller than the 1600 px ones)."""
+    if a > 2000: return  # newer years come from Wikimedia
+    place = {"bool": {"should": [{"term": {"varos_en": city["q"]}}, {"prefix": {"varos_en": city["q"] + " "}}] if city["q"] == "Budapest" else [{"term": {"varos_en": city["q"]}}]}}
+    r = cc.S.post("https://fortepan.hu/api/elastic/media/_search", timeout=30, json={"size": 12, "query": {"function_score": {"random_score": {}, "query": {"bool": {
+        "filter": [{"range": {"year": {"gte": a, "lte": min(b, 2000)}}}, place, {"terms": {"cimke_en": FP_GOOD}}], "must_not": [{"terms": {"cimke_en": FP_BAD}}]}}}}})
+    time.sleep(0.5)
+    for h in r.json()["hits"]["hits"] if r.ok else []:
+        x = h["_source"]; one = lambda k: (x.get(k) or [""])[0]
+        spot = ", ".join(t for t in (one("helyszin_en") or one("helyszin_name"), cc.strip(one("description"))) if t) or ", ".join((x.get("cimke_en") or [])[:3])
+        yield {"src": f"https://fortepan.download/file/fortepan-eu/2560/fortepan_{one('mid')}.jpg", "link": f"https://fortepan.hu/en/photos/?id={one('mid')}", "desc": spot[:160], "year": one("year"),
+               "source": f"FORTEPAN / {one('adomanyozo_name') or 'unknown donor'} (CC BY-SA 3.0)"}
+
+
 # (function, first year, last year): PastVu has the better street scenes up to 2000, Wikimedia Commons covers the years after it.
 SOURCES = [(pastvu, 1900, 2000), (commons, 2001, 9999)]
+FREE_SOURCES = [(fortepan, 1900, 2000), (commons, 2001, 9999)]
 
 
 def km(a, b, c, d):
@@ -177,12 +168,9 @@ def collect(want, region, a, b, seconds, free=False):
     def look(spot):
         """Candidates of one random city for one thin spot, pictures included."""
         g, p = spot
-        if free and a <= 2000 and random.random() < .7:
-            found = [(c, im) for c, im in archives(cities, a, b) if ident(im) not in old and a <= im["year"] <= b]
-            return g, {"n": "archives"}, [(c, im, pic) for c, im in found for pic in [cc.picture(im["src"])] if pic]
         c, lo, hi = random.choice([c for c in cities if c["g"] == g]), max(a, p[0]), min(b, p[1])
         # Wikimedia hits of any year after 2000 are welcome: its search can't be narrowed to a decade reliably.
-        found = [im for src, f, t in ([(commons, 1900, 9999)] if free else SOURCES) if lo <= t and hi >= f for im in src(c, max(lo, f), min(hi, t))]
+        found = [im for src, f, t in (FREE_SOURCES if free else SOURCES) if lo <= t and hi >= f for im in src(c, max(lo, f), min(hi, t))]
         found = [im for im in found if ident(im) not in old and a <= im["year"] <= b]
         random.shuffle(found)
         found.sort(key=lambda im: not GOOD.search((im.get("file") or "") + " " + im["desc"]))
@@ -253,7 +241,7 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sp = ap.add_subparsers(dest="cmd", required=True)
     sp.add_parser("status")
-    c = sp.add_parser("collect"); c.add_argument("n", type=int); c.add_argument("--region"); c.add_argument("--from", dest="a", type=int, default=1900); c.add_argument("--to", dest="b", type=int, default=cc.NOW - 1); c.add_argument("--seconds", type=int, default=90, help="stop looking after this time"); c.add_argument("--free", action="store_true", help="only freely licensed photos (Wikimedia), also for the years up to 2000")
+    c = sp.add_parser("collect"); c.add_argument("n", type=int); c.add_argument("--region"); c.add_argument("--from", dest="a", type=int, default=1900); c.add_argument("--to", dest="b", type=int, default=cc.NOW - 1); c.add_argument("--seconds", type=int, default=90, help="stop looking after this time"); c.add_argument("--free", action="store_true", help="only freely licensed photos (Fortepan, Wikimedia), also for the years up to 2000")
     k = sp.add_parser("keep"); k.add_argument("batch"); k.add_argument("numbers", help="2,5,9-12 or none")
     r = sp.add_parser("drop"); r.add_argument("source", help="for example PastVu")
     v = ap.parse_args()
