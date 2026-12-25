@@ -179,6 +179,7 @@ async function playToEnd(p, hash, answer) {
   });
 
   await check('map questions without a map: the round can still be answered', async () => {
+    await ctx.route(/pastvu\.com|fortepan\.download|loc\.gov|wikimedia\.org/, r => r.fulfill({ contentType: 'image/png', body: Buffer.from(PIXEL.split(',')[1], 'base64') }));
     for (const m of ['round', 'flags']) {
       await p.goto(BASE + `#/play/${m}?type=${m === 'round' ? 'full' : 'where'}&n=2`);
       await p.waitForSelector('#go', { timeout: 20000 }); await p.click('#go', { timeout: 3000 }); await p.waitForSelector('#next');

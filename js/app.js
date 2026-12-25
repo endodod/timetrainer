@@ -1468,7 +1468,21 @@
       else g.pinM = L.marker(e.latlng, { icon: pinIcon('guess'), draggable: true, keyboard: false }).addTo(map).on('dragend', ev => setPin(ev.target.getLatLng()));
       setPin(e.latlng);
     });
-    setTimeout(() => map.invalidateSize(), 60);
+    const Big = L.Control.extend({ options: { position: 'topright' }, onAdd() {
+      const b = L.DomUtil.create('button', 'maplang mapbig'); b.type = 'button'; b.textContent = '⤢'; b.title = t('Bigger map'); b.setAttribute('aria-label', b.title);
+      L.DomEvent.disableClickPropagation(b);
+      b.onclick = () => bigMap(g, !$('.mapbox.big'));
+      return b;
+    } });
+    new Big().addTo(map);
+    setTimeout(() => { if (g.map === map) map.invalidateSize(); }, 60);
+  }
+  // The map over the whole play area (Lock in stays visible below it), or back in its place.
+  function bigMap(g, on) {
+    const box = $('.mapbox'); if (!box || box.classList.contains('big') === on) return;
+    box.classList.toggle('big', on);
+    const b = $('.mapbig', box); b.textContent = on ? '✕' : '⤢'; b.title = t(on ? 'Smaller map' : 'Bigger map'); b.setAttribute('aria-label', b.title);
+    if (g.map) g.map.invalidateSize({ animate: false });
   }
   function startClock(g) {
     let left = g.limit; const round = g.round;
@@ -1495,6 +1509,7 @@
   function answer(val, timedOut) {
     const g = game, q = g.q; if (g.answered === g.round) return; g.answered = g.round;
     clearInterval(g.timerId);
+    bigMap(g, false);
     const tb = $('.timebar'); if (tb) tb.classList.add('stop');
     let pts, verdict;
     let last = null; // your answer, kept with a missed photo
@@ -1519,7 +1534,7 @@
       const d = val.pin ? km(val.pin, q) : null, gp = val.pin ? tgGeo(Math.max(0, d - (q.r || 0))) : 0;
       pts = yp + gp; last = { year: val.year, km: d == null ? null : Math.round(Math.max(0, d - (q.r || 0))) };
       const fmt = n => n.toLocaleString(I.locale);
-      verdict = `📅 <b>${val.year}</b>${off ? t(', {n} off', { n: off }) : t(', spot on')} · ${fmt(yp)} &nbsp; 📍 ${val.pin ? `<b>${fmtKm(d)}</b>${q.r && d <= q.r ? t(' (in the country)') : ''}` : t('no pin')} · ${fmt(gp)}`;
+      verdict = `<span class="vpart">📅 <b>${val.year}</b>${off ? t(', {n} off', { n: off }) : t(', spot on')}<span class="vpts"> · ${fmt(yp)}</span></span> <span class="vpart">📍 ${val.pin ? `<b>${fmtKm(d)}</b>${q.r && d <= q.r ? t(' (in the country)') : ''}` : t('no pin')}<span class="vpts"> · ${fmt(gp)}</span></span>`;
       $('#tapebox').innerHTML = `<div class="yearline">${yearLine(val.year, q.f, q.t)}</div>`;
       const pl = { n: q.place, lat: q.lat, lon: q.lon };
       showTruth(g, q, [pl], pl);
@@ -1668,7 +1683,7 @@
     if (o.hi && o.hi !== o.src) { const pre = new Image(); pre.onload = () => { const im = $('.lbimg img', el); if (im && pre.naturalWidth > im.naturalWidth) im.src = o.hi; }; pre.src = o.hi; }
   }
   function closeLB() { const l = $('.lightbox'); if (l) l.remove(); document.body.classList.remove('noscroll'); }
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLB(); });
+  document.addEventListener('keydown', e => { if (e.key !== 'Escape') return; if ($('.lightbox')) closeLB(); else if (game) bigMap(game, false); });
   app.addEventListener('click', e => {
     const c = e.target.closest('[data-lb]'); if (!c || !LB[+c.dataset.lb]) return;
     e.preventDefault(); const im = c.querySelector('img');
@@ -1837,6 +1852,7 @@
   const sheetTabs = on => {
     const sn = $('#subnav'); if (!sn) return '';
     sn.innerHTML = SHEET_TABS.map(([k, l]) => `<a class="${k === on ? 'on' : ''}" href="#/sheets/${k}">${t(l)}</a>`).join('');
+    const cur = $('a.on', sn); sn.scrollLeft = cur ? cur.offsetLeft - sn.offsetLeft - 40 : 0; // phones: one row that scrolls sideways
     if (sn.hidden) { sn.hidden = false; setTimeout(() => window.dispatchEvent(new Event('resize'))); }
     return '';
   };

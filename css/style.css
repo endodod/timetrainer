@@ -882,3 +882,24 @@ h2.grouphead small { color: var(--mute); font-size: .88rem; font-weight: 400; }
   .dstable .card.pic { width: 72px; }
   .dstable td::before { content: attr(data-l); display: block; color: var(--accent2); font-size: .72rem; font-weight: 600; }
 }
+
+/* ---------------------------------------------------------------- phones: a one-row header, more room for photo and map */
+.mapbox.big { position: fixed; inset: var(--toph, 62px) 0 var(--barh) 0; z-index: 14; border-radius: 0; border-width: 1px 0; }
+.mapbig { font-size: 1rem; line-height: .8; }
+.vpart + .vpart { margin-left: 10px; }
+.barres .vwrap { overflow: hidden; }
+.whylink { overflow: hidden; text-overflow: ellipsis; text-align: left; }
+@media (max-width: 600px) {
+  .top { gap: 8px; padding: 8px 12px; }
+  .top > nav:not(.subnav) { margin: 0 auto; }
+  .top > nav:not(.subnav) a { padding: 5px 9px; font-size: .82rem; }
+  .langsw button.on { display: none; } /* only the language to switch to */
+  .top .subnav { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; margin: 0 -12px; padding: 2px 12px 0; flex-basis: calc(100% + 24px); }
+  .top .subnav::-webkit-scrollbar { display: none; }
+  .top .subnav a { flex: none; }
+  .mapbox:not(.big) .leaflet-control-zoom { display: none; } /* pinch works, and the buttons covered the answer's name */
+  .actbar.done .btn.big { min-width: 0; padding: 13px 14px; }
+  .vpart, .vpart + .vpart { display: block; margin-left: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .vpts { display: none; }
+}
+@media (max-width: 385px) { .top > nav:not(.subnav) a { padding: 5px 7px; font-size: .77rem; } }

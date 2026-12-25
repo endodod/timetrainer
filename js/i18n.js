@@ -95,7 +95,7 @@ window.I18N = (function () {
     'Which year is this photo from?': 'Aus welchem Jahr ist dieses Foto?', 'Which year are these photos from?': 'Aus welchem Jahr sind diese Fotos?',
     'When and where was this photo taken?': 'Wann und wo wurde dieses Foto aufgenommen?',
     'All four photos are from the same year. Which year?': 'Alle vier Fotos stammen aus demselben Jahr. Aus welchem?',
-    'today': 'heute',
+    'today': 'heute', 'Bigger map': 'Größere Karte', 'Smaller map': 'Kleinere Karte',
     // results
     'of {n}': 'von {n}', '{s} of {n} spot on · {p}% of the maximum': '{s} von {n} Volltreffer · {p}% vom Maximum',
     'Play again ▶': 'Nochmal spielen ▶', 'Copy result': 'Ergebnis kopieren', 'Settings': 'Einstellungen', 'Cheat sheet': 'Spickzettel',
