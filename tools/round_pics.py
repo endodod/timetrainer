@@ -37,6 +37,14 @@ GOOD = re.compile(r"street|\bst\b|avenue|\bave\b|road|square|market|boulevard|co
 ident = lambda im: cc.norm(im.get("file")) or im.get("link")
 
 
+# Big freely licensed archives on Wikimedia with dated street photos up to 2000, as search words: Fortepan (Hungarian private photos from
+# all over the world), the Dutch National Archives (press photos, "Bestanddeelnr" in every title) and the German Federal Archives.
+ARCHIVES = ["Fortepan", "Fortepan", "Bestanddeelnr", "Bestanddeelnr", "Bundesarchiv"]
+DUTCH = {"London": "Londen", "Paris": "Parijs", "Berlin": "Berlijn", "Copenhagen": "Kopenhagen", "Warsaw": "Warschau", "Prague": "Praag", "Moscow": "Moskou", "Vienna": "Wenen",
+         "Lisbon": "Lissabon", "Brussels": "Brussel", "Antwerp": "Antwerpen", "Athens": "Athene", "Milan": "Milaan", "Venice": "Venetië", "Cologne": "Keulen", "Budapest": "Boedapest",
+         "Belgrade": "Belgrado", "Bucharest": "Boekarest", "Jerusalem": "Jeruzalem", "Damascus": "Damascus", "Beirut": "Beiroet", "Havana": "Havanna", "Tehran": "Teheran", "Baghdad": "Bagdad"}
+
+
 def commons(city, a, b):
     """50 random hits per lookup from the city's categories for streets, markets and road traffic. Wikimedia only allows
     about 10 lookups a minute from a cloud machine, so every lookup has to bring in several photos."""
@@ -48,6 +56,9 @@ def commons(city, a, b):
     if b <= 2000:  # old photos sit in other categories: by decade, or as historical pictures of the city
         name = city.get("cat", city["q"]); dec = random.randint(a, b) // 10 * 10
         where = random.choice([f'deepcat:"{name} in the {dec}s"'] * 3 + [f'deepcat:"Historical images of {name}" {random.randint(a, b)}', f'deepcat:"Black and white photographs of {name}"', where])
+        if random.random() < .6:
+            arc = random.choice(ARCHIVES)
+            where = f'{arc} "{DUTCH.get(city["q"], city["q"]) if arc == "Bestanddeelnr" else city["q"]}"'
     q = cc.api(cc.COMMONS, generator="search", gsrnamespace=6, gsrlimit=50, gsrsort="random", gsrsearch="filetype:bitmap filew:>999 " + where,
                prop="imageinfo|coordinates", colimit="max", iiprop="url|size|extmetadata", iiurlwidth=960, iiextmetadatafilter="ImageDescription|DateTimeOriginal|LicenseShortName|Artist")
     for p in q.get("pages", []) if isinstance(q, dict) else []:
@@ -67,7 +78,7 @@ def commons(city, a, b):
         if co:
             if km(co["lat"], co["lon"], city["lat"], city["lon"]) > 60: continue
             im.update(lat=co["lat"], lon=co["lon"])
-        elif city["q"].lower() not in (title + " " + desc).lower(): continue
+        elif not any(nm.lower() in (title + " " + desc).lower() for nm in (city["q"], DUTCH.get(city["q"], city["q"]))): continue
         if y >= 2010 and "COVID" not in kind and not GOOD.search(title + " " + desc): continue  # plenty of recent files: take only likely street scenes
         yield im
 
@@ -148,7 +159,7 @@ def collect(want, region, a, b, seconds, free=False):
         hits = [im for im in hits if ident(im) not in old and a <= im["year"] <= b]
         random.shuffle(hits)
         hits.sort(key=lambda im: not GOOD.search((im.get("file") or "") + " " + im["desc"]))
-        return g, c, [(im, pic) for im in hits[:7 if lo < 2001 else 12] for pic in [cc.picture(im["src"])] if pic]
+        return g, c, [(im, pic) for im in hits[:16 if free else 7 if lo < 2001 else 12] for pic in [cc.picture(im["src"])] if pic]
 
     with cf.ThreadPoolExecutor(4) as ex:
         while len(got) < want and time.time() < end:
@@ -157,7 +168,7 @@ def collect(want, region, a, b, seconds, free=False):
                 stems, k = set(), 0
                 for im, pic in found:
                     stem = re.sub(r"[\d\W_]+", "", im.get("file") or im["desc"])[:25]  # at most one photo of a series
-                    if stem in stems or ident(im) in old or k >= (5 if im["year"] < 2001 else 8): continue
+                    if stem in stems or ident(im) in old or k >= (12 if free else 5 if im["year"] < 2001 else 8): continue
                     stems.add(stem); old.add(ident(im)); k += 1
                     n[g, period(im["year"])] += 1
                     got.append(({"y": im["year"], "pl": {"n": c["n"], "lat": c["lat"], "lon": c["lon"], "r": c["r"], "g": g}, "img": im}, pic))
