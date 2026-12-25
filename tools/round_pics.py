@@ -116,6 +116,52 @@ def commons_map(city, a, b):
         if n >= 60: return
 
 
+OLD_NAMES = {"Istanbul": "Constantinople", "Beijing": "Peking", "Mumbai": "Bombay", "Kolkata": "Calcutta", "Chennai": "Madras", "Ho Chi Minh City": "Saigon", "Jakarta": "Batavia",
+             "Oslo": "Christiania", "Saint Petersburg": "Petrograd", "Seoul": "Keijo", "Yangon": "Rangoon", "Izmir": "Smyrna", "Guangzhou": "Canton"}
+_loc = {"lock": threading.Lock(), "next": 0}
+
+
+def loc(city, a, b):
+    """Library of Congress photos of the city with one exact year, mostly 1900 to 1920. At most 20 searches a minute, as the library asks."""
+    for name in filter(None, (city["q"], OLD_NAMES.get(city["q"]))):
+        pages = ("loc pages", name, a, b); key = ("loc", name, a, b, random.randint(1, KNOWN.get(pages, 1)))
+        with _loc["lock"]:
+            for _ in range(4):  # the library often breaks off its answer
+                if key in KNOWN: break
+                time.sleep(max(0, _loc["next"] - time.time())); _loc["next"] = time.time() + 3.2
+                try:
+                    r = cc.S.get("https://www.loc.gov/photos/", timeout=30, params={"q": name, "dates": f"{a}/{b}", "fo": "json", "c": 40, "sp": key[-1],
+                                                                                  "at": "results,pagination", "fa": "online-format:image"})
+                    if r.status_code == 429: _loc["next"] = time.time() + 60
+                    if r.ok: d = r.json(); KNOWN[key] = d["results"]; KNOWN[pages] = min(10, 1 + (d["pagination"].get("of") or 0) // 40)
+                except (cc.requests.RequestException, ValueError): pass
+        for x in KNOWN.get(key) or []:
+            it = x.get("item") or {}; title = cc.strip(x.get("title")); kind = str(it.get("medium"))
+            m = re.fullmatch(r"\[?c?((?:19|20)\d\d)\]?\.?|((?:19|20)\d\d) [A-Z][a-z]+\.?( \d+)?\.?", str(it.get("date") or ""))
+            if not m or x.get("access_restricted") or BAD.search(title) or re.search(r"stereo|postcard|drawing|lithograph|poster|photomechanical", kind, re.I): continue
+            # The name alone isn't enough: there is a Canton in Ohio and a Santiago in Cuba. The record must name the country too.
+            land = city["n"].split(", ")[-1].lower(); spot = " | ".join([title, *(x.get("location") or [])]).lower()
+            if not re.search(rf"\b{name.lower()}\b(?! de cuba)", spot) or f"san {name.lower()}" in spot or land not in spot: continue
+            pics = [(int(w[1]), u.split("#")[0]) for u in x.get("image_url") or [] if (w := re.search(r"[#&]w=(\d+)", u)) and ".jpg" in u]
+            if not pics or max(pics)[0] < 700: continue
+            if (w := re.search(r"#h=(\d+)&w=(\d+)", str(x["image_url"][-1]))) and int(w[2]) > 2 * int(w[1]): continue  # panorama
+            yield {"src": max(pics)[1], "file": "", "desc": title, "year": int(m[1] or m[2]), "source": "Library of Congress", "link": x.get("url") or x["id"], "lat": city["lat"], "lon": city["lon"]}
+
+
+def flickr_archives(city, a, b):
+    """Old photos that archives put on Flickr and that Wikimedia copied, found by the city in their title."""
+    key = ("archives", a, b)
+    with _ask:
+        if key not in KNOWN:
+            r = cc.get(QLEVER, {"query": f'''PREFIX wdt: <http://www.wikidata.org/prop/direct/> PREFIX schema: <http://schema.org/> SELECT ?u ?d WHERE {{ ?f wdt:P571 ?d; schema:contentUrl ?u; schema:width ?w
+                FILTER(YEAR(?d) >= {a} && YEAR(?d) <= {b} && ?w >= 900) FILTER(REGEX(STR(?u), "%28[0-9]{{8,11}}%29")) FILTER(!REGEX(STR(?u), "%28[0-9]{{4}}(-[0-9.]+)?%29_%28[0-9]+%29")) }} LIMIT 200000'''}, 0.5)
+            KNOWN[key] = [(x["u"]["value"].split("?")[0], int(x["d"]["value"][:4])) for x in r.json()["results"]["bindings"]] if r else []
+    for u, y in KNOWN[key]:
+        path = u.split("/commons/")[-1]; name = unquote(path.split("/")[-1]).replace("_", " "); told = {int(m) for m in cc.YEAR.findall(name)}
+        if not FLICKR_NAME.search(name) or not re.search(rf"\b{re.escape(city['q'])}\b", name) or BAD.search(name) or re.search(r"\(GRI\)|stereo|panoram|n\.d\.|postcard|yacht|sailing|book|history|journal|circa|\bc(a?\.|(?=\d{4}))|\d0s", name, re.I) or told and y not in told: continue
+        yield {"src": f"https://upload.wikimedia.org/wikipedia/commons/thumb/{path}/960px-{path.split('/')[-1]}", "file": "File:" + name, "desc": name.rsplit(".", 1)[0], "year": y, "source": "Wikimedia Commons", "lat": city["lat"], "lon": city["lon"]}
+
+
 PV_BAD = re.compile(r"аэрофото|с воздуха|с самол|панорам|вид с|портрет|интерьер|памятник|открытк|рисун|карта\b|план\b|музе|самол|пароход|корабл|кладбищ|церков|собор|храм|мечет|дворец|театр|вокзал внутри|завод|manor|church|cathedral|temple|mosque|palace|castle|model of|inside|staff|class of|team\b", re.I)
 
 
@@ -160,7 +206,7 @@ def fortepan(city, a, b):
 
 # (function, first year, last year): PastVu has the better street scenes up to 2000, Wikimedia Commons covers the years after it.
 SOURCES = [(pastvu, 1900, 2000), (commons_map, 2001, 9999)]
-FREE_SOURCES = [(fortepan, 1900, 2000), (commons_map, 2001, 9999)]
+FREE_SOURCES = [(loc, 1900, 1930), (flickr_archives, 1900, 1930), (fortepan, 1900, 2000), (commons_map, 2001, 9999)]
 
 
 def km(a, b, c, d):

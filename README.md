@@ -140,6 +140,8 @@ copy of the photo data, and looks at those that are also on Flickr there, becaus
 shows the Wikimedia address.
 [Fortepan](https://fortepan.hu/en/) photos are free (CC BY-SA 3.0) and need the credit "FORTEPAN / donor", which `round_pics.py` fills in.
 They reach to about 1990 and are strongest for Europe; `collect --free` uses them for the years up to 2000.
+For 1900 to 1930, `collect --free` also searches the [Library of Congress](https://www.loc.gov/photos/) and old photos that city archives
+put on Flickr. Many of those have a printed caption that names the city, so only about one in seven can be kept.
 
 ## Editing content
 
