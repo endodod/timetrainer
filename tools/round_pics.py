@@ -17,7 +17,8 @@
 
 A new photo source is one more function in SOURCES: it gets (city, first year, last year) and returns records like commons() does.
 """
-import argparse, collections, concurrent.futures as cf, json, os, random, re, shutil, subprocess, sys, textwrap, time
+import argparse, collections, concurrent.futures as cf, json, os, random, re, shutil, subprocess, sys, textwrap, threading, time
+from urllib.parse import unquote
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import collect_checked as cc
@@ -78,6 +79,42 @@ def hits(where, city=None):
         yield im
 
 
+QLEVER = "https://qlever.dev/api/wikimedia-commons"
+FLICKR_UP = [(80e6, 2005), (340e6, 2006), (2.15e9, 2007), (3.15e9, 2008), (4.23e9, 2009)]  # Flickr numbers its photos in order: roughly the last number of each year
+KNOWN = {}  # (city, first year, last year) -> all photos found there
+_ask = threading.Lock()
+
+
+def commons_map(city, a, b):
+    """Every Wikimedia photo with coordinates near the city and a date in these years. Asks QLever, a public copy of the photo data
+    (University of Freiburg), so it doesn't use up Wikimedia's few lookups. Falls back to commons() when QLever doesn't answer."""
+    key = (city["n"], a, b)
+    with _ask:  # one question at a time
+        if key not in KNOWN:
+            where = f'''?f wdt:P571 ?d; wdt:P1259 ?c; schema:contentUrl ?u; schema:width ?w; schema:height ?h . OPTIONAL {{ ?f rdfs:label ?l FILTER(LANG(?l) = "en") }}
+                FILTER(YEAR(?d) >= {a} && YEAR(?d) <= {b} && ?w >= 1000 && ?h >= 700) FILTER(geof:distance(?c, "POINT({city["lon"]} {city["lat"]})"^^geo:wktLiteral) <= 15)'''
+            r = cc.get(QLEVER, {"query": """PREFIX wdt: <http://www.wikidata.org/prop/direct/> PREFIX schema: <http://schema.org/> PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+                PREFIX geof: <http://www.opengis.net/def/function/geosparql/> PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#> SELECT ?d ?c ?u ?w ?h ?l WHERE { """ + where + " } LIMIT 40000"}, 0.5)
+            KNOWN[key] = [{k: v["value"] for k, v in x.items()} for x in r.json()["results"]["bindings"]] if r else None
+    if KNOWN[key] is None: yield from commons(city, a, b); return
+    rows = KNOWN[key]; random.shuffle(rows)
+    rows.sort(key=lambda x: not re.search(r"%28\d{8,11}%29\.jpe?g", x["u"], re.I))  # photos that are also on Flickr first: cc.picture() loads them there
+    n = 0
+    for x in rows:
+        path = x["u"].split("?")[0].split("/commons/")[-1]; name = unquote(path.split("/")[-1]).replace("_", " ")
+        desc = cc.strip(x.get("l")) or name.rsplit(".", 1)[0]
+        text = name + " " + desc
+        if not re.search(r"\.jpe?g$", name, re.I) or not .5 < int(x["w"]) / int(x["h"]) < 2.4 or BAD.search(text) or not GOOD.search(text): continue
+        y, told = int(x["d"][:4]), {int(m) for m in cc.YEAR.findall(text)}
+        if told and y not in told: continue
+        fl = re.search(r"\((\d{8,11})\)\.jpe?g$", name, re.I)
+        if fl and any(int(fl[1]) < n and y > up for n, up in FLICKR_UP): continue  # dated later than it was put on Flickr
+        lon, lat = map(float, re.findall(r"-?[\d.]+", x["c"])[:2])
+        yield {"src": f"https://upload.wikimedia.org/wikipedia/commons/thumb/{path}/960px-{path.split('/')[-1]}", "file": "File:" + name, "desc": desc, "year": y, "source": "Wikimedia Commons", "lat": lat, "lon": lon}
+        n += 1
+        if n >= 60: return
+
+
 PV_BAD = re.compile(r"аэрофото|с воздуха|с самол|панорам|вид с|портрет|интерьер|памятник|открытк|рисун|карта\b|план\b|музе|самол|пароход|корабл|кладбищ|церков|собор|храм|мечет|дворец|театр|вокзал внутри|завод|manor|church|cathedral|temple|mosque|palace|castle|model of|inside|staff|class of|team\b", re.I)
 
 
@@ -121,8 +158,8 @@ def fortepan(city, a, b):
 
 
 # (function, first year, last year): PastVu has the better street scenes up to 2000, Wikimedia Commons covers the years after it.
-SOURCES = [(pastvu, 1900, 2000), (commons, 2001, 9999)]
-FREE_SOURCES = [(fortepan, 1900, 2000), (commons, 2001, 9999)]
+SOURCES = [(pastvu, 1900, 2000), (commons_map, 2001, 9999)]
+FREE_SOURCES = [(fortepan, 1900, 2000), (commons_map, 2001, 9999)]
 
 
 def km(a, b, c, d):

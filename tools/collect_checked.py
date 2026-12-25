@@ -10,7 +10,7 @@ It asks the same sources as the game (Wikipedia lead pictures, Commons categorie
 Europeana). For every mode it writes OUT_DIR/<mode>.json and sheets OUT_DIR/<mode>_01.jpg … with six
 pictures each. Look at the sheets, then hand the good numbers to tools/add_checked.py.
 """
-import fcntl, hashlib, io, json, os, random, re, sys, time
+import contextlib, fcntl, hashlib, io, json, os, random, re, sys, time
 
 import requests
 from PIL import Image, ImageDraw, ImageFont
@@ -378,15 +378,43 @@ def scaled(src):
     return f"https://upload.wikimedia.org/wikipedia/{m[1]}/thumb/{m[2]}/{m[3]}/500px-{m[3]}" if m else src
 
 
+def flickr(src):
+    """Address of the same photo at Flickr, if the Wikimedia file name carries its Flickr number: "Some street (6350744524).jpg"."""
+    m = re.search(r"%28(\d{8,11})%29\.jpe?g$", src, re.I)
+    if not m: return None
+    n, short, abc = int(m[1]), "", "123456789abcdefghijkmnopqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ"
+    while n: n, k = divmod(n, 58); short = abc[k] + short
+    try:
+        r = S.get("https://www.flickr.com/services/oembed/", params={"url": "https://flic.kr/p/" + short, "format": "json", "maxwidth": 800}, timeout=20)
+        return r.json().get("url") if r.ok else None
+    except (requests.RequestException, ValueError): return None
+
+
+@contextlib.contextmanager
+def turn(url):
+    """Wikimedia's robot policy allows two image downloads at a time: all running collectors together take one."""
+    if "upload.wikimedia.org" not in url: yield; return
+    os.makedirs(CACHE, exist_ok=True)
+    with open(os.path.join(CACHE, "images"), "w") as f:
+        fcntl.flock(f, fcntl.LOCK_EX); yield
+
+
+_refused = 0  # when Wikimedia last refused a picture
+
+
 def picture(src):
+    global _refused
     r = None
-    for u in dict.fromkeys((src.replace("/960px-", "/500px-").replace("fortepan-eu/2560/", "fortepan-eu/480/"), src)):
+    for u in dict.fromkeys(([v] if (v := flickr(src)) else []) + [src.replace("/960px-", "/500px-").replace("fortepan-eu/2560/", "fortepan-eu/480/"), src]):
+        if "upload.wikimedia.org" in u and time.time() - _refused < 300: continue  # leave Wikimedia alone for five minutes
         for _ in range(2):  # wait as long as the server asks, unless it asks for minutes
-            try: r = S.get(u, timeout=30)
+            try:
+                with turn(u): r = S.get(u, timeout=30)
             except requests.RequestException: break
             wait = int(r.headers.get("retry-after") or 0)
             time.sleep(0.3 if r.ok or wait > 20 else wait + 1)
             if r.ok or wait > 20 or r.status_code != 429: break
+        if "upload.wikimedia.org" in u and r is not None and r.status_code == 429: _refused = time.time()
         if r is None: continue
         if r.ok: break  # a refused picture is left out
     try:
