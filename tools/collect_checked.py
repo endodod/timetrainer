@@ -2,6 +2,7 @@
 """Collect candidate pictures for the checked baseline (data/checked.json).
 
     python3 tools/collect_checked.py OUT_DIR [mode ...]            # candidates + numbered contact sheets
+    python3 tools/collect_checked.py OUT_DIR --queries q.json --skip old1.json   # by Commons search: {mode: {item id: ["search", ...]}}
     python3 tools/collect_checked.py OUT_DIR --skip old1.json ...  # leave out pictures already looked at
     python3 tools/collect_checked.py OUT_DIR cars --cats       # category pictures instead of the articles' lead pictures
 
@@ -413,6 +414,23 @@ def sheets(out, mode, rows):
     print(f"{mode}: {len(good)} candidates")
 
 
+def by_search(P, path):
+    """--queries FILE: {mode: {item id or year: ["Commons search", ...]}}, for items the articles and categories have no good picture of."""
+    for m, qs in json.load(open(path, encoding="utf-8")).items():
+        id_ = {"tech": "n", "hair": "n", "plates": "c", "traffic": "c", "houses": "id"}.get(m, "w")
+        items = {x[id_]: x for x in load(m)["items"]} if m != "outfits" else {}
+        for k, words in qs.items():
+            x, mode, key, extra = items.get(k), m, k, {}
+            if m == "outfits": expect, extra = f"clothes of {k} (a photo from {k})", dict(y=int(k))
+            elif m == "houses": mode, key, expect = "architecture", "h:" + k, f"EVERYDAY TYPE {x['n']}, region {x['g']}: {x['feat']}"
+            elif m in ("plates", "traffic"): expect = f"{'a licence plate' if m == 'plates' else 'a road sign, marking or traffic light'} of {k}: {x.get('now', '')} {x['tell']}"
+            else: expect = f"{x['n']} ({x.get('f') or x.get('y')}-{x.get('t') or ''}{', ' + str((x.get('place') or [x.get('city')])[0]) if m not in ('cars', 'tech', 'hair') else ''}): {x['tell']}"
+            if m == "architecture": key = "b:" + k
+            for w in words:
+                l = [i for i in files(api(COMMONS, generator="search", gsrsearch=w + " filetype:bitmap", gsrnamespace=6, gsrlimit=40, prop="imageinfo|coordinates", colimit="max", **II)) if PHOTO.search(i["file"])]
+                P.first(mode, key, expect, [i for i in l if (m != "outfits" or i["year"] == int(k)) and (m not in ("events", "people") or i["year"] is None or x["f"] <= i["year"] <= x["t"])], PER_ITEM, **extra)
+
+
 def main():
     a = [x for x in sys.argv[1:] if x != "--cats"]
     out = a.pop(0); os.makedirs(out, exist_ok=True)
@@ -421,6 +439,11 @@ def main():
         for f in a[a.index("--skip") + 1:]: skip += [norm(r["im"].get("file")) or r["im"].get("link") for r in json.load(open(f, encoding="utf-8"))]
         a = a[:a.index("--skip")]
     skip += [norm(b["file"]) for b in load("blocked")["items"]]
+    if "--queries" in a:
+        P = Picker(skip)
+        by_search(P, a[a.index("--queries") + 1])
+        for m in P.out: sheets(out, m, P.out[m])
+        return
     for m in a or MODES:
         P = Picker(skip)
         globals()["c_" + m](P)
