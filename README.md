@@ -135,6 +135,9 @@ places it (signs, plates, architecture, a landmark), and doesn't print its own y
 repo), leaves the watermark on, credits each one with a link to its PastVu page and names PastVu in the footer. To take one
 out, delete its line from `data/checked.json` and rebuild the bundle; `round_pics.py drop PastVu` takes them all out.
 
+Photos from 2001 on come from Wikimedia Commons. `round_pics.py` finds them through [QLever](https://qlever.dev/wikimedia-commons), a public
+copy of the photo data, and looks at those that are also on Flickr there, because Wikimedia itself allows few lookups. The site still
+shows the Wikimedia address.
 [Fortepan](https://fortepan.hu/en/) photos are free (CC BY-SA 3.0) and need the credit "FORTEPAN / donor", which `round_pics.py` fills in.
 They reach to about 1990 and are strongest for Europe; `collect --free` uses them for the years up to 2000.
 
