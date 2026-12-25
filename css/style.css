@@ -660,7 +660,6 @@ td.num .bar { display: inline-block; width: 80px; vertical-align: middle; margin
 .langsw button { background: none; border: 0; color: var(--mute); font: inherit; font-size: .78rem; font-weight: 600; padding: 4px 9px; border-radius: 999px; cursor: pointer; }
 .langsw button:hover { color: var(--ink); }
 .langsw button.on { background: var(--card2); color: var(--ink); }
-.homelinks { margin-top: 10px; }
 
 /* ---------------------------------------------------------------- cheat sheet: Zeitstrahl (timeline) */
 .timeline .about { max-width: 820px; }

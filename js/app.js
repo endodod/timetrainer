@@ -1179,7 +1179,6 @@
             <a class="btn big" href="#/play/people?type=mix&filter=must&n=10">${t('⭐ Must-know people')}</a>
             <a class="btn big" href="#/play/events?type=mix&filter=must&n=10">${t('⭐ Must-know events')}</a>
           </div>
-          <div class="row homelinks"><a class="btn sm ghost" href="#/sheets/zeitstrahl">${t('📅 Timeline: cars, hair, clothes & military by decade')}</a><a class="btn sm ghost" href="#/sheets/kleidung">${t('👗 Clothes: decade by decade')}</a><a class="btn sm ghost" href="#/sheets/autos">${t('🚗 Cars: decade by decade')}</a><a class="btn sm ghost" href="#/sheets/technik">${t('📱 Technology: decade by decade')}</a><a class="btn sm ghost" href="#/sheets/karte">${t('🗺️ Map: flags, domains & languages')}</a><a class="btn sm ghost" href="#/sheets/flaggen">${t('🏴 Other flags: states, regions, cities & clubs')}</a><a class="btn sm ghost" href="#/sheets/orte">${t('🏙️ Places: tell look-alike cities apart')}</a></div>
           <p class="sub small">${t('Playing 2v2? Open a mode, press <b>Challenge link</b> and send it: you both get the same rounds.')}</p>
         </div>
         <div class="hero-art" aria-hidden="true">
