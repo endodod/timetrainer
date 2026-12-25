@@ -81,6 +81,7 @@ def hits(where, city=None):
 
 QLEVER = "https://qlever.dev/api/wikimedia-commons"
 FLICKR_UP = [(80e6, 2005), (340e6, 2006), (2.15e9, 2007), (3.15e9, 2008), (4.23e9, 2009)]  # Flickr numbers its photos in order: roughly the last number of each year
+FLICKR_NAME = re.compile(r"\((\d{8,11})\)\.jpe?g$", re.I)
 KNOWN = {}  # (city, first year, last year) -> all photos found there
 _ask = threading.Lock()
 
@@ -107,7 +108,7 @@ def commons_map(city, a, b):
         if not re.search(r"\.jpe?g$", name, re.I) or not .5 < int(x["w"]) / int(x["h"]) < 2.4 or BAD.search(text) or not GOOD.search(text): continue
         y, told = int(x["d"][:4]), {int(m) for m in cc.YEAR.findall(text)}
         if told and y not in told: continue
-        fl = re.search(r"\((\d{8,11})\)\.jpe?g$", name, re.I)
+        fl = FLICKR_NAME.search(name)
         if fl and any(int(fl[1]) < n and y > up for n, up in FLICKR_UP): continue  # dated later than it was put on Flickr
         lon, lat = map(float, re.findall(r"-?[\d.]+", x["c"])[:2])
         yield {"src": f"https://upload.wikimedia.org/wikipedia/commons/thumb/{path}/960px-{path.split('/')[-1]}", "file": "File:" + name, "desc": desc, "year": y, "source": "Wikimedia Commons", "lat": lat, "lon": lon}
