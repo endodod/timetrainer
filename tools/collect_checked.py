@@ -22,7 +22,7 @@ NOW = time.gmtime().tm_year
 CATS = "--cats" in sys.argv
 PER_ITEM = int(os.environ.get("PER_ITEM", 1))
 PER_MODE = int(os.environ.get("PER_MODE", 84))
-GAP = 0.1  # seconds between two MediaWiki queries
+GAP = 5  # seconds between two MediaWiki queries: the cloud shares one small allowance, and hammering it only lengthens the wait
 CACHE = os.path.join(ROOT, "tools", ".cache", "collect")
 load = lambda n: json.load(open(os.path.join(ROOT, "data", n + ".json"), encoding="utf-8"))
 S = requests.Session()
@@ -47,7 +47,7 @@ def get(url, params=None, gap=0.7):
             time.sleep(3 * (k + 1)); continue
         if r.status_code == 429 or r.status_code >= 500:
             if r.status_code != 429 and k > 5: return None
-            time.sleep(int(r.headers.get("retry-after") or 3 * (k + 1)) + 0.3); continue
+            time.sleep(min(60, int(r.headers.get("retry-after") or 3) + 5 * k)); continue
         time.sleep(gap)
         return r if r.ok else None
     return None
