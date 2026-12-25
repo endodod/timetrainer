@@ -38,8 +38,10 @@ ident = lambda im: cc.norm(im.get("file")) or im.get("link")
 
 
 # Big freely licensed archives on Wikimedia with dated street photos up to 2000, as search words: Fortepan (Hungarian private photos from
-# all over the world), the Dutch National Archives (press photos, "Bestanddeelnr" in every title) and the German Federal Archives.
-ARCHIVES = ["Fortepan", "Fortepan", "Bestanddeelnr", "Bestanddeelnr", "Bundesarchiv"]
+# all over the world), Willem van de Poll's travel photos in the Dutch National Archives ("Bestanddeelnr" is in every title; the rest of
+# that archive is mostly portraits, sport and arrivals) and the German Federal Archives.
+ARCHIVES = {"Fortepan": "Fortepan", "Bestanddeelnr": '"van de Poll" Bestanddeelnr (straat OR straatbeeld OR plein OR markt OR tram OR winkel OR verkeer OR voetgangers)', "Bundesarchiv": "Bundesarchiv (Straße OR Platz OR Markt OR Straßenbahn OR Verkehr OR Passanten)"}
+ELSEWHERE = re.compile(r"schiphol|voetbal|elftal|wedstrijd|aankomst|vertrek|minister|prins|koningin|interview|naar\b.*vertrokken|terug uit|porträt|fußball|besuch|tagung", re.I)
 DUTCH = {"London": "Londen", "Paris": "Parijs", "Berlin": "Berlijn", "Copenhagen": "Kopenhagen", "Warsaw": "Warschau", "Prague": "Praag", "Moscow": "Moskou", "Vienna": "Wenen",
          "Lisbon": "Lissabon", "Brussels": "Brussel", "Antwerp": "Antwerpen", "Athens": "Athene", "Milan": "Milaan", "Venice": "Venetië", "Cologne": "Keulen", "Budapest": "Boedapest",
          "Belgrade": "Belgrado", "Bucharest": "Boekarest", "Jerusalem": "Jeruzalem", "Damascus": "Damascus", "Beirut": "Beiroet", "Havana": "Havanna", "Tehran": "Teheran", "Baghdad": "Bagdad"}
@@ -53,12 +55,13 @@ def commons(city, a, b):
     if a >= 2020: kinds += ["COVID-19 pandemic"] * 4  # masks, distance signs and closed shops give the year away
     kind = random.choice(kinds)
     where = 'deepcat:"%s in %s"' % (kind, city.get("cat", city["q"])) + (year if "COVID" not in kind else "")
+    arc = None
     if b <= 2000:  # old photos sit in other categories: by decade, or as historical pictures of the city
         name = city.get("cat", city["q"]); dec = random.randint(a, b) // 10 * 10
         where = random.choice([f'deepcat:"{name} in the {dec}s"'] * 3 + [f'deepcat:"Historical images of {name}" {random.randint(a, b)}', f'deepcat:"Black and white photographs of {name}"', where])
         if random.random() < .6:
-            arc = random.choice(ARCHIVES)
-            where = f'{arc} "{DUTCH.get(city["q"], city["q"]) if arc == "Bestanddeelnr" else city["q"]}"'
+            arc = random.choice(["Fortepan", "Fortepan", "Bestanddeelnr", "Bestanddeelnr", "Bundesarchiv"])
+            where = f'{ARCHIVES[arc]} "{DUTCH.get(city["q"], city["q"]) if arc == "Bestanddeelnr" else city["q"]}"'
     q = cc.api(cc.COMMONS, generator="search", gsrnamespace=6, gsrlimit=50, gsrsort="random", gsrsearch="filetype:bitmap filew:>999 " + where,
                prop="imageinfo|coordinates", colimit="max", iiprop="url|size|extmetadata", iiurlwidth=960, iiextmetadatafilter="ImageDescription|DateTimeOriginal|LicenseShortName|Artist")
     for p in q.get("pages", []) if isinstance(q, dict) else []:
@@ -79,6 +82,7 @@ def commons(city, a, b):
             if km(co["lat"], co["lon"], city["lat"], city["lon"]) > 60: continue
             im.update(lat=co["lat"], lon=co["lon"])
         elif not any(nm.lower() in (title + " " + desc).lower() for nm in (city["q"], DUTCH.get(city["q"], city["q"]))): continue
+        if arc in ("Bestanddeelnr", "Bundesarchiv") and (not GOOD.search(title) or ELSEWHERE.search(title)): continue  # the city is often only mentioned
         if y >= 2010 and "COVID" not in kind and not GOOD.search(title + " " + desc): continue  # plenty of recent files: take only likely street scenes
         yield im
 
