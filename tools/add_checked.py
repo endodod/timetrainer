@@ -47,7 +47,7 @@ def main():
         if "utm_source" in im["src"]: im["src"] = im["src"].split("?")[0]
         if mode == "round": e = {"y": r["y"], "pl": place_of(r, tables), "img": im}
         elif mode == "era": e = {"y": r["y"], "img": im}
-        elif mode == "outfits": e = {"f": r["y"], "t": r["y"], "source": "Wikimedia Commons", "img": im}
+        elif mode == "outfits": e = {"f": r["y"], "t": r["y"], "source": im.get("source", "Wikimedia Commons"), "img": im}
         else:
             key = r["key"]
             if mode == "architecture": m, key = ("houses", key[2:]) if key[:2] == "h:" else ("architecture", key.removeprefix("b:"))
