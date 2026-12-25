@@ -714,7 +714,7 @@
     },
     round: {
       icon: '🌍', title: 'Full round', hue: 200, cover: 'Times Square', noLearn: true, max: 10000, rounds: '5', archives: true,
-      blurb: 'The real thing: one everyday photo from anywhere in the world, 1900 to today. Every photo was checked first: it has clues for both the year and the place. Photos up to 2000 come mostly from PastVu (pastvu.com), later ones from Wikimedia Commons. Guess the year AND drop a pin, scored like TimeGuessr (up to 5,000 + 5,000 per round).',
+      blurb: 'The real thing: one everyday photo from anywhere in the world, 1900 to today. Every photo was checked first: it has clues for both the year and the place. Photos up to 2000 come mostly from PastVu (pastvu.com) and Fortepan (fortepan.hu), later ones from Wikimedia Commons. Guess the year AND drop a pin, scored like TimeGuessr (up to 5,000 + 5,000 per round).',
       types: [{ id: 'full', label: 'Year + place (TimeGuessr scoring)' }],
       filters: ROUND_FILTERS,
       async question(rng, s, weight) {
