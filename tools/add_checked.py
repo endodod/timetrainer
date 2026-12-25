@@ -50,7 +50,7 @@ def main():
         elif mode == "outfits": e = {"f": r["y"], "t": r["y"], "source": "Wikimedia Commons", "img": im}
         else:
             key = r["key"]
-            if mode == "architecture": m, key = ("architecture" if key[0] == "b" else "houses"), key[2:]
+            if mode == "architecture": m, key = ("houses", key[2:]) if key[:2] == "h:" else ("architecture", key.removeprefix("b:"))
             e = {"id": key, "img": im}
         have = D.setdefault(m, [])
         if all(x["img"]["src"] != im["src"] for x in have): have.append(e)
