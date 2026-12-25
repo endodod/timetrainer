@@ -15,7 +15,6 @@ Click a source file for the original, its author and its full licence.
 | 03-17-55151702432-cropped-c9c25a.webp | [03.17 總統接見「波蘭前總統華勒沙乙行」 - 55151702432 (cropped).jpg](https://commons.wikimedia.org/wiki/File:03.17_%E7%B8%BD%E7%B5%B1%E6%8E%A5%E8%A6%8B%E3%80%8C%E6%B3%A2%E8%98%AD%E5%89%8D%E7%B8%BD%E7%B5%B1%E8%8F%AF%E5%8B%92%E6%B2%99%E4%B9%99%E8%A1%8C%E3%80%8D_-_55151702432_%28cropped%29.jpg) | Taiwan Presidential Office | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0) |
 | 0385-porsche-diesel-bus-blau-400de1.webp | [0385 Porsche Diesel Bus blau.jpg](https://commons.wikimedia.org/wiki/File:0385_Porsche_Diesel_Bus_blau.jpg) | Raizy | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
 | 05-02-1960-17230-1-anne-frank-huis-4158265672-d01ad0.webp | [05-02-1960 17230 1 Anne Frank Huis (4158265672).jpg](https://commons.wikimedia.org/wiki/File:05-02-1960_17230_1_Anne_Frank_Huis_%284158265672%29.jpg) | IISG | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0) |
-| 1-fc-union-berlin-logo-fffa7b.webp | [1. FC Union Berlin Logo.svg](https://commons.wikimedia.org/wiki/File:1._FC_Union_Berlin_Logo.svg) | Peter Gribat & 1. FC Union Berlin e.V. | Public domain |
 | 101-portrait-altonthompson-007343.webp | [101.portrait.altonthompson.jpg](https://commons.wikimedia.org/wiki/File:101.portrait.altonthompson.jpg) | Alton.arts at English Wikipedia | [CC BY 2.5](https://creativecommons.org/licenses/by/2.5) |
 | 12-07-13-washington-by-ralfr-08-e4bf0b.webp | [12-07-13-washington-by-RalfR-08.jpg](https://commons.wikimedia.org/wiki/File:12-07-13-washington-by-RalfR-08.jpg) | Ralf Roletschek ( talk ) - Infos über Fahrräder auf fahrradmonteur.de Wikis in der Ausbildung | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) |
 | 1200x680-24mai68-b19af3.webp | [1200x680 24mai68.jpg](https://commons.wikimedia.org/wiki/File:1200x680_24mai68.jpg) | Unknown author Unknown author | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0) |
@@ -184,7 +183,6 @@ Click a source file for the original, its author and its full licence.
 | audreykhepburn-74a267.webp | [AudreyKHepburn.jpg](https://commons.wikimedia.org/wiki/File:AudreyKHepburn.jpg) | Bud Fraker (1916-2002) \[1\] | Public domain |
 | august-1964-limmatquai-97bac1.webp | [August 1964 Limmatquai.jpg](https://commons.wikimedia.org/wiki/File:August_1964_Limmatquai.jpg) | Anidaat | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
 | augusto-pinochet-foto-oficial-b-b6f7ca.webp | [Augusto Pinochet foto oficial(b).jpg](https://commons.wikimedia.org/wiki/File:Augusto_Pinochet_foto_oficial%28b%29.jpg) | Ministerio de Relaciones Exteriores de Chile | [CC BY 2.0 cl](https://creativecommons.org/licenses/by/2.0/cl/deed.en) |
-| australian-aboriginal-flag-740647.webp | [Australian Aboriginal Flag.svg](https://commons.wikimedia.org/wiki/File:Australian_Aboriginal_Flag.svg) | Original: Harold Thomas ; Vectorization: Trisreed | Public domain |
 | avalmreis2-2k-1950s-3c88ec.webp | [AvAlmReis2-2K(1950s).jpg](https://commons.wikimedia.org/wiki/File:AvAlmReis2-2K%281950s%29.jpg) | Anonymous ( writer ) Unknown author | Public domain |
 | avenue-des-champs-lys-es-parijs-1959-foto-1-915b83.webp | [Avenue des Champs-Élysées, Parijs 1959 foto 1.jpg](https://commons.wikimedia.org/wiki/File:Avenue_des_Champs-%C3%89lys%C3%A9es,_Parijs_1959_foto_1.jpg) | Exact photographer was not known. Most of the time Wim Zevenhek or Johanna Deus. | [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en) |
 | azadi-tower-29358497718-9ea39c.webp | [Azadi Tower (29358497718).jpg](https://commons.wikimedia.org/wiki/File:Azadi_Tower_%2829358497718%29.jpg) | Blondinrikard Fröberg from Göteborg, Sweden | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) |
@@ -194,13 +192,6 @@ Click a source file for the original, its author and its full licence.
 | brf-soldiers-patrol-between-compounds-in-afghanist-f9e739.webp | [BRF Soldiers Patrol Between Compounds in Afghanistan MOD 45154182.jpg](https://commons.wikimedia.org/wiki/File:BRF_Soldiers_Patrol_Between_Compounds_in_Afghanistan_MOD_45154182.jpg) | Sgt Wes Calder RLC | [OGL v1.0](http://NationalArchives.gov.uk/doc/open-government-licence/version/1/) |
 | byd-atto-3-1x7a6491-a275b5.webp | [BYD Atto 3 1X7A6491.jpg](https://commons.wikimedia.org/wiki/File:BYD_Atto_3_1X7A6491.jpg) | Alexander Migl | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
 | byd-song-plus-img001-e53f82.webp | [BYD Song Plus IMG001.jpg](https://commons.wikimedia.org/wiki/File:BYD_Song_Plus_IMG001.jpg) | Zotyefan | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
-| bandeira-da-bahia-3e445b.webp | [Bandeira da Bahia.svg](https://commons.wikimedia.org/wiki/File:Bandeira_da_Bahia.svg) | Diocleciano Ramos | Public domain |
-| bandeira-de-minas-gerais-a365d3.webp | [Bandeira de Minas Gerais.svg](https://commons.wikimedia.org/wiki/File:Bandeira_de_Minas_Gerais.svg) | Plovisanta | Public domain |
-| bandeira-de-pernambuco-e09fb3.webp | [Bandeira de Pernambuco.svg](https://commons.wikimedia.org/wiki/File:Bandeira_de_Pernambuco.svg) | Original: Revolução Pernambucana Vector: Dev Jadiya , E2m , Pedro Alb Xavier | Public domain |
-| bandeira-do-rio-grande-do-sul-908cb4.webp | [Bandeira do Rio Grande do Sul.svg](https://commons.wikimedia.org/wiki/File:Bandeira_do_Rio_Grande_do_Sul.svg) | Srfortes | Public domain |
-| bandeira-do-estado-de-s-o-paulo-ffda86.webp | [Bandeira do estado de São Paulo.svg](https://commons.wikimedia.org/wiki/File:Bandeira_do_estado_de_S%C3%A3o_Paulo.svg) | Felipe Micaroni Lalli , Giro720 | Public domain |
-| bandeira-do-estado-do-rio-de-janeiro-8e30dd.webp | [Bandeira do estado do Rio de Janeiro.svg](https://commons.wikimedia.org/wiki/File:Bandeira_do_estado_do_Rio_de_Janeiro.svg) | FORTES | Public domain |
-| bandera-de-la-ciudad-de-buenos-aires-0d45c5.webp | [Bandera de la Ciudad de Buenos Aires.svg](https://commons.wikimedia.org/wiki/File:Bandera_de_la_Ciudad_de_Buenos_Aires.svg) | Juan de Garay | [CC BY 2.5 ar](https://creativecommons.org/licenses/by/2.5/ar/deed.en) |
 | bangkok-monument-circa-1964-49233010951-009b62.webp | [Bangkok Monument, circa 1964 (49233010951).jpg](https://commons.wikimedia.org/wiki/File:Bangkok_Monument,_circa_1964_%2849233010951%29.jpg) | USMC Archives from Quantico, USA | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) |
 | barcelona-august-1992-the-olympic-games-juegos-ol--19a631.webp | [Barcelona AUGUST 1992 the Olympic Games (Juegos Olímpicos de Barcelona 1992) - panoramio.jpg](https://commons.wikimedia.org/wiki/File:Barcelona_AUGUST_1992_the_Olympic_Games_%28Juegos_Ol%C3%ADmpicos_de_Barcelona_1992%29_-_panoramio.jpg) | Nikolai Karaneschev | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0) |
 | basecap-new-york-yankees-bcb931.webp | [Basecap New York Yankees.jpg](https://commons.wikimedia.org/wiki/File:Basecap_New_York_Yankees.jpg) | Ulrich Waack | [CC BY-SA 2.0 de](https://creativecommons.org/licenses/by-sa/2.0/de/deed.en) |
@@ -223,13 +214,10 @@ Click a source file for the original, its author and its full licence.
 | bird-s-eye-views-of-woolworth-bldg-under-construct-0ca6ef.webp | [Bird's-eye views of Woolworth Bldg. under construction, New York City - June 22, 1912 LCCN2002705857.jpg](https://commons.wikimedia.org/wiki/File:Bird%27s-eye_views_of_Woolworth_Bldg._under_construction,_New_York_City_-_June_22,_1912_LCCN2002705857.jpg) | Irving Underhill | Public domain |
 | black-and-white-playstation-5-base-edition-with-co-882f58.webp | [Black and white Playstation 5 base edition with controller.png](https://commons.wikimedia.org/wiki/File:Black_and_white_Playstation_5_base_edition_with_controller.png) | Howardcorn33 | [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en) |
 | black-x2-and-white-i2-d5a51c.webp | [Black x2 and white i2.jpg](https://commons.wikimedia.org/wiki/File:Black_x2_and_white_i2.jpg) | Source: aleehk82 \[1\] Derivative work: 丁 ( talk ) | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) |
-| boca-juniors-logo18-d365e7.webp | [Boca Juniors logo18.svg](https://commons.wikimedia.org/wiki/File:Boca_Juniors_logo18.svg) | Estudio Shakespear | Public domain |
 | boer-war-officers-p03206-001-00c8b6.webp | [Boer War officers P03206.001.jpg](https://commons.wikimedia.org/wiki/File:Boer_War_officers_P03206.001.jpg) | Unknown author Unknown author | Public domain |
 | bombay-march-1965-01-bb8cbd.webp | [Bombay March 1965 01.jpg](https://commons.wikimedia.org/wiki/File:Bombay_March_1965_01.jpg) | Don Christie | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
 | boris-yeltsin-22-august-1991-1-dcabc1.webp | [Boris Yeltsin 22 August 1991-1.jpg](https://commons.wikimedia.org/wiki/File:Boris_Yeltsin_22_August_1991-1.jpg) | ITAR-TASS | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0) |
 | bornholm-rundt-2012-2012-07-08-by-klugschnacker-mo-8ce4d0.webp | [Bornholm Rundt 2012 (2012-07-08), by Klugschnacker modified.jpg](https://commons.wikimedia.org/wiki/File:Bornholm_Rundt_2012_%282012-07-08%29,_by_Klugschnacker_modified.jpg) | Klugschnacker | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) |
-| borussia-dortmund-logo-6e40a9.webp | [Borussia Dortmund logo.svg](https://commons.wikimedia.org/wiki/File:Borussia_Dortmund_logo.svg) | Lispir ( Lispir ) | Public domain |
-| borussia-m-nchengladbach-logo-721ec8.webp | [Borussia Mönchengladbach logo.svg](https://commons.wikimedia.org/wiki/File:Borussia_M%C3%B6nchengladbach_logo.svg) | Borussia Mönchengladbach | Public domain |
 | boston-city-hall-54958978424-dab842.webp | [Boston City Hall (54958978424).jpg](https://commons.wikimedia.org/wiki/File:Boston_City_Hall_%2854958978424%29.jpg) | ajay\_suresh | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0) |
 | bowler-hat-vienna-mid-20th-century-a990e2.webp | [Bowler hat, Vienna, mid-20th century.jpg](https://commons.wikimedia.org/wiki/File:Bowler_hat,_Vienna,_mid-20th_century.jpg) | Peloponnesian Folklore Foundation | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
 | brasil-a-1a-520d1b.webp | [Brasil A-1a.svg](https://commons.wikimedia.org/wiki/File:Brasil_A-1a.svg) | Departamento Nacional de Infraestrutura de Transportes | Public domain |
@@ -300,8 +288,6 @@ Click a source file for the original, its author and its full licence.
 | citroen1921typea-81e2a8.webp | [Citroen1921typeA.jpg](https://commons.wikimedia.org/wiki/File:Citroen1921typeA.jpg) | Umtymp5200 | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) |
 | civil-rights-march-on-washington-d-c-from-lincoln--bf1fb1.webp | [Civil rights march on Washington, D.C. from Lincoln (cropped).jpg](https://commons.wikimedia.org/wiki/File:Civil_rights_march_on_Washington,_D.C._from_Lincoln_%28cropped%29.jpg) | This photograph was made by Rowland Scherman at the March on Washington. The negatives are in the custody of the National Archives. | Public domain |
 | clark-gable-publicity-photo-1945-82959c.webp | [Clark Gable Publicity Photo, 1945.jpg](https://commons.wikimedia.org/wiki/File:Clark_Gable_Publicity_Photo,_1945.jpg) | Unknown | Public domain |
-| club-atl-tico-river-plate-logo-01dd0d.webp | [Club Atlético River Plate logo.svg](https://commons.wikimedia.org/wiki/File:Club_Atl%C3%A9tico_River_Plate_logo.svg) | Club Atlético River Plate | Public domain |
-| clube-de-regatas-do-flamengo-logo-e2037e.webp | [Clube de Regatas do Flamengo logo.svg](https://commons.wikimedia.org/wiki/File:Clube_de_Regatas_do_Flamengo_logo.svg) | Clube de Regatas do Flamengo | Public domain |
 | coalition-soldiers-patrolling-arab-jabour-iraq-dur-b5cd8c.webp | [Coalition Soldiers patrolling Arab Jabour, Iraq during Operation Marne Torch.jpg](https://commons.wikimedia.org/wiki/File:Coalition_Soldiers_patrolling_Arab_Jabour,_Iraq_during_Operation_Marne_Torch.jpg) | Army46Q | Public domain |
 | collage-siege-of-sarajevo-18202a.webp | [Collage Siege of Sarajevo.jpg](https://commons.wikimedia.org/wiki/File:Collage_Siege_of_Sarajevo.jpg) | Photo: Mikhail Evstafiev | [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en) |
 | collage-of-2023-turkey-syria-earthquake-d0db81.webp | [Collage of 2023 Turkey–Syria earthquake.jpg](https://commons.wikimedia.org/wiki/File:Collage_of_2023_Turkey%E2%80%93Syria_earthquake.jpg) | Adem | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
@@ -358,7 +344,6 @@ Click a source file for the original, its author and its full licence.
 | england-vs-germany-hurst-heads-to-goal-229f41.webp | [England vs germany hurst heads to goal.jpg](https://commons.wikimedia.org/wiki/File:England_vs_germany_hurst_heads_to_goal.jpg) | Unknown author Unknown author | Public domain |
 | eos-300d-v-sst-1d6bf7.webp | [Eos 300d v sst.jpg](https://commons.wikimedia.org/wiki/File:Eos_300d_v_sst.jpg) | Sven Storbeck | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
 | errol-flynn-1936-00dbbc.webp | [Errol Flynn 1936.jpg](https://commons.wikimedia.org/wiki/File:Errol_Flynn_1936.jpg) | Unknown photographer | Public domain |
-| estelada-blava-fd0c72.webp | [Estelada blava.svg](https://commons.wikimedia.org/wiki/File:Estelada_blava.svg) | Huhsunqu | [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5) |
 | euro-series-banknotes-2019-centered-442c85.webp | [Euro Series Banknotes (2019) - centered.png](https://commons.wikimedia.org/wiki/File:Euro_Series_Banknotes_%282019%29_-_centered.png) | The RedBurn | ECB decisions ECB/2003/4 and ECB/2003/5 |
 | euromaidan-collage-3db456.webp | [Euromaidan collage.jpg](https://commons.wikimedia.org/wiki/File:Euromaidan_collage.jpg) | Lystopad | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) |
 | evelyn-nesbit-d13b90.webp | [Evelyn Nesbit.jpg](https://commons.wikimedia.org/wiki/File:Evelyn_Nesbit.jpg) | Rudolf Eickemeyer, Jr. (1862–1932) | Public domain |
@@ -367,10 +352,6 @@ Click a source file for the original, its author and its full licence.
 | expo67-usa-pavilion-2-minirail-421c93.webp | [Expo67 USA Pavilion 2 minirail.jpg](https://commons.wikimedia.org/wiki/File:Expo67_USA_Pavilion_2_minirail.jpg) | CA2MI | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
 | eyjafjallajokull-april-17-73229f.webp | [Eyjafjallajokull-April-17.JPG](https://commons.wikimedia.org/wiki/File:Eyjafjallajokull-April-17.JPG) | Árni Friðriksson | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) |
 | fbi-headquarters-j-edgar-hoover-building-538400359-8485b0.webp | [FBI Headquarters - J. Edgar Hoover Building (53840035941) b.jpg](https://commons.wikimedia.org/wiki/File:FBI_Headquarters_-_J._Edgar_Hoover_Building_%2853840035941%29_b.jpg) | File:FBI Headquarters - J. Edgar Hoover Building (53840035941).jpg : ajay\_suresh derivative work: Georgfotoart | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) |
-| fc-basel-crest-6ce4f0.webp | [FC Basel crest.svg](https://commons.wikimedia.org/wiki/File:FC_Basel_crest.svg) | FC Basel | Public domain |
-| fc-bayern-m-nchen-logo-2024-c976a1.webp | [FC Bayern München logo (2024).svg](https://commons.wikimedia.org/wiki/File:FC_Bayern_M%C3%BCnchen_logo_%282024%29.svg) | FC Bayern Munich | Public domain |
-| fc-internazionale-milano-2021-acf392.webp | [FC Internazionale Milano 2021.svg](https://commons.wikimedia.org/wiki/File:FC_Internazionale_Milano_2021.svg) | FC Internazionale Milano S.p.A. / Bureau Borsche | Public domain |
-| fc-schalke-04-logo-c3a778.webp | [FC Schalke 04 Logo.svg](https://commons.wikimedia.org/wiki/File:FC_Schalke_04_Logo.svg) | FC Schalke 04 | Public domain |
 | fdr-1944-campaign-portrait-3x4-retouched-cropped-939742.webp | [FDR-1944-Campaign-Portrait (3x4 retouched, cropped).jpg](https://commons.wikimedia.org/wiki/File:FDR-1944-Campaign-Portrait_%283x4_retouched,_cropped%29.jpg) | Leon Perskie | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) |
 | fifa-world-cup-trophy-photo-by-djuradj-vujcic-6e7dd8.webp | [FIFA World Cup Trophy photo by Djuradj Vujcic.jpg](https://commons.wikimedia.org/wiki/File:FIFA_World_Cup_Trophy_photo_by_Djuradj_Vujcic.jpg) | Djuradj Vujcic | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) |
 | fpcougar-d6cbea.webp | [FPCougar.jpg](https://commons.wikimedia.org/wiki/File:FPCougar.jpg) | United States Department of Defense | Public domain |
@@ -396,80 +377,49 @@ Click a source file for the original, its author and its full licence.
 | fireworks-sydney-harbour-bridge-2000-summer-olympi-f9291a.webp | [Fireworks, Sydney Harbour Bridge, 2000 Summer Olympics closing ceremony.jpg](https://commons.wikimedia.org/wiki/File:Fireworks,_Sydney_Harbour_Bridge,_2000_Summer_Olympics_closing_ceremony.jpg) | David Shapinsky from Washington, D.C., United States | Public domain |
 | flag-of-afghanistan-2004-2021-4e4e1f.webp | [Flag of Afghanistan (2004–2021).svg](https://commons.wikimedia.org/wiki/File:Flag_of_Afghanistan_%282013%E2%80%932021%29.svg) | Unknown author Unknown author | Public domain |
 | flag-of-aland-94790a.webp | [Flag of Aland.svg](https://commons.wikimedia.org/wiki/File:Flag_of_%C3%85land.svg) | created by Zscout370 | Public domain |
-| flag-of-alaska-dde22d.webp | [Flag of Alaska.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Alaska.svg) | Benny Benson | Public domain |
 | flag-of-albania-1946-1992-252c74.webp | [Flag of Albania (1946–1992).svg](https://commons.wikimedia.org/wiki/File:Flag_of_Albania_%281946%E2%80%931992%29.svg) | Sadik Kaceli | Public domain |
 | flag-of-albania-253311.webp | [Flag of Albania.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Albania.svg) | Sadik Kaceli | Public domain |
-| flag-of-alberta-1776ec.webp | [Flag of Alberta.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Alberta.svg) | Kooma (original) | Public domain |
 | flag-of-algeria-b22b5b.webp | [Flag of Algeria.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Algeria.svg) | Original: National Liberation Front of Algeria Vector: SKopp | Public domain |
 | flag-of-american-samoa-1c4228.webp | [Flag of American Samoa.svg](https://commons.wikimedia.org/wiki/File:Flag_of_American_Samoa.svg) | by Tobias Jakobs | Public domain |
-| flag-of-amsterdam-92fe57.webp | [Flag of Amsterdam.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Amsterdam.svg) | Unknown author Unknown author | Public domain |
-| flag-of-andalusia-df2433.webp | [Flag of Andalusia.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Andalusia.svg) | IgnisFatuus | Public domain |
 | flag-of-andorra-a39ef3.webp | [Flag of Andorra.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Andorra.svg) | Original: Napoleon III Vector: HansenBCN | Public domain |
 | flag-of-angola-77f11d.webp | [Flag of Angola.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Angola.svg) | Original: Henrique de Carvalho Santos Vector: SKopp | Public domain |
 | flag-of-anguilla-34148e.webp | [Flag of Anguilla.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Anguilla.svg) | This work created by the United Kingdom Government is in the public domain . This is because it is one of the following : It is a photograph taken prior to 1 June 1957; or It was published prior to 19 | Public domain |
 | flag-of-antigua-and-barbuda-ed8ec6.webp | [Flag of Antigua and Barbuda.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Antigua_and_Barbuda.svg) | Original: Sir Reginald Samuel Vector: David Benbennick | Public domain |
-| flag-of-aragon-c817cb.webp | [Flag of Aragon.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Aragon.svg) | unknown | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) |
 | flag-of-argentina-3b8228.webp | [Flag of Argentina.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Argentina.svg) | Manuel Belgrano | Public domain |
-| flag-of-arizona-6f7adc.webp | [Flag of Arizona.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Arizona.svg) | Original: Unknown author Vector: Madden | Public domain |
 | flag-of-armenia-c5167a.webp | [Flag of Armenia.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Armenia.svg) | Original: Stepan Malkhasyants Vector: SKopp | Public domain |
 | flag-of-aruba-6792a5.webp | [Flag of Aruba.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Aruba.svg) | Original: Whitney Smith Vector: Wester | Public domain |
-| flag-of-asturias-e6b211.webp | [Flag of Asturias.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Asturias.svg) | Banderas | Public domain |
 | flag-of-australia-41e665.webp | [Flag of Australia.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Australia.svg) | Original: Ivor Evans, Leslie John Hawkins, Egbert John Nuttall, Annie Dorrington and William Stevens Vector: Ian Fieggen | Public domain |
 | flag-of-austria-e46719.webp | [Flag of Austria.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Austria.svg) | Bundesministerium für Landesverteidigung | Public domain |
 | flag-of-azerbaijan-1b2388.webp | [Flag of Azerbaijan.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Azerbaijan.svg) | SKopp and others | Public domain |
-| flag-of-baden-w-rttemberg-c960f4.webp | [Flag of Baden-Württemberg.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Baden-W%C3%BCrttemberg.svg) | Dbenbenn | Public domain |
 | flag-of-bahrain-f5b4e6.webp | [Flag of Bahrain.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Bahrain.svg) | Source: Drawn by SKopp , rewritten by Zscout370 | Public domain |
 | flag-of-bangladesh-a6c3e1.webp | [Flag of Bangladesh.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Bangladesh.svg) | See File history below for details. | Public domain |
 | flag-of-barbados-7985c0.webp | [Flag of Barbados.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Barbados.svg) | User:Denelson83 | Public domain |
-| flag-of-barcelona-f65a33.webp | [Flag of Barcelona.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Barcelona.svg) | Made and uploaded by Huhsunqu . | Public domain |
-| flag-of-bavaria-lozengy-31cefb.webp | [Flag of Bavaria (lozengy).svg](https://commons.wikimedia.org/wiki/File:Flag_of_Bavaria_%28lozengy%29.svg) | diese Datei: Jwnabd | Public domain |
 | flag-of-belarus-1918-1991-1995-d589f8.webp | [Flag of Belarus (1918, 1991–1995).svg](https://commons.wikimedia.org/wiki/File:Flag_of_Belarus_%281918,_1991%E2%80%931995%29.svg) | BetacommandBot | Public domain |
 | flag-of-belarus-771362.webp | [Flag of Belarus.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Belarus.svg) | Nikolai Gusev | Public domain |
 | flag-of-belgium-34856f.webp | [Flag of Belgium.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Belgium.svg) | Dbenbenn and others | Public domain |
 | flag-of-belize-01d672.webp | [Flag of Belize.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Belize.svg) | Caleb Moore | Public domain |
 | flag-of-benin-0915c3.webp | [Flag of Benin.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Benin.svg) | Drawn by User:SKopp , rewritten by User:Gabbe | Public domain |
-| flag-of-berlin-6d7c27.webp | [Flag of Berlin.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Berlin.svg) | Flaggenentwurf: unbekannt diese Datei: Jwnabd | Public domain |
 | flag-of-bermuda-47a456.webp | [Flag of Bermuda.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Bermuda.svg) | Version 1: Made by Caleb Moore from the Open Clip Art website and uploaded by Nightstallion Version 2: Made by Nameneko from version 1 of File:Flag of Bermuda.svg and version 2 of File:Coat of arms of | Public domain |
 | flag-of-bhutan-b54fc7.webp | [Flag of Bhutan.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Bhutan.svg) | See File history below for details. | Public domain |
 | flag-of-bolivia-3fc618.webp | [Flag of Bolivia.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Bolivia.svg) | See file history' below for details. | Public domain |
 | flag-of-bosnia-and-herzegovina-c004c9.webp | [Flag of Bosnia and Herzegovina.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Bosnia_and_Herzegovina.svg) | Mladen Kolobarić | Public domain |
 | flag-of-botswana-eebe0d.webp | [Flag of Botswana.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Botswana.svg) | SKopp , Gabbe , Madden | Public domain |
-| flag-of-brandenburg-bdb409.webp | [Flag of Brandenburg.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Brandenburg.svg) | unknown | Public domain |
 | flag-of-brazil-51fdbe.webp | [Flag of Brazil.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Brazil.svg) | Raimundo Teixeira Mendes | Public domain |
-| flag-of-bremen-e1fd6b.webp | [Flag of Bremen.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Bremen.svg) | unknown | Public domain |
-| flag-of-british-columbia-e69336.webp | [Flag of British Columbia.svg](https://commons.wikimedia.org/wiki/File:Flag_of_British_Columbia.svg) | Kooma (original) Sshu94 (current) | Public domain |
 | flag-of-british-virgin-islands-25471e.webp | [Flag of British Virgin Islands.svg](https://commons.wikimedia.org/wiki/File:Flag_of_the_British_Virgin_Islands.svg) | No machine-readable author provided. Dbenbenn assumed (based on copyright claims). | Public domain |
-| flag-of-brittany-gwenn-ha-du-a91a58.webp | [Flag of Brittany (Gwenn ha du).svg](https://commons.wikimedia.org/wiki/File:Flag_of_Brittany_%28Gwenn_ha_du%29.svg) | Gryffindor | Public domain |
 | flag-of-brunei-a2508a.webp | [Flag of Brunei.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Brunei.svg) | Nightstallion | Public domain |
-| flag-of-budapest-2011-043f66.webp | [Flag of Budapest (2011-).svg](https://commons.wikimedia.org/wiki/File:Flag_of_Budapest_%282011-%29.svg) | Coa Hungary Town Budapest big.svg and Flag Hungary Town Budapest.svg : Madboy74 derivative work: Fry1989 | Public domain |
-| flag-of-buddhism-dfe913.webp | [Flag of Buddhism.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Buddhism.svg) | Jon Harald Søby | Public domain |
 | flag-of-bulgaria-1971-1990-2f5c1a.webp | [Flag of Bulgaria (1971–1990).svg](https://commons.wikimedia.org/wiki/File:Flag_of_Bulgaria_%281971%E2%80%931990%29.svg) | Scroch | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) |
 | flag-of-bulgaria-5d6245.webp | [Flag of Bulgaria.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Bulgaria.svg) | SKopp | Public domain |
 | flag-of-burkina-faso-d1de5b.webp | [Flag of Burkina Faso.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Burkina_Faso.svg) | Drawn by SKopp , rewritten by Gabbe and Андрей Перцев | Public domain |
 | flag-of-burundi-e751d7.webp | [Flag of Burundi.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Burundi.svg) | See File history below for details. | Public domain |
-| flag-of-california-6a9079.webp | [Flag of California.svg](https://commons.wikimedia.org/wiki/File:Flag_of_California.svg) | Original: Donald Graeme Kelley Vectorization: Devin Cook | Public domain |
 | flag-of-cambodia-513090.webp | [Flag of Cambodia.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Cambodia.svg) | Unknown author Unknown author | Public domain |
 | flag-of-cameroon-03c510.webp | [Flag of Cameroon.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Cameroon.svg) | (of code) -xfi- | Public domain |
 | flag-of-canada-563580.webp | [Flag of Canada.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Canada.svg) | Created by George F. G. Stanley / E Pluribus Anthony / User:Mzajac | Public domain |
-| flag-of-canton-of-basel-05459c.webp | [Flag of Canton of Basel.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Canton_of_Basel.svg) | Edi Hauri | Public domain |
-| flag-of-canton-of-bern-685348.webp | [Flag of Canton of Bern.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Canton_of_Bern.svg) | Paul Boesch | Public domain |
-| flag-of-canton-of-geneva-c81696.webp | [Flag of Canton of Geneva.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Canton_of_Geneva.svg) | Original: Werner Luzi for Louis Mühlemann (1977) Vector: Swiss Army | Public domain |
-| flag-of-canton-of-ticino-bbf93e.webp | [Flag of Canton of Ticino.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Canton_of_Ticino.svg) | Unknown author Unknown author | Public domain |
-| flag-of-canton-of-valais-bacf04.webp | [Flag of Canton of Valais.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Canton_of_Valais.svg) | Unknown author Unknown author | Public domain |
-| flag-of-canton-of-vaud-2adfe0.webp | [Flag of Canton of Vaud.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Canton_of_Vaud.svg) | Unknown author Unknown author | Public domain |
-| flag-of-canton-of-z-rich-12ed85.webp | [Flag of Canton of Zürich.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Canton_of_Z%C3%BCrich.svg) | Unknown author Unknown author | Public domain |
 | flag-of-cape-verde-3-2-f2928a.webp | [Flag of Cape Verde (3-2).svg](https://commons.wikimedia.org/wiki/File:Flag_of_Cape_Verde_%283-2%29.svg) | Original: Pedro Gregório Vector: SKopp | Public domain |
-| flag-of-castile-and-le-n-371d1f.webp | [Flag of Castile and León.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Castile_and_Le%C3%B3n.svg) | Rastrojo ( D • ES ) | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0) |
-| flag-of-catalonia-165543.webp | [Flag of Catalonia.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Catalonia.svg) | Motoroil | Public domain |
 | flag-of-cayman-islands-e8a948.webp | [Flag of Cayman Islands.svg](https://commons.wikimedia.org/wiki/File:Flag_of_the_Cayman_Islands.svg) | Unknown author Unknown author | Public domain |
 | flag-of-chad-1dbf94.webp | [Flag of Chad.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Chad.svg) | SKopp & others (see upload log) | Public domain |
-| flag-of-chicago-illinois-8e94c5.webp | [Flag of Chicago, Illinois.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Chicago,_Illinois.svg) | cs:User:-xfi- | Public domain |
 | flag-of-chile-2bcfd0.webp | [Flag of Chile.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Chile.svg) | See file history below for details. | Public domain |
 | flag-of-colombia-a1a06c.webp | [Flag of Colombia.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Colombia.svg) | See File history below for details. | Public domain |
-| flag-of-colorado-6da223.webp | [Flag of Colorado.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Colorado.svg) | Original: Andrew Carlyle Carson Vector: Fleminra | Public domain |
 | flag-of-cook-islands-3687c1.webp | [Flag of Cook Islands.svg](https://commons.wikimedia.org/wiki/File:Flag_of_the_Cook_Islands.svg) | unknown | Public domain |
-| flag-of-cornwall-ce6131.webp | [Flag of Cornwall.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Cornwall.svg) | Jon Harald Søby | Public domain |
-| flag-of-corsica-b1caae.webp | [Flag of Corsica.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Corsica.svg) | Patricia.fidi | [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en) |
 | flag-of-costa-rica-2abcb4.webp | [Flag of Costa Rica.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Costa_Rica.svg) | See File history below for details. | Public domain |
 | flag-of-croatia-895460.webp | [Flag of Croatia.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Croatia.svg) | Nightstallion, Elephantus, Neoneo13, Denelson83, Rainman, R-41, Minestrone, Lupo, Zscout370, Ma Ga (based on Decision of the Parliament ) | Public domain |
 | flag-of-cuba-f24fa4.webp | [Flag of Cuba.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Cuba.svg) | Miguel Teurbe Tolón and Narciso López | Public domain |
@@ -477,7 +427,6 @@ Click a source file for the original, its author and its full licence.
 | flag-of-cyprus-42623b.webp | [Flag of Cyprus.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Cyprus.svg) | İsmet Güney , SVG by User:Vzb83~commonswiki | Public domain |
 | flag-of-c-te-d-ivoire-4eadff.webp | [Flag of Côte d'Ivoire.svg](https://commons.wikimedia.org/wiki/File:Flag_of_C%C3%B4te_d%27Ivoire.svg) | See File history below for details. | Public domain |
 | flag-of-denmark-c56962.webp | [Flag of Denmark.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Denmark.svg) | Madden and others | Public domain |
-| flag-of-denver-colorado-14df87.webp | [Flag of Denver, Colorado.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Denver,_Colorado.svg) | Margaret Overbeck | Public domain |
 | flag-of-djibouti-04f129.webp | [Flag of Djibouti.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Djibouti.svg) | Unknown author Unknown author | Public domain |
 | flag-of-dominica-ec7ab2.webp | [Flag of Dominica.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Dominica.svg) | Alwin Bully | Public domain |
 | flag-of-east-germany-32504c.webp | [Flag of East Germany.svg](https://commons.wikimedia.org/wiki/File:Flag_of_East_Germany.svg) | Flaggenentwurf: unbekannt diese Datei: Jwnabd | Public domain |
@@ -486,31 +435,22 @@ Click a source file for the original, its author and its full licence.
 | flag-of-egypt-1922-1958-6960a3.webp | [Flag of Egypt (1922–1958).svg](https://commons.wikimedia.org/wiki/File:Flag_of_Egypt_%281922-1958%29.svg) | Mysid | Public domain |
 | flag-of-egypt-4e3d7f.webp | [Flag of Egypt.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Egypt.svg) | See File history below for details. | Public domain |
 | flag-of-el-salvador-848885.webp | [Flag of El Salvador.svg](https://commons.wikimedia.org/wiki/File:Flag_of_El_Salvador.svg) | See File history below for details. | Public domain |
-| flag-of-england-299bf3.webp | [Flag of England.svg](https://commons.wikimedia.org/wiki/File:Flag_of_England.svg) | Original: traditional Vector: Nicholas Shanks | Public domain |
 | flag-of-equatorial-guinea-232499.webp | [Flag of Equatorial Guinea.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Equatorial_Guinea.svg) | See File history below for details. | Public domain |
 | flag-of-eritrea-b7eb98.webp | [Flag of Eritrea.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Eritrea.svg) | Unknown author Unknown author | Public domain |
 | flag-of-estonia-85d0ef.webp | [Flag of Estonia.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Estonia.svg) | Original: Unknown author Vector: SKopp , PeepP and ‍others | Public domain |
 | flag-of-eswatini-ff7e26.webp | [Flag of Eswatini.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Eswatini.svg) | Sobhuza II | Public domain |
 | flag-of-ethiopia-904866.webp | [Flag of Ethiopia.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Ethiopia.svg) | Drawn by User:SKopp | Public domain |
-| flag-of-europe-de2375.webp | [Flag of Europe.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Europe.svg) | User:Verdy p , User:-xfi- , User:Paddu , User:Nightstallion , User:Funakoshi , User:Jeltz , User:Dbenbenn , User:Zscout370 | Public domain |
-| flag-of-flnks-5dc133.webp | [Flag of FLNKS.svg](https://commons.wikimedia.org/wiki/File:Flag_of_FLNKS.svg) | User:WarX | Public domain |
 | flag-of-falkland-islands-a5e614.webp | [Flag of Falkland Islands.svg](https://commons.wikimedia.org/wiki/File:Flag_of_the_Falkland_Islands.svg) | Original: Government of the United Kingdom Vector: Nightstallion and Echando una mano | Public domain |
 | flag-of-faroe-islands-62ab66.webp | [Flag of Faroe Islands.svg](https://commons.wikimedia.org/wiki/File:Flag_of_the_Faroe_Islands.svg) | It was made by User:IceKarma (Jeffrey Connell), who released it to the public domain. | Public domain |
 | flag-of-fiji-26f555.webp | [Flag of Fiji.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Fiji.svg) | Tessa Mackenzie | Public domain |
 | flag-of-finland-a51ee3.webp | [Flag of Finland.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Finland.svg) | Unknown | Public domain |
-| flag-of-flanders-e8b6cc.webp | [Flag of Flanders.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Flanders.svg) | Tom Lemmens | [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en) |
-| flag-of-florida-f83133.webp | [Flag of Florida.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Florida.svg) | Template:Brendon Tiana | Public domain |
 | flag-of-france-7887ef.webp | [Flag of France.svg](https://commons.wikimedia.org/wiki/File:Flag_of_France.svg) | Original: Unknown Vector: SKopp | Public domain |
-| flag-of-franconia-de960c.webp | [Flag of Franconia.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Franconia.svg) | unknown | Public domain |
-| flag-of-frankfurt-am-main-5a5f28.webp | [Flag of Frankfurt am Main.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Frankfurt_am_Main.svg) | unknown | Public domain |
 | flag-of-french-polynesia-cf8155.webp | [Flag of French Polynesia.svg](https://commons.wikimedia.org/wiki/File:Flag_of_French_Polynesia.svg) | Nightstallion | [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en) |
 | flag-of-gabon-9f5501.webp | [Flag of Gabon.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Gabon.svg) | Léon Augé and Pierre Claver Eyeghe | Public domain |
-| flag-of-galicia-d94cab.webp | [Flag of Galicia.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Galicia.svg) | Pedro A. Gracia Fajardo | Public domain |
 | flag-of-georgia-1990-2004-480234.webp | [Flag of Georgia (1990–2004).svg](https://commons.wikimedia.org/wiki/File:Flag_of_Georgia_%281990%E2%80%932004%29.svg) | Jon Harald Søby | Public domain |
 | flag-of-georgia-97167b.webp | [Flag of Georgia.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Georgia.svg) | Last update by MapGrid SKopp | Public domain |
 | flag-of-germany-c33ed5.webp | [Flag of Germany.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Germany.svg) | User:SKopp , User:Madden , and other users | Public domain |
 | flag-of-ghana-939af1.webp | [Flag of Ghana.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Ghana.svg) | Theodosia Okoh | Public domain |
-| flag-of-gibraltar-0b2a7b.webp | [Flag of Gibraltar.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Gibraltar.svg) | Created on behalf of Isabella I of Castile in 1502; this version uploaded by Denelson83 ( talk · contribs ) | Public domain |
 | flag-of-greece-cc5498.webp | [Flag of Greece.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Greece.svg) | Unknown author Unknown author | Public domain |
 | flag-of-greenland-1fbb8b.webp | [Flag of Greenland.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Greenland.svg) | Jeffrey Connell ( IceKarma ) | Public domain |
 | flag-of-grenada-40da3a.webp | [Flag of Grenada.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Grenada.svg) | See file history below for details. | Public domain |
@@ -521,10 +461,6 @@ Click a source file for the original, its author and its full licence.
 | flag-of-guinea-36daf5.webp | [Flag of Guinea.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Guinea.svg) | unknown | Public domain |
 | flag-of-guyana-d2389c.webp | [Flag of Guyana.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Guyana.svg) | Whitney Smith | Public domain |
 | flag-of-haiti-3db7fd.webp | [Flag of Haiti.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Haiti.svg) | (colours and size changes of the now deleted versions) Madden , Vzb83 , Denelson83 , Chanheigeorge , Zscout370 and Nightstallion Coat of arms : Lokal\_Profil and Myriam Thyes | Public domain |
-| flag-of-hamburg-1ebd23.webp | [Flag of Hamburg.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Hamburg.svg) | Greentubing | Public domain |
-| flag-of-hawaii-8e4ddb.webp | [Flag of Hawaii.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Hawaii.svg) | Dbenbenn | Public domain |
-| flag-of-hesse-696502.webp | [Flag of Hesse.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Hesse.svg) | unknown | Public domain |
-| flag-of-hokkaido-prefecture-5fc789.webp | [Flag of Hokkaido Prefecture.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Hokkaido_Prefecture.svg) | Monaneko | Public domain |
 | flag-of-honduras-1949-2022-2026-present-340ac5.webp | [Flag of Honduras (1949–2022, 2026–present).svg](https://commons.wikimedia.org/wiki/File:Flag_of_Honduras_%281949%E2%80%932022,_2026%E2%80%93present%29.svg) | Kes47 | Public domain |
 | flag-of-hong-kong-1959-1997-5e0f43.webp | [Flag of Hong Kong (1959–1997).svg](https://commons.wikimedia.org/wiki/File:Flag_of_Hong_Kong_%281959%E2%80%931997%29.svg) | Original: College of Arms Vector: Zscout370 | Public domain |
 | flag-of-hong-kong-eb3007.webp | [Flag of Hong Kong.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Hong_Kong.svg) | Designed by Tao Ho SVG code of 24 November 2005 version copied from Open Clip Art SVG code of 20 August 2011 version by Alkari SVG code of 6 September 2021 version by Mike Rohsopht | Public domain |
@@ -547,7 +483,6 @@ Click a source file for the original, its author and its full licence.
 | flag-of-kenya-d977d1.webp | [Flag of Kenya.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Kenya.svg) | User:Pumbaa80 | Public domain |
 | flag-of-kiribati-ec9645.webp | [Flag of Kiribati.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Kiribati.svg) | User:Hanzlan | Public domain |
 | flag-of-kosovo-84040a.webp | [Flag of Kosovo.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Kosovo.svg) | Cradel (current version), earlier version by Ningyou | Public domain |
-| flag-of-kurdistan-b1bdbc.webp | [Flag of Kurdistan.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Kurdistan.svg) | Unknown author Unknown author | Public domain |
 | flag-of-kuwait-154820.webp | [Flag of Kuwait.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Kuwait.svg) | Derivative works of this file: Standard of the Emir of Kuwait.svg : Flag of Kuwait, Saudi Arabia and United Arab Emirates.png : | Public domain |
 | flag-of-kyrgyzstan-5d3101.webp | [Flag of Kyrgyzstan.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Kyrgyzstan.svg) | Shakiev N.T., Primov U.B. | Public domain |
 | flag-of-laos-1952-1975-5b9af7.webp | [Flag of Laos (1952–1975).svg](https://commons.wikimedia.org/wiki/File:Flag_of_Laos_%281952%E2%80%931975%29.svg) | Thommy | Public domain |
@@ -559,148 +494,90 @@ Click a source file for the original, its author and its full licence.
 | flag-of-libya-1977-2011-9e586e.webp | [Flag of Libya (1977–2011).svg](https://commons.wikimedia.org/wiki/File:Flag_of_Libya_%281977%E2%80%932011%29.svg) | Zscout370 | Public domain |
 | flag-of-libya-4cd54e.webp | [Flag of Libya.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Libya.svg) | Various The SVG code is valid . This vector image was created with a text editor . | Public domain |
 | flag-of-liechtenstein-4f3fc2.webp | [Flag of Liechtenstein.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Liechtenstein.svg) | Mnmazur and others | Public domain |
-| flag-of-limburg-netherlands-3b8ecc.webp | [Flag of Limburg (Netherlands).svg](https://commons.wikimedia.org/wiki/File:Flag_of_Limburg_%28Netherlands%29.svg) | Louis Maris, SVG by User:GeeKaa , and SVG revision bij User:D'Arch | Public domain |
 | flag-of-lithuania-c2cc54.webp | [Flag of Lithuania.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Lithuania.svg) | Original: Jonas Basanavičius, Tadas Daugirdas and Antanas Žmuidzinavičius Vector: SKopp The SVG code is valid . This flag was created with a text editor . Previous version had been created with Inksca | Public domain |
-| flag-of-lombardy-372068.webp | [Flag of Lombardy.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Lombardy.svg) | Pino Tovaglia , Bob Noorda , Roberto Sambonet and Bruno Munari | Public domain |
-| flag-of-los-angeles-california-c4d789.webp | [Flag of Los Angeles, California.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Los_Angeles,_California.svg) | Mysid | Public domain |
-| flag-of-louisiana-466afe.webp | [Flag of Louisiana.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Louisiana.svg) | Curtis Vann, Jr. | Public domain |
-| flag-of-lower-saxony-2d0fff.webp | [Flag of Lower Saxony.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Lower_Saxony.svg) | unknown | Public domain |
 | flag-of-luxembourg-0c70d8.webp | [Flag of Luxembourg.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Luxembourg.svg) | Drawn by User:SKopp | Public domain |
 | flag-of-macau-bdc7fb.webp | [Flag of Macau.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Macau.svg) | see File history | Public domain |
 | flag-of-madagascar-92d383.webp | [Flag of Madagascar.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Madagascar.svg) | unknown | Public domain |
-| flag-of-madeira-52e1a1.webp | [Flag of Madeira.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Madeira.svg) | Original: Brian Boru Vector: Nuno Tavares | [CC BY-SA 1.0](https://creativecommons.org/licenses/by-sa/1.0) |
 | flag-of-malawi-e5cca4.webp | [Flag of Malawi.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Malawi.svg) | Original: Unknown author Vector: Achim1999 | Public domain |
 | flag-of-malaysia-ccaee8.webp | [Flag of Malaysia.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Malaysia.svg) | MapGrid (old version SKopp , Zscout370 and Ranking Update ) | Public domain |
 | flag-of-maldives-a8ec05.webp | [Flag of Maldives.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Maldives.svg) | See File history , below, for details. | Public domain |
 | flag-of-mali-8c8d09.webp | [Flag of Mali.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Mali.svg) | SKopp | Public domain |
 | flag-of-malta-bc2a15.webp | [Flag of Malta.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Malta.svg) | See File history below for details. | Public domain |
 | flag-of-manchukuo-e9e4aa.webp | [Flag of Manchukuo.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Manchukuo.svg) | Urmas | Public domain |
-| flag-of-manitoba-1e9d12.webp | [Flag of Manitoba.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Manitoba.svg) | Kooma (original) Echando una mano (current) | Public domain |
-| flag-of-marseille-2c8dd4.webp | [Flag of Marseille.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Marseille.svg) | Nichalp | Public domain |
-| flag-of-maryland-385597.webp | [Flag of Maryland.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Maryland.svg) | Michael Wheeler | Public domain |
 | flag-of-mauritania-fa044c.webp | [Flag of Mauritania.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Mauritania.svg) | See File history below for details. | Public domain |
 | flag-of-mauritius-a73d8f.webp | [Flag of Mauritius.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Mauritius.svg) | Zscout370 | Public domain |
-| flag-of-mecklenburg-western-pomerania-dd94a6.webp | [Flag of Mecklenburg-Western Pomerania.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Mecklenburg-Western_Pomerania.svg) | unknown | Public domain |
 | flag-of-mexico-b97375.webp | [Flag of Mexico.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Mexico.svg) | Omar Alejandro Covarrubias Neri , 9 April 2006. Based on the 1968 arms by Francisco Eppens Helguera and Juan Manuel Gabino Villascán. | Public domain |
-| flag-of-milan-d9b33e.webp | [Flag of Milan.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Milan.svg) | Zscout370 at English Wikipedia | Public domain |
-| flag-of-minnesota-cc3563.webp | [Flag of Minnesota.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Minnesota.svg) | Original: Minnesota State Emblems Redesign Commission Vector: Jamie Eilat , Undertiago | Public domain |
-| flag-of-mississippi-04e1a2.webp | [Flag of Mississippi.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Mississippi.svg) | Rocky Vaughn, Sue Anna Joe, Dominique Pugh, Clay Moss, Kara Giles, Micah Whitson and the Mississippi Department of Archives and History | Copyrighted free use |
 | flag-of-moldova-add12e.webp | [Flag of Moldova.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Moldova.svg) | Gheorghe Vrabie | Public domain |
 | flag-of-monaco-ea2b9b.webp | [Flag of Monaco.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Monaco.svg) | Drawn by User:SKopp | Public domain |
 | flag-of-mongolia-bb670a.webp | [Flag of Mongolia.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Mongolia.svg) | See File history below for details. | Public domain |
 | flag-of-montenegro-d3ebbf.webp | [Flag of Montenegro.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Montenegro.svg) | B1mbo , Froztbyte , Great Brightstar | Public domain |
-| flag-of-montreal-a6880b.webp | [Flag of Montreal.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Montreal.svg) | Own work | Public domain |
 | flag-of-montserrat-ed1751.webp | [Flag of Montserrat.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Montserrat.svg) | unknown | Public domain |
 | flag-of-morocco-2aa70f.webp | [Flag of Morocco.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Morocco.svg) | Denelson83 , Zscout370 | Public domain |
-| flag-of-moscow-russia-ca8bfd.webp | [Flag of Moscow, Russia.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Moscow,_Russia.svg) | Закон города Москвы от 01.02.1995 № 4-12 «О гербе и флаге города Москвы» | Public domain |
 | flag-of-mozambique-e8189b.webp | [Flag of Mozambique.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Mozambique.svg) | FRELIMO | Public domain |
-| flag-of-munich-striped-a6037f.webp | [Flag of Munich (striped).svg](https://commons.wikimedia.org/wiki/File:Flag_of_Munich_%28striped%29.svg) | Peeperman | Public domain |
 | flag-of-myanmar-1974-2010-ff9998.webp | [Flag of Myanmar (1974–2010).svg](https://commons.wikimedia.org/wiki/File:Flag_of_Myanmar_%281974%E2%80%932010%29.svg) | See File history below for details. | Public domain |
 | flag-of-myanmar-97b9a1.webp | [Flag of Myanmar.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Myanmar.svg) | Unknown author Unknown author | Public domain |
-| flag-of-nato-a9a9ef.webp | [Flag of NATO.svg](https://commons.wikimedia.org/wiki/File:Flag_of_NATO.svg) | Current file: Found by 475847394d347339 in websites noted in the source section. Previous file Vectorization: Mysid and uploaded to Flag of NATO.svg Code cleaned up by Artem Karimov . | Public domain |
 | flag-of-namibia-922f90.webp | [Flag of Namibia.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Namibia.svg) | SVG by Vzb83~commonswiki et al. | Public domain |
 | flag-of-nauru-988e34.webp | [Flag of Nauru.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Nauru.svg) | User:Skimel | Public domain |
 | flag-of-nepal-df720a.webp | [Flag of Nepal.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Nepal.svg) | Drawn by Pumbaa80 , Achim1999 | Public domain |
-| flag-of-new-brunswick-8be46f.webp | [Flag of New Brunswick.svg](https://commons.wikimedia.org/wiki/File:Flag_of_New_Brunswick.svg) | Dbenbenn (original) E Pluribus Anthony (current) | Public domain |
 | flag-of-new-caledonia-eb56f7.webp | [Flag of New Caledonia.svg](https://commons.wikimedia.org/wiki/File:Flags_of_New_Caledonia.svg) | Superbenjamin and authors of indicated files. | Public domain |
-| flag-of-new-mexico-5d198c.webp | [Flag of New Mexico.svg](https://commons.wikimedia.org/wiki/File:Flag_of_New_Mexico.svg) | unknown | Public domain |
-| flag-of-new-south-wales-c1a111.webp | [Flag of New South Wales.svg](https://commons.wikimedia.org/wiki/File:Flag_of_New_South_Wales.svg) | Denelson83 (original) | Public domain |
-| flag-of-new-york-city-541902.webp | [Flag of New York City.svg](https://commons.wikimedia.org/wiki/File:Flag_of_New_York_City.svg) | Zscout370 | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
-| flag-of-new-york-747151.webp | [Flag of New York.svg](https://commons.wikimedia.org/wiki/File:Flag_of_New_York.svg) | State of New York | Public domain |
 | flag-of-new-zealand-969a98.webp | [Flag of New Zealand.svg](https://commons.wikimedia.org/wiki/File:Flag_of_New_Zealand.svg) | Original: Albert Hastings Markham Vector: Zscout370 , Hugh Jass , s. File history | Public domain |
-| flag-of-newfoundland-and-labrador-984d87.webp | [Flag of Newfoundland and Labrador.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Newfoundland_and_Labrador.svg) | Original 2005 upload was created by Robert Crosbie and uploaded by Kooma . Entire flag redrawn/recoded from scratch by MapGrid in 2019. Colors changed by Great Brightstar in 2019. | Public domain |
 | flag-of-nicaragua-dc6b5e.webp | [Flag of Nicaragua.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Nicaragua.svg) | C records | Public domain |
 | flag-of-niger-9d0c1b.webp | [Flag of Niger.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Niger.svg) | Made by: Philippe Verdy User:verdy\_p , see also fr:Utilisateur:verdy\_p . | Public domain |
 | flag-of-nigeria-0b9f2c.webp | [Flag of Nigeria.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Nigeria.svg) | Jon Harald Søby . | Public domain |
 | flag-of-niue-fafafd.webp | [Flag of Niue.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Niue.svg) | SKopp | Public domain |
 | flag-of-norfolk-island-d228ff.webp | [Flag of Norfolk Island.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Norfolk_Island.svg) | openclipart.org | [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en) |
-| flag-of-normandie-582a84.webp | [Flag of Normandie.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Normandie.svg) | Saebhiar | Public domain |
-| flag-of-north-carolina-8c2332.webp | [Flag of North Carolina.svg](https://commons.wikimedia.org/wiki/File:Flag_of_North_Carolina.svg) | unknown | Public domain |
 | flag-of-north-korea-2026-present-8be137.webp | [Flag of North Korea (2026–present).svg](https://commons.wikimedia.org/wiki/File:Flag_of_North_Korea_%282026%E2%80%93present%29.svg) | Original: Government of North Korea Vector: Victor Bing | Public domain |
 | flag-of-north-macedonia-6bede2.webp | [Flag of North Macedonia.svg](https://commons.wikimedia.org/wiki/File:Flag_of_North_Macedonia.svg) | User:SKopp , redrawn by User:Gabbe | Public domain |
-| flag-of-north-rhine-westphalia-3d9ea6.webp | [Flag of North Rhine-Westphalia.svg](https://commons.wikimedia.org/wiki/File:Flag_of_North_Rhine-Westphalia.svg) | Bundesland Nordrhein-Westfalen | Public domain |
 | flag-of-northern-cyprus-c5511e.webp | [Flag of Northern Cyprus.svg](https://commons.wikimedia.org/wiki/File:Flag_of_the_Turkish_Republic_of_Northern_Cyprus.svg) | See File History , below for details. | Public domain |
-| flag-of-northern-ireland-1953-1972-96d13c.webp | [Flag of Northern Ireland (1953–1972).svg](https://commons.wikimedia.org/wiki/File:Flag_of_Northern_Ireland_%281953%E2%80%931972%29.svg) | Mamadou | Public domain |
 | flag-of-northern-mariana-islands-6d50b4.webp | [Flag of Northern Mariana Islands.svg](https://commons.wikimedia.org/wiki/File:Flag_of_the_Northern_Mariana_Islands.svg) | unknown | Public domain |
 | flag-of-norway-aff69b.webp | [Flag of Norway.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Norway.svg) | Original: Fredrik Meltzer Vector: Gutten på Hemsen | Public domain |
-| flag-of-nova-scotia-3c6dfd.webp | [Flag of Nova Scotia.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Nova_Scotia.svg) | Original: Unknown author Vector: Kooma , FJDEACKB , Zscout370 and Denelson83 | Public domain |
-| flag-of-occitania-with-star-d56818.webp | [Flag of Occitania (with star).svg](https://commons.wikimedia.org/wiki/File:Flag_of_Occitania_%28with_star%29.svg) | Nimlar | Public domain |
-| flag-of-ohio-456957.webp | [Flag of Ohio.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Ohio.svg) | John Eisenmann | Public domain |
-| flag-of-okinawa-prefecture-362319.webp | [Flag of Okinawa Prefecture.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Okinawa_Prefecture.svg) | Zach Harden ( Zscout370 ) Optimized by Wrightbus | Public domain |
 | flag-of-oman-697057.webp | [Flag of Oman.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Oman.svg) | See File history below for details. | [OGL-om 1.0](https://www.oman.om/en/home-footer-level/faq/open-government-licence-oman) |
-| flag-of-ontario-5556ac.webp | [Flag of Ontario.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Ontario.svg) | Kooma | Public domain |
-| flag-of-osaka-prefecture-f55ca1.webp | [Flag of Osaka Prefecture.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Osaka_Prefecture.svg) | Shane Markle ( OsgoodeLawyer ) , Mike Rohsopht | Public domain |
 | flag-of-pakistan-f86623.webp | [Flag of Pakistan.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Pakistan.svg) | User:Zscout370 | Public domain |
 | flag-of-palau-eef8f0.webp | [Flag of Palau.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Palau.svg) | Original: John Blau Skebong Vector: Nightstallion | Public domain |
 | flag-of-palestine-c99fa1.webp | [Flag of Palestine.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Palestine.svg) | Orionist , previous versions by Makaristos , Mysid , etc. | Public domain |
 | flag-of-panama-715e0a.webp | [Flag of Panama.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Panama.svg) | Zscout370 et al. | Public domain |
 | flag-of-papua-new-guinea-4641a9.webp | [Flag of Papua New Guinea.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Papua_New_Guinea.svg) | User:Nightstallion | Public domain |
 | flag-of-paraguay-67bca9.webp | [Flag of Paraguay.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Paraguay.svg) | Republica del Paraguay | Public domain |
-| flag-of-paris-01ada0.webp | [Flag of Paris.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Paris.svg) | Invitatious (me) | Public domain |
 | flag-of-peru-a19cb5.webp | [Flag of Peru.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Peru.svg) | David Benbennick | Public domain |
 | flag-of-pitcairn-islands-4c33a1.webp | [Flag of Pitcairn Islands.svg](https://commons.wikimedia.org/wiki/File:Flag_of_the_Pitcairn_Islands.svg) | User:Dbenbenn | Public domain |
 | flag-of-poland-64965a.webp | [Flag of Poland.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Poland.svg) | See below. | Public domain |
 | flag-of-portugal-1830-1910-1d2724.webp | [Flag of Portugal (1830–1910).svg](https://commons.wikimedia.org/wiki/File:Flag_of_Portugal_%281830%E2%80%931910%29.svg) | Tonyjeff , based on ancient national symbol. | Public domain |
 | flag-of-portugal-ba8753.webp | [Flag of Portugal.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Portugal.svg) | Original: Columbano Bordalo Pinheiro (1910; generic design) Vector: Vítor Luís Rodrigues; António Martins-Tuválkin (2004; this specific vector set: see sources) | Public domain |
-| flag-of-prague-722613.webp | [Flag of Prague.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Prague.svg) | adapted colours in File:Flag of Moravia.svg colours according to \[1\] \[2\] : Pantone 485 (RGB #d42e12) Pantone 109 (RGB #f7d417) | Public domain |
-| flag-of-prince-edward-island-2a6f60.webp | [Flag of Prince Edward Island.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Prince_Edward_Island.svg) | E Pluribus Anthony | Public domain |
 | flag-of-puerto-rico-7f9dd7.webp | [Flag of Puerto Rico.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Puerto_Rico.svg) | Original: Unknown Vector: Cerejota | Public domain |
 | flag-of-qatar-c3b981.webp | [Flag of Qatar.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Qatar.svg) | See File history below for details. | Public domain |
-| flag-of-quebec-d70d20.webp | [Flag of Quebec.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Quebec.svg) | Original: René Chaloult Vector: Krun | Public domain |
-| flag-of-queensland-7e9d98.webp | [Flag of Queensland.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Queensland.svg) | Government of Queensland | Public domain |
-| flag-of-rhineland-palatinate-7f25a5.webp | [Flag of Rhineland-Palatinate.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Rhineland-Palatinate.svg) | Madden | Public domain |
 | flag-of-rhodesia-9c384e.webp | [Flag of Rhodesia.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Rhodesia_%281968%E2%80%931979%29.svg) | Actarux (original) | Public domain |
 | flag-of-romania-1965-1989-92beb0.webp | [Flag of Romania (1965–1989).svg](https://commons.wikimedia.org/wiki/File:Flag_of_Romania_%281965%E2%80%931989%29.svg) | Various, see File History below for details. | Public domain |
 | flag-of-romania-ef2f66.webp | [Flag of Romania.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Romania.svg) | AdiJapan | Public domain |
-| flag-of-rome-d3c21e.webp | [Flag of Rome.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Rome.svg) | Rixxardo | Public domain |
-| flag-of-rotterdam-3f3ea3.webp | [Flag of Rotterdam.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Rotterdam.svg) | Andreas Trepte | Public domain |
 | flag-of-russia-b28311.webp | [Flag of Russia.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Russia.svg) | Peter the Great | Public domain |
 | flag-of-rwanda-1962-2001-d6ea32.webp | [Flag of Rwanda (1962–2001).svg](https://commons.wikimedia.org/wiki/File:Flag_of_Rwanda_%281961%E2%80%932001%29.svg) | Drawn by Zscout370 . | Public domain |
 | flag-of-rwanda-bdfdc7.webp | [Flag of Rwanda.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Rwanda.svg) | Original: Unknown Vector: Zscout370 | Public domain |
-| flag-of-saarland-b5a1a9.webp | [Flag of Saarland.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Saarland.svg) | unknown | Public domain |
 | flag-of-saint-barthelemy-8229b8.webp | [Flag of Saint Barthelemy.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Saint_Barthelemy.svg) | own work | [CC BY 2.5](https://creativecommons.org/licenses/by/2.5) |
 | flag-of-saint-helena-a0ddd8.webp | [Flag of Saint Helena.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Saint_Helena.svg) | Patricia Fidi | Public domain |
 | flag-of-saint-kitts-and-nevis-45ee11.webp | [Flag of Saint Kitts and Nevis.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Saint_Kitts_and_Nevis.svg) | Edrice Lewis | Public domain |
 | flag-of-saint-lucia-7be8e1.webp | [Flag of Saint Lucia.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Saint_Lucia.svg) | Dunstan St Omer | Public domain |
-| flag-of-saint-petersburg-1b6081.webp | [Flag of Saint Petersburg.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Saint_Petersburg.svg) | Saint Petersburg Government | Public domain |
 | flag-of-saint-pierre-and-miquelon-aaf1ed.webp | [Flag of Saint Pierre and Miquelon.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Saint-Pierre_and_Miquelon.svg) | André Paturel | Public domain |
 | flag-of-saint-vincent-and-the-grenadines-d0e320.webp | [Flag of Saint Vincent and the Grenadines.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Saint_Vincent_and_the_Grenadines.svg) | No machine-readable author provided. SKopp assumed (based on copyright claims). | Public domain |
-| flag-of-salzburg-vienna-vorarlberg-429038.webp | [Flag of Salzburg, Vienna, Vorarlberg.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Salzburg,_Vienna,_Vorarlberg.svg) | unknown | Public domain |
 | flag-of-samoa-ec3f25.webp | [Flag of Samoa.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Samoa.svg) | Original: Malietoa Tanumafili II and Tupua Tamasese Meaʻole Vector: See the file history below for details. | Public domain |
-| flag-of-san-francisco-california-484000.webp | [Flag of San Francisco, California.svg](https://commons.wikimedia.org/wiki/File:Flag_of_San_Francisco,_California.svg) | Original Author: Vector-Images.com Converted from EPS to SVG by: Oren neu dag | Public domain |
 | flag-of-san-marino-b621df.webp | [Flag of San Marino.svg](https://commons.wikimedia.org/wiki/File:Flag_of_San_Marino.svg) | Zscout370 | Public domain |
-| flag-of-sardinia-italy-9342c9.webp | [Flag of Sardinia, Italy.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Sardinia,_Italy.svg) | A ngelus | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) |
-| flag-of-saskatchewan-c4367d.webp | [Flag of Saskatchewan.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Saskatchewan.svg) | Kooma | Public domain |
 | flag-of-saudi-arabia-2ac269.webp | [Flag of Saudi Arabia.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Saudi_Arabia.svg) | The Shura Council | Public domain |
-| flag-of-savoie-137159.webp | [Flag of Savoie.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Savoie.svg) | Patricia.fidi | Public domain |
-| flag-of-saxony-anhalt-2cdc15.webp | [Flag of Saxony-Anhalt.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Saxony-Anhalt.svg) | Sachsen-Anhalt | Public domain |
-| flag-of-saxony-fb2ca0.webp | [Flag of Saxony.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Saxony.svg) | Madden | Public domain |
-| flag-of-schleswig-holstein-9c8f4a.webp | [Flag of Schleswig-Holstein.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Schleswig-Holstein.svg) | Jon Harald Søby | Public domain |
-| flag-of-scotland-3c7697.webp | [Flag of Scotland.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Scotland.svg) | none known | Public domain |
 | flag-of-senegal-bf198f.webp | [Flag of Senegal.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Senegal.svg) | Original upload by Nightstallion | Public domain |
 | flag-of-serbia-and-montenegro-31db32.webp | [Flag of Serbia and Montenegro.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Serbia_and_Montenegro_%281992%E2%80%932006%29.svg) | See File history below for details. ( www.gov.yu ) | Public domain |
 | flag-of-serbia-fbd8f5.webp | [Flag of Serbia.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Serbia.svg) | See File history below for details. | Public domain |
 | flag-of-seychelles-46b2c3.webp | [Flag of Seychelles.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Seychelles.svg) | User:Vxb83 | Public domain |
-| flag-of-sicily-4daa19.webp | [Flag of Sicily.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Sicily.svg) | Angelo Romano | Public domain |
 | flag-of-sierra-leone-44fe60.webp | [Flag of Sierra Leone.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Sierra_Leone.svg) | Zscout370 | Public domain |
 | flag-of-singapore-d0db07.webp | [Flag of Singapore.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Singapore.svg) | Original: Government of Singapore Vector: Zscout370 | Public domain |
 | flag-of-sint-maarten-e2cfce.webp | [Flag of Sint Maarten.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Sint_Maarten.svg) | User:Shervinafshar , based on work of User:Washiucho . Earlier non-PD versions by User:SiBr4 , User:Fry1989 , and User:Andrwsc . | Public domain |
-| flag-of-sk-ne-a8b72c.webp | [Flag of Skåne.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Sk%C3%A5ne.svg) | Jon Harald Søby | Public domain |
 | flag-of-slovakia-6d3bf9.webp | [Flag of Slovakia.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Slovakia.svg) | Original: Ladislav Čisárik and Ladislav Vrtel Vector: SKopp | Public domain |
 | flag-of-slovenia-23dd06.webp | [Flag of Slovenia.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Slovenia.svg) | Original: Marko Pogačnik Vector: Achim1999 | Public domain |
 | flag-of-somalia-44b8a2.webp | [Flag of Somalia.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Somalia.svg) | see upload history | Public domain |
 | flag-of-somaliland-f33f4f.webp | [Flag of Somaliland.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Somaliland.svg) | Government of Somaliland | Public domain |
 | flag-of-south-africa-9df70d.webp | [Flag of South Africa.svg](https://commons.wikimedia.org/wiki/File:Flag_of_South_Africa.svg) | Flag design by Frederick Brownell , image by Wikimedia Commons users | Public domain |
-| flag-of-south-australia-85eecc.webp | [Flag of South Australia.svg](https://commons.wikimedia.org/wiki/File:Flag_of_South_Australia.svg) | Robert Craig (Likely Original Designer) | Public domain |
-| flag-of-south-carolina-9d8ce3.webp | [Flag of South Carolina.svg](https://commons.wikimedia.org/wiki/File:Flag_of_South_Carolina.svg) | Design by South Carolina General Assembly , SVG by Steve Hall | Public domain |
 | flag-of-south-korea-c18ca6.webp | [Flag of South Korea.svg](https://commons.wikimedia.org/wiki/File:Flag_of_South_Korea.svg) | Original: Government of the Republic of Korea Vector: Great Brightstar and others | Public domain |
 | flag-of-south-sudan-8623e9.webp | [Flag of South Sudan.svg](https://commons.wikimedia.org/wiki/File:Flag_of_South_Sudan.svg) | Achim1999 | Public domain |
-| flag-of-south-tyrol-e9a169.webp | [Flag of South Tyrol.svg](https://commons.wikimedia.org/wiki/File:Flag_of_South_Tyrol.svg) | F l a n k e r | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0) |
 | flag-of-south-vietnam-7c9870.webp | [Flag of South Vietnam.svg](https://commons.wikimedia.org/wiki/File:Flag_of_South_Vietnam.svg) | (many, see history) | Public domain |
 | flag-of-spain-1945-1977-d9d3c1.webp | [Flag of Spain (1945–1977).svg](https://commons.wikimedia.org/wiki/File:Flag_of_Spain_%281945%E2%80%931977%29.svg) | SanchoPanzaXXI | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
 | flag-of-spain-2b2664.webp | [Flag of Spain.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Spain.svg) | RelShot 263 , Echando una mano ; earlier version was Pedro A. Gracia Fajardo, escudo de Manual de Imagen Institucional de la Administración General del Estado | Public domain |
 | flag-of-sri-lanka-ad0dcb.webp | [Flag of Sri Lanka.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Sri_Lanka.svg) | Original: Sri Lanka Vectorization: Zscout370, Mike Rohsopht | Public domain |
-| flag-of-stockholm-6396df.webp | [Flag of Stockholm.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Stockholm.svg) | Alex Great | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) |
 | flag-of-sudan-10fe8d.webp | [Flag of Sudan.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Sudan.svg) | See File history below for details. | Public domain |
 | flag-of-suriname-6e7834.webp | [Flag of Suriname.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Suriname.svg) | See File history below for details. | Public domain |
 | flag-of-sweden-4e5d4f.webp | [Flag of Sweden.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Sweden.svg) | Jon Harald Søby and others. | Public domain |
@@ -709,19 +586,10 @@ Click a source file for the original, its author and its full licence.
 | flag-of-s-o-tom-and-pr-ncipe-eb3dd1.webp | [Flag of São Tomé and Príncipe.svg](https://commons.wikimedia.org/wiki/File:Flag_of_S%C3%A3o_Tom%C3%A9_and_Pr%C3%ADncipe.svg) | See File history below for details. | Public domain |
 | flag-of-tajikistan-71c307.webp | [Flag of Tajikistan.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Tajikistan.svg) | Unknown author Unknown author | Public domain |
 | flag-of-tanzania-4c8945.webp | [Flag of Tanzania.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Tanzania.svg) | unknown | Public domain |
-| flag-of-tasmania-0d3571.webp | [Flag of Tasmania.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Tasmania.svg) | Unknown author (Proclaimed by Sir Frederick Weld) | Public domain |
-| flag-of-tatarstan-06cfbe.webp | [Flag of Tatarstan.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Tatarstan.svg) | Urmas | Public domain |
-| flag-of-tennessee-6abb90.webp | [Flag of Tennessee.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Tennessee.svg) | -xfi- | Public domain |
-| flag-of-texas-9a8242.webp | [Flag of Texas.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Texas.svg) | Paul B. Joiner | Public domain |
 | flag-of-thailand-001aa2.webp | [Flag of Thailand.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Thailand.svg) | Zscout370 | Public domain |
 | flag-of-the-gambia-3a28ce.webp | [Flag of The Gambia.svg](https://commons.wikimedia.org/wiki/File:Flag_of_The_Gambia.svg) | Vzb83 i The source code of the previous SVG was invalid due to 39 errors. | Public domain |
-| flag-of-thuringia-69b129.webp | [Flag of Thuringia.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Thuringia.svg) | unknown | Public domain |
-| flag-of-tibet-9583d9.webp | [Flag of Tibet.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Tibet.svg) | Unknown author Unknown author | Public domain |
 | flag-of-togo-058167.webp | [Flag of Togo.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Togo.svg) | See File history below for details. | Public domain |
-| flag-of-tokyo-metropolis-9864b8.webp | [Flag of Tokyo Metropolis.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Tokyo_Metropolis.svg) | Original: Unknown Vector: Zscout370 | Public domain |
 | flag-of-tonga-b0c3b9.webp | [Flag of Tonga.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Tonga.svg) | Uelingatoni Ngu Tupoumalohi | Public domain |
-| flag-of-toronto-canada-bdc70b.webp | [Flag of Toronto, Canada.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Toronto,_Canada.svg) | Flag designed by Renato De Santis. The original uploader was a3r0 at Wikimedia Commons . Updated image provided by MapGrid . | Public domain |
-| flag-of-transnistria-state-2be1de.webp | [Flag of Transnistria (state).svg](https://commons.wikimedia.org/wiki/File:Flag_of_Transnistria_%28state%29.svg) | See File history (below) for details. | Public domain |
 | flag-of-trinidad-and-tobago-a0d720.webp | [Flag of Trinidad and Tobago.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Trinidad_and_Tobago.svg) | See File history , below, for details . | Public domain |
 | flag-of-tunisia-549416.webp | [Flag of Tunisia.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Tunisia.svg) | Various Wikimedia Commons' contributors | Public domain |
 | flag-of-turkey-4cd229.webp | [Flag of Turkey.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Turkey.svg) | David Benbennick (original author) | Public domain |
@@ -733,83 +601,43 @@ Click a source file for the original, its author and its full licence.
 | flag-of-united-states-virgin-islands-abe556.webp | [Flag of United States Virgin Islands.svg](https://commons.wikimedia.org/wiki/File:Flag_of_the_United_States_Virgin_Islands.svg) | Percival Wilson Sparks . sparksfamilyassn.org . Retrieved on 2026-05-26 . | Public domain |
 | flag-of-upper-volta-a487e4.webp | [Flag of Upper Volta.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Upper_Volta.svg) | odder | Public domain |
 | flag-of-uruguay-42bbee.webp | [Flag of Uruguay.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Uruguay.svg) | See File history below for details. | Public domain |
-| flag-of-utah-ce25e6.webp | [Flag of Utah.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Utah.svg) | The State of Utah | Public domain |
 | flag-of-uzbekistan-a6682b.webp | [Flag of Uzbekistan.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Uzbekistan.svg) | Farhod Yoʻldoshev | Public domain |
 | flag-of-vanuatu-ea9218.webp | [Flag of Vanuatu.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Vanuatu.svg) | Kalontas Mahlon | Public domain |
 | flag-of-vatican-city-2023-present-98f2e9.webp | [Flag of Vatican City (2023–present).svg](https://commons.wikimedia.org/wiki/File:Flag_of_Vatican_City_%282023%E2%80%93present%29.svg) | Goran\_tek-en | Public domain |
-| flag-of-veneto-2584c1.webp | [Flag of Veneto.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Veneto.svg) | Derivative work: F l a n k e r | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
 | flag-of-venezuela-1930-2006-e2621a.webp | [Flag of Venezuela (1930–2006).svg](https://commons.wikimedia.org/wiki/File:Flag_of_Venezuela_%281930%E2%80%932006%29.svg) | FXXX | Public domain |
 | flag-of-venezuela-ef3846.webp | [Flag of Venezuela.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Venezuela.svg) | Various, see File history below for details. | Public domain |
-| flag-of-victoria-australia-560236.webp | [Flag of Victoria (Australia).svg](https://commons.wikimedia.org/wiki/File:Flag_of_Victoria_%28Australia%29.svg) | Denelson83 (original) | Public domain |
 | flag-of-vietnam-ee40f5.webp | [Flag of Vietnam.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Vietnam.svg) | See File history below for details. | Public domain |
-| flag-of-wales-16b39b.webp | [Flag of Wales.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Wales.svg) | Unknown Vector graphics by Tobias Jakobs | Public domain |
 | flag-of-wallis-and-futuna-35b6c7.webp | [Flag of Wallis and Futuna.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Wallis_and_Futuna.svg) | unknown | Public domain |
-| flag-of-wallonia-bf2487.webp | [Flag of Wallonia.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Wallonia.svg) | Tom Lemmens | [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en) |
-| flag-of-warsaw-725700.webp | [Flag of Warsaw.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Warsaw.svg) | David Benbennick made this flag, based on a PNG flag uploaded by User:Rfl . They were then modified by Halibutt in accordance with the official act on Warsaw's symbols \[1\] | Public domain |
-| flag-of-washington-d-c-056c0d.webp | [Flag of Washington, D.C.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Washington,_D.C.svg) | (of code) cs:User:-xfi- | Public domain |
-| flag-of-washington-c6425b.webp | [Flag of Washington.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Washington.svg) | WA Secretary of State | Public domain |
-| flag-of-western-australia-6b7284.webp | [Flag of Western Australia.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Western_Australia.svg) | Original: Frederick Weld Vector: Denelson83 | Public domain |
 | flag-of-western-sahara-8abf5f.webp | [Flag of Western Sahara.svg](https://commons.wikimedia.org/wiki/File:Flag_of_the_Sahrawi_Arab_Democratic_Republic.svg) | El Uali Mustafá Sayed from Polisario Front | Public domain |
 | flag-of-yemen-3133d1.webp | [Flag of Yemen.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Yemen.svg) | Nightstallion et al., see File history below for details. | Public domain |
-| flag-of-yorkshire-f1718b.webp | [Flag of Yorkshire.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Yorkshire.svg) | The Yorkshire Ridings Society and The Flag Institute | Public domain |
 | flag-of-yugoslavia-1946-1992-f88660.webp | [Flag of Yugoslavia (1946–1992).svg](https://commons.wikimedia.org/wiki/File:Flag_of_Yugoslavia_%281946-1992%29.svg) | Flag designed by Đorđe Andrejević-Kun \[3\] SVG coding: Zscout370 | Public domain |
 | flag-of-zaire-629076.webp | [Flag of Zaire.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Zaire_%281971%E2%80%931997%29.svg) | User:Moyogo | Public domain |
 | flag-of-zambia-465f2f.webp | [Flag of Zambia.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Zambia.svg) | Gabriel Ellison | Public domain |
-| flag-of-zanzibar-a4e34f.webp | [Flag of Zanzibar.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Zanzibar.svg) | Mysid | Public domain |
 | flag-of-zimbabwe-5da93b.webp | [Flag of Zimbabwe.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Zimbabwe.svg) | See File history below for details. | Public domain |
-| flag-of-the-african-union-f77645.webp | [Flag of the African Union.svg](https://commons.wikimedia.org/wiki/File:Flag_of_the_African_Union.svg) | African Union - supranational union in Africa | Public domain |
-| flag-of-the-arab-league-c5819b.webp | [Flag of the Arab League.svg](https://commons.wikimedia.org/wiki/File:Flag_of_the_Arab_League.svg) | Flad | Public domain |
-| flag-of-the-australian-capital-territory-59e0a4.webp | [Flag of the Australian Capital Territory.svg](https://commons.wikimedia.org/wiki/File:Flag_of_the_Australian_Capital_Territory.svg) | Ivo Ostyn (Original Designer) | Public domain |
-| flag-of-the-azores-dd29b6.webp | [Flag of the Azores.svg](https://commons.wikimedia.org/wiki/File:Flag_of_the_Azores.svg) | Tonyjeff | Public domain |
 | flag-of-the-bahamas-587d57.webp | [Flag of the Bahamas.svg](https://commons.wikimedia.org/wiki/File:Flag_of_the_Bahamas.svg) | Government of Bahamas | Public domain |
-| flag-of-the-balearic-islands-b9b369.webp | [Flag of the Balearic Islands.svg](https://commons.wikimedia.org/wiki/File:Flag_of_the_Balearic_Islands.svg) | Own work using: Open Clip Art Library . | [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en) |
-| flag-of-the-basque-country-232068.webp | [Flag of the Basque Country.svg](https://commons.wikimedia.org/wiki/File:Flag_of_the_Basque_Country.svg) | Daniele Schirmo aka Frankie688 | [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5) |
-| flag-of-the-brussels-capital-region-e1b650.webp | [Flag of the Brussels-Capital Region.svg](https://commons.wikimedia.org/wiki/File:Flag_of_the_Brussels-Capital_Region.svg) | SVG by SiBr 4 | Public domain |
-| flag-of-the-cis-050aae.webp | [Flag of the CIS.svg](https://commons.wikimedia.org/wiki/File:Flag_of_the_CIS.svg) | The original uploader was Denelson83 at Wikimedia Commons . Redrawn from scratch by MapGrid in 2021. | Public domain |
-| flag-of-the-canary-islands-7991fb.webp | [Flag of the Canary Islands.svg](https://commons.wikimedia.org/wiki/File:Flag_of_the_Canary_Islands.svg) | No machine-readable author provided. Zirland assumed (based on copyright claims). | Public domain |
-| flag-of-the-cayman-islands-5cae99.webp | [Flag of the Cayman Islands.svg](https://commons.wikimedia.org/wiki/File:Flag_of_the_Cayman_Islands.svg) | Unknown author Unknown author | Public domain |
 | flag-of-the-central-african-republic-c56c83.webp | [Flag of the Central African Republic.svg](https://commons.wikimedia.org/wiki/File:Flag_of_the_Central_African_Republic.svg) | Barthélemy Boganda | Public domain |
-| flag-of-the-chechen-republic-4c5151.webp | [Flag of the Chechen Republic.svg](https://commons.wikimedia.org/wiki/File:Flag_of_the_Chechen_Republic.svg) | Lokal Profil | Public domain |
-| flag-of-the-community-of-madrid-6a87cd.webp | [Flag of the Community of Madrid.svg](https://commons.wikimedia.org/wiki/File:Flag_of_the_Community_of_Madrid.svg) | See file history | [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en) |
 | flag-of-the-comoros-84c5af.webp | [Flag of the Comoros.svg](https://commons.wikimedia.org/wiki/File:Flag_of_the_Comoros.svg) | Original : Comoros ; Vector : see file history | Public domain |
-| flag-of-the-cook-islands-8d080c.webp | [Flag of the Cook Islands.svg](https://commons.wikimedia.org/wiki/File:Flag_of_the_Cook_Islands.svg) | unknown | Public domain |
 | flag-of-the-czech-republic-b468a7.webp | [Flag of the Czech Republic.svg](https://commons.wikimedia.org/wiki/File:Flag_of_the_Czech_Republic.svg) | Jaroslav Kursa | Public domain |
 | flag-of-the-democratic-republic-of-the-congo-628f38.webp | [Flag of the Democratic Republic of the Congo.svg](https://commons.wikimedia.org/wiki/File:Flag_of_the_Democratic_Republic_of_the_Congo.svg) | Nightstallion | Public domain |
 | flag-of-the-dominican-republic-6dcf26.webp | [Flag of the Dominican Republic.svg](https://commons.wikimedia.org/wiki/File:Flag_of_the_Dominican_Republic.svg) | Juan Pablo Duarte | Public domain |
 | flag-of-the-estonian-soviet-socialist-republic-1bf9b7.webp | [Flag of the Estonian Soviet Socialist Republic.svg](https://commons.wikimedia.org/wiki/File:Flag_of_the_Estonian_Soviet_Socialist_Republic_%281953%E2%80%931990%29.svg) | First-uploaded SVG file versions authored by Urmas , Nokka | Public domain |
-| flag-of-the-falkland-islands-19ade5.webp | [Flag of the Falkland Islands.svg](https://commons.wikimedia.org/wiki/File:Flag_of_the_Falkland_Islands.svg) | Original: Government of the United Kingdom Vector: Nightstallion and Echando una mano | Public domain |
-| flag-of-the-faroe-islands-921a8d.webp | [Flag of the Faroe Islands.svg](https://commons.wikimedia.org/wiki/File:Flag_of_the_Faroe_Islands.svg) | It was made by User:IceKarma (Jeffrey Connell), who released it to the public domain. | Public domain |
 | flag-of-the-federated-states-of-micronesia-163281.webp | [Flag of the Federated States of Micronesia.svg](https://commons.wikimedia.org/wiki/File:Flag_of_the_Federated_States_of_Micronesia.svg) | unknown | Public domain |
 | flag-of-the-german-empire-e1b560.webp | [Flag of the German Empire.svg](https://commons.wikimedia.org/wiki/File:Flag_of_Germany_%281867%E2%80%931918%29.svg) | Original: Adolf Soetbeer , Otto von Bismarck Vector: B1mbo , Madden | Public domain |
-| flag-of-the-isle-of-man-ca9b49.webp | [Flag of the Isle of Man.svg](https://commons.wikimedia.org/wiki/File:Flag_of_the_Isle_of_Man.svg) | Edited by Reisio , Alkari , e.a. | [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en) |
 | flag-of-the-marshall-islands-a98d4f.webp | [Flag of the Marshall Islands.svg](https://commons.wikimedia.org/wiki/File:Flag_of_the_Marshall_Islands.svg) | No machine-readable author provided. SKopp assumed (based on copyright claims). | Public domain |
 | flag-of-the-netherlands-6251b3.webp | [Flag of the Netherlands.svg](https://commons.wikimedia.org/wiki/File:Flag_of_the_Netherlands.svg) | Zscout370 | Public domain |
-| flag-of-the-northern-territory-f781eb.webp | [Flag of the Northern Territory.svg](https://commons.wikimedia.org/wiki/File:Flag_of_the_Northern_Territory.svg) | Robert Ingpen | Public domain |
 | flag-of-the-ottoman-empire-1844-1922-28f156.webp | [Flag of the Ottoman Empire (1844–1922).svg](https://commons.wikimedia.org/wiki/File:Flag_of_the_Ottoman_Empire_%281844%E2%80%931922%29.svg) | User:Orwellianist | Public domain |
 | flag-of-the-people-s-republic-of-china-9e75e9.webp | [Flag of the People's Republic of China.svg](https://commons.wikimedia.org/wiki/File:Flag_of_the_People%27s_Republic_of_China.svg) | Zeng Liansong | Public domain |
 | flag-of-the-philippines-a3faf3.webp | [Flag of the Philippines.svg](https://commons.wikimedia.org/wiki/File:Flag_of_the_Philippines.svg) | See File history below for details. | Public domain |
-| flag-of-the-red-crescent-83a2eb.webp | [Flag of the Red Crescent.svg](https://commons.wikimedia.org/wiki/File:Flag_of_the_Red_Crescent.svg) | Hilal Ahmar | Public domain |
-| flag-of-the-red-cross-12f61b.webp | [Flag of the Red Cross.svg](https://commons.wikimedia.org/wiki/File:Flag_of_the_Red_Cross.svg) | Louis Appia and Henri Dufour | Public domain |
 | flag-of-the-republic-of-china-1650a7.webp | [Flag of the Republic of China.svg](https://commons.wikimedia.org/wiki/File:Flag_of_the_Republic_of_China.svg) | Sun Yat-sen | Public domain |
 | flag-of-the-republic-of-the-congo-0862c8.webp | [Flag of the Republic of the Congo.svg](https://commons.wikimedia.org/wiki/File:Flag_of_the_Republic_of_the_Congo.svg) | See File history below for details. | Public domain |
-| flag-of-the-romani-people-5bd212.webp | [Flag of the Romani people.svg](https://commons.wikimedia.org/wiki/File:Flag_of_the_Romani_people.svg) | AdiJapan | Public domain |
-| flag-of-the-sahrawi-arab-democratic-republic-3ac652.webp | [Flag of the Sahrawi Arab Democratic Republic.svg](https://commons.wikimedia.org/wiki/File:Flag_of_the_Sahrawi_Arab_Democratic_Republic.svg) | El Uali Mustafá Sayed from Polisario Front | Public domain |
 | flag-of-the-solomon-islands-8ac69d.webp | [Flag of the Solomon Islands.svg](https://commons.wikimedia.org/wiki/File:Flag_of_the_Solomon_Islands.svg) | User:SKopp | Public domain |
 | flag-of-the-soviet-union-d4d397.webp | [Flag of the Soviet Union.svg](https://commons.wikimedia.org/wiki/File:Flag_of_the_Soviet_Union.svg) | СССР | Public domain |
-| flag-of-the-state-of-georgia-6045da.webp | [Flag of the State of Georgia.svg](https://commons.wikimedia.org/wiki/File:Flag_of_the_State_of_Georgia.svg) | unknown | Public domain |
 | flag-of-the-taliban-7d5cf8.webp | [Flag of the Taliban.svg](https://commons.wikimedia.org/wiki/File:Flag_of_the_Taliban.svg) | Original: Taliban Vector: Lexicon | Public domain |
-| flag-of-the-turkish-republic-of-northern-cyprus-55f8ed.webp | [Flag of the Turkish Republic of Northern Cyprus.svg](https://commons.wikimedia.org/wiki/File:Flag_of_the_Turkish_Republic_of_Northern_Cyprus.svg) | See File History , below for details. | Public domain |
-| flag-of-the-unia-004bd4.webp | [Flag of the UNIA.svg](https://commons.wikimedia.org/wiki/File:Flag_of_the_UNIA.svg) | Marcus Garvey and the Universal Negro Improvement Association and African Communities League | Public domain |
 | flag-of-the-ukrainian-soviet-socialist-republic-d73fb5.webp | [Flag of the Ukrainian Soviet Socialist Republic.svg](https://commons.wikimedia.org/wiki/File:Flag_of_the_Ukrainian_Soviet_Socialist_Republic_%281949%E2%80%931991%29.svg) | Zscout370 and others. All authors are listed in the "File versions" section below. | Public domain |
 | flag-of-the-united-arab-emirates-1c462d.webp | [Flag of the United Arab Emirates.svg](https://commons.wikimedia.org/wiki/File:Flag_of_the_United_Arab_Emirates.svg) | Abdulla Mohammed Al Maainah | Public domain |
 | flag-of-the-united-kingdom-4a5af0.webp | [Flag of the United Kingdom.svg](https://commons.wikimedia.org/wiki/File:Flag_of_the_United_Kingdom_%283-5%29.svg) | Original: Acts of Union 1800 Vector: Yaddah | Public domain |
-| flag-of-the-united-nations-de2a6c.webp | [Flag of the United Nations.svg](https://commons.wikimedia.org/wiki/File:Flag_of_the_United_Nations.svg) | See File history below for details. Denelson83 , Zscout370 ve Madden | Public domain |
 | flag-of-the-united-states-1912-1959-5985a7.webp | [Flag of the United States (1912–1959).svg](https://commons.wikimedia.org/wiki/File:Flag_of_the_United_States_%281912-1959%29.svg) | Created by jacobolus using Adobe Illustrator . | Public domain |
-| flag-of-the-united-states-virgin-islands-7bab0b.webp | [Flag of the United States Virgin Islands.svg](https://commons.wikimedia.org/wiki/File:Flag_of_the_United_States_Virgin_Islands.svg) | Percival Wilson Sparks . sparksfamilyassn.org . Retrieved on 2026-05-26 . | Public domain |
 | flag-of-the-united-states-5c6b3b.webp | [Flag of the United States.svg](https://commons.wikimedia.org/wiki/File:Flag_of_the_United_States.svg) | Uploaded by Dbenbenn ; edited by users such as Zscout370 , Jacobolus , Indolences , and Technion . | Public domain |
-| flag-of-the-valencian-community-2x3-edfffd.webp | [Flag of the Valencian Community (2x3).svg](https://commons.wikimedia.org/wiki/File:Flag_of_the_Valencian_Community_%282x3%29.svg) | Mutxamel | Public domain |
-| flag-of-land-22c741.webp | [Flag of Åland.svg](https://commons.wikimedia.org/wiki/File:Flag_of_%C3%85land.svg) | created by Zscout370 | Public domain |
-| flagge-k-ln-6311a4.webp | [Flagge Köln.svg](https://commons.wikimedia.org/wiki/File:Flagge_K%C3%B6ln.svg) | Neubearbeitung der Flagge der Stadt Köln durch Jürgen Krause . | Public domain |
 | ford-crown-victoria-lx-0734b7.webp | [Ford Crown Victoria LX.jpg](https://commons.wikimedia.org/wiki/File:Ford_Crown_Victoria_LX.jpg) | IFCAR | Public domain |
 | ford-f-150-xl-supercrew-03-10-2010-4b9d81.webp | [Ford F-150 XL SuperCrew -- 03-10-2010.jpg](https://commons.wikimedia.org/wiki/File:Ford_F-150_XL_SuperCrew_--_03-10-2010.jpg) | IFCAR | Public domain |
 | ford-pinto-86b415.webp | [Ford Pinto.jpg](https://commons.wikimedia.org/wiki/File:Ford_Pinto.jpg) | User Morven on en.wikipedia | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
@@ -822,7 +650,6 @@ Click a source file for the original, its author and its full licence.
 | francisco-franco-posed-portrait-photograph-9dac78.webp | [Francisco Franco posed portrait photograph.jpg](https://commons.wikimedia.org/wiki/File:Francisco_Franco_posed_portrait_photograph.jpg) | Unknown author Unknown author | [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en) |
 | francois-marcel-1922-ad0944.webp | [Francois Marcel 1922.jpg](https://commons.wikimedia.org/wiki/File:Francois_Marcel_1922.jpg) | The Bridgeport times and evening farmer | Public domain |
 | frank-sinatra-1957-studio-portrait-close-up-72d03a.webp | [Frank Sinatra (1957 studio portrait close-up).jpg](https://commons.wikimedia.org/wiki/File:Frank_Sinatra_%281957_studio_portrait_close-up%29.jpg) | Photograph by Capitol Records , per a credit found in the 1959 edition of the International Celebrity Register at page 696 . No known source credits an individual photographer. | Public domain |
-| frisian-flag-41a805.webp | [Frisian flag.svg](https://commons.wikimedia.org/wiki/File:Frisian_flag.svg) | P.H. Wagemakers and Joh. Koopmans | Public domain |
 | frock-coat-april-1904-9d75d5.webp | [Frock Coat April 1904.jpg](https://commons.wikimedia.org/wiki/File:Frock_Coat_April_1904.jpg) | Fashion (magazine) | Public domain |
 | fr-her-bankautomat-von-nixdorf-19db51.webp | [Früher Bankautomat von Nixdorf.jpg](https://commons.wikimedia.org/wiki/File:Fr%C3%BCher_Bankautomat_von_Nixdorf.jpg) | photo taken by: de:User:Stahlkocher | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
 | fujifilm-quicksnap-flash-6dd43d.webp | [Fujifilm QuickSnap Flash.jpg](https://commons.wikimedia.org/wiki/File:Fujifilm_QuickSnap_Flash.jpg) | Jud McCranie | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
@@ -830,11 +657,9 @@ Click a source file for the original, its author and its full licence.
 | gaz-m-20-pobeda-on-cmsh-in-lahti-finland-1c0cd4.webp | [GAZ-M-20 "Pobeda" on CMSh in Lahti, Finland.jpg](https://commons.wikimedia.org/wiki/File:GAZ-M-20_%22Pobeda%22_on_CMSh_in_Lahti,_Finland.jpg) | Gwafton | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) |
 | ge-building-by-david-shankbone-2e249a.webp | [GE Building by David Shankbone.JPG](https://commons.wikimedia.org/wiki/File:GE_Building_by_David_Shankbone.JPG) | David Shankbone | Public domain |
 | gmc-2-half-ton-6x6-truck-a89ec3.webp | [GMC 2 Half-ton 6x6 Truck.jpg](https://commons.wikimedia.org/wiki/File:GMC_2_Half-ton_6x6_Truck.jpg) | Van Deusen, Edwin S. | Public domain |
-| galatasaray-sports-club-logo-317542.webp | [Galatasaray Sports Club Logo.svg](https://commons.wikimedia.org/wiki/File:Galatasaray_Sports_Club_Logo.svg) | Ayet Emin (died on 29 September 1931, Galatasaray Logosunun Doğuşu ), Vector drawing: Turkish Wikipedia @ SAİT71 | Public domain |
 | game-boy-fl-7c1edd.webp | [Game-Boy-FL.png](https://commons.wikimedia.org/wiki/File:Game-Boy-FL.png) | Transfrom JPEG version and remove white background. Original by Evan-Amos . | Public domain |
 | gareth-bale-2015-9-89a9c5.webp | [Gareth Bale 2015 (9).jpg](https://commons.wikimedia.org/wiki/File:Gareth_Bale_2015_%289%29.jpg) | Дмитрий Журавель | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) |
 | gary-thompson-f62d63.webp | [Gary Thompson.jpg](https://commons.wikimedia.org/wiki/File:Gary_Thompson.jpg) | Phillips 66 | Public domain |
-| gay-pride-flag-daaa12.webp | [Gay Pride Flag.svg](https://commons.wikimedia.org/wiki/File:Gay_Pride_Flag.svg) | Guanaco and subsequent editors | Copyrighted free use |
 | ged-chtniskirche-1962-c86752.webp | [Gedächtniskirche 1962.jpg](https://commons.wikimedia.org/wiki/File:Ged%C3%A4chtniskirche_1962.jpg) | David Wintzer | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
 | gener-l-s-vlajkou-v-pozad-panoramio-c610b7.webp | [Generál s vlajkou v pozadí - panoramio.jpg](https://commons.wikimedia.org/wiki/File:Gener%C3%A1l_s_vlajkou_v_pozad%C3%AD_-_panoramio.jpg) | Martin Cígler | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) |
 | genex-tower-18-ce7c9a.webp | [Genex Tower 18.jpg](https://commons.wikimedia.org/wiki/File:Genex_Tower_18.jpg) | kallerna | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
@@ -865,7 +690,6 @@ Click a source file for the original, its author and its full licence.
 | haarlemse-bloemenmeisjes-brengen-bezoek-aan-de-exp-929ce7.webp | [Haarlemse bloemenmeisjes brengen bezoek aan de Expo, Bestanddeelnr 909-5043.jpg](https://commons.wikimedia.org/wiki/File:Haarlemse_bloemenmeisjes_brengen_bezoek_aan_de_Expo,_Bestanddeelnr_909-5043.jpg) | Harry Pot for Anefo | [CC0](http://creativecommons.org/publicdomain/zero/1.0/deed.en) |
 | habitat-67-2019-dllu-01-90a9c3.webp | [Habitat 67 2019 dllu 01.jpg](https://commons.wikimedia.org/wiki/File:Habitat_67_2019_dllu_01.jpg) | Dllu | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
 | haile-selassie-in-full-dress-3x4-cropped-6d5e20.webp | [Haile Selassie in full dress (3x4 cropped).jpg](https://commons.wikimedia.org/wiki/File:Haile_Selassie_in_full_dress_%283x4_cropped%29.jpg) | unknown; according to \[1\] and \[2\] an official portrait of which b/w copies were distributed by the Ethiopian government | Public domain |
-| hamburger-sv-logo-3ddafa.webp | [Hamburger SV logo.svg](https://commons.wikimedia.org/wiki/File:Hamburger_SV_logo.svg) | Hamburger SV | Public domain |
 | hanshin-awaji-earthquake-1995-337-d745b4.webp | [Hanshin-Awaji earthquake 1995 337.jpg](https://commons.wikimedia.org/wiki/File:Hanshin-Awaji_earthquake_1995_337.jpg) | Akiyoshi Matsuoka ( 松岡明芳 ) | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
 | harlow-publicity-f6e2c0.webp | [Harlow-publicity.jpg](https://commons.wikimedia.org/wiki/File:Harlow-publicity.jpg) | studio | Public domain |
 | harold-macmillan-93e221.webp | [Harold Macmillan.jpg](https://commons.wikimedia.org/wiki/File:Harold_Macmillan.jpg) | Unknown photographer | Public domain |
@@ -874,7 +698,6 @@ Click a source file for the original, its author and its full licence.
 | helicopter-evacuation-of-saigon-atop-22-gia-long-s-05c7ce.webp | [Helicopter evacuation of Saigon atop 22 Gia Long Street.webp](https://commons.wikimedia.org/wiki/File:Helicopter_evacuation_of_Saigon_atop_22_Gia_Long_Street.webp) | Hubert van Es | Public domain |
 | helmut-kohl-1996-cropped-2-a99fc7.webp | [Helmut Kohl (1996) cropped (2).jpg](https://commons.wikimedia.org/wiki/File:Helmut_Kohl_%281996%29_cropped_%282%29.jpg) | Christian Lambiotte | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0) |
 | helsinkistationentranceandclocktower-247550.webp | [HelsinkiStationEntranceAndClockTower.jpg](https://commons.wikimedia.org/wiki/File:HelsinkiStationEntranceAndClockTower.jpg) | SebastianJFromTheBurg | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
-| hertha-bsc-logo-2012-3f233b.webp | [Hertha BSC Logo 2012.svg](https://commons.wikimedia.org/wiki/File:Hertha_BSC_Logo_2012.svg) | Hertha, Berliner SC e. V. / Hertha BSC GmbH & Co KGaA (Lizenzrechteinhaber) | Public domain |
 | hindenburg-disaster-6a1020.webp | [Hindenburg disaster.jpg](https://commons.wikimedia.org/wiki/File:Hindenburg_disaster.jpg) | Sam Shere | Public domain |
 | hipster-man-beard-bowtie-glasses-512626.webp | [Hipster-Man-Beard-Bowtie-Glasses.jpg](https://commons.wikimedia.org/wiki/File:Hipster-Man-Beard-Bowtie-Glasses.jpg) | Prince Gosplan | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
 | hirohito-in-dress-uniform-cropped-086c51.webp | [Hirohito in dress uniform (cropped).jpg](https://commons.wikimedia.org/wiki/File:Hirohito_in_dress_uniform_%28cropped%29.jpg) | Unknown author Unknown author | Public domain |
@@ -937,7 +760,6 @@ Click a source file for the original, its author and its full licence.
 | juan-domingo-per-n-1973-150da8.webp | [Juan Domingo Perón 1973.jpg](https://commons.wikimedia.org/wiki/File:Juan_Domingo_Per%C3%B3n_1973.jpg) | Unknown author Unknown author | Public domain |
 | jugendstil-prag-gemeindehaus-1-d614f8.webp | [Jugendstil Prag Gemeindehaus 1.jpg](https://commons.wikimedia.org/wiki/File:Jugendstil_Prag_Gemeindehaus_1.jpg) | Thomas Ledl | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
 | june-allyson-in-the-secret-heart-trailer-a36b7d.webp | [June Allyson in The Secret Heart trailer.JPG](https://commons.wikimedia.org/wiki/File:June_Allyson_in_The_Secret_Heart_trailer.JPG) | Trailer screenshot | Public domain |
-| juventus-fc-logo-black-italy-2020-508963.webp | [Juventus FC - logo black (Italy, 2020).svg](https://commons.wikimedia.org/wiki/File:Juventus_FC_-_logo_black_%28Italy,_2020%29.svg) | Interbrand – Global Brand Consultancy / Juventus Football Club SpA | Public domain |
 | kaerntner-strasse-um-1965-af2d1b.webp | [Kaerntner Strasse um 1965.jpg](https://commons.wikimedia.org/wiki/File:Kaerntner_Strasse_um_1965.jpg) | Hans Chr. R. | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) |
 | kaiser-wilhelm-ii-of-germany-1902-3x4-cropped-849cbf.webp | [Kaiser Wilhelm II of Germany - 1902 (3x4 cropped).jpg](https://commons.wikimedia.org/wiki/File:Kaiser_Wilhelm_II_of_Germany_-_1902_%283x4_cropped%29.jpg) | Studio of Thomas Heinrich Voigt | Public domain |
 | katrina-2005-08-28-1700z-672f08.webp | [Katrina 2005-08-28 1700Z.jpg](https://commons.wikimedia.org/wiki/File:Katrina_2005-08-28_1700Z.jpg) | NASA | Public domain |
@@ -982,7 +804,6 @@ Click a source file for the original, its author and its full licence.
 | license-plate-of-france-aa-229-db-2-616dd2.webp | [License plate of France AA-229-DB (2).png](https://commons.wikimedia.org/wiki/File:License_plate_of_France_AA-229-DB_%282%29.png) | G777KJ | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
 | lisbon-36831596786-cropped-dcaed8.webp | [Lisbon (36831596786) (cropped).jpg](https://commons.wikimedia.org/wiki/File:Lisbon_%2836831596786%29_%28cropped%29.jpg) | Deensel | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) |
 | lloyds-building-taken-2011-1e318f.webp | [Lloyds building taken 2011.jpg](https://commons.wikimedia.org/wiki/File:Lloyds_building_taken_2011.jpg) | Stephen Richards | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0) |
-| logo-of-ac-milan-e1f31e.webp | [Logo of AC Milan.svg](https://commons.wikimedia.org/wiki/File:Logo_of_AC_Milan.svg) | A.C. Milan Uploaded by Vargklo at en.wikipedia | Public domain |
 | london-kodachrome-by-chalmers-butterfield-edit-088634.webp | [London , Kodachrome by Chalmers Butterfield edit.jpg](https://commons.wikimedia.org/wiki/File:London_,_Kodachrome_by_Chalmers_Butterfield_edit.jpg) | Chalmers Butterfield | [CC BY 2.5](https://creativecommons.org/licenses/by/2.5) |
 | london-skyline-125508655-46c6c6.webp | [London Skyline (125508655).jpeg](https://commons.wikimedia.org/wiki/File:London_Skyline_%28125508655%29.jpeg) | Ilya Grigorik | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) |
 | london-wembley-fc1bba.webp | [London Wembley.jpg](https://commons.wikimedia.org/wiki/File:London_Wembley.jpg) | Arne Müseler | [CC BY-SA 3.0 de](https://creativecommons.org/licenses/by-sa/3.0/de/deed.en) |
@@ -1085,7 +906,6 @@ Click a source file for the original, its author and its full licence.
 | nokia-communicator-9000-opened-01-876ae0.webp | [Nokia Communicator 9000 Opened 01.jpg](https://commons.wikimedia.org/wiki/File:Nokia_Communicator_9000_Opened_01.jpg) | textlad | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) |
 | nokia-n95-front-1-bc695b.webp | [Nokia N95 Front 1.jpg](https://commons.wikimedia.org/wiki/File:Nokia_N95_Front_1.jpg) | Asim18 | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) |
 | nokia1100-new-1ec8ff.webp | [Nokia1100 new.jpg](https://commons.wikimedia.org/wiki/File:Nokia1100_new.jpg) | Original uploader was Haxorjoe at English Wikipedia | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) |
-| north-brabant-flag-53c3b7.webp | [North Brabant-Flag.svg](https://commons.wikimedia.org/wiki/File:North_Brabant-Flag.svg) | GeeKaa | Public domain |
 | o2-arena-9499773307-8831a9.webp | [O2 Arena (9499773307).jpg](https://commons.wikimedia.org/wiki/File:O2_Arena_%289499773307%29.jpg) | Amanda Slater from Coventry, West Midlands, UK | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0) |
 | oculus-rift-cv1-headset-front-092688.webp | [Oculus-Rift-CV1-Headset-Front.jpg](https://commons.wikimedia.org/wiki/File:Oculus-Rift-CV1-Headset-Front.jpg) | Evan-Amos | Public domain |
 | official-portrait-of-president-reagan-1981-d3b91d.webp | [Official Portrait of President Reagan 1981.jpg](https://commons.wikimedia.org/wiki/File:Official_Portrait_of_President_Reagan_1981.jpg) | Michael Evans | Public domain |
@@ -1093,7 +913,6 @@ Click a source file for the original, its author and its full licence.
 | olimpiai-stadion-az-olimpia-megnyit-nneps-ge-forte-8c8f00.webp | [Olimpiai Stadion, az olimpia megnyitóünnepsége. Fortepan 73767.jpg](https://commons.wikimedia.org/wiki/File:Olimpiai_Stadion,_az_olimpia_megnyit%C3%B3%C3%BCnneps%C3%A9ge._Fortepan_73767.jpg) | FOTO:Fortepan — ID 73767 : Adományozó/Donor: Romák Éva. | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) |
 | olivetti-lettera-22-by-ljl-4b3f0c.webp | [Olivetti Lettera 22 by LjL.jpeg](https://commons.wikimedia.org/wiki/File:Olivetti_Lettera_22_by_LjL.jpeg) | unknown | Public domain |
 | olympic-torch-tower-of-the-los-angeles-coliseum-e1a42a.webp | [Olympic Torch Tower of the Los Angeles Coliseum.jpg](https://commons.wikimedia.org/wiki/File:Olympic_Torch_Tower_of_the_Los_Angeles_Coliseum.jpg) | unknown, U.S. Air Force | Public domain |
-| olympic-flag-cfc820.webp | [Olympic flag.svg](https://commons.wikimedia.org/wiki/File:Olympic_flag.svg) | Original author: Pierre de Coubertin (1863-1937) | Public domain |
 | olympic-flag-victoria-359ec7.webp | [Olympic-flag-Victoria.jpg](https://commons.wikimedia.org/wiki/File:Olympic-flag-Victoria.jpg) | Makaristos | Public domain |
 | olympus-trip-35-2-ea9fe6.webp | [Olympus Trip 35 2.jpg](https://commons.wikimedia.org/wiki/File:Olympus_Trip_35_2.jpg) | user:Marc Lacoste | [CC BY 2.5](https://creativecommons.org/licenses/by/2.5) |
 | one-world-trade-center-new-york-33224081040-9e6e24.webp | [One World Trade Center, New York (33224081040).jpg](https://commons.wikimedia.org/wiki/File:One_World_Trade_Center,_New_York_%2833224081040%29.jpg) | Pedro Szekely from Los Angeles, USA | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0) |
@@ -1107,7 +926,6 @@ Click a source file for the original, its author and its full licence.
 | ops-core-fast-helmet-b91e6e.webp | [Ops-Core FAST helmet.jpg](https://commons.wikimedia.org/wiki/File:Ops-Core_FAST_helmet.jpg) | Jane Benson, US Army | Public domain |
 | oriental-pearl-tower-20251126-7bd459.webp | [Oriental Pearl Tower 20251126.jpg](https://commons.wikimedia.org/wiki/File:Oriental_Pearl_Tower_20251126.jpg) | This Photo was taken by Supanut Arunoprayote . Feel free to use any of my images, but please mention me as the author and may send me a message. (สามารถใช้ภาพได้อิสระ แต่กรุณาใส่เครดิตผู้ถ่ายและอาจส่ง | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0) |
 | original-sony-walkman-tps-l2-278497.webp | [Original Sony Walkman TPS-L2.JPG](https://commons.wikimedia.org/wiki/File:Original_Sony_Walkman_TPS-L2.JPG) | Binarysequence | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
-| pace-flag-eeb8fe.webp | [PACE-flag.svg](https://commons.wikimedia.org/wiki/File:PACE-flag.svg) | Fibonacci | [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) |
 | pasgt-vest-and-helmet-1991-3ff4f8.webp | [PASGT vest and helmet, 1991.jpg](https://commons.wikimedia.org/wiki/File:PASGT_vest_and_helmet,_1991.jpg) | U.S. Army Natick Soldier Systems Center photo by G. T. | Public domain |
 | pl-road-sign-a-30-d9734a.webp | [PL road sign A-30.svg](https://commons.wikimedia.org/wiki/File:PL_road_sign_A-30.svg) | Paweł Grzywocz | Public domain |
 | psx-console-wcontroller-39689e.webp | [PSX-Console-wController.jpg](https://commons.wikimedia.org/wiki/File:PSX-Console-wController.jpg) | Evan-Amos | Public domain |
@@ -1117,7 +935,6 @@ Click a source file for the original, its author and its full licence.
 | palais-schwarzenberg-wien-sept-2020-1-6fd042.webp | [Palais Schwarzenberg Wien Sept 2020 1.jpg](https://commons.wikimedia.org/wiki/File:Palais_Schwarzenberg_Wien_Sept_2020_1.jpg) | Kasa Fue | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
 | palazzo-della-civilt-del-lavoro-eur-rome-590465787-45e6c8.webp | [Palazzo della civiltà del lavoro (EUR, Rome) (5904657870).jpg](https://commons.wikimedia.org/wiki/File:Palazzo_della_civilt%C3%A0_del_lavoro_%28EUR,_Rome%29_%285904657870%29.jpg) | dalbera from Paris, France | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) |
 | palm-img-7025-864238.webp | [Palm-IMG 7025.jpg](https://commons.wikimedia.org/wiki/File:Palm-IMG_7025.jpg) | Rama & Musée Bolo | [CC BY-SA 2.0 fr](https://creativecommons.org/licenses/by-sa/2.0/fr/deed.en) |
-| palmeiras-logo-9e7d4a.webp | [Palmeiras logo.svg](https://commons.wikimedia.org/wiki/File:Palmeiras_logo.svg) | Sociedade Esportiva Palmeiras | Public domain |
 | panasonic-tx-p55st60e-late-era-plasma-tv-617731.webp | [Panasonic TX-P55ST60E late era plasma TV.jpg](https://commons.wikimedia.org/wiki/File:Panasonic_TX-P55ST60E_late_era_plasma_TV.jpg) | TwentyEighteen | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
 | panel-ky-6b7c4d.webp | [Paneláky.jpg](https://commons.wikimedia.org/wiki/File:Panel%C3%A1ky.jpg) | Original uploader was Che at cs.wikipedia | [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5) |
 | panorama-obelisco-de-buenos-aires-2019-c462e8.webp | [Panorama Obelisco de Buenos Aires 2019.jpg](https://commons.wikimedia.org/wiki/File:Panorama_Obelisco_de_Buenos_Aires_2019.jpg) | Luis Santos | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0) |
@@ -1199,15 +1016,12 @@ Click a source file for the original, its author and its full licence.
 | sis-building-vauxhall-cross-geograph-org-uk-454187-e5cbb5.webp | [SIS Building, Vauxhall Cross - geograph.org.uk - 4541871.jpg](https://commons.wikimedia.org/wiki/File:SIS_Building,_Vauxhall_Cross_-_geograph.org.uk_-_4541871.jpg) | Richard Cooke | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0) |
 | slnsw-130747-ch-fawcett-australian-open-pro-amateu-5cd92c.webp | [SLNSW 130747 CH Fawcett Australian Open pro amateur.jpg](https://commons.wikimedia.org/wiki/File:SLNSW_130747_CH_Fawcett_Australian_Open_pro_amateur.jpg) | Sam Hood | Public domain |
 | snes-mod1-console-set-362226.webp | [SNES-Mod1-Console-Set.png](https://commons.wikimedia.org/wiki/File:SNES-Mod1-Console-Set.png) | Evan-Amos | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) |
-| ssc-neapel-eb361d.webp | [SSC Neapel.svg](https://commons.wikimedia.org/wiki/File:SSC_Neapel.svg) | Unknown author Unknown author | Public domain |
 | ssh-40-helmet-ad7205.webp | [SSh-40 helmet.jpg](https://commons.wikimedia.org/wiki/File:SSh-40_helmet.jpg) | Sumek101 | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0) |
 | ssh-68-a79ef0.webp | [SSh-68.jpg](https://commons.wikimedia.org/wiki/File:SSh-68.jpg) | Jilai | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0) |
 | stop-sign-93aad5.webp | [STOP sign.jpg](https://commons.wikimedia.org/wiki/File:STOP_sign.jpg) | Bidgee | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0) |
-| sv-werder-bremen-logo-be3df6.webp | [SV-Werder-Bremen-Logo.svg](https://commons.wikimedia.org/wiki/File:SV-Werder-Bremen-Logo.svg) | Unknown author Unknown author | Public domain |
 | saddam-hussein-1979-c578cc.webp | [Saddam Hussein 1979.jpg](https://commons.wikimedia.org/wiki/File:Saddam_Hussein_1979.jpg) | INA (Iraqi News Agency) | Public domain |
 | saddamstatue-c1ea23.webp | [SaddamStatue.jpg](https://commons.wikimedia.org/wiki/File:SaddamStatue.jpg) | Unknown U.S. military or Department of Defense employee | Public domain |
 | saint-basil-s-cathedral-and-the-red-square-925bd8.webp | [Saint Basil's Cathedral and the Red Square.jpg](https://commons.wikimedia.org/wiki/File:Saint_Basil%27s_Cathedral_and_the_Red_Square.jpg) | U.S. Department of State | Public domain |
-| sami-flag-fedcee.webp | [Sami flag.svg](https://commons.wikimedia.org/wiki/File:Sami_flag.svg) | Jeltz | Public domain |
 | samsung-galaxy-fold-8de26d.webp | [Samsung Galaxy Fold.png](https://commons.wikimedia.org/wiki/File:Samsung_Galaxy_Fold.png) | Louis PL | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
 | samsung-galaxy-note-b7340b.webp | [Samsung Galaxy Note.png](https://commons.wikimedia.org/wiki/File:Samsung_Galaxy_Note.png) | GadgetsGuy | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0) |
 | samsung-galaxy-s-white-489a8c.webp | [Samsung Galaxy S White.png](https://commons.wikimedia.org/wiki/File:Samsung_Galaxy_S_White.png) | Dj106 | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) |
@@ -1290,7 +1104,6 @@ Click a source file for the original, its author and its full licence.
 | the-bon-vivant-15088508430-2ee4b3.webp | [The bon vivant (15088508430).jpg](https://commons.wikimedia.org/wiki/File:The_bon_vivant_%2815088508430%29.jpg) | Christopher Michel | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) |
 | the-shell-of-the-g-p-o-on-sackville-street-after-t-79ceb2.webp | [The shell of the G.P.O. on Sackville Street after the Easter Rising (6937669789).jpg](https://commons.wikimedia.org/wiki/File:The_shell_of_the_G.P.O._on_Sackville_Street_after_the_Easter_Rising_%286937669789%29.jpg) | Keogh Brothers Ltd., photographers \[1\] | [No restrictions](https://www.flickr.com/commons/usage/) |
 | theodore-roosevelt-by-the-pach-bros-4x5-cropped-3-589d2e.webp | [Theodore Roosevelt by the Pach Bros (4x5 cropped) (3).jpg](https://commons.wikimedia.org/wiki/File:Theodore_Roosevelt_by_the_Pach_Bros_%284x5_cropped%29_%283%29.jpg) | Adam Cuerden | Public domain |
-| tino-rangatiratanga-maori-sovereignty-movement-fla-7bddc7.webp | [Tino Rangatiratanga Maori sovereignty movement flag.svg](https://commons.wikimedia.org/wiki/File:Tino_Rangatiratanga_Maori_sovereignty_movement_flag.svg) | of code: cs:User:-xfi- ; of flag, Linda Munn, Jan Dobson and Hiraina Marsden. Linda Munn was the only one still alive in 2026. \[3\] | Public domain |
 | tokyo-skytree-2014-3272f3.webp | [Tokyo Skytree 2014 Ⅲ.jpg](https://commons.wikimedia.org/wiki/File:Tokyo_Skytree_2014_%E2%85%A2.jpg) | Kakidai | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) |
 | tokyo-tower-2023-d02178.webp | [Tokyo Tower 2023.jpg](https://commons.wikimedia.org/wiki/File:Tokyo_Tower_2023.jpg) | Akonnchiroll | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
 | tokyoolympics1964opening-a6e0e4.webp | [TokyoOlympics1964Opening.jpg](https://commons.wikimedia.org/wiki/File:TokyoOlympics1964Opening.jpg) | Keystone Press | Public domain |
@@ -1338,7 +1151,6 @@ Click a source file for the original, its author and its full licence.
 | vaclav-havel-1ac408.webp | [Vaclav Havel.jpg](https://commons.wikimedia.org/wiki/File:Vaclav_Havel.jpg) | Kingkongphoto & www.celebrity-photos.com from Laurel Maryland, USA | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0) |
 | varketili-district-tbilisi-brezhnevka-19da34.webp | [Varketili district Tbilisi - Brezhnevka.jpg](https://commons.wikimedia.org/wiki/File:Varketili_district_Tbilisi_-_Brezhnevka.jpg) | Jelger Groeneveld | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) |
 | vernon-and-irene-castle2-crop-765ac1.webp | [Vernon and Irene Castle2 crop.jpg](https://commons.wikimedia.org/wiki/File:Vernon_and_Irene_Castle2_crop.jpg) | Johnston, Frances Benjamin, 1864-1952, photographer. | Public domain |
-| vfb-stuttgart-1893-logo-8f04a9.webp | [VfB Stuttgart 1893 Logo.svg](https://commons.wikimedia.org/wiki/File:VfB_Stuttgart_1893_Logo.svg) | VfB Stuttgart | Public domain |
 | victoria-memorial-situated-in-kolkata-a7803d.webp | [Victoria Memorial situated in Kolkata.jpg](https://commons.wikimedia.org/wiki/File:Victoria_Memorial_situated_in_Kolkata.jpg) | Subhrajyoti07 | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) |
 | view-berlin-tv-tower-jan2015-img3-c447ed.webp | [View Berlin TV Tower Jan2015 img3.jpg](https://commons.wikimedia.org/wiki/File:View_Berlin_TV_Tower_Jan2015_img3.jpg) | A.Savin | [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0) |
 | view-from-gell-rt-hill-to-the-danube-hungary-budap-9df11b.webp | [View from Gellért Hill to the Danube, Hungary - Budapest (28493220635).jpg](https://commons.wikimedia.org/wiki/File:View_from_Gell%C3%A9rt_Hill_to_the_Danube,_Hungary_-_Budapest_%2828493220635%29.jpg) | Visions of Domino | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) |
