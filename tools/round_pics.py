@@ -37,10 +37,11 @@ GOOD = re.compile(r"street|\bst\b|avenue|\bave\b|road|square|market|boulevard|co
 ident = lambda im: cc.norm(im.get("file")) or im.get("link")
 
 
-# Big freely licensed archives on Wikimedia with dated street photos up to 2000, as search words: Fortepan (Hungarian private photos from
-# all over the world), Willem van de Poll's travel photos in the Dutch National Archives ("Bestanddeelnr" is in every title; the rest of
-# that archive is mostly portraits, sport and arrivals) and the German Federal Archives.
-ARCHIVES = {"Fortepan": "Fortepan", "Bestanddeelnr": '"van de Poll" Bestanddeelnr (straat OR straatbeeld OR plein OR markt OR tram OR winkel OR verkeer OR voetgangers)', "Bundesarchiv": "Bundesarchiv (Straße OR Platz OR Markt OR Straßenbahn OR Verkehr OR Passanten)"}
+# Big freely licensed archives on Wikimedia with dated street photos up to 2000: Fortepan (Hungarian private photos from all over the
+# world), Willem van de Poll's travel photos in the Dutch National Archives (the rest of that archive is mostly portraits and sport) and
+# the German Federal Archives. They are searched as a whole: lookups are scarce, and the city is found in the title afterwards.
+THEMES = {"Fortepan": ["street", "square", "tram", "bus", "car", "market", "shop", "bridge", "traffic"], "Bestanddeelnr": ["straatbeeld", "straat", "plein", "markt", "tram", "winkels", "verkeer", "voetgangers", "auto"],
+          "Bundesarchiv": ["Straße", "Platz", "Markt", "Straßenbahn", "Verkehr", "Passanten", "Geschäft"]}
 ELSEWHERE = re.compile(r"schiphol|voetbal|elftal|wedstrijd|aankomst|vertrek|minister|prins|koningin|interview|naar\b.*vertrokken|terug uit|porträt|fußball|besuch|tagung", re.I)
 DUTCH = {"London": "Londen", "Paris": "Parijs", "Berlin": "Berlijn", "Copenhagen": "Kopenhagen", "Warsaw": "Warschau", "Prague": "Praag", "Moscow": "Moskou", "Vienna": "Wenen",
          "Lisbon": "Lissabon", "Brussels": "Brussel", "Antwerp": "Antwerpen", "Athens": "Athene", "Milan": "Milaan", "Venice": "Venetië", "Cologne": "Keulen", "Budapest": "Boedapest",
@@ -55,13 +56,33 @@ def commons(city, a, b):
     if a >= 2020: kinds += ["COVID-19 pandemic"] * 4  # masks, distance signs and closed shops give the year away
     kind = random.choice(kinds)
     where = 'deepcat:"%s in %s"' % (kind, city.get("cat", city["q"])) + (year if "COVID" not in kind else "")
-    arc = None
     if b <= 2000:  # old photos sit in other categories: by decade, or as historical pictures of the city
         name = city.get("cat", city["q"]); dec = random.randint(a, b) // 10 * 10
         where = random.choice([f'deepcat:"{name} in the {dec}s"'] * 3 + [f'deepcat:"Historical images of {name}" {random.randint(a, b)}', f'deepcat:"Black and white photographs of {name}"', where])
-        if random.random() < .6:
-            arc = random.choice(["Fortepan", "Fortepan", "Bestanddeelnr", "Bestanddeelnr", "Bundesarchiv"])
-            where = f'{ARCHIVES[arc]} "{DUTCH.get(city["q"], city["q"]) if arc == "Bestanddeelnr" else city["q"]}"'
+    yield from hits(where, city)
+
+
+GERMAN = {"Cologne": "Köln", "Munich": "München", "Vienna": "Wien", "Prague": "Prag", "Warsaw": "Warschau", "Rome": "Rom", "Moscow": "Moskau", "Kyiv": "Kiew", "Belgrade": "Belgrad", "Athens": "Athen", "Bucharest": "Bukarest", "Kraków": "Krakau"}
+
+
+def names(c):
+    return [c["q"], GERMAN.get(c["q"], c["q"]), c.get("cat", c["q"]), c["n"].split(",")[0], DUTCH.get(c["q"], c["q"])]
+
+
+def archives(cities, a, b):
+    """50 random photos of one archive, of whichever of our cities they show. Yields (city, photo)."""
+    arc = random.choice(["Fortepan", "Fortepan", "Bestanddeelnr", "Bestanddeelnr", "Bundesarchiv"])
+    where = arc + " " + random.choice(THEMES[arc]) + {"Fortepan": ' -Budapest -Magyarország', "Bestanddeelnr": ' "van de Poll" -Amsterdam'}.get(arc, "")
+    if random.random() < .5: where += f" {random.randint(a, b)}"
+    find = [(c, re.compile(r"\b(" + "|".join(re.escape(n) for n in names(c)) + r")\b", re.I)) for c in cities]
+    for im in hits(where):
+        if ELSEWHERE.search(im["file"]): continue
+        c = next((c for c, rx in find if rx.search(im["file"])), None)
+        if c: yield c, im
+
+
+def hits(where, city=None):
+    """Usable photos of one Wikimedia search; with a city, only photos of that city."""
     q = cc.api(cc.COMMONS, generator="search", gsrnamespace=6, gsrlimit=50, gsrsort="random", gsrsearch="filetype:bitmap filew:>999 " + where,
                prop="imageinfo|coordinates", colimit="max", iiprop="url|size|extmetadata", iiurlwidth=960, iiextmetadatafilter="ImageDescription|DateTimeOriginal|LicenseShortName|Artist")
     for p in q.get("pages", []) if isinstance(q, dict) else []:
@@ -79,11 +100,10 @@ def commons(city, a, b):
         im = {"src": ii["thumburl"].split("?")[0], "file": title, "desc": desc, "year": y, "source": "Wikimedia Commons"}
         co = (p.get("coordinates") or [None])[0]
         if co:
-            if km(co["lat"], co["lon"], city["lat"], city["lon"]) > 60: continue
+            if city and km(co["lat"], co["lon"], city["lat"], city["lon"]) > 60: continue
             im.update(lat=co["lat"], lon=co["lon"])
-        elif not any(nm.lower() in (title + " " + desc).lower() for nm in (city["q"], DUTCH.get(city["q"], city["q"]))): continue
-        if arc in ("Bestanddeelnr", "Bundesarchiv") and (not GOOD.search(title) or ELSEWHERE.search(title)): continue  # the city is often only mentioned
-        if y >= 2010 and "COVID" not in kind and not GOOD.search(title + " " + desc): continue  # plenty of recent files: take only likely street scenes
+        elif city and city["q"].lower() not in (title + " " + desc).lower(): continue
+        if y >= 2010 and "COVID" not in where and not GOOD.search(title + " " + desc): continue  # plenty of recent files: take only likely street scenes
         yield im
 
 
@@ -157,27 +177,30 @@ def collect(want, region, a, b, seconds, free=False):
     def look(spot):
         """Candidates of one random city for one thin spot, pictures included."""
         g, p = spot
+        if free and a <= 2000 and random.random() < .7:
+            found = [(c, im) for c, im in archives(cities, a, b) if ident(im) not in old and a <= im["year"] <= b]
+            return g, {"n": "archives"}, [(c, im, pic) for c, im in found for pic in [cc.picture(im["src"])] if pic]
         c, lo, hi = random.choice([c for c in cities if c["g"] == g]), max(a, p[0]), min(b, p[1])
         # Wikimedia hits of any year after 2000 are welcome: its search can't be narrowed to a decade reliably.
-        hits = [im for src, f, t in ([(commons, 1900, 9999)] if free else SOURCES) if lo <= t and hi >= f for im in src(c, max(lo, f), min(hi, t))]
-        hits = [im for im in hits if ident(im) not in old and a <= im["year"] <= b]
-        random.shuffle(hits)
-        hits.sort(key=lambda im: not GOOD.search((im.get("file") or "") + " " + im["desc"]))
-        return g, c, [(im, pic) for im in hits[:16 if free else 7 if lo < 2001 else 12] for pic in [cc.picture(im["src"])] if pic]
+        found = [im for src, f, t in ([(commons, 1900, 9999)] if free else SOURCES) if lo <= t and hi >= f for im in src(c, max(lo, f), min(hi, t))]
+        found = [im for im in found if ident(im) not in old and a <= im["year"] <= b]
+        random.shuffle(found)
+        found.sort(key=lambda im: not GOOD.search((im.get("file") or "") + " " + im["desc"]))
+        return g, c, [(c, im, pic) for im in found[:16 if free else 7 if lo < 2001 else 12] for pic in [cc.picture(im["src"])] if pic]
 
     with cf.ThreadPoolExecutor(4) as ex:
         while len(got) < want and time.time() < end:
             todo = sorted(spots, key=lambda s: (n[s] + misses[s] + random.random()) / share.get(s[0], 1))[:4]
             for spot, (g, c, found) in zip(todo, ex.map(look, todo)):
-                stems, k = set(), 0
-                for im, pic in found:
+                label, stems, k = c["n"], set(), 0
+                for c, im, pic in found:
                     stem = re.sub(r"[\d\W_]+", "", im.get("file") or im["desc"])[:25]  # at most one photo of a series
                     if stem in stems or ident(im) in old or k >= (12 if free else 5 if im["year"] < 2001 else 8): continue
                     stems.add(stem); old.add(ident(im)); k += 1
-                    n[g, period(im["year"])] += 1
-                    got.append(({"y": im["year"], "pl": {"n": c["n"], "lat": c["lat"], "lon": c["lon"], "r": c["r"], "g": g}, "img": im}, pic))
+                    n[c["g"], period(im["year"])] += 1
+                    got.append(({"y": im["year"], "pl": {"n": c["n"], "lat": c["lat"], "lon": c["lon"], "r": c["r"], "g": c["g"]}, "img": im}, pic))
                 tries += 1; misses[spot] += 0 if k else 1
-                print(f"  {g}, {spot[1][0]}-{spot[1][1]}, {c['n']}: {k} new, {len(got)} so far", file=sys.stderr)
+                print(f"  {g}, {spot[1][0]}-{spot[1][1]}, {label}: {k} new, {len(got)} so far", file=sys.stderr)
     got = got[:want]
     os.makedirs(OUT, exist_ok=True)
     nr = 1
