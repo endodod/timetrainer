@@ -71,7 +71,8 @@ def fix(batch):
         elif isinstance(v, str) and v.startswith("BAD"): print(f"  {r['nr']} {r['year']} {r['place']} {r['key']}: {v}")
         elif v is not None: sys.exit(f"malformed: {r['nr']}")
     write(p, notes, mode)
-    open(CHECKED, "w", encoding="utf-8").write("\n".join(sorted(compared() | {r["key"] for r in rows})) + "\n")
+    seen = compared() | {r["key"] for r in rows}  # read before the file is opened for writing
+    open(CHECKED, "w", encoding="utf-8").write("\n".join(sorted(seen)) + "\n")
     shutil.rmtree(d)
     print(f"{batch}: {n} texts changed, {len(compared())} compared so far")
 
