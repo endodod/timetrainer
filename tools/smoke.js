@@ -5,6 +5,7 @@
  *
  *     npm install --no-save playwright && npx playwright install chromium   (once)
  *     node tools/smoke.js
+ *     node tools/smoke.js challenge     (only the checks whose name matches)
  */
 const path = require('path');
 const { chromium } = require('playwright');
@@ -37,7 +38,11 @@ async function playToEnd(p, hash, answer) {
   const p = await ctx.newPage();
   let errors = [];
   p.on('pageerror', e => errors.push(e.message));
+  // A question that throws is skipped quietly by the game, so its error only shows up as a console warning.
+  p.on('console', m => { if (/^(Type|Reference|Range)Error/.test(m.text())) errors.push(m.text().split('\n')[0]); });
+  const only = process.argv[2] && new RegExp(process.argv[2], 'i');
   const check = async (label, fn) => {
+    if (only && !only.test(label)) return;
     errors = [];
     try { await fn(); } catch (e) { fail(`${label}: ${e.message.split('\n')[0]}`); }
     await p.waitForTimeout(300);
@@ -48,7 +53,7 @@ async function playToEnd(p, hash, answer) {
   await p.goto(BASE);
   const modes = await p.$$eval('.card.mode', as => as.map(a => a.getAttribute('href').split('/').pop()));
   if (modes.length < 10) fail(`home page lists only ${modes.length} modes`);
-  const learn = ['cars', 'outfits', 'plates', 'landmarks', 'architecture', 'houses', 'people', 'events', 'tech', 'hair', 'domains', 'flags', 'languages'];
+  const learn = ['cars', 'outfits', 'plates', 'landmarks', 'architecture', 'houses', 'people', 'events', 'tech', 'hair', 'domains', 'flags', 'languages', 'traffic'];
   const pages = ['#/', '#/sheets/zeitstrahl', '#/sheets/karte', '#/sheets/orte', '#/sheets/kleidung', '#/sheets/autos', '#/sheets/technik', '#/sheets/eras', '#/stats', '#/mode/review'].concat(modes.map(m => '#/mode/' + m), learn.map(m => '#/learn/' + m));
   for (const h of pages) {
     await check(h, async () => {
@@ -61,6 +66,39 @@ async function playToEnd(p, hash, answer) {
   await check('play Languages to the end', () => playToEnd(p, '#/play/languages?type=lang&filter=all&n=3', p => p.click('.choice')));
   await check('play Languages (typed) to the end', () => playToEnd(p, '#/play/languages?type=type&filter=all&n=2', async p => { await p.fill('#ta', 'Spanish'); await p.click('#go'); }));
   await check('play Domain endings to the end', () => playToEnd(p, '#/play/domains?type=which&filter=all&n=3', p => p.click('.choice')));
+
+  await check('keys and leaving mid-round', async () => {
+    await p.goto(BASE + '#/play/languages?type=lang&filter=all&n=5');
+    await p.click('.choice'); await p.click('#report');
+    await p.fill('.repform textarea', 'line one'); await p.press('.repform textarea', 'Enter');
+    if (!(await p.$('.repform')) || !/Round 1/.test(await p.textContent('#score .rd'))) throw new Error('Enter in the report form skips to the next round');
+    await p.keyboard.press('Escape');
+    await p.focus('#next'); await p.keyboard.press('Enter');
+    await p.waitForFunction(() => /Round 2/.test((document.querySelector('#score .rd') || {}).textContent), null, { timeout: 5000 });
+    await p.goto(BASE + '#/play/cars?n=5'); await p.goto(BASE + '#/'); await p.waitForTimeout(500);
+    await p.goto(BASE + '#/stats');
+  });
+
+  await check('endless game: finish it and open a round again', async () => {
+    await p.goto(BASE + '#/play/languages?type=lang&filter=all&n=0');
+    await p.waitForSelector('.choice');
+    if (await p.$('[data-finish]')) throw new Error('nothing to finish before the first answer');
+    await p.click('.choice'); await p.click('#next'); await p.waitForSelector('.choice:not([disabled])');
+    await p.click('.hud [data-finish]');
+    if ((await p.$$('.results li')).length !== 1) throw new Error('the results do not list the one round played');
+    await p.press('.results li', 'Enter');
+    if (!(await p.$('.lightbox .explain')) || !(await p.$('.lightbox .sign'))) throw new Error('the round does not open again');
+    await p.keyboard.press('Escape');
+    if (await p.$('.lightbox')) throw new Error('Escape does not close it');
+  });
+
+  await check('page titles, traffic gallery and checked plates without a network', async () => {
+    await p.goto(BASE + '#/mode/cars'); if ((await p.title()) !== 'Cars · TimeTrainer') throw new Error('title is ' + await p.title());
+    await p.goto(BASE + '#/sheets/fakten'); if ((await p.title()) !== 'Facts · TimeTrainer') throw new Error('title is ' + await p.title());
+    await p.goto(BASE + '#/learn/traffic');
+    if ((await p.$$('.card.plate')).length < 39 || (await p.$$('.card.plate .strip a')).length < 60) throw new Error('countries or pictures missing from the traffic gallery');
+    await p.goto(BASE + '#/learn/plates'); await p.waitForSelector('.card.plate .strip a', { timeout: 3000 });
+  });
 
   await check('missed-photos pile', async () => {
     await p.evaluate(px => localStorage.setItem('tt_review_v1', JSON.stringify([
@@ -161,6 +199,43 @@ async function playToEnd(p, hash, answer) {
     if (!(await p.$('.foot a[href="https://pastvu.com"]'))) throw new Error('no PastVu notice');
   });
 
+  await check('outfits: checked photos from archives without a Commons file name', async () => {
+    await ctx.route(/pastvu\.com|fortepan\.download|loc\.gov|europeana\.eu/, r => r.fulfill({ contentType: 'image/png', body: Buffer.from(PIXEL.split(',')[1], 'base64') }));
+    await p.goto(BASE + '#/'); await p.reload();
+    const n = await p.evaluate(() => { const c = window.TT_DATA.checked; c.outfits.splice(0, c.outfits.length, ...c.outfits.filter(x => !x.img.file)); return c.outfits.length; });
+    if (n < 50) throw new Error('only ' + n + ' such photos');
+    await playToEnd(p, '#/play/outfits?n=3', p => p.click('#go'));
+    await p.reload();
+  });
+
+  await check('map questions without a map: the round can still be answered', async () => {
+    await ctx.route(/pastvu\.com|fortepan\.download|loc\.gov|wikimedia\.org/, r => r.fulfill({ contentType: 'image/png', body: Buffer.from(PIXEL.split(',')[1], 'base64') }));
+    for (const m of ['round', 'flags']) {
+      await p.goto(BASE + `#/play/${m}?type=${m === 'round' ? 'full' : 'where'}&n=2`);
+      await p.waitForSelector('#go', { timeout: 20000 }); await p.click('#go', { timeout: 3000 }); await p.waitForSelector('#next');
+    }
+  });
+
+  await check('challenge link: both players get the same rounds', async () => {
+    // The second player's browser fails one more picture lookup than the first; the photo server answers both.
+    await Promise.all(['cars', 'outfits', 'events', 'people'].map(async m => {
+      const plays = await Promise.all([0, 1].map(async k => {
+        const c2 = await browser.newContext(), q = await c2.newPage(); const srcs = [];
+        await c2.route(/^https?:/, r => r.abort());
+        await c2.route(/(pastvu\.com|fortepan\.download|tile\.loc\.gov|api\.europeana\.eu|upload\.wikimedia\.org|thumb\.wikimedia\.org)\//, r => r.fulfill({ contentType: 'image/png', body: Buffer.from(PIXEL.split(',')[1], 'base64') }));
+        if (k) await c2.route(/w\/api\.php/, r => r.fulfill({ contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: '{}' }));
+        await q.goto(BASE + `#/play/${m}?n=4&t=1&seed=smoke`);
+        for (let i = 0; i < 4; i++) {
+          await q.waitForSelector('#go, .choice', { timeout: 20000 });
+          srcs.push(await q.$eval('.media img', im => im.src) + ' ' + await q.textContent('.prompt'));
+          await q.click('#next', { timeout: 8000 });
+        }
+        await c2.close(); return srcs.join('\n');
+      }));
+      if (plays[0] !== plays[1]) throw new Error(`${m}: the rounds differ`);
+    }));
+  });
+
   await check('German interface', async () => {
     await p.evaluate(() => localStorage.setItem('tt_lang', 'de'));
     await p.reload();
@@ -173,6 +248,23 @@ async function playToEnd(p, hash, answer) {
     if (!await p.evaluate(() => { const c = window.TT_DATA.cars.items[0]; return c.tell === c.tell_de; })) throw new Error('clue texts are not German');
     await playToEnd(p, '#/play/domains?type=which&filter=all&n=2', p => p.click('.choice'));
     if (!/Nochmal spielen/.test(await p.textContent('.result'))) throw new Error('results screen is not German');
+    // Every learn page and focus menu: no English left from the interface (words that only occur in English sentences).
+    const english = /\b(the|and|with|from|Click|Learn|styles|Everyday|Women|Loading)\b/;
+    for (const id of learn) {
+      await p.goto(BASE + '#/learn/' + id);
+      const head = await p.$$eval('h1, .chip, .tab, .dechead, section > .sub', els => els.map(e => e.textContent)), left = head.find(x => english.test(x));
+      if (left) throw new Error(`#/learn/${id} has English text: ${left.slice(0, 120)}`);
+    }
+    for (const id of modes) {
+      await p.goto(BASE + '#/mode/' + id);
+      const left = (await p.$$eval('select[name=filter] option', os => os.map(o => o.textContent))).find(x => english.test(x));
+      if (left) throw new Error(`the focus menu of ${id} has English text: ${left}`);
+    }
+    // Typed languages: German names count, and a name that is only one or two letters off another language is not that language.
+    await p.goto(BASE + '#/play/languages?type=type&n=1');
+    await p.waitForSelector('#ta'); await p.fill('#ta', 'Span');
+    if (!/Spanisch/.test(await p.textContent('#acl'))) throw new Error('language suggestions are not German');
+    await p.click('#go'); await p.waitForSelector('#next');
     await p.evaluate(() => localStorage.setItem('tt_lang', 'en'));
     await p.reload();
   });

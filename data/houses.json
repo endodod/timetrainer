@@ -1,6 +1,7 @@
 {
  "title": "Everyday buildings",
  "about": "Ordinary homes, apartment blocks and streets are in the background of most TimeGuessr photos. Every region built a few typical types per era: learn their shape, materials and windows, and you can date and place a street even without cars. Years are when the type was mainly built; buildings stand for a century, so they set a floor, not a ceiling.",
+ "about_de": "Gewöhnliche Häuser, Wohnblocks und Straßen sind auf den meisten TimeGuessr-Fotos im Hintergrund. Jede Region baute je Epoche einige typische Formen: Lerne Form, Material und Fenster, dann kannst du eine Straße auch ohne Autos datieren und verorten. Die Jahre zeigen, wann der Typ hauptsächlich gebaut wurde; Gebäude stehen ein Jahrhundert lang, sie setzen also eine Untergrenze, keine Obergrenze.",
  "regions": [
   "North America",
   "Latin America",
@@ -18,6 +19,7 @@
   {
    "id": "queenanne",
    "n": "Queen Anne Victorian",
+   "n_de": "Viktorianisches Queen-Anne-Haus",
    "k": "House",
    "w": "Queen Anne style architecture in the United States",
    "f": 1880,
@@ -36,6 +38,7 @@
   {
    "id": "shotgun",
    "n": "Shotgun house",
+   "n_de": "Shotgun House (schmales Holzhaus)",
    "k": "House",
    "w": "Shotgun house",
    "f": 1880,
@@ -55,6 +58,7 @@
   {
    "id": "nyctenement",
    "n": "Brick tenement walk-up",
+   "n_de": "Backstein-Mietshaus ohne Aufzug (Tenement)",
    "k": "Apartments",
    "f": 1880,
    "t": 1930,
@@ -72,6 +76,7 @@
   {
    "id": "foursquare",
    "n": "American Foursquare",
+   "n_de": "American Foursquare",
    "k": "House",
    "w": "American Foursquare",
    "f": 1895,
@@ -90,6 +95,7 @@
   {
    "id": "craftsman",
    "n": "Craftsman bungalow",
+   "n_de": "Craftsman-Bungalow",
    "k": "House",
    "w": "American Craftsman",
    "f": 1905,
@@ -109,6 +115,7 @@
   {
    "id": "capecod",
    "n": "Cape Cod (revival)",
+   "n_de": "Cape-Cod-Haus (Neuauflage)",
    "k": "House",
    "w": "Cape Cod (house)",
    "f": 1922,
@@ -127,6 +134,7 @@
   {
    "id": "minimal",
    "n": "Minimal Traditional",
+   "n_de": "Minimal Traditional (schlichtes Kleinhaus)",
    "k": "House",
    "w": "Minimal Traditional",
    "f": 1935,
@@ -145,6 +153,7 @@
   {
    "id": "gardenapt",
    "n": "Garden apartments",
+   "n_de": "Gartenwohnanlage (Garden Apartments)",
    "k": "Apartments",
    "w": "Garden apartment",
    "f": 1935,
@@ -163,6 +172,7 @@
   {
    "id": "usprojects",
    "n": "Public housing towers ('the projects')",
+   "n_de": "Sozialbau-Hochhäuser („Projects“)",
    "k": "Apartments",
    "w": "Public housing in the United States",
    "f": 1940,
@@ -182,6 +192,7 @@
   {
    "id": "ranch",
    "n": "Ranch house",
+   "n_de": "Ranchhaus",
    "k": "House",
    "w": "Ranch-style house",
    "f": 1945,
@@ -201,6 +212,7 @@
   {
    "id": "midcentury",
    "n": "Mid-century modern house",
+   "n_de": "Haus der Nachkriegsmoderne (Mid-Century)",
    "k": "House",
    "w": "Mid-century modern",
    "f": 1945,
@@ -219,6 +231,7 @@
   {
    "id": "splitlevel",
    "n": "Split-level house",
+   "n_de": "Split-Level-Haus",
    "k": "House",
    "w": "Split-level home",
    "f": 1950,
@@ -237,6 +250,7 @@
   {
    "id": "mobile",
    "n": "Mobile & manufactured home",
+   "n_de": "Mobilheim & Fertighaus",
    "k": "House",
    "w": "Mobile home",
    "f": 1950,
@@ -256,6 +270,7 @@
   {
    "id": "aframe",
    "n": "A-frame house",
+   "n_de": "Nurdachhaus (A-Frame)",
    "k": "House",
    "w": "A-frame house",
    "f": 1955,
@@ -274,6 +289,7 @@
   {
    "id": "neoeclectic",
    "n": "Neo-eclectic & McMansion",
+   "n_de": "Neo-Eklektik & McMansion",
    "k": "House",
    "w": "McMansion",
    "f": 1985,
@@ -292,6 +308,7 @@
   {
    "id": "casachorizo",
    "n": "Casa chorizo",
+   "n_de": "Casa Chorizo",
    "k": "House",
    "w": "Casa chorizo",
    "f": 1880,
@@ -310,6 +327,7 @@
   {
    "id": "portenos",
    "n": "Buenos Aires apartment blocks",
+   "n_de": "Wohnblocks in Buenos Aires",
    "k": "Apartments",
    "f": 1930,
    "t": 1980,
@@ -327,6 +345,7 @@
   {
    "id": "multifamiliar",
    "n": "Modernist housing blocks (Mexico, Brazil, Venezuela)",
+   "n_de": "Wohnblocks der Moderne (Mexiko, Brasilien, Venezuela)",
    "k": "Apartments",
    "f": 1947,
    "t": 1975,
@@ -346,6 +365,7 @@
   {
    "id": "favela",
    "n": "Favela / self-built hillside housing",
+   "n_de": "Favela / selbst gebaute Hangsiedlung",
    "k": "Street",
    "w": "Favela",
    "f": 1960,
@@ -365,6 +385,7 @@
   {
    "id": "ukterrace",
    "n": "Victorian terraced house",
+   "n_de": "Viktorianisches Reihenhaus",
    "k": "Street",
    "w": "Terraced houses in the United Kingdom",
    "f": 1870,
@@ -384,6 +405,7 @@
   {
    "id": "mansionblock",
    "n": "Mansion block",
+   "n_de": "Mansion Block (großbürgerliches Mietshaus)",
    "k": "Apartments",
    "w": "Mansion block",
    "f": 1880,
@@ -402,6 +424,7 @@
   {
    "id": "ukinterwar",
    "n": "Mock-Tudor house & 1930s semi",
+   "n_de": "Mock-Tudor-Haus & Doppelhaus der 1930er",
    "k": "House",
    "w": "Tudor Revival architecture",
    "f": 1890,
@@ -421,6 +444,7 @@
   {
    "id": "councilhouse",
    "n": "Council house",
+   "n_de": "Council House (britischer Sozialbau)",
    "k": "House",
    "w": "Council house",
    "f": 1919,
@@ -439,6 +463,7 @@
   {
    "id": "towerblock",
    "n": "Tower block estate",
+   "n_de": "Hochhaussiedlung (Tower Blocks)",
    "k": "Apartments",
    "w": "Tower block",
    "f": 1955,
@@ -455,6 +480,7 @@
   {
    "id": "poundbury",
    "n": "New Urbanism neighbourhood",
+   "n_de": "Viertel des New Urbanism",
    "k": "Street",
    "w": "Poundbury",
    "f": 1993,
@@ -474,6 +500,7 @@
   {
    "id": "haussmann",
    "n": "Haussmann apartment buildings",
+   "n_de": "Haussmann-Häuser (Paris)",
    "k": "Street",
    "w": "Haussmann's renovation of Paris",
    "f": 1853,
@@ -493,6 +520,7 @@
   {
    "id": "gruenderzeit",
    "n": "Gründerzeit tenements",
+   "n_de": "Gründerzeithäuser",
    "k": "Apartments",
    "w": "Gründerzeit",
    "f": 1870,
@@ -513,6 +541,7 @@
   {
    "id": "amsterdamschool",
    "n": "Amsterdam School housing",
+   "n_de": "Wohnbau der Amsterdamer Schule",
    "k": "Apartments",
    "w": "Amsterdam School",
    "f": 1910,
@@ -531,6 +560,7 @@
   {
    "id": "siedlung",
    "n": "1920s modernist housing estate",
+   "n_de": "Siedlung der Moderne (1920er)",
    "k": "Apartments",
    "w": "Berlin Modernism Housing Estates",
    "f": 1913,
@@ -549,6 +579,7 @@
   {
    "id": "funkis",
    "n": "Nordic Functionalism (funkis)",
+   "n_de": "Nordischer Funktionalismus (Funkis)",
    "k": "House",
    "w": "Functionalism (architecture)",
    "f": 1930,
@@ -567,6 +598,7 @@
   {
    "id": "million",
    "n": "Million Programme (Sweden)",
+   "n_de": "Millionenprogramm (Schweden)",
    "k": "Apartments",
    "w": "Million Programme",
    "f": 1965,
@@ -585,6 +617,7 @@
   {
    "id": "passive",
    "n": "Passive & low-energy house",
+   "n_de": "Passiv- & Niedrigenergiehaus",
    "k": "House",
    "w": "Passive house",
    "f": 1995,
@@ -603,6 +636,7 @@
   {
    "id": "vinex",
    "n": "Dutch Vinex neighbourhood",
+   "n_de": "Niederländisches Vinex-Viertel",
    "k": "Street",
    "w": "Vinex-location",
    "f": 1995,
@@ -621,6 +655,7 @@
   {
    "id": "tinyhouse",
    "n": "Tiny & container houses",
+   "n_de": "Tiny & Containerhäuser",
    "k": "House",
    "w": "Tiny-house movement",
    "f": 2005,
@@ -640,6 +675,7 @@
   {
    "id": "eixample",
    "n": "Barcelona Eixample blocks",
+   "n_de": "Eixample-Blöcke in Barcelona",
    "k": "Street",
    "w": "Eixample",
    "f": 1860,
@@ -658,6 +694,7 @@
   {
    "id": "southnouveau",
    "n": "Liberty / Arte Nova / Modernisme buildings (Italy, Portugal, Spain)",
+   "n_de": "Jugendstilhäuser: Liberty / Arte Nova / Modernisme (Italien, Portugal, Spanien)",
    "k": "Apartments",
    "f": 1900,
    "t": 1925,
@@ -677,6 +714,7 @@
   {
    "id": "inacasa",
    "n": "INA-Casa postwar housing (Italy)",
+   "n_de": "INA-Casa-Nachkriegssiedlungen (Italien)",
    "k": "Apartments",
    "f": 1949,
    "t": 1963,
@@ -695,6 +733,7 @@
   {
    "id": "polykatoikia",
    "n": "Polykatoikia (Greek apartment block)",
+   "n_de": "Polykatoikia (griechischer Wohnblock)",
    "k": "Apartments",
    "w": "Polykatoikia",
    "f": 1955,
@@ -714,6 +753,7 @@
   {
    "id": "costa",
    "n": "Costa resort high-rises (Spain)",
+   "n_de": "Ferienhochhäuser an der Costa (Spanien)",
    "k": "Apartments",
    "w": "Benidorm",
    "f": 1965,
@@ -733,6 +773,7 @@
   {
    "id": "rigaapts",
    "n": "Art Nouveau apartment buildings (Riga, Baltic, Central Europe)",
+   "n_de": "Jugendstil-Mietshäuser (Riga, Baltikum, Mitteleuropa)",
    "k": "Apartments",
    "w": "Art Nouveau architecture in Riga",
    "f": 1899,
@@ -751,6 +792,7 @@
   {
    "id": "stalinka",
    "n": "Stalinka (Stalinist apartment building)",
+   "n_de": "Stalinka (stalinistisches Wohnhaus)",
    "k": "Apartments",
    "w": "Stalinka",
    "f": 1935,
@@ -769,6 +811,7 @@
   {
    "id": "khrushchyovka",
    "n": "Khrushchyovka",
+   "n_de": "Chruschtschowka",
    "k": "Apartments",
    "w": "Khrushchyovka",
    "f": 1956,
@@ -788,6 +831,7 @@
   {
    "id": "plattenbau",
    "n": "Plattenbau",
+   "n_de": "Plattenbau",
    "k": "Apartments",
    "w": "Plattenbau",
    "f": 1960,
@@ -808,6 +852,7 @@
   {
    "id": "sovietpanel",
    "n": "Late Soviet panel towers (Brezhnevka)",
+   "n_de": "Spätsowjetische Plattenhochhäuser (Breschnewka)",
    "k": "Apartments",
    "w": "Brezhnevka",
    "f": 1965,
@@ -828,6 +873,7 @@
   {
    "id": "telaviv",
    "n": "Tel Aviv Bauhaus (White City)",
+   "n_de": "Bauhaus in Tel Aviv (Weiße Stadt)",
    "k": "Apartments",
    "w": "White City (Tel Aviv)",
    "f": 1931,
@@ -847,6 +893,7 @@
   {
    "id": "matchbox",
    "n": "Township 'matchbox' houses (South Africa)",
+   "n_de": "„Streichholzschachtel“-Häuser der Townships (Südafrika)",
    "k": "Street",
    "w": "Soweto",
    "f": 1948,
@@ -866,6 +913,7 @@
   {
    "id": "gecekondu",
    "n": "Gecekondu (Turkish self-built houses)",
+   "n_de": "Gecekondu (türkische selbst gebaute Häuser)",
    "k": "Street",
    "w": "Gecekondu",
    "f": 1950,
@@ -885,6 +933,7 @@
   {
    "id": "westafrica",
    "n": "West African walled compound house",
+   "n_de": "Westafrikanisches Gehöft mit Mauer",
    "k": "House",
    "f": 1970,
    "t": 2026,
@@ -903,6 +952,7 @@
   {
    "id": "dubaimarina",
    "n": "Gulf glass-tower district",
+   "n_de": "Glashochhaus-Viertel am Golf",
    "k": "Street",
    "w": "Dubai Marina",
    "f": 2003,
@@ -922,6 +972,7 @@
   {
    "id": "chawl",
    "n": "Chawl",
+   "n_de": "Chawl (indische Mietskaserne)",
    "k": "Apartments",
    "w": "Chawl",
    "f": 1890,
@@ -940,6 +991,7 @@
   {
    "id": "mumbaideco",
    "n": "Bombay Art Deco apartment blocks",
+   "n_de": "Art-déco-Wohnhäuser in Bombay",
    "k": "Apartments",
    "w": "Art Deco in Mumbai",
    "f": 1930,
@@ -959,6 +1011,7 @@
   {
    "id": "chandigarh",
    "n": "Indian modernist housing (Chandigarh, government colonies)",
+   "n_de": "Indischer Wohnbau der Moderne (Chandigarh, Beamtensiedlungen)",
    "k": "Apartments",
    "w": "Chandigarh",
    "f": 1951,
@@ -977,6 +1030,7 @@
   {
    "id": "indiatower",
    "n": "Indian high-rise apartment towers",
+   "n_de": "Indische Wohnhochhäuser",
    "k": "Apartments",
    "f": 1990,
    "t": 2026,
@@ -995,6 +1049,7 @@
   {
    "id": "shikumen",
    "n": "Shikumen lane houses",
+   "n_de": "Shikumen-Häuser (Shanghai)",
    "k": "Street",
    "w": "Shikumen",
    "f": 1870,
@@ -1013,6 +1068,7 @@
   {
    "id": "tonglau",
    "n": "Tong lau (Hong Kong tenement)",
+   "n_de": "Tong Lau (Mietshaus in Hongkong)",
    "k": "Street",
    "w": "Tong lau",
    "f": 1880,
@@ -1032,6 +1088,7 @@
   {
    "id": "hanok",
    "n": "Urban hanok",
+   "n_de": "Städtisches Hanok",
    "k": "Street",
    "w": "Hanok",
    "f": 1920,
@@ -1050,6 +1107,7 @@
   {
    "id": "hkestate",
    "n": "Hong Kong public housing estate",
+   "n_de": "Sozialbausiedlung in Hongkong",
    "k": "Apartments",
    "w": "Public housing in Hong Kong",
    "f": 1954,
@@ -1068,6 +1126,7 @@
   {
    "id": "danchi",
    "n": "Danchi estate (Japan)",
+   "n_de": "Danchi-Siedlung (Japan)",
    "k": "Apartments",
    "w": "Danchi",
    "f": 1955,
@@ -1086,6 +1145,7 @@
   {
    "id": "koreanapt",
    "n": "Korean apartment complex ('APT')",
+   "n_de": "Koreanischer Apartmentkomplex („APT“)",
    "k": "Apartments",
    "f": 1970,
    "t": 2026,
@@ -1103,6 +1163,7 @@
   {
    "id": "japanmansion",
    "n": "Japanese 'mansion' apartment block",
+   "n_de": "Japanischer „Mansion“-Wohnblock",
    "k": "Apartments",
    "f": 1970,
    "t": 2026,
@@ -1121,6 +1182,7 @@
   {
    "id": "chinaestate",
    "n": "Chinese residential tower estate (xiaoqu)",
+   "n_de": "Chinesische Hochhaussiedlung (Xiaoqu)",
    "k": "Apartments",
    "f": 1995,
    "t": 2026,
@@ -1140,6 +1202,7 @@
   {
    "id": "shophouse",
    "n": "Shophouse (Singapore, Malaysia, Thailand)",
+   "n_de": "Shophouse (Singapur, Malaysia, Thailand)",
    "k": "Street",
    "w": "Shophouse",
    "f": 1840,
@@ -1160,6 +1223,7 @@
   {
    "id": "hdb",
    "n": "Singapore HDB flats",
+   "n_de": "HDB-Wohnblocks in Singapur",
    "k": "Apartments",
    "w": "Public housing in Singapore",
    "f": 1960,
@@ -1179,6 +1243,7 @@
   {
    "id": "tubehouse",
    "n": "Vietnamese tube house",
+   "n_de": "Vietnamesisches Röhrenhaus",
    "k": "Street",
    "w": "Tube house",
    "f": 1990,
@@ -1200,6 +1265,7 @@
   {
    "id": "queenslander",
    "n": "Queenslander",
+   "n_de": "Queenslander",
    "k": "House",
    "w": "Queenslander (architecture)",
    "f": 1840,
@@ -1219,6 +1285,7 @@
   {
    "id": "federation",
    "n": "Australian Federation house",
+   "n_de": "Australisches Federation-Haus",
    "k": "House",
    "w": "Federation architecture",
    "f": 1890,
@@ -1237,6 +1304,7 @@
   {
    "id": "calbungalow",
    "n": "California bungalow (Australia)",
+   "n_de": "California Bungalow (Australien)",
    "k": "House",
    "w": "California bungalow",
    "f": 1915,
@@ -1257,6 +1325,7 @@
   {
    "id": "ausapts",
    "n": "Australian apartment blocks (walk-ups to towers)",
+   "n_de": "Australische Wohnblocks (niedrig bis Hochhaus)",
    "k": "Apartments",
    "f": 1930,
    "t": 2026,
