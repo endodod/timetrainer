@@ -11,7 +11,16 @@
       "tech": "Telegraph poles with many wires, steam trains, early bicycles",
       "build": "Beaux-Arts and Art Nouveau facades, steel-frame skyscrapers in New York and Chicago (since the 1880s)",
       "events": "Boer War (1899–1902), Russo-Japanese War (1904–05), San Francisco earthquake (1906)",
-      "vsNext": "1910s: skirts get narrower and shorter (ankles by 1915), more cars than carriages in big cities, WW1 uniforms"
+      "vsNext": "1910s: skirts get narrower and shorter (ankles by 1915), more cars than carriages in big cities, WW1 uniforms",
+      "de": {
+        "photo": "Schwarz-weiße Glasplatten oder Sepia-Abzüge; in der Sonne sehr scharf, aber Menschen in Bewegung verwischen zu Geistern; steife, gestellte Gruppen",
+        "people": "Frauen in bodenlangen Röcken, S-förmigen Korsetts, hohen Spitzenkragen und riesigen Federhüten; Männer im dreiteiligen Anzug mit steifem, hohem Kragen, Melone, Strohhut (Kreissäge) oder Zylinder; große Schnurrbärte",
+        "street": "Kutschen und Karren beherrschen die Straße, Pferdebahnen oder frühe elektrische Straßenbahnen, Gaslaternen, ungepflasterte Straßen oder Kopfsteinpflaster, keine Fahrbahnmarkierungen",
+        "cars": "Kaum Autos; die wenigen sind offene „pferdelose Kutschen“ mit hohen Speichenrädern und Messinglampen",
+        "tech": "Telegrafenmasten mit vielen Drähten, Dampfzüge, frühe Fahrräder",
+        "build": "Fassaden im Beaux-Arts-Stil und Jugendstil, Wolkenkratzer mit Stahlskelett in New York und Chicago (seit den 1880ern)",
+        "events": "Burenkrieg (1899–1902), Russisch-Japanischer Krieg (1904–05), Erdbeben von San Francisco (1906)"
+      }
     },
     {
       "d": 1910,
@@ -23,7 +32,16 @@
       "build": "Art Nouveau fades, early skyscrapers (Woolworth 1913), first Expressionist and modernist experiments",
       "events": "WW1 1914–1918 (trenches, Pickelhaube and Brodie helmets), Russian Revolution 1917, Spanish flu 1918–19",
       "vsPrev": "1900s: floor-length skirts, almost no cars, Edwardian huge hats",
-      "vsNext": "1920s: knee-length dresses, bobbed hair, cloche hats, closed boxy cars"
+      "vsNext": "1920s: knee-length dresses, bobbed hair, cloche hats, closed boxy cars",
+      "de": {
+        "photo": "Weiterhin Schwarz-Weiß oder Sepia; Presse- und Propagandafotos aus dem Ersten Weltkrieg; selten Autochrome (weiche, körnige Pastellfarben)",
+        "people": "Enge „Humpelröcke“, ab etwa 1915 sichtbare Knöchel, breite Hüte; Männer in schmaleren Anzügen und Schiebermützen; 1914–1918 überall Uniformen",
+        "street": "Autos und Pferde gemischt, Straßenbahnen mit Oberleitung, erste Verkehrspolizisten, in vielen Städten noch Gaslaternen",
+        "cars": "In den USA überall das Ford Model T; offene Tourenwagen mit Klappverdeck, Trittbrettern und Speichenrädern",
+        "tech": "Frühe Flugzeuge (Doppeldecker), Zeppeline, Feldtelefone",
+        "build": "Der Jugendstil klingt aus, frühe Wolkenkratzer (Woolworth 1913), erste Versuche im Expressionismus und in der Moderne",
+        "events": "Erster Weltkrieg 1914–1918 (Schützengräben, Pickelhaube und Brodie-Helm), Russische Revolution 1917, Spanische Grippe 1918–19"
+      }
     },
     {
       "d": 1920,
@@ -35,7 +53,16 @@
       "build": "Art Deco arrives (1925 Paris expo), Bauhaus modernism (white cubes, ribbon windows), Expressionist brick",
       "events": "Prohibition in the US (1920–33), hyperinflation in Germany 1923, Wall Street crash 1929",
       "vsPrev": "1910s: long narrow skirts, wide hats, war uniforms",
-      "vsNext": "1930s: hemlines drop again to mid-calf, waist back at natural line, cars lower and rounder"
+      "vsNext": "1930s: hemlines drop again to mid-calf, waist back at natural line, cars lower and rounder",
+      "de": {
+        "photo": "Schwarz-Weiß, weichere Pressefotos; viel mehr private Schnappschüsse (Kodak Brownie), kleine Abzüge mit Büttenrand",
+        "people": "Kleider mit tiefer Taille, bis 1925 knielang, Bubikopf, tief sitzende Glockenhüte; Männer in weiten „Oxford Bags“, mit Strohhut oder Fedora und zurückgekämmtem Haar",
+        "street": "In den Städten mehr Autos als Pferde, erste Ampeln, Zapfsäulen am Straßenrand, elektrische Straßenlaternen breiten sich aus",
+        "cars": "Aufrechte, kastige Limousinen, meist schwarz, freistehende Kotflügel, Trittbretter; Model T, Austin 7, Citroën",
+        "tech": "Radiogeräte, Grammofone, Doppeldecker und frühe Verkehrsflugzeuge",
+        "build": "Art déco kommt auf (Pariser Ausstellung 1925), Bauhaus-Moderne (weiße Würfel, Fensterbänder), Backsteinexpressionismus",
+        "events": "Prohibition in den USA (1920–33), Hyperinflation in Deutschland 1923, Börsenkrach an der Wall Street 1929"
+      }
     },
     {
       "d": 1930,
@@ -47,7 +74,16 @@
       "build": "Art Deco skyscrapers (Chrysler 1930, Empire State 1931), Streamline Moderne, monumental Nazi/Fascist/Stalinist classicism",
       "events": "Great Depression, Nazi Germany from 1933 (swastika flags), Spanish Civil War 1936–39",
       "vsPrev": "1920s: shorter drop-waist dresses, cloche hats, black upright cars",
-      "vsNext": "1940s: square padded shoulders, knee-length skirts, war uniforms, ruins"
+      "vsNext": "1940s: square padded shoulders, knee-length skirts, war uniforms, ruins",
+      "de": {
+        "photo": "Schärfere Straßenfotos mit 35-mm-Film (Leica); Dokumentarfotos der Weltwirtschaftskrise; ab 1936 Kodachrome-Farbdias (sehr kräftiges Rot und Blau)",
+        "people": "Lange, schräg geschnittene Kleider, Taille wieder an der natürlichen Stelle, kleine schräg sitzende Hüte, Wasserwellen; Männer in breitschultrigen Zweireihern und Fedora; Arbeiter mit Schiebermütze",
+        "street": "Ampeln und Fahrbahnmarkierungen, Straßenbahnen und Oberleitungsbusse, erste Neonreklamen, Autobahnen breiten sich aus (Italien ab 1924, dann die deutsche Autobahn)",
+        "cars": "Flacher und runder, schräge Kühlergrills, gerundete Kotflügel, Scheinwerfer in eigenen Gehäusen; Stromlinienform (Chrysler Airflow 1934)",
+        "tech": "Luftschiffe bis 1937, DC-3-Verkehrsflugzeuge, überall Radio, frühes Fernsehen (sehr selten)",
+        "build": "Art-déco-Wolkenkratzer (Chrysler 1930, Empire State 1931), Stromlinien-Moderne, monumentaler Klassizismus der Nationalsozialisten, Faschisten und Stalinisten",
+        "events": "Weltwirtschaftskrise, ab 1933 NS-Deutschland (Hakenkreuzfahnen), Spanischer Bürgerkrieg 1936–39"
+      }
     },
     {
       "d": 1940,
@@ -59,7 +95,16 @@
       "build": "Wartime bunkers; after 1945 quick rebuilding, first International Style towers",
       "events": "WW2 1939–1945 (Stahlhelm, M1, Brodie helmets), Indian independence 1947, Berlin airlift 1948",
       "vsPrev": "1930s: long bias-cut dresses, no rubble, rounded pre-war cars",
-      "vsNext": "1950s: full circle skirts, chrome-laden pontoon cars, rebuilt cities"
+      "vsNext": "1950s: full circle skirts, chrome-laden pontoon cars, rebuilt cities",
+      "de": {
+        "photo": "Meist schwarz-weiße Kriegsfotos; selten, aber sehr farbkräftig: Kodachrome; sowjetische und deutsche Propagandafotos",
+        "people": "Eckig gepolsterte Schultern, knielange Röcke, Victory Rolls, Kopftücher; bis 1945 überall Uniformen; ab 1947 Diors „New Look“ mit langen, weiten Röcken",
+        "street": "Bombenschäden und Trümmer in europäischen Städten (1940–1950), Verdunkelungsanstriche, Schlangen vor Lebensmittelläden, Militärfahrzeuge",
+        "cars": "Im Krieg kaum neue Autos; Jeeps und Militärlastwagen. Ab 1946 verschmelzen die Scheinwerfer mit den Kotflügeln, erste Pontonkarosserien",
+        "tech": "Propeller-Kriegsflugzeuge, erste Düsenjäger gegen Kriegsende, Radar, nach 1946 frühes Fernsehen",
+        "build": "Bunker aus dem Krieg; nach 1945 schneller Wiederaufbau, erste Hochhäuser im Internationalen Stil",
+        "events": "Zweiter Weltkrieg 1939–1945 (Stahlhelm, M1, Brodie-Helm), Unabhängigkeit Indiens 1947, Berliner Luftbrücke 1948"
+      }
     },
     {
       "d": 1950,
@@ -71,7 +116,16 @@
       "build": "Glass curtain-wall towers (Lever House, Seagram), Googie diners, Stalinist wedding-cake towers in the East, first Brutalism",
       "events": "Korean War 1950–53, Cold War, Hungarian uprising 1956",
       "vsPrev": "1940s: square shoulders, uniforms, ruins, pre-war cars",
-      "vsNext": "1960s: hats vanish, mini skirts, flatter fin-less cars, colour snapshots"
+      "vsNext": "1960s: hats vanish, mini skirts, flatter fin-less cars, colour snapshots",
+      "de": {
+        "photo": "In der Presse Schwarz-Weiß; kräftiges Kodachrome/Ektachrome bei Reisebildern und Werbung; quadratische Mittelformat-Abzüge",
+        "people": "Weite Tellerröcke mit Petticoat oder Bleistiftröcke, schmale Taillen, Handschuhe; Männer in grauen Anzügen, Hüte noch üblich, gegen Ende des Jahrzehnts schmale Krawatten; Halbstarke in Jeans und Lederjacke",
+        "street": "Neonreklamen, verchromte Diner, in den USA, Großbritannien und Frankreich verschwinden Straßenbahnen, Motorroller (Vespa) in Italien",
+        "cars": "Pontonkarosserien mit viel Chrom, Zweifarblackierung, amerikanische Heckflossen (Höhepunkt 1959); in Europa Käfer, Fiat 600 und Kabinenroller",
+        "tech": "Fernseher im Wohnzimmer, Jukeboxen, erste Düsenverkehrsflugzeuge (Comet, 707 ab 1958), Sputnik 1957",
+        "build": "Hochhäuser mit gläserner Vorhangfassade (Lever House, Seagram), Googie-Diner, stalinistische Zuckerbäcker-Türme im Osten, erster Brutalismus",
+        "events": "Koreakrieg 1950–53, Kalter Krieg, Ungarischer Volksaufstand 1956"
+      }
     },
     {
       "d": 1960,
@@ -83,7 +137,16 @@
       "build": "Brutalism, prefab panel housing estates in East and West, Space Age Googie",
       "events": "Vietnam War (M1 helmets, boonie hats), 1968 protests, Prague Spring 1968",
       "vsPrev": "1950s: men in hats, chrome tail fins, full skirts",
-      "vsNext": "1970s: flares, wide collars, warm faded orange-brown colour, boxy wedge cars"
+      "vsNext": "1970s: flares, wide collars, warm faded orange-brown colour, boxy wedge cars",
+      "de": {
+        "photo": "Farbige Schnappschüsse breiten sich aus (oft schon magenta- oder cyanstichig verblasst), quadratische Abzüge mit weißem Rand; in der Presse weiterhin meist Schwarz-Weiß",
+        "people": "Etuikleider, ab 1965 Miniröcke, Bienenkorb-Frisuren und Bobs, Go-go-Stiefel; Männer in schmalen Anzügen mit dünner Krawatte, Hüte verschwinden; Ende der 60er lange Haare und Bärte (Hippies)",
+        "street": "Überall Beton und Glas, Natriumdampf-Laternen, im Westen weniger Straßenbahnen, ab 1961 die Berliner Mauer",
+        "cars": "Flachere, geradere Linien, Heckflossen bis etwa 1965 verschwunden, runde Scheinwerfer; Mini, Fiat 500, Renault 4, Mustang, Wolga",
+        "tech": "Transistorradios, Wettlauf ins All (Mondlandung 1969), überall Düsenflugzeuge",
+        "build": "Brutalismus, Plattenbausiedlungen in Ost und West, Googie im Weltraumstil",
+        "events": "Vietnamkrieg (M1-Helme, Boonie-Hüte), Proteste von 1968, Prager Frühling 1968"
+      }
     },
     {
       "d": 1970,
@@ -95,7 +158,16 @@
       "build": "Peak Brutalism, glass box towers, panel blocks spread across the Eastern Bloc; Twin Towers 1973",
       "events": "Oil crisis 1973, end of Vietnam War 1975, Iranian revolution 1979",
       "vsPrev": "1960s: slim suits, mini skirts, rounder cars, colder colour",
-      "vsNext": "1980s: shoulder pads, neon, big permed hair, flash-lit glossy snapshots"
+      "vsNext": "1980s: shoulder pads, neon, big permed hair, flash-lit glossy snapshots",
+      "de": {
+        "photo": "Warmer, verblasster Orange- oder Gelbstich, weiches Korn, gedämpftes Grün; Polaroids mit breitem weißem Rand unten",
+        "people": "Schlaghosen, Plateauschuhe, Maxikleider, Erdtöne (Braun, Orange, Senfgelb); Männer mit breitem Revers und Kragen, Koteletten, Schnurrbart und langen Haaren; Afros",
+        "street": "Innenräume in Braun und Orange, Betonsiedlungen, erste Fußgängerzonen, viele Telefonzellen",
+        "cars": "Kantige Keilformen, rechteckige Scheinwerfer, gegen Ende des Jahrzehnts schwarze Kunststoffstoßstangen, Lack in Erdtönen; Golf I, Lada, Volvo 240, Mercedes W123",
+        "tech": "Farbfernsehen, Musikkassetten, erste Taschenrechner, Concorde 1976, Ende der 70er erste Heimcomputer",
+        "build": "Höhepunkt des Brutalismus, gläserne Bürokästen, Plattenbauten im ganzen Ostblock; Twin Towers 1973",
+        "events": "Ölkrise 1973, Ende des Vietnamkriegs 1975, Iranische Revolution 1979"
+      }
     },
     {
       "d": 1980,
@@ -107,7 +179,16 @@
       "build": "Postmodernism (columns, pediments, pink and teal), High-tech (Lloyd's, HSBC), mirrored glass towers",
       "events": "Chernobyl 1986, fall of the Berlin Wall 1989, Live Aid 1985",
       "vsPrev": "1970s: flares, wide collars, browns and oranges, faded warm colour",
-      "vsNext": "1990s: baggy clothes and grunge, rounder 'jelly bean' cars, cleaner colour"
+      "vsNext": "1990s: baggy clothes and grunge, rounder 'jelly bean' cars, cleaner colour",
+      "de": {
+        "photo": "Greller Blitz direkt an der Kamera, rote Augen, kräftige Farbnegative, orangefarbener Datumsstempel in der Ecke",
+        "people": "Schulterpolster, voluminöse Dauerwellen, Neon und Pastell, Stulpen, hoch geschnittene Jeans; Vokuhila, Trainingsanzüge, Ballonseide, übergroße Blazer",
+        "street": "Punk und Graffiti, Walkmans, Videotheken, erste Geldautomaten",
+        "cars": "Eckige Kästen mit bündigen Scheiben, Klappscheinwerfer, ab Mitte der 80er windschnittige Formen (Sierra, Audi 100), Golf II, BMW E30",
+        "tech": "Walkman, VHS, Heimcomputer (C64), erste klobige Mobiltelefone (sehr selten), Space Shuttle",
+        "build": "Postmoderne (Säulen, Giebel, Rosa und Türkis), High-Tech-Architektur (Lloyd’s, HSBC), verspiegelte Glastürme",
+        "events": "Tschernobyl 1986, Fall der Berliner Mauer 1989, Live Aid 1985"
+      }
     },
     {
       "d": 1990,
@@ -119,7 +200,16 @@
       "build": "Late Postmodernism, Deconstructivism (Guggenheim Bilbao 1997), Asian supertowers (Petronas 1998)",
       "events": "Collapse of the USSR 1991, Gulf War 1991 (desert camo), Yugoslav wars, EU single market 1993",
       "vsPrev": "1980s: shoulder pads, perms, neon, boxy cars, flash red-eye",
-      "vsNext": "2000s: low-rise jeans, flip phones, early digital look, silver cars with clear headlights"
+      "vsNext": "2000s: low-rise jeans, flip phones, early digital look, silver cars with clear headlights",
+      "de": {
+        "photo": "Sauberer Farbfilm, Einwegkameras, Datumsstempel; ganz am Ende erste Digitalfotos mit niedriger Auflösung",
+        "people": "Weite Jeans, Grunge mit Flanellhemd, Slipdresses, Choker, die „Rachel“-Frisur; Baseballkappen, übergroße Sportkleidung, gegen Ende blondierte Haarspitzen",
+        "street": "Satellitenschüsseln an Balkonen, erste Handyläden, ab etwa 1996 „www“ auf Schildern, postsowjetische Kioske und Werbung in Osteuropa",
+        "cars": "Rundliche „Bonbon“-Formen, Stoßstangen in Wagenfarbe, ovale Scheinwerfer, metallische Grün- und Türkistöne, erste Vans und SUVs",
+        "tech": "Nokia-Handys, Computer mit Röhrenmonitor, Game Boy, CDs, erste Internetcafés",
+        "build": "Späte Postmoderne, Dekonstruktivismus (Guggenheim Bilbao 1997), Superwolkenkratzer in Asien (Petronas 1998)",
+        "events": "Zerfall der Sowjetunion 1991, Golfkrieg 1991 (Wüstentarn), Jugoslawienkriege, EU-Binnenmarkt 1993"
+      }
     },
     {
       "d": 2000,
@@ -131,7 +221,16 @@
       "build": "Glass towers boom in Dubai and China (Burj Khalifa 2009), Neo-futurism, Bird's Nest 2008",
       "events": "9/11 (Twin Towers gone after 2001), Iraq War 2003 (desert DCU camo), 2008 financial crisis",
       "vsPrev": "1990s: film look, baggy grunge, CRT screens",
-      "vsNext": "2010s: smartphones in every hand, skinny jeans, sharp HDR photos, LED light strips on cars"
+      "vsNext": "2010s: smartphones in every hand, skinny jeans, sharp HDR photos, LED light strips on cars",
+      "de": {
+        "photo": "Frühe Digitalfotos: niedrige Auflösung, ausgefressener weißer Himmel, violette Farbsäume, verrauschte Nachtbilder, harter Blitz",
+        "people": "Tief sitzende Jeans, bauchfrei, Nicki-Trainingsanzüge, UGG-Boots, große Sonnenbrillen; stachelig gegelte Haare, Cargoshorts, Mitte des Jahrzehnts Emo-Ponys",
+        "street": "Ab 2002 Preise in Euro, Überwachungskameras, erste Flachbildschirme in Läden, weiße iPod-Ohrhörer (ab 2003)",
+        "cars": "Große Scheinwerfer mit Klarglas, höhere Autos, Retro-Design (New Beetle, Mini), überall Silber, erste Crossover (Qashqai 2006)",
+        "tech": "Klapphandys und Nokias, Razr, BlackBerry; ab 2007 das iPhone, bis etwa 2010 aber selten",
+        "build": "Bauboom gläserner Türme in Dubai und China (Burj Khalifa 2009), Neofuturismus, „Vogelnest“ 2008",
+        "events": "11. September (Twin Towers fehlen nach 2001), Irakkrieg 2003 (Wüstentarn DCU), Finanzkrise 2008"
+      }
     },
     {
       "d": 2010,
@@ -143,7 +242,16 @@
       "build": "Parametric curves (Heydar Aliyev Center), green facades (Bosco Verticale), supertall needles (432 Park Ave, Shanghai Tower)",
       "events": "Arab Spring 2011, Brexit vote 2016, Syrian war",
       "vsPrev": "2000s: flip phones, low-rise jeans, early-digital noise, clear-lens headlights",
-      "vsNext": "2020s: face masks (2020–22), EV light bars, wide-leg trousers"
+      "vsNext": "2020s: face masks (2020–22), EV light bars, wide-leg trousers",
+      "de": {
+        "photo": "Scharfe HDR-Handyfotos, Weitwinkel, unscharfer Hintergrund im Porträtmodus, Instagram-Filter und quadratischer Zuschnitt",
+        "people": "Skinny Jeans, Leggings, Sportkleidung im Alltag, Bärte und Männerdutt, Sneaker zu allem; Selfie-Sticks",
+        "street": "Smartphones in jeder Hand, weiße LED-Straßenlampen, Leihradstationen, ab etwa 2018 E-Scooter, QR-Codes",
+        "cars": "LED-Tagfahrlicht als Lichtband, riesige Kühlergrills, überall SUVs und Crossover, Lack in Weiß, Grau oder Schwarz, erste Teslas",
+        "tech": "Smartphones, Tablets, ab 2017 kabellose AirPods, Drohnen",
+        "build": "Parametrische Kurven (Heydər-Əliyev-Zentrum), begrünte Fassaden (Bosco Verticale), extrem hohe, schlanke Türme (432 Park Avenue, Shanghai Tower)",
+        "events": "Arabischer Frühling 2011, Brexit-Abstimmung 2016, Krieg in Syrien"
+      }
     },
     {
       "d": 2020,
@@ -154,7 +262,16 @@
       "tech": "Foldable phones, 5G masts, ring doorbells",
       "build": "Mass timber, green roofs, very slim supertalls",
       "events": "COVID-19 pandemic 2020–2022, war in Ukraine from 2022 (multicam, Ukrainian flags)",
-      "vsPrev": "2010s: no masks, skinny jeans, fewer EVs"
+      "vsPrev": "2010s: no masks, skinny jeans, fewer EVs",
+      "de": {
+        "photo": "Sehr scharfe, vom Handy berechnete Fotos, Nachtmodus, Drohnenaufnahmen, Standbilder aus Hochkant-Videos",
+        "people": "2020–2022 Masken in der Menge, weite Jeans, übergroße Blazer, Steppjacken, AirPods",
+        "street": "Ladesäulen, E-Scooter, Schilder für kontaktloses Bezahlen, Lieferfahrer mit großen Boxen",
+        "cars": "Durchgehende LED-Lichtleisten, geschlossene Kühlergrills bei E-Autos, chinesische E-Marken (BYD, MG, NIO)",
+        "tech": "Faltbare Handys, 5G-Masten, Videotürklingeln",
+        "build": "Holzhochhäuser, Gründächer, extrem schlanke Wolkenkratzer",
+        "events": "COVID-19-Pandemie 2020–2022, ab 2022 Krieg in der Ukraine (Multicam, ukrainische Flaggen)"
+      }
     }
   ]
 }

@@ -6,8 +6,12 @@
   // German clue texts: a data item keeps the German version of a field next to it (tell / tell_de), so every view can go on reading the plain field.
   if (LANG === 'de') {
     const CLUES = ['tell', 'feat', 'ex', 'vs', 'now', 'ftell', 'dtell', 'uniq'];
+    Object.values(D).forEach(d => { if (d && d.about_de) d.about = d.about_de; });
+    D.eras.decades.forEach(e => Object.assign(e, e.de));
     Object.values(D).forEach(d => [].concat((d && d.items) || [], (d && d.styles) || []).forEach(x => CLUES.forEach(k => { if (x[k + '_de']) x[k] = x[k + '_de']; })));
   }
+  // Names in the page's language: countries, languages, places ("Rome, Italy"), items with a German name of their own (n_de), decades.
+  const CN = I.countryName, LN = I.langName, PN = I.place, nm = x => LANG === 'de' && x.n_de ? x.n_de : x.n, decS = d => t('{d}s', { d });
   const app = document.getElementById('app');
   const NOW = new Date().getFullYear();
   const MIN_YEAR = 1900;
@@ -194,24 +198,29 @@
     const uniqueS = l.s.filter(t => !sampleOwners[t.toLowerCase()] || sampleOwners[t.toLowerCase()] === 1);
     return { l, texts: shuffle(rng, uniqueS.length >= 3 ? uniqueS : l.s).slice(0, 3) };
   }
-  const langReveal = l => `<b>${esc(l.n)}</b> · ${esc(l.script)}<br><span class="tell">${t('Unique:')} ${esc(l.uniq)}<br>${t('Giveaways:')} ${esc(l.words)}<br>${t('vs. others:')} ${esc(l.vs)}</span>`;
+  const langReveal = l => `<b>${esc(LN(l.n))}</b> · ${esc(t(l.script))}<br><span class="tell">${t('Unique:')} ${esc(l.uniq)}<br>${t('Giveaways:')} ${esc(l.words)}<br>${t('vs. others:')} ${esc(l.vs)}</span>`;
   /* ---------- typed language answers ---------- */
   const norm = t => String(t || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z ]+/g, ' ').replace(/\s+/g, ' ').trim();
   const LANG_EXTRA = { 'es-ES': ['castilian', 'european spanish', 'spain spanish'], 'es-LA': ['latin american spanish', 'mexican spanish', 'latam spanish', 'south american spanish'],
     'pt-PT': ['european portuguese', 'portugal portuguese'], 'pt-BR': ['brazilian portuguese', 'brazilian'], no: ['bokmal', 'nynorsk'], bn: ['bangla'], si: ['sinhalese'],
     sl: ['slovene'], my: ['myanmar'], km: ['cambodian'], lo: ['laotian'], be: ['belarussian', 'byelorussian'], ms: ['malaysian', 'bahasa malaysia', 'bahasa melayu'],
     id: ['bahasa indonesia', 'bahasa'], tl: ['pilipino'], fa: ['iranian'], kk: ['kazak'] };
-  const SCRIPT_WORDS = /^(cyrillic|latin|simplified|traditional)$/i;
-  // full: names that count as exactly right; base: the bare name shared by regional variants ('spanish'), worth 700.
+  const LANG_EXTRA_DE = { 'es-LA': ['mexikanisch'], 'pt-BR': ['brasilianisch'], be: ['weißrussisch'], fa: ['farsi'], lo: ['laotisch'], my: ['burmesisch'], km: ['kambodschanisch'], ms: ['malaysisch'] };
+  const SCRIPT_WORDS = /^(cyrillic|latin|simplified|traditional|kyrillisch|lateinisch|vereinfacht|traditionell)$/i;
+  // full: names that count as exactly right; base: the bare names shared by regional variants ('spanish'), worth 700.
+  // On the German page the German names count as well as the English ones.
   const langNames = (() => {
-    const base = l => l.n.replace(/\s*\(.*\)$/, '');
-    const shared = b => langs.filter(x => base(x) === b).length > 1;
+    const bare = n => n.replace(/\s*\(.*\)$/, ''), names = l => [...new Set([l.n, LN(l.n)])];
+    const shared = l => langs.filter(x => bare(x.n) === bare(l.n)).length > 1;
     const out = {};
     langs.forEach(l => {
-      const b = base(l), par = (/\((.+)\)$/.exec(l.n) || [])[1];
-      const full = [l.n, `${b} ${par || ''}`, par ? `${par} ${b}` : '', ...(LANG_EXTRA[l.id] || [])];
-      if (!shared(b)) { full.push(b); if (par && !SCRIPT_WORDS.test(par)) full.push(par); }
-      out[l.id] = { full: [...new Set(full.map(norm).filter(Boolean))], base: shared(b) ? norm(b) : null };
+      const full = [...(LANG_EXTRA[l.id] || []), ...(LANG === 'de' && LANG_EXTRA_DE[l.id] || [])];
+      names(l).forEach(n => {
+        const b = bare(n), par = (/\((.+)\)$/.exec(n) || [])[1];
+        full.push(n, `${b} ${par || ''}`, par ? `${par} ${b}` : '');
+        if (!shared(l)) { full.push(b); if (par && !SCRIPT_WORDS.test(par)) full.push(par); }
+      });
+      out[l.id] = { full: [...new Set(full.map(norm).filter(Boolean))], base: shared(l) ? names(l).map(n => norm(bare(n))) : [] };
     });
     return out;
   })();
@@ -223,14 +232,16 @@
   const close = (t, n) => t === n || (n.length >= 5 && lev(t, n) <= (n.length >= 8 ? 2 : 1));
   // Score a typed answer: 1000 right, 700 right language but not the variant, 250 same family, 0 otherwise.
   function judgeLang(typed, l) {
-    const t = norm(typed); if (!t) return { pts: 0, msg: 'No answer' };
-    const me = langNames[l.id];
-    if (me.full.some(n => close(t, n))) return { pts: 1000, msg: 'Correct!' };
-    if ((me.base && close(t, me.base)) || (l.id.startsWith('zh') && /^(mandarin|chinese)$/.test(t))) return { pts: 700, msg: `Right language, but which variant? It's <b>${esc(l.n)}</b>` };
-    const other = langs.find(x => x !== l && (langNames[x.id].full.some(n => close(t, n)) || (langNames[x.id].base && close(t, langNames[x.id].base))));
-    const said = other && (langNames[other.id].full.some(n => close(t, n)) ? other.n : other.n.replace(/\s*\(.*\)$/, ''));
-    if (other && other.g.some(g => l.g.includes(g))) return { pts: 250, msg: `Close: ${esc(said)} is in the same family` };
-    return { pts: 0, msg: other ? `Not ${esc(said)}` : `"${esc(typed)}" isn't it` };
+    const a = norm(typed); if (!a) return { pts: 0, msg: t('No answer') };
+    const me = langNames[l.id], hit = (list, same) => list.some(n => same ? n === a : close(a, n));
+    // Typos are forgiven, but a name that is spelled exactly like another language is that language ("Slowakisch" / "Slowenisch").
+    const exact = !hit(me.full, true) && !hit(me.base, true) && langs.find(x => x !== l && (hit(langNames[x.id].full, true) || hit(langNames[x.id].base, true)));
+    if (!exact && hit(me.full)) return { pts: 1000, msg: t('Correct!') };
+    if (!exact && hit(me.base) || (l.id.startsWith('zh') && /^(mandarin|chinese|chinesisch)$/.test(a))) return { pts: 700, msg: t("Right language, but which variant? It's <b>{l}</b>", { l: esc(LN(l.n)) }) };
+    const other = exact || langs.find(x => x !== l && (hit(langNames[x.id].full) || hit(langNames[x.id].base)));
+    const said = other && esc(hit(langNames[other.id].full) ? LN(other.n) : LN(other.n).replace(/\s*\(.*\)$/, ''));
+    if (other && other.g.some(g => l.g.includes(g))) return { pts: 250, msg: t('Close: {l} is in the same family', { l: said }) };
+    return { pts: 0, msg: other ? t('Not {l}', { l: said }) : t('"{l}" isn\'t it', { l: esc(typed) }) };
   }
   const outfitArts = D.outfits.articles;
   const plateGroups = [...new Set(plates.map(p => p.g))];
@@ -266,7 +277,7 @@
   // Commons categories to draw extra pictures from: the item's own list, else the category named like its article
   // (Commons mostly uses the same names: "Ford Model T", "Berlin Wall", "Commodore 64"…).
   // A person's years in power, with a second term when there was one ("2017–2021 and 2025–today").
-  const personSpan = x => range(x.f, x.t >= NOW ? null : x.t) + (x.also ? ` and ${range(x.also[0], x.also[1])}` : '');
+  const personSpan = x => range(x.f, x.t >= NOW ? null : x.t) + (x.also ? `${t(' and ')}${range(x.also[0], x.also[1])}` : '');
   const catsOf = x => x.cats && x.cats.length ? x.cats : x.w ? [x.w] : [];
   async function itemPics(x, bad = HOUSE_BAD) {
     const [lead, ...cats] = await Promise.all([x.w && !x.nolead ? Wiki.lead(x.w) : null, ...catsOf(x).map(c => Wiki.category(c, { pages: 1, sub: 3 }))]);
@@ -284,7 +295,7 @@
     return `<b>${KIND_EMOJI[x.k] || ''} ${esc(x.n)}</b> · ${esc(x.k)} · introduced ${x.f}${x.t ? `, in regular service until ${x.t}` : ', still running'}
       <br><span class="tell">${esc(x.tell)}</span>${picDesc(img) ? `<p class="thispic"><b>${t('This picture:')}</b> ${esc(picDesc(img))}</p>` : ''}
       <p class="sub">Runs in: ${esc(transPlaces(x))}. In a street photo it means ${x.f} or later${x.t ? ` (and usually before ${x.t + 1})` : ''}, and it points to these cities.</p>
-      ${why(x.f, x.f, ['street', 'cars'], { closed: true, sum: 'When it was introduced:' })}`;
+      ${why(x.f, x.f, ['street', 'cars'], { closed: true, sum: t('When it was introduced:') })}`;
   }
 
   /* ---------- decade explanations ("Why this date?") ---------- */
@@ -295,16 +306,16 @@
    * in the fields that matter for this mode, and how the neighbouring decades differ. */
   function why(f, to, fields, o = {}) {
     const hi = to == null ? NOW : to, e = eraOf(Math.round((f + hi) / 2));
-    const rows = fields.filter(k => e[k]).map(k => `<li><b>${EX[k]}:</b> ${esc(e[k])}</li>`).join('');
+    const rows = fields.filter(k => e[k]).map(k => `<li><b>${t(EX[k])}:</b> ${esc(e[k])}</li>`).join('');
     // Neighbouring decades, compared on the round's own topic (its first field): clothes for outfits,
     // car shapes for cars, buildings for architecture, photo look for photo rounds…
     const main = fields[0];
     const nb = d => (eras.find(x => x.d === d) || {})[main] || '';
     const prev = nb(e.d - 10), next = e.d + 10 <= decade(NOW) ? nb(e.d + 10) : '';
-    const vs = [prev && `<li><b>⬅ ${e.d - 10}s instead?</b> ${esc(prev)}</li>`, next && `<li><b>➡ ${e.d + 10}s instead?</b> ${esc(next)}</li>`].filter(Boolean).join('');
-    return `<details class="why"${o.closed ? '' : ' open'}><summary>💡 ${o.sum ? esc(o.sum) + ' ' : `Why ${f === hi ? f : `${f}–${to == null ? 'today' : hi}`}? `}Learn the ${e.d}s</summary>
+    const vs = [prev && `<li><b>⬅ ${t('{d}s instead?', { d: e.d - 10 })}</b> ${esc(prev)}</li>`, next && `<li><b>➡ ${t('{d}s instead?', { d: e.d + 10 })}</b> ${esc(next)}</li>`].filter(Boolean).join('');
+    return `<details class="why"${o.closed ? '' : ' open'}><summary>💡 ${o.sum ? esc(o.sum) : t('Why {y}?', { y: f === hi ? f : `${f}–${to == null ? t('today') : hi}` })} ${t('Learn the {d}s', { d: e.d })}</summary>
       ${o.pic ? `<p class="thispic"><b>${t('This picture:')}</b> ${esc(o.pic)}</p>` : ''}${o.lead || ''}
-      ${rows ? `<ul class="whylist">${rows}</ul>` : ''}${vs ? `<p class="vshead">Telling it apart from the neighbours</p><ul class="whylist vs">${vs}</ul>` : ''}</details>`;
+      ${rows ? `<ul class="whylist">${rows}</ul>` : ''}${vs ? `<p class="vshead">${t('Telling it apart from the neighbours')}</p><ul class="whylist vs">${vs}</ul>` : ''}</details>`;
   }
   const picDesc = img => img && img.desc && img.desc.length > 8 && !/^(own work|unknown|photo|image)\.?$/i.test(img.desc) ? img.desc : '';
 
@@ -355,14 +366,14 @@
     const seen = new Set(); return [].concat(...lists).filter(x => !seen.has(x.file) && seen.add(x.file));
   }
   function styleBlock(st, open = true) {
-    return `<details class="why"${open ? ' open' : ''}><summary>🏛️ ${esc(st.n)} · ${styleRange(st)}</summary>
+    return `<details class="why"${open ? ' open' : ''}><summary>🏛️ ${esc(t(st.n))} · ${styleRange(st)}</summary>
       <ul class="whylist"><li><b>${t('Look for:')}</b> ${esc(st.feat)}</li><li><b>${t('Why it dates:')}</b> ${esc(st.ex)}</li><li><b>${t('Don\'t confuse:')}</b> ${esc(st.vs)}</li></ul></details>`;
   }
   const buildRange = b => b.yt ? `${b.y}–${b.yt}` : `${b.y}`;
   function buildExplain(b) {
     const st = styleById[b.s];
-    return `<b>${esc(b.n)}</b>, ${esc(b.city)} · built ${buildRange(b)} · ${esc(st.n)}<br><span class="tell">${esc(b.tell)}</span>
-      <p class="sub">A photo showing it can't be older than ${b.y}${b.yt ? ` (this type was built ${b.y}–${b.yt})` : ''}.</p>${styleBlock(st)}`;
+    return `<b>${esc(b.n)}</b>, ${esc(PN(b.city))} · ${t('built')} ${buildRange(b)} · ${esc(t(st.n))}<br><span class="tell">${esc(b.tell)}</span>
+      <p class="sub">${t("A photo showing it can't be older than {y}.", { y: b.y })}${b.yt ? ' ' + t('This type was built {r}.', { r: buildRange(b) }) : ''}</p>${styleBlock(st)}`;
   }
   /* ---------- houses & streets ---------- */
   const H = D.houses;
@@ -377,6 +388,7 @@
   }
   const KIND_ICON = { House: '🏠', Apartments: '🏢', Street: '🛣️' };
   const HOUSE_BAD = /painting|gemälde|interior|kitchen|living.?room|bedroom|bathroom|floor.?plan|\bplan\b|diagram|drawing|sketch|elevation|furniture|chair|table|lamp|portrait|advert|catalog|cover|book|stamp/i;
+  const idOf = img => img.link || img.file || img.src; // archive photos (PastVu, Fortepan…) have a link and no Commons file name
   const normFile = f => (f || '').replace(/^File:/, '').replace(/_/g, ' ');
   /* Checked pictures (data/checked.json): each one was looked at and confirmed to show its item and fit its mode.
    * Items that have some come up more often and only use those; everything else is still looked up live. */
@@ -429,14 +441,14 @@
     return list;
   }
   function houseBlock(h, open = true) {
-    return `<details class="why"${open ? ' open' : ''}><summary>${KIND_ICON[h.k] || '🏠'} ${esc(h.n)} · ${houseRange(h)}</summary>
+    return `<details class="why"${open ? ' open' : ''}><summary>${KIND_ICON[h.k] || '🏠'} ${esc(nm(h))} · ${houseRange(h)}</summary>
       <ul class="whylist"><li><b>${t('Look for:')}</b> ${esc(h.feat)}</li><li><b>${t('Why it dates:')}</b> ${esc(h.ex)}</li><li><b>${t('Don\'t confuse:')}</b> ${esc(h.vs)}</li></ul></details>`;
   }
   function houseExplain(h, img) {
     const mid = Math.round((h.f + Math.min(h.t, NOW)) / 2);
-    return `<b>${esc(h.n)}</b> · ${esc(h.g)} · mainly built ${houseRange(h)}${picDesc(img) ? `<p class="thispic"><b>${t('This picture:')}</b> ${esc(picDesc(img))}</p>` : ''}
-      ${houseBlock(h)}<p class="sub">In a street photo these buildings mean ${h.f} or later; they stand for a century, so check cars and people for the real year.</p>
-      ${why(mid, mid, ['build', 'street', 'cars'], { closed: true, sum: 'Peak of this building type:' })}`;
+    return `<b>${esc(nm(h))}</b> · ${esc(t(h.g))} · ${t('mainly built')} ${houseRange(h)}${picDesc(img) ? `<p class="thispic"><b>${t('This picture:')}</b> ${esc(picDesc(img))}</p>` : ''}
+      ${houseBlock(h)}<p class="sub">${t('In a street photo these buildings mean {y} or later; they stand for a century, so check cars and people for the real year.', { y: h.f })}</p>
+      ${why(mid, mid, ['build', 'street', 'cars'], { closed: true, sum: t('Peak of this building type:') })}`;
   }
   const carRow = y => D.cars.sheet.find(r => r[0].startsWith(decade(Math.max(y, 1900)) + 's') || (y < 1920 && r[0].startsWith('1900s'))) || null;
 
@@ -453,13 +465,21 @@
     return pool;
   }
   const outfitRow = y => D.outfits.sheet.find(r => r[0] === decade(y) + 's') || [];
+  // What the decade's clothes and cars look like. The German text is that of the cheat sheets' tables (data/sheets.json).
+  const cellList = rows => rows.length ? `<ul class="whylist">${rows.map(([k, v]) => `<li><b>${esc(k)}:</b> ${esc(v)}</li>`).join('')}</ul>` : '';
+  const sheetCells = (S, y) => { const e = S.eras.find(x => x.d === decade(Math.max(y, 1900))); return e ? Object.keys(S.table).map(k => [I.pick(S.table[k]), I.pick(e.short[k])]) : []; };
+  const outfitLead = y => { const row = outfitRow(y); return cellList(LANG === 'de' ? sheetCells(D.sheets.clothes, y) : row.length ? [['👗 Women', row[1]], ['🎩 Men', row[2]], ['⚡ Quick tell', row[3]]] : []); };
+  const carLead = y => {
+    if (LANG === 'de') return cellList(sheetCells(D.sheets.cars, y));
+    const row = carRow(y); return row ? `<p class="thispic"><b>${esc(row[0])} car shapes:</b> ${esc(row[1])} <small>(e.g. ${esc(row[2])})</small></p>` : '';
+  };
 
   // Events (data/events.json): famous, much-photographed moments. Only pictures whose own date falls in the
   // event's years (or the year after, for aftermath photos) are used, so memorials, anniversaries and
   // museum shots never teach the wrong year. The article's lead picture is usually a photo from the day.
   const EV = D.events, events = EV.items;
   const evSpan = x => x.f === x.t ? `${x.f}` : `${x.f}–${x.t}`;
-  const evWhere = x => (x.places || [x.place]).map(pl => pl[0]).join(' or ');
+  const evWhere = x => (x.places || [x.place]).map(pl => PN(pl[0])).join(t(' or '));
   const EVENT_BAD = /statue|monument|memorial|denkmal|gedenk|grave|tomb|cemetery|signature|stamp|coin|banknote|medal|plaque|mural|graffiti\b(?!.*wall)|painting|drawing|caricature|cartoon|map\b|diagram|logo|coat.of.arms|museum|exhibition|anniversary|reenact|re-enact|commemorat|replica|model\b/i;
   async function eventPics(x) {
     const [lead, ...lists] = await Promise.all([Wiki.lead(x.w), ...x.cats.map(c => Wiki.category(c, { pages: 2, sub: 4 }))]);
@@ -471,10 +491,10 @@
   }
   function eventReveal(x, img) {
     const y = img && img.year ? img.year : x.f;
-    return `<b>${esc(x.n)}</b> · ${evSpan(x)} · ${esc(evWhere(x))} · ${esc(x.k)}<br><span class="tell">${esc(x.tell)}</span>
+    return `<b>${esc(nm(x))}</b> · ${evSpan(x)} · ${esc(evWhere(x))} · ${esc(t(x.k))}<br><span class="tell">${esc(x.tell)}</span>
       ${img ? datedPic(img) : ''}
-      <p class="sub">Recognise the event and you have the year and the city in one go. Crowds, uniforms, cars and banners around it confirm the date.</p>
-      ${why(y, y, ['events', 'photo'], { closed: true, sum: `The world in ${y}:` })}`;
+      <p class="sub">${t('Recognise the event and you have the year and the city in one go. Crowds, uniforms, cars and banners around it confirm the date.')}</p>
+      ${why(y, y, ['events', 'photo'], { closed: true, sum: t('The world in {y}:', { y }) })}`;
   }
   // Tech & gadgets
   const TE = D.tech, techs = TE.items;
@@ -482,7 +502,7 @@
   // vintage fans, which would teach the wrong decade. So only photos whose own date falls in (or near) the
   // style's era count, plus checked period photos: lead pictures of the style's article or of famous wearers (x.leads).
   const HA = D.hair, hairs = HA.items;
-  const hairSpan = x => range(x.f, x.t) + (x.also ? ` and again ${range(x.also[0], x.also[1])}` : '');
+  const hairSpan = x => range(x.f, x.t) + (x.also ? `${t(' and again ')}${range(x.also[0], x.also[1])}` : '');
   const inEra = (x, y) => y != null && ((y >= x.f - 3 && y <= (x.t == null ? NOW : x.t) + 3) || (!!x.also && y >= x.also[0] - 3 && y <= (x.also[1] == null ? NOW : x.also[1]) + 3));
   async function hairPics(x) {
     const lists = await Promise.all((x.cats || []).map(c => Wiki.category(c, { pages: 2, sub: 4 })));
@@ -524,11 +544,11 @@
     const host = (rng() < 0.6 ? 'www.' : '') + (rng() < 0.5 ? slug(name) : slug(name).replace(/-/g, '')) + tld;
     return `<div class="media domcard dom-${kind}"><div class="dsign"><b>${esc(name)}</b><span class="url">${esc(host)}</span></div></div>`;
   }
-  const tldList = x => x.tld.map(t => `<code>${esc(t)}</code>`).join(' ');
-  const countryReveal = x => `<b>${esc(x.c)}</b> · ${tldList(x)}<br>${x.dtell ? `<span class="tell">${esc(x.dtell)}</span><br>` : ''}<span class="sub">Flag: ${esc(x.ftell || '')}</span>`;
-  const flagReveal = x => `<b>${esc(x.c)}</b><br><span class="tell">${esc(x.ftell || '')}</span>${x.tld.length ? `<p class="sub">Domain ending: ${tldList(x)}</p>` : ''}`;
-  const oldFlagReveal = x => `<b>${esc(x.n)}</b> · flag in use ${x.f}–${x.t}<br><span class="tell">${esc(x.tell)}</span>
-    <p class="sub">In a photo this flag means ${x.f < MIN_YEAR ? `${x.t} or earlier` : `${x.f}–${x.t}`}.</p>${why(Math.max(x.f, MIN_YEAR), x.t, ['events', 'photo'], { closed: true, sum: 'Its time:' })}`;
+  const tldList = x => x.tld.map(d => `<code>${esc(d)}</code>`).join(' ');
+  const countryReveal = x => `<b>${esc(CN(x.c))}</b> · ${tldList(x)}<br>${x.dtell ? `<span class="tell">${esc(x.dtell)}</span><br>` : ''}<span class="sub">${t('Flag')}: ${esc(x.ftell || '')}</span>`;
+  const flagReveal = x => `<b>${esc(CN(x.c))}</b><br><span class="tell">${esc(x.ftell || '')}</span>${x.tld.length ? `<p class="sub">${t('Domain ending')}: ${tldList(x)}</p>` : ''}`;
+  const oldFlagReveal = x => `<b>${esc(nm(x))}</b> · ${t('flag in use')} ${x.f}–${x.t}<br><span class="tell">${esc(x.tell)}</span>
+    <p class="sub">${t('In a photo this flag means {r}.', { r: x.f < MIN_YEAR ? t('{y} or earlier', { y: x.t }) : `${x.f}–${x.t}` })}</p>${why(Math.max(x.f, MIN_YEAR), x.t, ['events', 'photo'], { closed: true, sum: t('Its time:') })}`;
   // Three other countries for a 4-choice question: same region first, never one that shares the shown ending.
   function otherCountries(rng, x, list, ok = () => true) {
     let others = list.filter(o => o !== x && o.g === x.g && ok(o));
@@ -627,7 +647,7 @@
     return out;
   }
   // Full rounds only play checked photos (data/checked.json, grown with tools/round_pics.py). A focus shows up once it fills a game.
-  const roundKey = img => 'round:' + (img.link || img.file || img.src);
+  const roundKey = img => 'round:' + idOf(img);
   const ROUND_FILTERS = DEC_FILTERS.concat(ROUND_REGIONS.map(g => ({ id: 'g:' + g, label: `Whole century: ${g} only` }))).filter(({ id }) => {
     const ys = yearSpan(id);
     return id === 'all' || (checked.round || []).filter(x => id.startsWith('g:') ? x.pl.g === id.slice(2) : x.y >= ys[0] && x.y <= ys[ys.length - 1]).length >= 5;
@@ -637,11 +657,11 @@
   function roundQ(y, img, pl, filter) {
     const exact = img.lat != null;
     const truth = exact ? { lat: img.lat, lon: img.lon, r: 0 } : { lat: pl.lat, lon: pl.lon, r: pl.r };
-    const reveal = `<b>${y}</b> · ${esc(pl.n)}${exact ? ' <small>(📍 where the photo was taken)</small>' : ` <small>(no exact spot on file: a pin within ${pl.r.toLocaleString('en')} km of the centre counts as spot on)</small>`}
+    const reveal = `<b>${y}</b> · ${esc(PN(pl.n))} <small>(${exact ? t('📍 where the photo was taken') : t('no exact spot on file: a pin within {n} km of the centre counts as spot on', { n: pl.r.toLocaleString(I.locale) })})</small>
       ${picDesc(img) ? `<p class="thispic"><b>${t('This picture:')}</b> ${esc(picDesc(img))}</p>` : ''}
-      <p class="sub">Scored like TimeGuessr: the year is worth 5,000 (about 4,500 at 4 years off, 2,500 at 12, 1,000 at 24) and the place 5,000 (about 4,600 at 100 km, 3,000 at 1,000 km, 1,750 at 2,000 km).</p>
+      <p class="sub">${t('Scored like TimeGuessr: the year is worth 5,000 (about 4,500 at 4 years off, 2,500 at 12, 1,000 at 24) and the place 5,000 (about 4,600 at 100 km, 3,000 at 1,000 km, 1,750 at 2,000 km).')}</p>
       ${why(y, y, ['photo', 'people', 'street', 'cars', 'tech', 'build'])}`;
-    return Object.assign({ key: roundKey(img), label: `${y} · ${pl.n}`, media: figure(img, 'a photo'), img, prompt: 'When and where was this photo taken?', kind: 'full',
+    return Object.assign({ key: roundKey(img), label: `${y} · ${PN(pl.n)}`, media: figure(img, 'a photo'), img, prompt: 'When and where was this photo taken?', kind: 'full',
       f: y, t: y, place: pl.n, lat: truth.lat, lon: truth.lon, r: truth.r, reveal,
       photo: { m: 'round', y, pl: { n: pl.n, lat: pl.lat, lon: pl.lon, r: pl.r, g: pl.g }, img } }, sliderFor(filter));
   }
@@ -651,7 +671,7 @@
     const media = n === 1 ? figure(imgs[0], 'a photo')
       : `<div class="media quad">${imgs.map((im, i) => `<button class="qcell" type="button" data-q="${i}" style="--img:url(&quot;${esc(im.src)}&quot;)" aria-label="Open picture ${i + 1}"><img src="${esc(im.src)}" alt="" decoding="async"></button>`).join('')}</div>`;
     const list = imgs.map(im => `<li>${esc(picDesc(im) || im.desc || 'Untitled photo')}${im.place ? ` <small>(${esc(im.place)})</small>` : ''} <small>· ${esc(im.source || 'Wikimedia Commons')}</small></li>`).join('');
-    const reveal = `<b>${y}</b>${n > 1 ? ' · all four pictures' : ''}<ul class="timeline">${list}</ul>${why(y, y, ['photo', 'people', 'street', 'cars', 'tech'])}`;
+    const reveal = `<b>${y}</b>${n > 1 ? ' · ' + t('all four pictures') : ''}<ul class="timeline">${list}</ul>${why(y, y, ['photo', 'people', 'street', 'cars', 'tech'])}`;
     return Object.assign({ key: 'era:' + y, label: `${y}`, media, img: imgs[0], imgs, prompt: n === 1 ? 'Which year is this photo from?' : 'All four photos are from the same year. Which year?', kind: 'year', f: y, t: y, reveal,
       photo: { m: 'era', y, imgs } }, sliderFor(filter));
   }
@@ -675,7 +695,7 @@
     list.unshift(e); store.set(REVIEW, list.slice(0, REVIEW_MAX));
     return i >= 0 ? 0 : 1;
   }
-  const lastTime = e => !e.last ? '' : `<p class="lasttime">📌 Last time you said <b>${e.last.year}</b>${e.last.year === e.y ? '' : ` (${Math.abs(e.last.year - e.y)} off)`}${e.last.km != null ? `, ${fmtKm(e.last.km)} away` : ''}${e.miss > 1 ? ` · missed ${e.miss} times` : ''}.</p>`;
+  const lastTime = e => !e.last ? '' : `<p class="lasttime">${t('📌 Last time you said <b>{y}</b>', { y: e.last.year })}${e.last.year === e.y ? '' : t(' ({n} off)', { n: Math.abs(e.last.year - e.y) })}${e.last.km != null ? t(', {d} away', { d: fmtKm(e.last.km) }) : ''}${e.miss > 1 ? t(' · missed {n} times', { n: e.miss }) : ''}.</p>`;
 
   const MODES = {
     review: {
@@ -719,10 +739,9 @@
         const c = weightedPick(rng, pool, x => weight('cars:' + x.w) * checkedBoost('cars', x.w));
         const img = await checkedOr(rng, 'cars', c.w, () => itemPic(rng, c, 0.7));
         if (!img) return null;
-        const row = carRow(c.f);
-        const reveal = `<b>${esc(c.n)}</b> · built ${range(c.f, c.t)} · ${esc(c.r)}<br><span class="tell">${esc(c.tell)}</span>
-          ${why(c.f, c.f, ['cars', 'street'], { lead: row ? `<p class="thispic"><b>${esc(row[0])} car shapes:</b> ${esc(row[1])} <small>(e.g. ${esc(row[2])})</small></p>` : '' })}
-          <p class="sub">In a street photo this car means the picture is from ${c.f} or later; cars stay on the road for decades.</p>`;
+        const reveal = `<b>${esc(c.n)}</b> · ${t('built')} ${range(c.f, c.t)} · ${esc(c.r)}<br><span class="tell">${esc(c.tell)}</span>
+          ${why(c.f, c.f, ['cars', 'street'], { lead: carLead(c.f) })}
+          <p class="sub">${t('In a street photo this car means the picture is from {y} or later; cars stay on the road for decades.', { y: c.f })}</p>`;
         return { key: 'cars:' + c.w, label: c.n, media: figure(img, 'a car'), img, prompt: 'When was this model launched?', kind: 'year', f: c.f, t: c.f, reveal };
       }
     },
@@ -743,13 +762,12 @@
           const pool = await (this._pool || (this._pool = outfitPool()));
           if (!pool.length) { this._pool = null; return null; }
           const span = yearSpan(s.filter), sub = pool.filter(x => x.t >= span[0] && x.f <= span[span.length - 1]);
-          it = weightedPick(rng, sub.length ? sub : pool, x => weight('outfits:' + x.img.file));
+          it = weightedPick(rng, sub.length ? sub : pool, x => weight('outfits:' + idOf(x.img)));
           source = it.art.w;
         }
-        const row = outfitRow(Math.round((it.f + it.t) / 2));
-        const reveal = `<b>${it.f === it.t ? it.f : range(it.f, it.t)}</b> <small>(${esc(source)})</small>
-          ${why(it.f, it.t, ['people', 'photo'], { pic: picDesc(it.img), lead: row.length ? `<ul class="whylist"><li><b>👗 Women:</b> ${esc(row[1])}</li><li><b>🎩 Men:</b> ${esc(row[2])}</li><li><b>⚡ Quick tell:</b> ${esc(row[3])}</li></ul>` : '' })}`;
-        return Object.assign({ key: 'outfits:' + it.img.file, label: it.img.file.replace(/^File:/, ''), media: figure(it.img, 'historic fashion'), img: it.img, prompt: 'Which year is this outfit from?', kind: 'year', f: it.f, t: it.t, reveal }, sliderFor(s.filter));
+        const reveal = `<b>${it.f === it.t ? it.f : range(it.f, it.t)}</b> <small>(${esc(t(source))})</small>
+          ${why(it.f, it.t, ['people', 'photo'], { pic: picDesc(it.img), lead: outfitLead(Math.round((it.f + it.t) / 2)) })}`;
+        return Object.assign({ key: 'outfits:' + idOf(it.img), label: `${range(it.f, it.t)} · ${it.img.file ? normFile(it.img.file).replace(/\.\w+$/, '') : it.img.desc || t(source)}`, media: figure(it.img, 'historic fashion'), img: it.img, prompt: 'Which year is this outfit from?', kind: 'year', f: it.f, t: it.t, reveal }, sliderFor(s.filter));
       }
     },
     languages: {
@@ -760,14 +778,14 @@
         const type = !s.type || s.type === 'mix' ? (rng() < 0.6 ? 'lang' : 'type') : s.type;
         if (type === 'type') {
           const { l, texts } = langPick(rng, s, weight, 'lang:type:');
-          return { key: 'lang:type:' + l.id, label: `${l.n} (typed)`, media: signs(texts, rng), prompt: 'Which language is this? Type it', kind: 'text', lang: l, reveal: langReveal(l) };
+          return { key: 'lang:type:' + l.id, label: LN(l.n) + t(' (typed)'), media: signs(texts, rng), prompt: 'Which language is this? Type it', kind: 'text', lang: l, reveal: langReveal(l) };
         }
         const { l, texts } = langPick(rng, s, weight, 'lang:');
         const g = s.filter && s.filter !== 'all' ? s.filter : l.g[0];
         let others = shuffle(rng, langs.filter(x => x !== l && x.g.includes(g)));
         if (others.length < 3) others = others.concat(shuffle(rng, langs.filter(x => x !== l && !others.includes(x))));
         const opts = shuffle(rng, [l, ...others.slice(0, 3)]);
-        return { key: 'lang:' + l.id, label: l.n, media: signs(texts, rng), prompt: 'Which language is this?', kind: 'choice', options: opts.map(o => ({ id: o.id, label: o.n })), answer: l.id, reveal: langReveal(l) };
+        return { key: 'lang:' + l.id, label: LN(l.n), media: signs(texts, rng), prompt: 'Which language is this?', kind: 'choice', options: opts.map(o => ({ id: o.id, label: LN(o.n) })), answer: l.id, reveal: langReveal(l) };
       }
     },
     plates: {
@@ -783,12 +801,12 @@
         if (!img) return null;
         let others = shuffle(rng, plates.filter(x => x !== p && x.g === p.g));
         const opts = shuffle(rng, [p, ...others.slice(0, 3)]);
-        const reveal = `<b>${esc(p.c)}</b>${img.year ? ` · image year ${img.year}` : ''}<br><span class="tell">${t('Now:')} ${esc(p.now)}<br>${esc(p.tell)}</span>${img.desc ? `<br><span class="desc">${esc(img.desc)}</span>` : ''}`;
+        const reveal = `<b>${esc(CN(p.c))}</b>${img.year ? ` · ${t('image year')} ${img.year}` : ''}<br><span class="tell">${t('Now:')} ${esc(p.now)}<br>${esc(p.tell)}</span>${img.desc ? `<br><span class="desc">${esc(img.desc)}</span>` : ''}`;
         if (type === 'where') {
           const co = plateCountry(p);
-          return { key: kp + p.c, label: `${p.c} (where)`, media: figure(img, 'license plate'), img, prompt: 'Where is this plate from? Pin the country', kind: 'map', place: p.c, lat: co.cap[1], lon: co.cap[2], r: co.r, reveal };
+          return { key: kp + p.c, label: CN(p.c) + t(' (where)'), media: figure(img, 'license plate'), img, prompt: 'Where is this plate from? Pin the country', kind: 'map', place: p.c, lat: co.cap[1], lon: co.cap[2], r: co.r, reveal };
         }
-        return { key: 'plates:' + p.c, label: p.c, media: figure(img, 'license plate'), img, prompt: 'Which country is this plate from?', kind: 'choice', options: opts.map(o => ({ id: o.c, label: o.c })), answer: p.c, reveal };
+        return { key: 'plates:' + p.c, label: CN(p.c), media: figure(img, 'license plate'), img, prompt: 'Which country is this plate from?', kind: 'choice', options: opts.map(o => ({ id: o.c, label: CN(o.c) })), answer: p.c, reveal };
       }
     },
     landmarks: {
@@ -803,12 +821,12 @@
         const img = await checkedOr(rng, 'landmarks', l.w, () => itemPic(rng, l, 0.7));
         if (!img) return null;
         if (where) {
-          const reveal = `<b>${esc(l.n)}</b> · ${esc(l.city)} <small>(${esc(l.g)})</small><br><span class="tell">${esc(l.tell)}</span>
-            <p class="sub">Completed ${l.y}${l.gone ? `, destroyed ${l.gone}` : ''}. Once you know the place, the landmark also dates the photo: ${l.y} or later${l.gone ? ` and before ${l.gone}` : ''}.</p>`;
-          return { key: kp + l.w, label: `${l.n} (where)`, media: figure(img, 'a landmark'), img, prompt: 'Where is this?', kind: 'map', lat: l.lat, lon: l.lon, place: `${l.n}, ${l.city}`, reveal };
+          const reveal = `<b>${esc(l.n)}</b> · ${esc(PN(l.city))} <small>(${esc(t(l.g))})</small><br><span class="tell">${esc(l.tell)}</span>
+            <p class="sub">${t(l.gone ? 'Completed {y}, destroyed {g}. Once you know the place, the landmark also dates the photo: {y} or later and before {g}.' : 'Completed {y}. Once you know the place, the landmark also dates the photo: {y} or later.', { y: l.y, g: l.gone })}</p>`;
+          return { key: kp + l.w, label: l.n + t(' (where)'), media: figure(img, 'a landmark'), img, prompt: 'Where is this?', kind: 'map', lat: l.lat, lon: l.lon, place: `${l.n}, ${l.city}`, reveal };
         }
-        const reveal = `<b>${esc(l.n)}</b>, ${esc(l.city)} · completed ${l.y}${l.gone ? `, destroyed ${l.gone}` : ''}<br><span class="tell">${esc(l.tell)}</span>
-          <p class="sub">In a photo it sets the floor: the picture is from ${l.y} or later${l.gone ? ` and from before ${l.gone}` : ''}. Look out for cranes: a half-built tower dates the photo to the construction years.</p>
+        const reveal = `<b>${esc(l.n)}</b>, ${esc(PN(l.city))} · ${t(l.gone ? 'completed {y}, destroyed {g}' : 'completed {y}', { y: l.y, g: l.gone })}<br><span class="tell">${esc(l.tell)}</span>
+          <p class="sub">${t(l.gone ? 'In a photo it sets the floor: the picture is from {y} or later and from before {g}.' : 'In a photo it sets the floor: the picture is from {y} or later.', { y: l.y, g: l.gone })} ${t('Look out for cranes: a half-built tower dates the photo to the construction years.')}</p>
           ${why(l.y, l.y, ['build', 'events'], { closed: true })}`;
         return { key: 'landmarks:' + l.w, label: l.n, media: figure(img, 'a landmark'), img, prompt: 'When was this completed?', kind: 'year', f: l.y, t: l.y, reveal };
       }
@@ -831,7 +849,7 @@
           const b = weightedPick(rng, pool.filter(x => x.lat != null), x => weight('architecture:map:' + x.w) * checkedBoost('architecture', x.w));
           const img = b && await checkedOr(rng, 'architecture', b.w, () => itemPic(rng, b, 0.6, BUILD_BAD));
           if (!img) return null;
-          return { key: 'architecture:map:' + b.w, label: `${b.n} (where)`, media: figure(img, 'a building'), img, prompt: 'Where is this building?', kind: 'map', lat: b.lat, lon: b.lon, place: `${b.n}, ${b.city}`, reveal: buildExplain(b) };
+          return { key: 'architecture:map:' + b.w, label: b.n + t(' (where)'), media: figure(img, 'a building'), img, prompt: 'Where is this building?', kind: 'map', lat: b.lat, lon: b.lon, place: `${b.n}, ${b.city}`, reveal: buildExplain(b) };
         }
         return null;
       },
@@ -842,9 +860,9 @@
         const img = await checkedOr(rng, 'houses', h.id, async () => { const pics = await housePics(h); return pics.length ? pick(rng, pics) : null; });
         if (!img) return null;
         const noun = { House: 'houses', Apartments: 'buildings', Street: 'streets' }[h.k] || 'buildings';
-        const base = { key: 'houses:' + h.id, label: h.n, media: figure(img, 'an everyday building'), img, reveal: houseExplain(h, img) };
+        const base = { key: 'houses:' + h.id, label: nm(h), media: figure(img, 'an everyday building'), img, reveal: houseExplain(h, img) };
         const opts = shuffle(rng, [h.g, ...shuffle(rng, H.regions.filter(g => g !== h.g)).slice(0, 3)]);
-        return Object.assign(base, { key: 'houses:region:' + h.id, label: `${h.n} (where)`, prompt: `Where are ${noun} like this?`, kind: 'choice', options: opts.map(g => ({ id: g, label: g })), answer: h.g });
+        return Object.assign(base, { key: 'houses:region:' + h.id, label: nm(h) + t(' (where)'), prompt: `Where are ${noun} like this?`, kind: 'choice', options: opts.map(g => ({ id: g, label: t(g) })), answer: h.g });
       }
     },
     people: {
@@ -862,12 +880,12 @@
         const img = await checkedOr(rng, 'people', x.w, () => itemPic(rng, x, 0.55, PERSON_BAD));
         if (!img) return null;
         const span = personSpan(x);
-        const where = (x.places || [x.place]).map(pl => pl[0]).join(' or ');
-        const reveal = `<b>${esc(x.n)}</b> · ${esc(where)} · ${esc(x.k)}, ${span}<br><span class="tell">${esc(x.tell)}</span>
+        const where = (x.places || [x.place]).map(pl => PN(pl[0])).join(t(' or '));
+        const reveal = `<b>${esc(x.n)}</b> · ${esc(where)} · ${esc(t(x.k))}, ${span}<br><span class="tell">${esc(x.tell)}</span>
           ${picDesc(img) ? `<p class="thispic"><b>${t('This picture:')}</b> ${esc(picDesc(img))}</p>` : ''}
-          <p class="sub">A photo of them in public, or their portrait on a wall, usually means ${esc(span.replace('today', 'now'))} in ${esc(where)}.</p>
-          ${why(x.f, Math.min(x.t, NOW), ['people', 'events'], { closed: true, sum: 'Their time:' })}`;
-        const base = { key: kp + x.w, label: x.n + (type === 'who' ? '' : ` (${type})`), media: figure(img, 'a person'), img, reveal };
+          <p class="sub">${t('A photo of them in public, or their portrait on a wall, usually means {r} in {p}.', { r: esc(span), p: esc(where) })}</p>
+          ${why(x.f, Math.min(x.t, NOW), ['people', 'events'], { closed: true, sum: t('Their time:') })}`;
+        const base = { key: kp + x.w, label: x.n + (type === 'who' ? '' : t(` (${type})`)), media: figure(img, 'a person'), img, reveal };
         if (type === 'where') return Object.assign(base, { prompt: 'Which country did this person lead or come from?', kind: 'map', place: x.place[0], lat: x.place[1], lon: x.place[2], r: x.r, places: x.places });
         if (type === 'when') return Object.assign(base, { prompt: 'When was this person in power (or at their most famous)?', kind: 'year', f: x.f, t: Math.min(x.t, NOW), also: x.also });
         let others = people.filter(y => y !== x && Math.abs(y.f - x.f) <= 25);
@@ -891,13 +909,13 @@
         const ck = checkedFor('events', x.w), pics = ck.length ? ck : await eventPics(x);
         if (!pics.length) return null;
         const img = pics[Math.floor(which * pics.length)];
-        const base = { key: kp + x.w, label: x.n + (type === 'which' ? '' : ` (${type})`), media: figure(img, 'an event'), img, reveal: eventReveal(x, img) };
+        const base = { key: kp + x.w, label: nm(x) + (type === 'which' ? '' : t(` (${type})`)), media: figure(img, 'an event'), img, reveal: eventReveal(x, img) };
         if (type === 'where') return Object.assign(base, { prompt: 'Where did this happen? Pin it on the map', kind: 'map', place: x.place[0], lat: x.place[1], lon: x.place[2], r: x.r, places: x.places });
         if (type === 'year') return Object.assign(base, { prompt: 'When was this?', kind: 'year', f: img.year && img.year >= x.f && img.year <= x.t ? img.year : x.f, t: img.year && img.year >= x.f && img.year <= x.t ? img.year : x.t });
         // Wrong answers from around the same time, so the picture has to be recognised, not just dated.
         const near = others.filter(y => Math.abs(y.f - x.f) <= 12);
         const opts = shuffle(rng, [x, ...(near.length >= 3 ? near : others).slice(0, 3)]);
-        return Object.assign(base, { prompt: 'Which event is this?', kind: 'choice', options: opts.map(o => ({ id: o.w, label: `${o.n}` })), answer: x.w });
+        return Object.assign(base, { prompt: 'Which event is this?', kind: 'choice', options: opts.map(o => ({ id: o.w, label: nm(o) })), answer: x.w });
       }
     },
     tech: {
@@ -913,14 +931,14 @@
         const x = weightedPick(rng, pool, y => weight(kp + y.n) * checkedBoost('tech', y.n));
         const img = await checkedOr(rng, 'tech', x.n, () => photoOf(rng, x, 0));
         if (!img) return null;
-        const reveal = `<b>${esc(x.n)}</b> · first on sale ${x.f} · ${esc(x.k)}<br><span class="tell">${esc(x.tell)}</span>
-          ${why(x.f, x.f, ['tech', 'street'], { closed: true, sum: 'Its time:' })}`;
-        const base = { key: kp + x.n, label: x.n + (type === 'year' ? ' (year)' : ''), media: figure(img, 'a gadget'), img, reveal };
+        const reveal = `<b>${esc(nm(x))}</b> · ${t('first on sale')} ${x.f} · ${esc(t(x.k))}<br><span class="tell">${esc(x.tell)}</span>
+          ${why(x.f, x.f, ['tech', 'street'], { closed: true, sum: t('Its time:') })}`;
+        const base = { key: kp + x.n, label: nm(x) + (type === 'year' ? t(' (year)') : ''), media: figure(img, 'a gadget'), img, reveal };
         if (type === 'year') return Object.assign(base, { prompt: 'When did this first come out?', kind: 'year', f: x.f, t: x.f });
         let others = techs.filter(y => y !== x && y.k === x.k);
         if (others.length < 3) others = techs.filter(y => y !== x);
         const opts = shuffle(rng, [x, ...shuffle(rng, others).slice(0, 3)]);
-        return Object.assign(base, { prompt: 'What is this?', kind: 'choice', options: opts.map(o => ({ id: o.n, label: o.n })), answer: x.n });
+        return Object.assign(base, { prompt: 'What is this?', kind: 'choice', options: opts.map(o => ({ id: o.n, label: nm(o) })), answer: x.n });
       }
     },
     hair: {
@@ -938,16 +956,16 @@
         const ck = checkedFor('hair', x.n), pics = ck.length ? ck : await hairPics(x);
         if (!pics.length) return null;
         const img = pics[Math.floor(which * pics.length)];
-        const reveal = `<b>${esc(x.n)}</b> · in fashion ${hairSpan(x)} · ${esc(x.k)}<br><span class="tell">${esc(x.tell)}</span>
+        const reveal = `<b>${esc(nm(x))}</b> · ${t('in fashion')} ${hairSpan(x)} · ${esc(t(x.k))}<br><span class="tell">${esc(x.tell)}</span>
           ${datedPic(img)}
-          <p class="sub">People keep a haircut for years after it peaks, and older people keep the styles of their youth: date a photo by the newest hairstyle in it, on the youngest people.</p>
-          ${why(x.f, x.t == null ? NOW : x.t, ['people', 'photo'], { closed: true, sum: 'Its time:' })}`;
-        const base = { key: kp + x.n, label: x.n + (type === 'year' ? ' (year)' : ''), media: figure(img, 'a hairstyle'), img, reveal };
+          <p class="sub">${t('People keep a haircut for years after it peaks, and older people keep the styles of their youth: date a photo by the newest hairstyle in it, on the youngest people.')}</p>
+          ${why(x.f, x.t == null ? NOW : x.t, ['people', 'photo'], { closed: true, sum: t('Its time:') })}`;
+        const base = { key: kp + x.n, label: nm(x) + (type === 'year' ? t(' (year)') : ''), media: figure(img, 'a hairstyle'), img, reveal };
         if (type === 'year') return Object.assign(base, { prompt: 'When was this haircut in fashion?', kind: 'year', f: x.f, t: x.t == null ? NOW : x.t, also: x.also });
         let others = hairs.filter(y => y !== x && y.k === x.k);
         if (others.length < 3) others = hairs.filter(y => y !== x);
         const opts = shuffle(rng, [x, ...shuffle(rng, others).slice(0, 3)]);
-        return Object.assign(base, { prompt: 'What is this haircut called?', kind: 'choice', options: opts.map(o => ({ id: o.n, label: o.n })), answer: x.n });
+        return Object.assign(base, { prompt: 'What is this haircut called?', kind: 'choice', options: opts.map(o => ({ id: o.n, label: nm(o) })), answer: x.n });
       }
     },
     domains: {
@@ -963,14 +981,14 @@
         const reveal = countryReveal(x);
         if (type === 'tld') {
           const opts = shuffle(rng, [x, ...otherCountries(rng, x, domainCountries)]);
-          return { key: kp + x.c, label: `${x.c} (ending)`, media: `<div class="media yearcard"><span>Website ending for</span><b class="name">${esc(x.c)}</b></div>`,
-            prompt: `What is the domain ending of <em>${esc(x.c)}</em>?`, kind: 'choice', options: opts.map(o => ({ id: o.c, label: o.tld[0] })), answer: x.c, reveal };
+          return { key: kp + x.c, label: CN(x.c) + t(' (ending)'), media: `<div class="media yearcard"><span>${t('Website ending for')}</span><b class="name">${esc(CN(x.c))}</b></div>`,
+            prompt: `What is the domain ending of <em>${esc(CN(x.c))}</em>?`, kind: 'choice', options: opts.map(o => ({ id: o.c, label: o.tld[0] })), answer: x.c, reveal };
         }
         const tld = rng() < 0.6 || x.tld.length === 1 ? x.tld[0] : pick(rng, x.tld.slice(1));
-        const base = { key: kp + x.c, label: x.c + (type === 'where' ? ' (where)' : ''), media: domainSign(rng, tld), reveal };
+        const base = { key: kp + x.c, label: CN(x.c) + (type === 'where' ? t(' (where)') : ''), media: domainSign(rng, tld), reveal };
         if (type === 'where') return Object.assign(base, { prompt: 'Which country is this website from? Pin it on the map', kind: 'map', place: x.c, lat: x.cap[1], lon: x.cap[2], r: x.r });
         const opts = shuffle(rng, [x, ...otherCountries(rng, x, domainCountries, o => !o.tld.includes(tld))]);
-        return Object.assign(base, { prompt: 'Which country does this web address point to?', kind: 'choice', options: opts.map(o => ({ id: o.c, label: o.c })), answer: x.c });
+        return Object.assign(base, { prompt: 'Which country does this web address point to?', kind: 'choice', options: opts.map(o => ({ id: o.c, label: CN(o.c) })), answer: x.c });
       }
     },
     flags: {
@@ -986,19 +1004,19 @@
         if (type === 'old' || type === 'oldwhich') {
           const x = weightedPick(rng, oldFlags, y => weight(kp + y.n));
           const img = flagImg(x.file);
-          const base = { key: kp + x.n, label: `${x.n} flag` + (type === 'old' ? ' (when)' : ''), media: flagMedia(img), img, reveal: oldFlagReveal(x) };
+          const base = { key: kp + x.n, label: t('{c} flag', { c: nm(x) }) + (type === 'old' ? t(' (when)') : ''), media: flagMedia(img), img, reveal: oldFlagReveal(x) };
           if (type === 'old') return Object.assign(base, { prompt: 'When was this flag in use?', kind: 'year', f: Math.max(x.f, MIN_YEAR), t: x.t });
           const opts = shuffle(rng, [x, ...shuffle(rng, oldFlags.filter(o => o !== x)).slice(0, 3)]);
-          return Object.assign(base, { prompt: 'Whose flag was this?', kind: 'choice', options: opts.map(o => ({ id: o.n, label: o.n })), answer: x.n });
+          return Object.assign(base, { prompt: 'Whose flag was this?', kind: 'choice', options: opts.map(o => ({ id: o.n, label: nm(o) })), answer: x.n });
         }
         // Romania and Chad fly practically the same flag, so neither can be pinned on the map from the picture ("twin").
         const pool = countries.filter(x => (!region || x.g === region) && !(type === 'where' && x.twin));
         const x = weightedPick(rng, pool, y => weight(kp + y.c));
         const img = flagImg(x.flag);
-        const base = { key: kp + x.c, label: `${x.c} flag` + (type === 'where' ? ' (where)' : ''), media: flagMedia(img), img, reveal: flagReveal(x) };
+        const base = { key: kp + x.c, label: t('{c} flag', { c: CN(x.c) }) + (type === 'where' ? t(' (where)') : ''), media: flagMedia(img), img, reveal: flagReveal(x) };
         if (type === 'where') return Object.assign(base, { prompt: 'Where is this flag flown? Pin the country', kind: 'map', place: x.c, lat: x.cap[1], lon: x.cap[2], r: x.r });
         const opts = shuffle(rng, [x, ...otherCountries(rng, x, countries, o => o.c !== x.twin)]);
-        return Object.assign(base, { prompt: 'Whose flag is this?', kind: 'choice', options: opts.map(o => ({ id: o.c, label: o.c })), answer: x.c });
+        return Object.assign(base, { prompt: 'Whose flag is this?', kind: 'choice', options: opts.map(o => ({ id: o.c, label: CN(o.c) })), answer: x.c });
       }
     },
     traffic: {
@@ -1018,12 +1036,12 @@
         if (live && gal.length < 3) gal = gal.concat((await Wiki.gallery(x.w)).filter(im => !TRAFFIC_BAD.test(im.file)));
         if (!gal.length) return null;
         const img = gal[Math.floor(which * gal.length)];
-        const reveal = `<b>${esc(x.c)}</b><br><span class="tell">${esc(x.tell)}</span>${picDesc(img) ? `<p class="thispic"><b>${t('This picture:')}</b> ${esc(picDesc(img))}</p>` : ''}`;
-        const base = { key: kp + x.c, label: x.c + (type === 'where' ? ' (where)' : ''), media: figure(img, 'a road sign'), img, reveal };
+        const reveal = `<b>${esc(CN(x.c))}</b><br><span class="tell">${esc(x.tell)}</span>${picDesc(img) ? `<p class="thispic"><b>${t('This picture:')}</b> ${esc(picDesc(img))}</p>` : ''}`;
+        const base = { key: kp + x.c, label: CN(x.c) + (type === 'where' ? t(' (where)') : ''), media: figure(img, 'a road sign'), img, reveal };
         if (type === 'where') return Object.assign(base, { prompt: 'Which country is this road from? Pin it on the map', kind: 'map', place: x.c, lat: x.co.cap[1], lon: x.co.cap[2], r: x.co.r });
         const near = others.filter(y => y.co.g === x.co.g);
         const opts = shuffle(rng, [x, ...(near.length >= 3 ? near : others).slice(0, 3)]);
-        return Object.assign(base, { prompt: 'Which country is this from?', kind: 'choice', options: opts.map(o => ({ id: o.c, label: o.c })), answer: x.c });
+        return Object.assign(base, { prompt: 'Which country is this from?', kind: 'choice', options: opts.map(o => ({ id: o.c, label: CN(o.c) })), answer: x.c });
       }
     },
     era: {
@@ -1161,7 +1179,7 @@
     const ms = stats().modes[id];
     const pile = reviewList();
     // The missed-photos pile: each question type shows how many photos it holds, and starts on one that has some.
-    const types = !m.count ? m.types : m.types.map(t => ({ id: t.id, label: t.label.replace(/\)$/, ` · ${m.count({ type: t.id })} in the pile)`) }));
+    const types = !m.count ? m.types : m.types.map(t => ({ id: t.id, label: t.label.replace(/\)$/, I.t(' · {n} in the pile)', { n: m.count({ type: t.id }) })) }));
     if (m.count && !m.count({ type: last.type })) last.type = (m.types.find(t => m.count({ type: t.id })) || m.types[0]).id;
     // Radio tiles: "Main label (detail)" shows the detail as a second line.
     const seg = (name, key, list, cur, cls = '') => {
@@ -1227,7 +1245,7 @@
     const s = { type: m.types.some(t => t.id === q.get('type')) ? q.get('type') : m.types[0].id, filter: q.get('filter') || 'all' };
     if (m.count) { // the missed-photos pile: never more rounds than photos in it
       const c = m.count(s);
-      if (!c) { app.innerHTML = `<section class="panel narrow empty-state"><h2>${m.icon} ${t('Nothing to replay')}</h2><p class="sub">No ${s.type === 'era' ? 'Era mix' : 'Full round'} photos in your pile right now. Photos you score badly on in ${s.type === 'era' ? 'Era mix' : 'Full round'} land here.</p><div class="row"><a class="btn primary" href="#/mode/${s.type === 'era' ? 'era' : 'round'}">Play ${s.type === 'era' ? 'Era mix' : 'a Full round'} ▶</a><a class="btn ghost" href="#/">Home</a></div></section>`; game = null; return; }
+      if (!c) { app.innerHTML = `<section class="panel narrow empty-state"><h2>${m.icon} ${t('Nothing to replay')}</h2><p class="sub">${t(s.type === 'era' ? 'No Era mix photos in your pile right now. Photos you score badly on in Era mix land here.' : 'No Full round photos in your pile right now. Photos you score badly on in Full round land here.')}</p><div class="row"><a class="btn primary" href="#/mode/${s.type === 'era' ? 'era' : 'round'}">${t(s.type === 'era' ? 'Play Era mix ▶' : 'Play a Full round ▶')}</a><a class="btn ghost" href="#/">${t('Home')}</a></div></section>`; game = null; return; }
       n = n ? Math.min(n, c) : c;
     }
     game = { id, m, n, seed, limit: Math.max(0, Math.floor(+q.get('t'))) || 0, rng: rngFrom(seed || Math.random()), s, round: 0, total: 0, log: [], token: Symbol(), max: m.maxFor ? m.maxFor(s) : m.max || 1000, added: 0, cleared: 0, made: 0 };
@@ -1246,7 +1264,7 @@
   function hud(g, q, clock = true) {
     return `<div class="hud" style="--h:${g.m.hue}">
       <a class="hud-mode" href="#/mode/${g.id}"><span class="ic">${g.m.icon}</span><span>${g.m.title}${q && q.sub ? `<small>${MODES[q.sub].title}</small>` : ''}</span></a>
-      ${g.seed ? `<span class="pill">challenge ${esc(g.seed)}</span>` : ''}
+      ${g.seed ? `<span class="pill">${t('challenge')} ${esc(g.seed)}</span>` : ''}
       <span class="hud-r">${!g.n && g.log.length ? `<button class="btn sm" type="button" data-finish>${t('Finish')}</button>` : ''}${g.limit && clock ? `<span class="clock" id="clock">⏱ ${g.limit}s</span>` : ''}<span id="score">${scoreHtml(g)}</span></span>
     </div>${pips(g)}${g.limit && clock ? `<div class="timebar"><i style="animation-duration:${g.limit}s"></i></div>` : ''}`;
   }
@@ -1380,7 +1398,7 @@
   const canHover = () => matchMedia('(hover: hover)').matches;
   // Suggestions under the "type the language" box (instead of the browser's own datalist): the closest names
   // first, arrow keys to move, Enter or a click to pick and guess.
-  const LANG_NAMES = () => [...new Set(langs.map(l => l.n).concat(['Spanish', 'Portuguese', 'Chinese']))].sort();
+  const LANG_NAMES = () => [...new Set(langs.map(l => l.n).concat(['Spanish', 'Portuguese', 'Chinese']).map(LN))].sort((a, b) => a.localeCompare(b, I.locale));
   function langSuggest(inp, ul, pickIt) {
     const names = LANG_NAMES(); let items = [], cur = -1;
     const close = () => { ul.hidden = true; inp.setAttribute('aria-expanded', 'false'); cur = -1; };
@@ -1526,7 +1544,7 @@
       const near = val ? places.reduce((a, b) => km(val, a) <= km(val, b) ? a : b) : places[0];
       const d = val ? km(val, near) : null, r = q.r || 25;
       pts = val ? geoScore(d, r) : 0;
-      verdict = !val ? t('No pin dropped') : t(d <= r ? 'Spot on: <b>{d}</b> from {p}' : '<b>{d}</b> from {p}', { d: fmtKm(d), p: esc(near.n) });
+      verdict = !val ? t('No pin dropped') : t(d <= r ? 'Spot on: <b>{d}</b> from {p}' : '<b>{d}</b> from {p}', { d: fmtKm(d), p: esc(PN(near.n)) });
       showTruth(g, q, places, near);
     } else if (q.kind === 'full') {
       // TimeGuessr scoring: year (out of 5,000) + place (out of 5,000). Without exact coordinates the whole
@@ -1584,10 +1602,10 @@
     // Draw the answer on the same copy of the world as the pin, so the line takes the short way round.
     const gl = g.pinM ? g.pinM.getLatLng().lng : near.lon;
     const wrap = lon => { while (lon - gl > 180) lon -= 360; while (gl - lon > 180) lon += 360; return lon; };
-    places.filter(x => x !== near).forEach(x => L.circleMarker([x.lat, wrap(x.lon)], { radius: 6, color: '#fff', weight: 2, fillColor: '#2f9e5b', fillOpacity: 1 }).addTo(map).bindTooltip(esc(x.n)));
+    places.filter(x => x !== near).forEach(x => L.circleMarker([x.lat, wrap(x.lon)], { radius: 6, color: '#fff', weight: 2, fillColor: '#2f9e5b', fillOpacity: 1 }).addTo(map).bindTooltip(esc(PN(x.n))));
     const tl = wrap(near.lon);
     L.marker([near.lat, tl], { icon: pinIcon('truth'), keyboard: false }).addTo(map)
-      .bindTooltip(esc(q.places ? near.n : q.place), { permanent: true, direction: 'top', offset: [0, -30], className: 'pintip' });
+      .bindTooltip(esc(PN(q.places ? near.n : q.place)), { permanent: true, direction: 'top', offset: [0, -30], className: 'pintip' });
     if (g.pinM) {
       L.polyline([g.pinM.getLatLng(), [near.lat, tl]], { color: '#1d1a16', weight: 3, dashArray: '2 8', lineCap: 'round' }).addTo(map);
       map.flyToBounds(L.latLngBounds([g.pinM.getLatLng(), [near.lat, tl]]).pad(0.35), { maxZoom: 11, duration: 0.8 });
@@ -1715,27 +1733,27 @@
   const localCard = (pic, inner, fn) => `<div class="card pic" tabindex="0" data-lb="${lb(() => Object.assign({ file: pic.file }, fn()))}"><img src="${esc(pic.src)}" data-full="${esc(fileThumb(pic.file, 1280))}" data-big="${esc(fileThumb(pic.file, 1280))}" alt="" loading="lazy" decoding="async">${inner}</div>`;
   const leadCard = (w, inner, fn, cat) => Wiki.localLead(w, cat) ? localCard(Wiki.localLead(w, cat), inner, fn) : `<div class="card pic" data-w="${esc(w || '')}"${cat ? ` data-cat="${esc(cat)}"` : ''} data-lb="${lb(fn)}" tabindex="0"><div class="ph"></div>${inner}</div>`;
   // A device of the Tech mode, in its learn gallery and on the Technology cheat sheet.
-  const techCard = x => leadCard(x.nolead ? '' : x.w, `<div class="cap"><b>${esc(x.n)}</b><span>${x.f}</span><em>${esc(x.tell)}</em></div>`,
-    () => ({ title: `${esc(x.n)} <small>${x.f}</small>`, body: `<p class="tell">${esc(x.tell)}</p>${why(x.f, x.f, ['tech', 'street'], { sum: 'Its time:' })}` }), x.nolead ? catsOf(x)[0] : '');
+  const techCard = x => leadCard(x.nolead ? '' : x.w, `<div class="cap"><b>${esc(nm(x))}</b><span>${x.f}</span><em>${esc(x.tell)}</em></div>`,
+    () => ({ title: `${esc(nm(x))} <small>${x.f}</small>`, body: `<p class="tell">${esc(x.tell)}</p>${why(x.f, x.f, ['tech', 'street'], { sum: t('Its time:') })}` }), x.nolead ? catsOf(x)[0] : '');
   const loadLeads = () => $$('.pic[data-w]').forEach(el => lazy(el, async () => {
     let img = el.dataset.w ? await Wiki.lead(el.dataset.w) : null;
     if (!img && el.dataset.cat) img = (await Wiki.category(el.dataset.cat, { pages: 1 }))[0] || null;
-    el.querySelector('.ph').outerHTML = img ? `<img src="${esc(thumb(img.src, 330))}" data-full="${esc(img.src)}" alt="" loading="lazy" decoding="async">` : '<div class="ph none">no image</div>'; if (img) el.dataset.file = img.file;
+    el.querySelector('.ph').outerHTML = img ? `<img src="${esc(thumb(img.src, 330))}" data-full="${esc(img.src)}" alt="" loading="lazy" decoding="async">` : `<div class="ph none">${t('no image')}</div>`; if (img) el.dataset.file = img.file;
   }));
   // Grid of Commons pictures with a "show all" button; body(img) gives the lightbox explanation.
   function picGrid(el, list, cap, body, first = 12) {
     const card = img => `<div class="card pic" tabindex="0" data-lb="${lb(() => Object.assign({ file: img.file, by: img }, body(img)))}"><img src="${esc(thumb(img.src, 330))}" data-full="${esc(img.src)}" alt="" loading="lazy" decoding="async"><div class="cap">${cap(img)}</div></div>`;
-    if (!list.length) { el.innerHTML = '<p class="sub">No pictures found (Wikimedia may be busy; try again later).</p>'; return; }
-    el.innerHTML = list.slice(0, first).map(card).join('') + (list.length > first ? `<button class="btn sm ghost more">Show all ${list.length} ▾</button>` : '');
+    if (!list.length) { el.innerHTML = `<p class="sub">${t('No pictures found (Wikimedia may be busy; try again later).')}</p>`; return; }
+    el.innerHTML = list.slice(0, first).map(card).join('') + (list.length > first ? `<button class="btn sm ghost more">${t('Show all {n} ▾', { n: list.length })}</button>` : '');
     const more = $('.more', el); if (more) more.onclick = () => { more.remove(); el.insertAdjacentHTML('beforeend', list.slice(first).map(card).join('')); };
   }
   // Year-by-year learn page for outfits / photos: each year is its own lazily loaded Commons category.
   function yearLearn(id, title, about, decadeNote, fields) {
     const decs = eras.filter(e => e.d <= NOW - 1);
-    app.innerHTML = `<section>${learnHead(id, title, `<p class="sub">${esc(about)} Every picture below is filed under its exact year on Wikimedia Commons. Click one for the explanation.</p>`)}
-      <div class="chips">${decs.map(e => `<a class="chip" href="#dec${e.d}" data-jump="dec${e.d}">${e.d}s</a>`).join('')}</div>
-      ${decs.map(e => `<h2 id="dec${e.d}" class="dechead">${e.d}s</h2>${decadeNote(e)}
-        ${yearSpan('d' + e.d).map(y => `<h3 class="yearhead">${y}</h3><div class="grid gallery small" data-year="${y}"><div class="loading">Loading ${y}…</div></div>`).join('')}`).join('')}</section>`;
+    app.innerHTML = `<section>${learnHead(id, title, `<p class="sub">${esc(about)} ${t('Every picture below is filed under its exact year on Wikimedia Commons. Click one for the explanation.')}</p>`)}
+      <div class="chips">${decs.map(e => `<a class="chip" href="#dec${e.d}" data-jump="dec${e.d}">${decS(e.d)}</a>`).join('')}</div>
+      ${decs.map(e => `<h2 id="dec${e.d}" class="dechead">${decS(e.d)}</h2>${decadeNote(e)}
+        ${yearSpan('d' + e.d).map(y => `<h3 class="yearhead">${y}</h3><div class="grid gallery small" data-year="${y}"><div class="loading">${t('Loading {y}…', { y })}</div></div>`).join('')}`).join('')}</section>`;
     $$('[data-jump]').forEach(a => a.onclick = ev => { ev.preventDefault(); document.getElementById(a.dataset.jump).scrollIntoView({ behavior: 'smooth' }); });
     $$('[data-year]').forEach(el => lazy(el, async () => {
       const y = +el.dataset.year, own = (checked[id] || []).filter(x => x.f === y && x.t === y && !Wiki.blocked(x.img)).map(x => x.img);
@@ -1746,7 +1764,7 @@
   }
   // Overview map on the landmark / architecture learn pages.
   let learnMap = null;
-  const placeMap = () => hasMap() ? `<div class="learnmap"><div id="lmap"></div><p class="sub small">Every place in this mode. Tap a dot for its name.</p></div>` : '';
+  const placeMap = () => hasMap() ? `<div class="learnmap"><div id="lmap"></div><p class="sub small">${t('Every place in this mode. Tap a dot for its name.')}</p></div>` : '';
   function fillPlaceMap(list) {
     const el = $('#lmap'); if (!el || !hasMap()) return;
     const map = learnMap = newMap(el, { scrollWheelZoom: false });
@@ -1754,107 +1772,107 @@
       .bindPopup(`<b>${esc(x.n)}</b><br>${esc(x.sub)}`));
     if (list.length) map.fitBounds(L.latLngBounds(list.map(x => [x.lat, x.lon])).pad(0.08));
   }
-  const archTabs = on => `<div class="tabs">${[['architecture', '🏛️ Famous buildings & styles'], ['houses', '🏠 Everyday homes, apartments & streets']].map(([k, l]) => `<a class="tab${k === on ? ' on' : ''}" href="#/learn/${k}">${l}</a>`).join('')}</div>`;
+  const archTabs = on => `<div class="tabs">${[['architecture', '🏛️ Famous buildings & styles'], ['houses', '🏠 Everyday homes, apartments & streets']].map(([k, l]) => `<a class="tab${k === on ? ' on' : ''}" href="#/learn/${k}">${t(l)}</a>`).join('')}</div>`;
   function learnHead(id, title, extra = '') { return `<div class="crumb"><a href="#/">${t('Train')}</a> / <a href="#/mode/${id}">${MODES[id].title}</a> / ${t('Learn gallery')}</div><p class="eyebrow">${t('Learn gallery')}</p><h1>${MODES[id].icon} ${title}</h1>${extra}`; }
 
   function viewLearn(id) {
     setNav('home'); LB = [];
-    const head = (t, extra = '') => learnHead(id, t, extra);
+    const head = (title, extra = '') => learnHead(id, title, extra);
     if (id === 'cars') {
       const decs = [...new Set(cars.map(c => decade(c.f)))].sort((a, b) => a - b);
-      app.innerHTML = `<section>${head('Car gallery', `<p class="sub">Sorted by launch year. Hover/tap a card for the tell. ${D.cars.about}</p>`)}
-        <div class="chips">${decs.map(d => `<a class="chip" href="#dec${d}" onclick="document.getElementById('dec${d}').scrollIntoView({behavior:'smooth'});return false">${d}s</a>`).join('')}</div>
-        ${decs.map(d => `<h2 id="dec${d}" class="dechead">${d}s</h2><div class="grid gallery">${cars.filter(c => decade(c.f) === d).sort((a, b) => a.f - b.f).map(c => leadCard(c.nolead ? '' : c.w, `<div class="cap"><b>${esc(c.n)}</b><span>${range(c.f, c.t)} · ${esc(c.r)}</span><em>${esc(c.tell)}</em></div>`,
-          () => { const row = carRow(c.f); return { title: `${esc(c.n)} <small>${range(c.f, c.t)}</small>`, body: `<p class="tell">${esc(c.tell)}</p>${why(c.f, c.f, ['cars', 'street'], { lead: row ? `<p class="thispic"><b>${esc(row[0])} car shapes:</b> ${esc(row[1])}</p>` : '' })}` }; }, c.nolead ? catsOf(c)[0] : '')).join('')}</div>`).join('')}</section>`;
+      app.innerHTML = `<section>${head(t('Car gallery'), `<p class="sub">${t('Sorted by launch year. Hover or tap a card for the tell.')} ${esc(D.cars.about)}</p>`)}
+        <div class="chips">${decs.map(d => `<a class="chip" href="#dec${d}" onclick="document.getElementById('dec${d}').scrollIntoView({behavior:'smooth'});return false">${decS(d)}</a>`).join('')}</div>
+        ${decs.map(d => `<h2 id="dec${d}" class="dechead">${decS(d)}</h2><div class="grid gallery">${cars.filter(c => decade(c.f) === d).sort((a, b) => a.f - b.f).map(c => leadCard(c.nolead ? '' : c.w, `<div class="cap"><b>${esc(c.n)}</b><span>${range(c.f, c.t)} · ${esc(c.r)}</span><em>${esc(c.tell)}</em></div>`,
+          () => { return { title: `${esc(c.n)} <small>${range(c.f, c.t)}</small>`, body: `<p class="tell">${esc(c.tell)}</p>${why(c.f, c.f, ['cars', 'street'], { lead: carLead(c.f) })}` }; }, c.nolead ? catsOf(c)[0] : '')).join('')}</div>`).join('')}</section>`;
       loadLeads();
     } else if (id === 'landmarks') {
-      app.innerHTML = `<section>${head('Landmarks', `<p class="sub">${esc(D.landmarks.about)}</p>`)}
+      app.innerHTML = `<section>${head(t('Landmarks'), `<p class="sub">${esc(D.landmarks.about)}</p>`)}
         ${placeMap()}
-        ${D.landmarks.regions.map(g => `<h2 class="dechead">${esc(g)}</h2><div class="grid gallery">${marks.filter(l => l.g === g).sort((a, b) => a.y - b.y).map(l => leadCard(l.w, `<div class="cap"><b>${esc(l.n)}</b><span>${markRange(l)} · ${esc(l.city)}</span><em>${esc(l.tell)}</em></div>`,
-          () => ({ title: `${esc(l.n)} <small>${markRange(l)}</small>`, body: `<p class="tell">${esc(l.tell)}</p><p class="sub">${esc(l.city)}. A photo showing it is from ${l.y} or later${l.gone ? ` and before ${l.gone}` : ''}.</p>${why(l.y, l.y, ['build', 'events'])}` }))).join('')}</div>`).join('')}</section>`;
-      loadLeads(); fillPlaceMap(marks.map(l => ({ lat: l.lat, lon: l.lon, n: l.n, sub: `${l.city} · ${markRange(l)}` })));
+        ${D.landmarks.regions.map(g => `<h2 class="dechead">${esc(t(g))}</h2><div class="grid gallery">${marks.filter(l => l.g === g).sort((a, b) => a.y - b.y).map(l => leadCard(l.w, `<div class="cap"><b>${esc(l.n)}</b><span>${markRange(l)} · ${esc(PN(l.city))}</span><em>${esc(l.tell)}</em></div>`,
+          () => ({ title: `${esc(l.n)} <small>${markRange(l)}</small>`, body: `<p class="tell">${esc(l.tell)}</p><p class="sub">${esc(PN(l.city))}. ${t(l.gone ? 'A photo showing it is from {y} or later and before {g}.' : 'A photo showing it is from {y} or later.', { y: l.y, g: l.gone })}</p>${why(l.y, l.y, ['build', 'events'])}` }))).join('')}</div>`).join('')}</section>`;
+      loadLeads(); fillPlaceMap(marks.map(l => ({ lat: l.lat, lon: l.lon, n: l.n, sub: `${PN(l.city)} · ${markRange(l)}` })));
     } else if (id === 'people') {
-      app.innerHTML = `<section>${head('People', `<p class="sub">${esc(PE.about)} Click any picture for the explanation.</p>`)}
-        <div class="chips">${PE.regions.map((g, i) => `<a class="chip" href="#pg${i}" data-jump="pg${i}">${esc(g)}</a>`).join('')}</div>
-        ${PE.regions.map((g, i) => `<h2 id="pg${i}" class="dechead">${esc(g)}</h2><div class="grid gallery">${people.filter(x => x.g === g).sort((a, b) => a.f - b.f).map(x => leadCard(x.w, `<div class="cap"><b>${esc(x.n)}</b><span>${personSpan(x)} · ${esc(x.place[0])}</span><em>${esc(x.tell)}</em></div>`,
-          () => ({ title: `${esc(x.n)} <small>${personSpan(x)}</small>`, body: `<p class="tell">${esc(x.tell)}</p><p class="sub">${esc(x.k)} · ${esc(x.place[0])}</p>${why(x.f, Math.min(x.t, NOW), ['people', 'events'], { sum: 'Their time:' })}` }))).join('')}</div>`).join('')}</section>`;
+      app.innerHTML = `<section>${head(t('People'), `<p class="sub">${esc(PE.about)} ${t('Click any picture for the explanation.')}</p>`)}
+        <div class="chips">${PE.regions.map((g, i) => `<a class="chip" href="#pg${i}" data-jump="pg${i}">${esc(t(g))}</a>`).join('')}</div>
+        ${PE.regions.map((g, i) => `<h2 id="pg${i}" class="dechead">${esc(t(g))}</h2><div class="grid gallery">${people.filter(x => x.g === g).sort((a, b) => a.f - b.f).map(x => leadCard(x.w, `<div class="cap"><b>${esc(x.n)}</b><span>${personSpan(x)} · ${esc(PN(x.place[0]))}</span><em>${esc(x.tell)}</em></div>`,
+          () => ({ title: `${esc(x.n)} <small>${personSpan(x)}</small>`, body: `<p class="tell">${esc(x.tell)}</p><p class="sub">${esc(t(x.k))} · ${esc(PN(x.place[0]))}</p>${why(x.f, Math.min(x.t, NOW), ['people', 'events'], { sum: t('Their time:') })}` }))).join('')}</div>`).join('')}</section>`;
       $$('[data-jump]').forEach(a => a.onclick = ev => { ev.preventDefault(); document.getElementById(a.dataset.jump).scrollIntoView({ behavior: 'smooth' }); });
       loadLeads();
     } else if (id === 'events') {
       const decs = [...new Set(events.map(x => decade(x.f)))].sort((a, b) => a - b);
-      app.innerHTML = `<section>${head('Events', `<p class="sub">${esc(EV.about)} Click any picture for the explanation.</p>`)}
-        <div class="chips">${decs.map(d => `<a class="chip" href="#ev${d}" data-jump="ev${d}">${d}s</a>`).join('')}</div>
-        ${decs.map(d => `<h2 id="ev${d}" class="dechead">${d}s</h2><div class="grid gallery">${events.filter(x => decade(x.f) === d).map(x => leadCard(x.w, `<div class="cap"><b>${esc(x.n)}</b><span>${evSpan(x)} · ${esc(evWhere(x))}</span><em>${esc(x.tell)}</em></div>`,
-          () => ({ title: `${esc(x.n)} <small>${evSpan(x)}</small>`, body: `<p class="tell">${esc(x.tell)}</p><p class="sub">${esc(x.k)} · ${esc(evWhere(x))}</p>${why(x.f, x.f, ['events', 'photo'], { sum: 'The world then:' })}` }), x.cats[0])).join('')}</div>`).join('')}</section>`;
+      app.innerHTML = `<section>${head(t('Events'), `<p class="sub">${esc(EV.about)} ${t('Click any picture for the explanation.')}</p>`)}
+        <div class="chips">${decs.map(d => `<a class="chip" href="#ev${d}" data-jump="ev${d}">${decS(d)}</a>`).join('')}</div>
+        ${decs.map(d => `<h2 id="ev${d}" class="dechead">${decS(d)}</h2><div class="grid gallery">${events.filter(x => decade(x.f) === d).map(x => leadCard(x.w, `<div class="cap"><b>${esc(nm(x))}</b><span>${evSpan(x)} · ${esc(evWhere(x))}</span><em>${esc(x.tell)}</em></div>`,
+          () => ({ title: `${esc(nm(x))} <small>${evSpan(x)}</small>`, body: `<p class="tell">${esc(x.tell)}</p><p class="sub">${esc(t(x.k))} · ${esc(evWhere(x))}</p>${why(x.f, x.f, ['events', 'photo'], { sum: t('The world then:') })}` }), x.cats[0])).join('')}</div>`).join('')}</section>`;
       $$('[data-jump]').forEach(a => a.onclick = ev => { ev.preventDefault(); document.getElementById(a.dataset.jump).scrollIntoView({ behavior: 'smooth' }); });
       loadLeads();
     } else if (id === 'tech') {
-      app.innerHTML = `<section>${head('Tech & gadgets', `<p class="sub">${esc(TE.about)} Click any picture for the explanation.</p>`)}
-        <div class="chips">${TE.kinds.map((k, i) => `<a class="chip" href="#tg${i}" data-jump="tg${i}">${esc(k)}</a>`).join('')}</div>
-        ${TE.kinds.map((k, i) => `<h2 id="tg${i}" class="dechead">${esc(k)}</h2><div class="grid gallery">${techs.filter(x => x.k === k).sort((a, b) => a.f - b.f).map(techCard).join('')}</div>`).join('')}</section>`;
+      app.innerHTML = `<section>${head(t('Tech & gadgets'), `<p class="sub">${esc(TE.about)} ${t('Click any picture for the explanation.')}</p>`)}
+        <div class="chips">${TE.kinds.map((k, i) => `<a class="chip" href="#tg${i}" data-jump="tg${i}">${esc(t(k))}</a>`).join('')}</div>
+        ${TE.kinds.map((k, i) => `<h2 id="tg${i}" class="dechead">${esc(t(k))}</h2><div class="grid gallery">${techs.filter(x => x.k === k).sort((a, b) => a.f - b.f).map(techCard).join('')}</div>`).join('')}</section>`;
       $$('[data-jump]').forEach(a => a.onclick = ev => { ev.preventDefault(); document.getElementById(a.dataset.jump).scrollIntoView({ behavior: 'smooth' }); });
       loadLeads();
     } else if (id === 'domains') {
-      app.innerHTML = `<section>${head('Domain endings', `<p class="sub">${esc(CO.about)}</p>`)}
-        <div class="chips">${CO.regions.map((g, i) => `<a class="chip" href="#dg${i}" data-jump="dg${i}">${esc(g)}</a>`).join('')}</div>
-        ${CO.regions.map((g, i) => `<h2 id="dg${i}" class="dechead">${esc(g)}</h2><div class="grid tldgrid">${domainCountries.filter(x => x.g === g).sort((a, b) => a.tld[0].localeCompare(b.tld[0])).map(x =>
-          `<div class="card tldcard"><b class="tld">${esc(x.tld[0])}</b><div><h3>${esc(x.c)}</h3>${x.tld.length > 1 ? `<p class="sub small">also ${x.tld.slice(1).map(esc).join(' · ')}</p>` : ''}${x.dtell ? `<p class="small">${esc(x.dtell)}</p>` : ''}</div></div>`).join('')}</div>`).join('')}</section>`;
+      app.innerHTML = `<section>${head(t('Domain endings'), `<p class="sub">${esc(CO.about)}</p>`)}
+        <div class="chips">${CO.regions.map((g, i) => `<a class="chip" href="#dg${i}" data-jump="dg${i}">${esc(t(g))}</a>`).join('')}</div>
+        ${CO.regions.map((g, i) => `<h2 id="dg${i}" class="dechead">${esc(t(g))}</h2><div class="grid tldgrid">${domainCountries.filter(x => x.g === g).sort((a, b) => a.tld[0].localeCompare(b.tld[0])).map(x =>
+          `<div class="card tldcard"><b class="tld">${esc(x.tld[0])}</b><div><h3>${esc(CN(x.c))}</h3>${x.tld.length > 1 ? `<p class="sub small">${t('also')} ${x.tld.slice(1).map(esc).join(' · ')}</p>` : ''}${x.dtell ? `<p class="small">${esc(x.dtell)}</p>` : ''}</div></div>`).join('')}</div>`).join('')}</section>`;
       $$('[data-jump]').forEach(a => a.onclick = ev => { ev.preventDefault(); document.getElementById(a.dataset.jump).scrollIntoView({ behavior: 'smooth' }); });
     } else if (id === 'flags') {
       const card = (img, title, sub, tell) => `<div class="card pic flagcard"><img src="${esc(img.src)}" alt="" loading="lazy" decoding="async"><div class="cap"><b>${esc(title)}</b>${sub ? `<span>${esc(sub)}</span>` : ''}<em>${esc(tell || '')}</em></div></div>`;
-      app.innerHTML = `<section>${head('Flags', `<p class="sub">${esc(D.flags.about)}</p>`)}
-        <div class="chips"><a class="chip" href="#fgold" data-jump="fgold">Old flags</a>${CO.regions.map((g, i) => `<a class="chip" href="#fg${i}" data-jump="fg${i}">${esc(g)}</a>`).join('')}</div>
-        <h2 id="fgold" class="dechead">Old flags that date a photo</h2><div class="grid gallery">${oldFlags.slice().sort((a, b) => a.t - b.t).map(x => card(flagImg(x.file, 330), x.n, `${x.f}–${x.t}`, x.tell)).join('')}</div>
-        ${CO.regions.map((g, i) => `<h2 id="fg${i}" class="dechead">${esc(g)}</h2><div class="grid gallery">${countries.filter(x => x.g === g).map(x => card(flagImg(x.flag, 330), x.c, x.tld[0] || '', x.ftell)).join('')}</div>`).join('')}</section>`;
+      app.innerHTML = `<section>${head(t('Flags'), `<p class="sub">${esc(D.flags.about)}</p>`)}
+        <div class="chips"><a class="chip" href="#fgold" data-jump="fgold">${t('Old flags')}</a>${CO.regions.map((g, i) => `<a class="chip" href="#fg${i}" data-jump="fg${i}">${esc(t(g))}</a>`).join('')}</div>
+        <h2 id="fgold" class="dechead">${t('Old flags that date a photo')}</h2><div class="grid gallery">${oldFlags.slice().sort((a, b) => a.t - b.t).map(x => card(flagImg(x.file, 330), nm(x), `${x.f}–${x.t}`, x.tell)).join('')}</div>
+        ${CO.regions.map((g, i) => `<h2 id="fg${i}" class="dechead">${esc(t(g))}</h2><div class="grid gallery">${countries.filter(x => x.g === g).map(x => card(flagImg(x.flag, 330), CN(x.c), x.tld[0] || '', x.ftell)).join('')}</div>`).join('')}</section>`;
       $$('[data-jump]').forEach(a => a.onclick = ev => { ev.preventDefault(); document.getElementById(a.dataset.jump).scrollIntoView({ behavior: 'smooth' }); });
     } else if (id === 'hair') {
       const card = (x, i) => {
-        const cap = `<div class="cap"><b>${esc(x.n)}</b><span>${hairSpan(x)}</span><em>${esc(x.tell)}</em></div>`, info = () => ({ title: `${esc(x.n)} <small>${hairSpan(x)}</small>`, body: `<p class="tell">${esc(x.tell)}</p>${why(x.f, x.t == null ? NOW : x.t, ['people', 'photo'], { sum: 'Its time:' })}` });
+        const cap = `<div class="cap"><b>${esc(nm(x))}</b><span>${hairSpan(x)}</span><em>${esc(x.tell)}</em></div>`, info = () => ({ title: `${esc(nm(x))} <small>${hairSpan(x)}</small>`, body: `<p class="tell">${esc(x.tell)}</p>${why(x.f, x.t == null ? NOW : x.t, ['people', 'photo'], { sum: t('Its time:') })}` });
         const pic = Wiki.localLead('hair:' + x.n) || Wiki.localLead(((x.leads || []).slice(-1)[0] || [])[0]); // the last lead is the one hairPics puts first
         return pic ? localCard(pic, cap, info) : `<div class="card pic" data-hair="${i}" data-lb="${lb(info)}" tabindex="0"><div class="ph"></div>${cap}</div>`;
       };
-      app.innerHTML = `<section>${head('Haircuts', `<p class="sub">${esc(HA.about)} Click any picture for the explanation.</p>`)}
-        <div class="chips">${HA.kinds.map((k, i) => `<a class="chip" href="#hk${i}" data-jump="hk${i}">${esc(k)}</a>`).join('')}</div>
-        ${HA.kinds.map((k, i) => `<h2 id="hk${i}" class="dechead">${esc(k)}</h2><div class="grid gallery">${hairs.map((x, j) => [x, j]).filter(([x]) => x.k === k).sort((a, b) => a[0].f - b[0].f).map(([x, j]) => card(x, j)).join('')}</div>`).join('')}</section>`;
+      app.innerHTML = `<section>${head(t('Haircuts'), `<p class="sub">${esc(HA.about)} ${t('Click any picture for the explanation.')}</p>`)}
+        <div class="chips">${HA.kinds.map((k, i) => `<a class="chip" href="#hk${i}" data-jump="hk${i}">${esc(t(k))}</a>`).join('')}</div>
+        ${HA.kinds.map((k, i) => `<h2 id="hk${i}" class="dechead">${esc(t(k))}</h2><div class="grid gallery">${hairs.map((x, j) => [x, j]).filter(([x]) => x.k === k).sort((a, b) => a[0].f - b[0].f).map(([x, j]) => card(x, j)).join('')}</div>`).join('')}</section>`;
       $$('[data-jump]').forEach(a => a.onclick = ev => { ev.preventDefault(); document.getElementById(a.dataset.jump).scrollIntoView({ behavior: 'smooth' }); });
       $$('[data-hair]').forEach(el => lazy(el, async () => {
         const img = (await hairPics(hairs[+el.dataset.hair]))[0];
-        el.querySelector('.ph').outerHTML = img ? `<img src="${esc(thumb(img.src, 330))}" data-full="${esc(img.src)}" alt="" loading="lazy" decoding="async">` : '<div class="ph none">no image</div>';
+        el.querySelector('.ph').outerHTML = img ? `<img src="${esc(thumb(img.src, 330))}" data-full="${esc(img.src)}" alt="" loading="lazy" decoding="async">` : `<div class="ph none">${t('no image')}</div>`;
       }));
     } else if (id === 'outfits') {
-      yearLearn('outfits', 'Fashion year by year', D.outfits.about, e => { const row = outfitRow(e.d); return row.length ? `<p class="tell"><b>👗 Women:</b> ${esc(row[1])}<br><b>🎩 Men:</b> ${esc(row[2])}<br><b>⚡ Quick tell:</b> ${esc(row[3])}</p>` : `<p class="tell">${esc(e.people)}</p>`; }, ['people', 'photo']);
+      yearLearn('outfits', t('Fashion year by year'), D.outfits.about, e => outfitLead(e.d) || `<p class="tell">${esc(e.people)}</p>`, ['people', 'photo']);
     } else if (id === 'houses') {
-      app.innerHTML = `<section>${learnHead('architecture', 'Everyday buildings', `${archTabs('houses')}<p class="sub">${esc(H.about)} Click any picture for the explanation.</p>`)}
-        <div class="chips">${H.regions.map((g, i) => `<a class="chip" href="#hr${i}" data-jump="hr${i}">${esc(g)}</a>`).join('')}</div>
-        ${H.regions.map((g, i) => `<h2 id="hr${i}" class="dechead">${esc(g)}</h2>${houses.filter(h => h.g === g).sort((a, b) => a.f - b.f).map(h => `
-          <h3 class="yearhead">${KIND_ICON[h.k] || ''} ${esc(h.n)} <small>${houseRange(h)}</small></h3>${houseBlock(h, false)}
-          <div class="grid gallery small" data-house="${h.id}"><div class="loading">Loading…</div></div>`).join('')}`).join('')}</section>`;
+      app.innerHTML = `<section>${learnHead('architecture', t('Everyday buildings'), `${archTabs('houses')}<p class="sub">${esc(H.about)} ${t('Click any picture for the explanation.')}</p>`)}
+        <div class="chips">${H.regions.map((g, i) => `<a class="chip" href="#hr${i}" data-jump="hr${i}">${esc(t(g))}</a>`).join('')}</div>
+        ${H.regions.map((g, i) => `<h2 id="hr${i}" class="dechead">${esc(t(g))}</h2>${houses.filter(h => h.g === g).sort((a, b) => a.f - b.f).map(h => `
+          <h3 class="yearhead">${KIND_ICON[h.k] || ''} ${esc(nm(h))} <small>${houseRange(h)}</small></h3>${houseBlock(h, false)}
+          <div class="grid gallery small" data-house="${h.id}"><div class="loading">${t('Loading…')}</div></div>`).join('')}`).join('')}</section>`;
       $$('[data-jump]').forEach(a => a.onclick = ev => { ev.preventDefault(); document.getElementById(a.dataset.jump).scrollIntoView({ behavior: 'smooth' }); });
       $$('[data-house]').forEach(el => lazy(el, async () => {
         const h = houses.find(x => x.id === el.dataset.house);
-        picGrid(el, withChecked(checkedFor('houses', h.id), await housePics(h)), img => `<em>${esc(img.desc || normFile(img.file))}</em>`, img => ({ title: `${esc(h.n)} <small>${houseRange(h)}</small>`, body: houseExplain(h, img) }), 8);
+        picGrid(el, withChecked(checkedFor('houses', h.id), await housePics(h)), img => `<em>${esc(img.desc || normFile(img.file))}</em>`, img => ({ title: `${esc(nm(h))} <small>${houseRange(h)}</small>`, body: houseExplain(h, img) }), 8);
       }));
     } else if (id === 'architecture') {
-      app.innerHTML = `<section>${head('Famous buildings by style', `${archTabs('architecture')}<p class="sub">${esc(A.about)} Click any picture for the explanation.</p>`)}
+      app.innerHTML = `<section>${head(t('Famous buildings by style'), `${archTabs('architecture')}<p class="sub">${esc(A.about)} ${t('Click any picture for the explanation.')}</p>`)}
         ${placeMap()}
-        <div class="chips">${styles.map(st => `<a class="chip" href="#st-${st.id}" data-jump="st-${st.id}">${esc(st.n)}</a>`).join('')}</div>
-        ${styles.map(st => `<h2 id="st-${st.id}" class="dechead">${esc(st.n)} <small>${styleRange(st)}</small></h2>${styleBlock(st)}
-          <div class="grid gallery">${builds.filter(b => b.s === st.id).sort((a, b) => a.y - b.y).map(b => leadCard(b.w, `<div class="cap"><b>${esc(b.n)}</b><span>${buildRange(b)} · ${esc(b.city)}</span><em>${esc(b.tell)}</em></div>`,
+        <div class="chips">${styles.map(st => `<a class="chip" href="#st-${st.id}" data-jump="st-${st.id}">${esc(t(st.n))}</a>`).join('')}</div>
+        ${styles.map(st => `<h2 id="st-${st.id}" class="dechead">${esc(t(st.n))} <small>${styleRange(st)}</small></h2>${styleBlock(st)}
+          <div class="grid gallery">${builds.filter(b => b.s === st.id).sort((a, b) => a.y - b.y).map(b => leadCard(b.w, `<div class="cap"><b>${esc(b.n)}</b><span>${buildRange(b)} · ${esc(PN(b.city))}</span><em>${esc(b.tell)}</em></div>`,
             () => ({ title: `${esc(b.n)} <small>${buildRange(b)}</small>`, body: buildExplain(b) }))).join('')}</div>
-          ${st.cats.length ? `<h3 class="yearhead">More ${esc(st.n)} from Wikimedia Commons</h3><div class="grid gallery small" data-style="${st.id}"><div class="loading">Loading…</div></div>` : ''}`).join('')}</section>`;
+          ${st.cats.length ? `<h3 class="yearhead">${t('More {s} from Wikimedia Commons', { s: esc(t(st.n)) })}</h3><div class="grid gallery small" data-style="${st.id}"><div class="loading">${t('Loading…')}</div></div>` : ''}`).join('')}</section>`;
       $$('[data-jump]').forEach(a => a.onclick = ev => { ev.preventDefault(); document.getElementById(a.dataset.jump).scrollIntoView({ behavior: 'smooth' }); });
-      loadLeads(); fillPlaceMap(builds.filter(b => b.lat != null).map(b => ({ lat: b.lat, lon: b.lon, n: b.n, sub: `${b.city} · ${buildRange(b)} · ${styleById[b.s].n}` })));
+      loadLeads(); fillPlaceMap(builds.filter(b => b.lat != null).map(b => ({ lat: b.lat, lon: b.lon, n: b.n, sub: `${PN(b.city)} · ${buildRange(b)} · ${t(styleById[b.s].n)}` })));
       $$('[data-style]').forEach(el => lazy(el, async () => {
         const st = styleById[el.dataset.style];
-        picGrid(el, await styleImages(st), img => `<em>${esc(img.desc || img.file.replace(/^File:/, ''))}</em>`, img => ({ title: esc(st.n), body: `${picDesc(img) ? `<p class="thispic"><b>${t('This picture:')}</b> ${esc(picDesc(img))}</p>` : ''}${styleBlock(st)}` }));
+        picGrid(el, await styleImages(st), img => `<em>${esc(img.desc || img.file.replace(/^File:/, ''))}</em>`, img => ({ title: esc(t(st.n)), body: `${picDesc(img) ? `<p class="thispic"><b>${t('This picture:')}</b> ${esc(picDesc(img))}</p>` : ''}${styleBlock(st)}` }));
       }));
     } else if (id === 'traffic') {
-      app.innerHTML = `<section>${head('Road signs & traffic by country', `<p class="sub">${esc(I.pick(D.traffic.about))}</p>`)}
+      app.innerHTML = `<section>${head(t('Road signs & traffic by country'), `<p class="sub">${esc(I.pick(D.traffic.about))}</p>`)}
         ${CO.regions.map(g => `<h2 class="dechead">${esc(t(g))}</h2><div class="grid plates">${traffic.filter(x => x.co && x.co.g === g).map(x => { const pics = checkedFor('traffic', x.c);
           return `<div class="card plate"><h3>${esc(I.countryName(x.c))}</h3><p class="tell">${esc(x.tell)}</p>${pics.length ? `<div class="strip">${pics.map(img => `<a href="${esc(Wiki.fileUrl(img.file))}" data-lb="${lb(() => ({ src: thumb(img.src, 960), title: esc(I.countryName(x.c)), body: `<p class="tell">${esc(x.tell)}</p>`, file: img.file }))}"><img src="${esc(thumb(img.src, 330))}" data-full="${esc(img.src)}" alt="" loading="lazy"></a>`).join('')}</div>` : ''}</div>`; }).join('')}</div>`).join('')}</section>`;
     } else if (id === 'plates') {
-      app.innerHTML = `<section>${head('Plates by country', `<p class="sub">${D.plates.about}</p>`)}
-        ${plateGroups.map(gr => `<h2 class="dechead">${esc(gr)}</h2><div class="grid plates">${plates.filter(p => p.g === gr).map(p => `<div class="card plate" data-w="${esc(p.w)}" data-c="${esc(p.c)}"><h3>${esc(p.c)}</h3><p class="now">${esc(p.now)}</p><p class="tell">${esc(p.tell)}</p><div class="strip"><div class="loading">…</div></div></div>`).join('')}</div>`).join('')}</section>`;
+      app.innerHTML = `<section>${head(t('Plates by country'), `<p class="sub">${esc(D.plates.about)}</p>`)}
+        ${plateGroups.map(gr => `<h2 class="dechead">${esc(t(gr))}</h2><div class="grid plates">${plates.filter(p => p.g === gr).map(p => `<div class="card plate" data-w="${esc(p.w)}" data-c="${esc(p.c)}"><h3>${esc(CN(p.c))}</h3><p class="now">${esc(p.now)}</p><p class="tell">${esc(p.tell)}</p><div class="strip"><div class="loading">…</div></div></div>`).join('')}</div>`).join('')}</section>`;
       // The checked pictures come first and show at once; the article's others follow when Wikipedia answers.
       $$('.plate[data-w]').forEach(el => lazy(el, async () => {
         const own = checkedFor('plates', el.dataset.c), strip = el.querySelector('.strip');
@@ -1864,8 +1882,8 @@
       }));
     } else if (id === 'languages') {
       const rng = rngFrom('learn');
-      app.innerHTML = `<section>${head('Languages & scripts', `<p class="sub">${D.languages.about}</p>`)}
-        ${Object.entries(D.languages.groups).map(([g, label]) => `<h2 class="dechead">${esc(label)}</h2><div class="grid langs">${langs.filter(l => l.g[0] === g).map(l => `<div class="card lang"><h3>${esc(l.n)} <small>${esc(l.script)}</small></h3>${signs(l.s.slice(0, 4), rng)}<p><b>Unique:</b> ${esc(l.uniq)}</p><p><b>Giveaways:</b> ${esc(l.words)}</p><p><b>${t('Don\'t confuse:')}</b> ${esc(l.vs)}</p></div>`).join('')}</div>`).join('')}</section>`;
+      app.innerHTML = `<section>${head(t('Languages & scripts'), `<p class="sub">${esc(D.languages.about)}</p>`)}
+        ${Object.entries(D.languages.groups).map(([g, label]) => `<h2 class="dechead">${esc(I.label(label))}</h2><div class="grid langs">${langs.filter(l => l.g[0] === g).map(l => `<div class="card lang"><h3>${esc(LN(l.n))} <small>${esc(t(l.script))}</small></h3>${signs(l.s.slice(0, 4), rng)}<p><b>${t('Unique:')}</b> ${esc(l.uniq)}</p><p><b>${t('Giveaways:')}</b> ${esc(l.words)}</p><p><b>${t('Don\'t confuse:')}</b> ${esc(l.vs)}</p></div>`).join('')}</div>`).join('')}</section>`;
     } else viewHome();
   }
 

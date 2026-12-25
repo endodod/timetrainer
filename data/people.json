@@ -1,6 +1,7 @@
 {
  "title": "People",
  "about": "A face in a photo can date it to a few years and pin the country: leaders on posters, portraits on walls, royals at events, stars on billboards. Years are when the person was in power or at their most famous; portraits and statues of them often stay up longer.",
+ "about_de": "Ein Gesicht auf einem Foto kann es auf wenige Jahre datieren und das Land verraten: Staatschefs auf Plakaten, Porträts an Wänden, Royals bei Anlässen, Stars auf Werbetafeln. Die Jahre zeigen, wann die Person an der Macht oder am berühmtesten war; Porträts und Statuen bleiben oft länger.",
  "kinds": ["Leader", "Royal", "Revolutionary", "Icon"],
  "regions": ["Europe", "North America", "Latin America", "Asia", "Middle East & Africa"],
  "items": [

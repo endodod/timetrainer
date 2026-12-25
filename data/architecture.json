@@ -1,6 +1,7 @@
 {
   "title": "Architecture",
   "about": "The style of the newest building in a picture is a floor for the year: a sleek all-glass office tower is hardly ever from before 1950, a Deconstructivist titanium blob can't be from 1980. Learn each style's tells and its time window, then date the building. Old styles survive in photos for a century, so look for the NEWEST building.",
+  "about_de": "Der Stil des neuesten Gebäudes im Bild ist die Untergrenze für das Jahr: Ein glatter Büroturm ganz aus Glas ist fast nie von vor 1950, ein dekonstruktivistisches Titangebilde kann nicht von 1980 sein. Lerne die Merkmale und den Zeitraum jedes Stils und datiere dann das Gebäude. Alte Stile stehen noch ein Jahrhundert später auf Fotos, also suche das NEUESTE Gebäude.",
   "eras": [
     {"id": "pre45", "label": "1900–1945 styles", "f": 1900, "t": 1945},
     {"id": "postwar", "label": "1945–1980 styles", "f": 1945, "t": 1980},

@@ -1,6 +1,7 @@
 {
  "title": "Tech & gadgets",
  "about": "A phone in someone's hand, a TV in a shop window, a camera round a tourist's neck or a QR code on a poster sets a hard 'not before' date for a photo. The year is when the device first went on sale (or first appeared in the street); most stay in use for a decade or more after that.",
+ "about_de": "Ein Handy in der Hand, ein Fernseher im Schaufenster, eine Kamera um den Hals eines Touristen oder ein QR-Code auf einem Plakat setzt ein festes „nicht vor“-Datum für ein Foto. Das Jahr zeigt, wann das Gerät in den Verkauf kam (oder zuerst auf der Straße auftauchte); die meisten bleiben danach ein Jahrzehnt oder länger in Gebrauch.",
  "kinds": [
   "Phones",
   "Cameras",
@@ -11,6 +12,7 @@
  "items": [
   {
    "n": "Model 302 desk telephone",
+   "n_de": "Tischtelefon Model 302",
    "w": "Model 302 telephone",
    "k": "Phones",
    "f": 1937,
@@ -19,6 +21,7 @@
   },
   {
    "n": "Model 500 telephone",
+   "n_de": "Telefon Model 500",
    "w": "Model 500 telephone",
    "k": "Phones",
    "f": 1949,
@@ -27,6 +30,7 @@
   },
   {
    "n": "Red telephone box (K6)",
+   "n_de": "Rote Telefonzelle (K6)",
    "w": "Red telephone box",
    "k": "Phones",
    "f": 1936,
@@ -75,6 +79,7 @@
   },
   {
    "n": "iPhone (first)",
+   "n_de": "iPhone (erstes)",
    "w": "iPhone (1st generation)",
    "k": "Phones",
    "f": 2007,
@@ -91,6 +96,7 @@
   },
   {
    "n": "iPhone X (the notch)",
+   "n_de": "iPhone X (mit Notch)",
    "w": "iPhone X",
    "k": "Phones",
    "f": 2017,
@@ -143,6 +149,7 @@
   },
   {
    "n": "Disposable camera (QuickSnap)",
+   "n_de": "Einwegkamera (QuickSnap)",
    "w": "Disposable camera",
    "k": "Cameras",
    "f": 1986,
@@ -151,6 +158,7 @@
   },
   {
    "n": "Canon PowerShot / compact digital",
+   "n_de": "Canon PowerShot / kompakte Digitalkamera",
    "w": "Canon PowerShot",
    "k": "Cameras",
    "f": 1996,
@@ -167,6 +175,7 @@
   },
   {
    "n": "Regency TR-1 transistor radio",
+   "n_de": "Transistorradio Regency TR-1",
    "w": "Regency TR-1",
    "k": "Sound & video",
    "f": 1954,
@@ -175,6 +184,7 @@
   },
   {
    "n": "RCA CT-100 colour TV",
+   "n_de": "Farbfernseher RCA CT-100",
    "w": "RCA CT-100",
    "k": "Sound & video",
    "f": 1954,
@@ -183,6 +193,7 @@
   },
   {
    "n": "Compact Cassette",
+   "n_de": "Musikkassette",
    "w": "Cassette tape",
    "k": "Sound & video",
    "f": 1963,
@@ -207,6 +218,7 @@
   },
   {
    "n": "Compact disc",
+   "n_de": "CD",
    "w": "Compact disc",
    "k": "Sound & video",
    "f": 1982,
@@ -239,6 +251,7 @@
   },
   {
    "n": "Flat-screen TV (plasma / LCD)",
+   "n_de": "Flachbildfernseher (Plasma / LCD)",
    "w": "Plasma display",
    "k": "Sound & video",
    "f": 1997,
@@ -255,6 +268,7 @@
   },
   {
    "n": "IBM Selectric typewriter",
+   "n_de": "Schreibmaschine IBM Selectric",
    "w": "IBM Selectric typewriter",
    "k": "Computers & games",
    "f": 1961,
@@ -263,6 +277,7 @@
   },
   {
    "n": "Pong arcade machine",
+   "n_de": "Spielautomat Pong",
    "w": "Pong",
    "k": "Computers & games",
    "f": 1972,
@@ -351,6 +366,7 @@
   },
   {
    "n": "Neon sign",
+   "n_de": "Neonreklame",
    "w": "Neon sign",
    "k": "Street & everyday",
    "f": 1910,
@@ -359,6 +375,7 @@
   },
   {
    "n": "Parking meter",
+   "n_de": "Parkuhr",
    "w": "Parking meter",
    "k": "Street & everyday",
    "f": 1935,
@@ -367,6 +384,7 @@
   },
   {
    "n": "ATM (cash machine)",
+   "n_de": "Geldautomat",
    "w": "Automated teller machine",
    "k": "Street & everyday",
    "f": 1967,
@@ -375,6 +393,7 @@
   },
   {
    "n": "QR code",
+   "n_de": "QR-Code",
    "w": "QR code",
    "k": "Street & everyday",
    "f": 1994,
@@ -391,6 +410,7 @@
   },
   {
    "n": "Rental e-scooters",
+   "n_de": "Leih-E-Scooter",
    "w": "Electric kick scooter",
    "k": "Street & everyday",
    "f": 2017,
@@ -399,6 +419,7 @@
   },
   {
    "n": "Push-button telephone (Touch-Tone)",
+   "n_de": "Tastentelefon (Touch-Tone)",
    "w": "Push-button telephone",
    "k": "Phones",
    "f": 1963,
@@ -423,6 +444,7 @@
   },
   {
    "n": "Nokia 8110 ('banana phone')",
+   "n_de": "Nokia 8110 („Bananenhandy“)",
    "w": "Nokia 8110",
    "k": "Phones",
    "f": 1996,
@@ -479,6 +501,7 @@
   },
   {
    "n": "HTC Dream (first Android)",
+   "n_de": "HTC Dream (erstes Android-Handy)",
    "w": "HTC Dream",
    "k": "Phones",
    "f": 2008,
@@ -511,6 +534,7 @@
   },
   {
    "n": "iPhone 11 Pro (triple camera)",
+   "n_de": "iPhone 11 Pro (drei Kameras)",
    "w": "iPhone 11 Pro",
    "k": "Phones",
    "f": 2019,
@@ -527,6 +551,7 @@
   },
   {
    "n": "Speed Graphic press camera",
+   "n_de": "Pressekamera Speed Graphic",
    "w": "Speed Graphic",
    "k": "Cameras",
    "f": 1912,
@@ -587,6 +612,7 @@
   },
   {
    "n": "Super 8 film camera",
+   "n_de": "Super-8-Filmkamera",
    "w": "Super 8 film",
    "k": "Cameras",
    "f": 1965,
@@ -595,6 +621,7 @@
   },
   {
    "n": "Trimline telephone",
+   "n_de": "Trimline-Telefon",
    "w": "Trimline telephone",
    "k": "Phones",
    "f": 1965,
@@ -611,6 +638,7 @@
   },
   {
    "n": "Glass phone box (BT KX)",
+   "n_de": "Gläserne Telefonzelle (BT KX)",
    "w": "KX telephone boxes",
    "k": "Phones",
    "f": 1985,
@@ -643,6 +671,7 @@
   },
   {
    "n": "Kodak Carousel slide projector",
+   "n_de": "Diaprojektor Kodak Carousel",
    "w": "Carousel slide projector",
    "k": "Cameras",
    "f": 1961,
@@ -683,6 +712,7 @@
   },
   {
    "n": "DJI Phantom drone",
+   "n_de": "Drohne DJI Phantom",
    "w": "Phantom (UAV)",
    "k": "Cameras",
    "f": 2013,
@@ -691,6 +721,7 @@
   },
   {
    "n": "Volksempfänger radio",
+   "n_de": "Volksempfänger",
    "w": "Volksempfänger",
    "k": "Sound & video",
    "f": 1933,
@@ -699,6 +730,7 @@
   },
   {
    "n": "Wurlitzer 1015 jukebox",
+   "n_de": "Musikbox Wurlitzer 1015",
    "w": "Jukebox",
    "k": "Sound & video",
    "f": 1946,
@@ -707,6 +739,7 @@
   },
   {
    "n": "LP record",
+   "n_de": "Langspielplatte (LP)",
    "w": "LP record",
    "k": "Sound & video",
    "f": 1948,
@@ -715,6 +748,7 @@
   },
   {
    "n": "Philco Predicta TV",
+   "n_de": "Fernseher Philco Predicta",
    "w": "Predicta",
    "k": "Sound & video",
    "f": 1958,
@@ -723,6 +757,7 @@
   },
   {
    "n": "8-track cartridge",
+   "n_de": "8-Spur-Kassette",
    "w": "8-track cartridge",
    "k": "Sound & video",
    "f": 1965,
@@ -731,6 +766,7 @@
   },
   {
    "n": "Sony Trinitron TV",
+   "n_de": "Fernseher Sony Trinitron",
    "w": "Trinitron",
    "k": "Sound & video",
    "f": 1968,
@@ -739,6 +775,7 @@
   },
   {
    "n": "Boombox",
+   "n_de": "Ghettoblaster",
    "w": "Boombox",
    "k": "Sound & video",
    "f": 1966,
@@ -779,6 +816,7 @@
   },
   {
    "n": "Underwood No. 5 typewriter",
+   "n_de": "Schreibmaschine Underwood Nr. 5",
    "w": "Underwood Typewriter Company",
    "k": "Computers & games",
    "f": 1900,
@@ -795,6 +833,7 @@
   },
   {
    "n": "HP-35 pocket calculator",
+   "n_de": "Taschenrechner HP-35",
    "w": "HP-35",
    "k": "Computers & games",
    "f": 1972,
@@ -803,6 +842,7 @@
   },
   {
    "n": "Space Invaders arcade machine",
+   "n_de": "Spielautomat Space Invaders",
    "w": "Space Invaders",
    "k": "Computers & games",
    "f": 1978,
@@ -915,6 +955,7 @@
   },
   {
    "n": "Oculus Rift VR headset",
+   "n_de": "VR-Brille Oculus Rift",
    "w": "Oculus Rift",
    "k": "Computers & games",
    "f": 2016,
@@ -947,6 +988,7 @@
   },
   {
    "n": "Casio F-91W digital watch",
+   "n_de": "Digitaluhr Casio F-91W",
    "w": "Casio F-91W",
    "k": "Street & everyday",
    "f": 1989,
@@ -955,6 +997,7 @@
   },
   {
    "n": "Parcel locker",
+   "n_de": "Paketstation",
    "w": "Parcel locker",
    "k": "Street & everyday",
    "f": 2001,
@@ -963,6 +1006,7 @@
   },
   {
    "n": "Roomba robot vacuum",
+   "n_de": "Saugroboter Roomba",
    "w": "Roomba",
    "k": "Street & everyday",
    "f": 2002,
@@ -971,6 +1015,7 @@
   },
   {
    "n": "Google Street View car",
+   "n_de": "Google-Street-View-Auto",
    "w": "Google Street View",
    "k": "Street & everyday",
    "f": 2007,

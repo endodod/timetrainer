@@ -1,6 +1,7 @@
 {
  "title": "Countries: domains & flags",
  "about": "A web address on a shop sign, van or poster is one of the fastest country giveaways in a photo: .de is Germany, .ch Switzerland, .co.uk Britain, .com.br Brazil. Many countries put .co or .com in front (second-level domains), which narrows it down even more. Flags on buildings, cars and uniforms do the same, and old flags also date the photo.",
+ "about_de": "Eine Webadresse auf einem Ladenschild, Lieferwagen oder Plakat verrät das Land besonders schnell: .de ist Deutschland, .ch die Schweiz, .co.uk Großbritannien, .com.br Brasilien. Viele Länder setzen .co oder .com davor (Second-Level-Domains), das grenzt es noch weiter ein. Flaggen an Gebäuden, Autos und Uniformen helfen genauso, und alte Flaggen datieren das Foto zusätzlich.",
  "regions": ["Europe", "Americas", "Asia & Oceania", "Africa & Middle East"],
  "items": [
   {"c": "United Kingdom", "g": "Europe", "tld": [".co.uk", ".uk", ".org.uk"], "cap": ["London", 51.507, -0.128], "r": 300, "flag": "Flag of the United Kingdom.svg", "dtell": "Not .gb: Britain uses .uk, mostly as .co.uk.", "dtell_de": "Nicht .gb: Großbritannien nutzt .uk, meist als .co.uk.", "ftell": "Union Jack: red and white crosses on blue.", "ftell_de": "Union Jack: rote und weiße Kreuze auf Blau.", "langs": ["English", "Welsh"]},

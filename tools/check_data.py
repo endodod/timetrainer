@@ -374,7 +374,17 @@ def check_offline(D):
         if got != want:
             err("eras.json", f"decades should be {want[0]}…{want[-1]} in order, got {got}")
         for e in D["eras"]["decades"]:
-            need(f"eras.json · {e.get('d')}s", e, ["photo", "people", "street", "cars", "tech", "build", "events"])
+            fields = ["photo", "people", "street", "cars", "tech", "build", "events"]
+            need(f"eras.json · {e.get('d')}s", e, fields)
+            need(f"eras.json · {e.get('d')}s · German", e.get("de") or {}, fields)
+    # introductions and the names of events, old flags, haircuts and building types come in both languages
+    for m in ["cars", "outfits", "languages", "plates", "landmarks", "architecture", "houses", "people", "events", "tech", "countries", "flags", "hair", "traffic"]:
+        if m in D and D[m].get("about") and not D[m].get("about_de"):
+            err(f"{m}.json", "'about' has no German version ('about_de')")
+    for m in ["events", "flags", "hair", "houses"]:
+        for x in D.get(m, {}).get("items", []):
+            if not x.get("n_de"):
+                err(f"{m}.json · {x.get('n')}", "the name has no German version ('n_de')")
     # ---- Zeitstrahl (timeline cheat sheet): every strand has one card per decade, in both languages
     if "timeline" in D:
         TL = D["timeline"]

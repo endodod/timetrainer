@@ -1,7 +1,7 @@
 /* TimeTrainer: English / German interface. The English text is the key; a missing German entry falls back to English.
  * The language is picked in the header (stored in the browser); the first visit follows the browser's language.
  * Translated: the interface, mode names and descriptions, questions, results, the Timeline and Map pages.
- * The clue texts in data/*.json carry their German version themselves (tell / tell_de). Not translated: names, long introductions and picture captions. */
+ * The clue texts in data/*.json carry their German version themselves (tell / tell_de, about / about_de, "de" per decade in eras.json). Names: countries, languages and places below, events, flags and haircuts as n_de in the data. Not translated: names of buildings and devices, picture captions. */
 window.I18N = (function () {
   'use strict';
   let lang = 'en';
@@ -66,12 +66,12 @@ window.I18N = (function () {
     '📍 Tap the map to drop your pin': '📍 Tippe auf die Karte, um deinen Pin zu setzen',
     'The map could not load (is cdnjs or the map tile server blocked?).': 'Die Karte konnte nicht laden (sind cdnjs oder der Kartenserver blockiert?).',
     'Pick another question type for this mode.': 'Wähle einen anderen Fragetyp für diesen Modus.',
-    'No pin yet': 'Noch kein Pin', 'Guess': 'Raten', 'e.g. Norwegian, Thai…': 'z. B. Norwegian, Thai… (englischer Name)',
+    'No pin yet': 'Noch kein Pin', 'Guess': 'Raten', 'e.g. Norwegian, Thai…': 'z. B. Norwegisch, Thai…',
     'Tap an answer': 'Tippe eine Antwort', ' · or press ': ' · oder drücke ',
     '📍 Pin dropped · drag it to adjust': '📍 Pin gesetzt · zum Anpassen ziehen',
     'Picture {i} of {n}': 'Bild {i} von {n}', 'Tap outside the picture to go back.': 'Tippe neben das Bild, um zurückzugehen.',
     'Spot on: <b>{v}</b>': 'Volltreffer: <b>{v}</b>', 'You said <b>{v}</b>, {n} year off': 'Du sagtest <b>{v}</b>, {n} Jahr daneben', 'You said <b>{v}</b>, {n} years off': 'Du sagtest <b>{v}</b>, {n} Jahre daneben',
-    'No pin dropped': 'Kein Pin gesetzt', 'Spot on: <b>{d}</b> from {p}': 'Volltreffer: <b>{d}</b> von {p}', '<b>{d}</b> from {p}': '<b>{d}</b> von {p}',
+    'No pin dropped': 'Kein Pin gesetzt', 'Spot on: <b>{d}</b> from {p}': 'Volltreffer: <b>{d}</b> entfernt ({p})', '<b>{d}</b> from {p}': '<b>{d}</b> entfernt ({p})',
     ', {n} off': ', {n} daneben', ', spot on': ', Volltreffer', ' (in the country)': ' (im Land)', 'no pin': 'kein Pin', 'under 1 km': 'unter 1 km',
     'Correct!': 'Richtig!', 'No answer': 'Keine Antwort', 'Not quite': 'Nicht ganz', "⏱ Time's up. ": '⏱ Zeit um. ',
     'How to tell:': 'Daran erkennst du es:', 'Why? See the answer ↓': 'Warum? Zur Antwort ↓', 'Results': 'Ergebnis', 'Next': 'Weiter', 'The answer': 'Die Antwort', 'Quit game': 'Spiel beenden',
@@ -95,6 +95,8 @@ window.I18N = (function () {
     'Which year is this photo from?': 'Aus welchem Jahr ist dieses Foto?', 'Which year are these photos from?': 'Aus welchem Jahr sind diese Fotos?',
     'When and where was this photo taken?': 'Wann und wo wurde dieses Foto aufgenommen?',
     'All four photos are from the same year. Which year?': 'Alle vier Fotos stammen aus demselben Jahr. Aus welchem?',
+    'Which country is this road from? Pin it on the map': 'In welchem Land ist diese Straße? Markiere es auf der Karte', 'Which country is this from?': 'Aus welchem Land ist das?', 'Wikipedia fashion articles': 'Wikipedia-Modeartikel',
+    'Where are houses like this?': 'Wo auf der Welt stehen solche Häuser?', 'Where are buildings like this?': 'Wo auf der Welt stehen solche Gebäude?', 'Where are streets like this?': 'Wo auf der Welt gibt es solche Straßen?',
     'Finish': 'Beenden', 'Finish and see the results': 'Beenden und Ergebnis zeigen', 'Click a round to see its picture and explanation again.': 'Klicke auf eine Runde, um Bild und Erklärung nochmal zu sehen.',
     'no images': 'keine Bilder', 'today': 'heute', 'Bigger map': 'Größere Karte', 'Smaller map': 'Kleinere Karte',
     // results
@@ -123,7 +125,7 @@ window.I18N = (function () {
     "Thanks! The picture won't come up again for you.": 'Danke! Das Bild kommt bei dir nicht mehr vor.',
     'Names in English. Click for local names': 'Namen auf Englisch. Klicken für Landessprache', 'Local names. Click for English names': 'Namen in Landessprache. Klicken für Englisch',
     'All decades': 'Alle Jahrzehnte', 'All eras': 'Alle Epochen', 'All events': 'Alle Ereignisse', 'All gadgets': 'Alle Geräte', 'All styles': 'Alle Frisuren',
-    'All vehicles': 'Alle Fahrzeuge', 'Everyone': 'Alle Personen', 'Everything': 'Alles', 'Whole world': 'Ganze Welt', '2000–today': '2000–heute',
+    'All vehicles': 'Alle Fahrzeuge', 'Everyone': 'Alle', 'Everything': 'Alles', 'Whole world': 'Ganze Welt', '2000–today': '2000–heute',
     'Europe': 'Europa', 'Americas': 'Amerika', 'Asia & Oceania': 'Asien & Ozeanien', 'Africa & Middle East': 'Afrika & Naher Osten', 'Asia': 'Asien', 'Africa': 'Afrika',
     'North America': 'Nordamerika', 'Latin America': 'Lateinamerika', 'Oceania': 'Ozeanien', 'Middle East': 'Naher Osten', 'Women': 'Frauen', 'Men': 'Männer', 'Beards & moustaches': 'Bärte & Schnurrbärte',
     // timeline
@@ -148,7 +150,58 @@ window.I18N = (function () {
     'only in one country': 'nur in einem Land', 'Map data': 'Kartendaten',
     'Every country is filled with its flag; small ones show a little flag that grows as you zoom in. Search a country to fly to it, or click one for details.': 'Jedes Land ist mit seiner Flagge gefüllt; kleine Länder zeigen eine kleine Flagge, die beim Hineinzoomen wächst. Suche ein Land, um hinzufliegen, oder klicke eines für Details an.',
     '{n} countries': '{n} Länder', 'Clear': 'Löschen', 'Marker colour = main language. Click a language to show only its countries.':
-      'Markierungsfarbe = Hauptsprache. Klicke eine Sprache, um nur ihre Länder zu zeigen.'
+      'Markierungsfarbe = Hauptsprache. Klicke eine Sprache, um nur ihre Länder zu zeigen.',
+    // explanations after a round, learn galleries, focus menus
+    '{d}s': '{d}er', 'Right language, but which variant? It\'s <b>{l}</b>': 'Richtige Sprache, aber welche Variante? Es ist <b>{l}</b>', 'Close: {l} is in the same family': 'Knapp: {l} gehört zur selben Familie',
+    'Not {l}': 'Nicht {l}', '"{l}" isn\'t it': '„{l}“ ist es nicht', ' and ': ' und ', ' and again ': ' und wieder ', ' or ': ' oder ', 'When it was introduced:': 'Als es eingeführt wurde:', '{d}s instead?': 'Oder doch {d}er?',
+    'Why {y}?': 'Warum {y}?', 'Learn the {d}s': 'So erkennst du die {d}er', 'Telling it apart from the neighbours': 'Unterschied zu den Nachbarjahrzehnten', 'built': 'gebaut',
+    'A photo showing it can\'t be older than {y}.': 'Ein Foto davon kann nicht älter sein als {y}.', 'This type was built {r}.': 'Dieser Typ wurde {r} gebaut.', 'mainly built': 'hauptsächlich gebaut',
+    'In a street photo these buildings mean {y} or later; they stand for a century, so check cars and people for the real year.': 'Auf einem Straßenfoto heißen diese Gebäude {y} oder später; sie stehen ein Jahrhundert lang, achte für das genaue Jahr also auf Autos und Menschen.',
+    'Peak of this building type:': 'Blütezeit dieses Gebäudetyps:',
+    'Recognise the event and you have the year and the city in one go. Crowds, uniforms, cars and banners around it confirm the date.': 'Wer das Ereignis erkennt, hat Jahr und Stadt auf einmal. Menschenmengen, Uniformen, Autos und Transparente bestätigen das Datum.',
+    'The world in {y}:': 'Die Welt im Jahr {y}:', 'The world then:': 'Die Welt damals:', 'Its time:': 'Die Zeit dazu:', 'Their time:': 'Die Zeit der Person:', 'Domain ending': 'Domainendung', 'flag in use': 'Flagge in Gebrauch',
+    'In a photo this flag means {r}.': 'Auf einem Foto heißt diese Flagge {r}.', '{y} or earlier': '{y} oder früher', '📍 where the photo was taken': '📍 Aufnahmeort',
+    'no exact spot on file: a pin within {n} km of the centre counts as spot on': 'kein genauer Ort bekannt: ein Pin im Umkreis von {n} km um die Mitte zählt als Volltreffer',
+    'Scored like TimeGuessr: the year is worth 5,000 (about 4,500 at 4 years off, 2,500 at 12, 1,000 at 24) and the place 5,000 (about 4,600 at 100 km, 3,000 at 1,000 km, 1,750 at 2,000 km).': 'Punkte wie bei TimeGuessr: Das Jahr zählt 5.000 (etwa 4.500 bei 4 Jahren daneben, 2.500 bei 12, 1.000 bei 24) und der Ort 5.000 (etwa 4.600 bei 100 km, 3.000 bei 1.000 km, 1.750 bei 2.000 km).',
+    'all four pictures': 'alle vier Bilder', '📌 Last time you said <b>{y}</b>': '📌 Letztes Mal sagtest du <b>{y}</b>', ' ({n} off)': ' ({n} daneben)', ', {d} away': ', {d} entfernt', ' · missed {n} times': ' · {n}-mal verpasst',
+    'In a street photo this car means the picture is from {y} or later; cars stay on the road for decades.': 'Auf einem Straßenfoto heißt dieses Auto: Das Bild ist von {y} oder später; Autos fahren jahrzehntelang.',
+    ' (typed)': ' (getippt)', 'image year': 'Bild von', ' (where)': ' (wo)', ' (when)': ' (wann)', ' (year)': ' (Jahr)', ' (ending)': ' (Endung)',
+    'Completed {y}, destroyed {g}. Once you know the place, the landmark also dates the photo: {y} or later and before {g}.': 'Fertiggestellt {y}, zerstört {g}. Kennst du den Ort, datiert das Wahrzeichen auch das Foto: {y} oder später und vor {g}.',
+    'Completed {y}. Once you know the place, the landmark also dates the photo: {y} or later.': 'Fertiggestellt {y}. Kennst du den Ort, datiert das Wahrzeichen auch das Foto: {y} oder später.',
+    'completed {y}, destroyed {g}': 'fertiggestellt {y}, zerstört {g}', 'completed {y}': 'fertiggestellt {y}',
+    'In a photo it sets the floor: the picture is from {y} or later and from before {g}.': 'Auf einem Foto ist es die Untergrenze: Das Bild ist von {y} oder später und von vor {g}.',
+    'In a photo it sets the floor: the picture is from {y} or later.': 'Auf einem Foto ist es die Untergrenze: Das Bild ist von {y} oder später.',
+    'Look out for cranes: a half-built tower dates the photo to the construction years.': 'Achte auf Kräne: Ein halbfertiger Turm datiert das Foto auf die Bauzeit.',
+    'A photo of them in public, or their portrait on a wall, usually means {r} in {p}.': 'Ein Foto der Person in der Öffentlichkeit oder ihr Porträt an einer Wand heißt meist: {r}, {p}.', 'first on sale': 'im Verkauf ab',
+    'in fashion': 'in Mode',
+    'People keep a haircut for years after it peaks, and older people keep the styles of their youth: date a photo by the newest hairstyle in it, on the youngest people.': 'Viele behalten eine Frisur noch Jahre nach ihrem Höhepunkt, und Ältere behalten den Stil ihrer Jugend: Datiere ein Foto nach der neuesten Frisur bei den jüngsten Menschen.',
+    'Website ending for': 'Domainendung für', '{c} flag': 'Flagge: {c}', ' · {n} in the pile)': ' · {n} im Stapel)', 'no image': 'kein Bild',
+    'No pictures found (Wikimedia may be busy; try again later).': 'Keine Bilder gefunden (Wikimedia ist vielleicht überlastet; versuche es später nochmal).', 'Show all {n} ▾': 'Alle {n} zeigen ▾',
+    'Every picture below is filed under its exact year on Wikimedia Commons. Click one for the explanation.': 'Jedes Bild hier ist auf Wikimedia Commons unter seinem genauen Jahr einsortiert. Klicke eins für die Erklärung.',
+    'Loading {y}…': '{y} wird geladen…', 'Loading…': 'Wird geladen…', 'Every place in this mode. Tap a dot for its name.': 'Alle Orte dieses Modus. Tippe auf einen Punkt für den Namen.', 'Car gallery': 'Autogalerie',
+    'Sorted by launch year. Hover or tap a card for the tell.': 'Nach Erscheinungsjahr sortiert. Zeige oder tippe auf eine Karte für das Merkmal.', 'Landmarks': 'Wahrzeichen',
+    'A photo showing it is from {y} or later and before {g}.': 'Ein Foto davon ist von {y} oder später und von vor {g}.', 'A photo showing it is from {y} or later.': 'Ein Foto davon ist von {y} oder später.',
+    'Click any picture for the explanation.': 'Klicke ein Bild für die Erklärung.', 'Events': 'Ereignisse', 'Tech & gadgets': 'Technik & Geräte', 'Domain endings': 'Domainendungen', 'also': 'auch', 'Flags': 'Flaggen',
+    'Old flags': 'Alte Flaggen', 'Old flags that date a photo': 'Alte Flaggen, die ein Foto datieren', 'Haircuts': 'Frisuren', 'Fashion year by year': 'Mode Jahr für Jahr', 'Famous buildings by style': 'Berühmte Gebäude nach Stil',
+    'Everyday buildings': 'Alltagsgebäude', 'More {s} from Wikimedia Commons': 'Mehr von Wikimedia Commons: {s}', 'Road signs & traffic by country': 'Verkehrsschilder & Straßen nach Land',
+    'Plates by country': 'Kennzeichen nach Land', 'Languages & scripts': 'Sprachen & Schriften', '🏛️ Famous buildings & styles': '🏛️ Berühmte Gebäude & Stile',
+    '🏠 Everyday homes, apartments & streets': '🏠 Häuser, Wohnungen & Straßen im Alltag', '📷 Photo': '📷 Foto', '🧍 People & clothes': '🧍 Menschen & Kleidung', '🛣️ Street': '🛣️ Straße', '📱 Tech': '📱 Technik',
+    '🏛️ Buildings': '🏛️ Gebäude', '📜 History': '📜 Geschichte',
+    'No Full round photos in your pile right now. Photos you score badly on in Full round land here.': 'Gerade sind keine Fotos aus Ganze Runde in deinem Stapel. Fotos, bei denen du dort schlecht abschneidest, landen hier.',
+    'No Era mix photos in your pile right now. Photos you score badly on in Era mix land here.': 'Gerade sind keine Fotos aus Epochen-Mix in deinem Stapel. Fotos, bei denen du dort schlecht abschneidest, landen hier.',
+    'Play a Full round ▶': 'Ganze Runde spielen ▶', 'Play Era mix ▶': 'Epochen-Mix spielen ▶', 'Middle East & Africa': 'Naher Osten & Afrika', 'UK & Ireland': 'Großbritannien & Irland',
+    'Western & Northern Europe': 'West- & Nordeuropa', 'Southern Europe': 'Südeuropa', 'Eastern Bloc': 'Ostblock', 'South Asia': 'Südasien', 'East Asia': 'Ostasien', 'Southeast Asia': 'Südostasien',
+    'Spanish / Portuguese (Spain vs Latin America, Portugal vs Brazil)': 'Spanisch / Portugiesisch (Spanien vs. Lateinamerika, Portugal vs. Brasilien)', 'Romance languages': 'Romanische Sprachen', 'Nordic': 'Nordisch',
+    'Baltic & Finnic': 'Baltisch & Finnisch', 'Cyrillic & Greek': 'Kyrillisch & Griechisch', 'Central & Eastern Europe (Latin script)': 'Mittel- & Osteuropa (lateinische Schrift)', 'Middle East & Caucasus': 'Naher Osten & Kaukasus',
+    'Leader': 'Politik', 'Leaders': 'Staats- und Regierungschefs', 'Royal': 'Königshaus', 'Revolutionary': 'Revolution', 'Revolutionaries': 'Revolutionäre', 'Icon': 'Ikone', 'Icons': 'Ikonen', 'War': 'Krieg',
+    'Disaster': 'Katastrophe', 'Politics': 'Politik', 'Celebration': 'Feier', 'Space': 'Raumfahrt', 'Phones': 'Telefone', 'Cameras': 'Kameras', 'Sound & video': 'Ton & Video', 'Computers & games': 'Computer & Spiele',
+    'Street & everyday': 'Straße & Alltag', '1900–1945 styles': 'Stile 1900–1945', '1945–1980 styles': 'Stile 1945–1980', '1980–today styles': 'Stile 1980–heute', 'Beaux-Arts & early skyscrapers': 'Beaux-Arts & frühe Wolkenkratzer',
+    'Art Nouveau / Jugendstil': 'Jugendstil / Art nouveau', 'Expressionism & Amsterdam School': 'Expressionismus & Amsterdamer Schule', 'Art Deco': 'Art déco', 'Bauhaus & early Modernism': 'Bauhaus & frühe Moderne',
+    'Streamline Moderne': 'Stromlinien-Moderne', 'Totalitarian classicism': 'Totalitärer Klassizismus', 'International Style & mid-century modern': 'Internationaler Stil & Nachkriegsmoderne', 'Brutalism': 'Brutalismus',
+    'Prefab panel housing': 'Plattenbau', 'High-tech': 'High-Tech-Architektur', 'Postmodernism': 'Postmoderne', 'Deconstructivism': 'Dekonstruktivismus', 'Neo-futurism & parametric': 'Neofuturismus & Parametrismus',
+    'Supertalls & green architecture': 'Superwolkenkratzer & grüne Architektur', 'Latin': 'Lateinisch', 'Cyrillic': 'Kyrillisch', 'Cyrillic (Latin being introduced)': 'Kyrillisch (Umstellung auf Lateinisch läuft)',
+    'Greek': 'Griechisch', 'Hanzi (simplified)': 'Hanzi (vereinfacht)', 'Hanzi (traditional)': 'Hanzi (traditionell)', 'Myanmar': 'Birmanisch', 'Bengali': 'Bengalisch', 'Sinhala': 'Singhalesisch',
+    'Arabic (Nastaliq)': 'Arabisch (Nastaliq)', 'Arabic': 'Arabisch', 'Arabic (Persian)': 'Arabisch (persisch)', 'Hebrew': 'Hebräisch', 'Georgian (Mkhedruli)': 'Georgisch (Mchedruli)', 'Armenian': 'Armenisch'
   };
   // Mode names, descriptions and question types.
   const MODES_DE = {
@@ -156,7 +209,7 @@ window.I18N = (function () {
     round: { title: 'Ganze Runde', blurb: 'Das echte Spiel: ein Alltagsfoto von irgendwo auf der Welt, 1900 bis heute. Jedes Foto wurde vorher geprüft: Es enthält Hinweise auf Jahr und Ort. Fotos bis 2000 stammen meist von PastVu (pastvu.com) und Fortepan (fortepan.hu), spätere von Wikimedia Commons. Rate das Jahr UND setze einen Pin, gewertet wie bei TimeGuessr (bis zu 5.000 + 5.000 pro Runde).', types: { full: 'Jahr + Ort (TimeGuessr-Wertung)' } },
     cars: { title: 'Autos', blurb: 'Wann kam dieses Modell heraus? In Straßenszenen bestimmt das neueste Auto das frühestmögliche Jahr.', types: { year: 'Baujahr (Schieberegler)' } },
     outfits: { title: 'Outfits', blurb: 'Rate das Jahr anhand von Kleidung, Frisur und Fotostil. Modebilder nach Jahrzehnt.', types: { mix: 'Gemischt: beide Bildsätze', year: 'Genaues Jahr (tausende datierte Commons-Bilder)', articles: 'Klassischer Satz (Wikipedia-Modeartikel)' } },
-    languages: { title: 'Sprachen', blurb: 'Lies die Schilder und nenne die Sprache: Spanien vs. Lateinamerika, Portugal vs. Brasilien, Nordisch, Kyrillisch, Osteuropa, Asien…', types: { mix: 'Gemischt: wählen & tippen', lang: 'Welche Sprache? (4 Optionen)', type: 'Sprachnamen tippen (englisch, ohne Optionen)' } },
+    languages: { title: 'Sprachen', blurb: 'Lies die Schilder und nenne die Sprache: Spanien vs. Lateinamerika, Portugal vs. Brasilien, Nordisch, Kyrillisch, Osteuropa, Asien…', types: { mix: 'Gemischt: wählen & tippen', lang: 'Welche Sprache? (4 Optionen)', type: 'Sprachnamen tippen (ohne Optionen)' } },
     plates: { title: 'Kennzeichen', blurb: 'Aus welchem Land ist dieses Kennzeichen? Nenne es oder markiere es auf der Karte. Aktuelle und historische Kennzeichen von Wikipedia.', types: { mix: 'Gemischt: Optionen & Karte', country: 'Welches Land? (4 Optionen)', where: 'Woher? (Land auf der Karte markieren)' } },
     landmarks: { title: 'Wahrzeichen', blurb: 'Wo auf der Welt ist das? Setze einen Pin für Türme, Brücken und Skylines oder datiere sie: ein Wahrzeichen bestimmt das frühestmögliche Jahr.', types: { mix: 'Gemischt: Karte & Jahr', where: 'Wo ist das? (auf der Karte markieren)', year: 'Baujahr (Schieberegler)' } },
     architecture: { title: 'Architektur', blurb: 'Wo auf der Welt ist das? Markiere berühmte Gebäude auf der Karte und ordne die Alltagsstraßen im Hintergrund der meisten Runden zu: Reihenhäuser, Mietskasernen, Plattenbauten, Shophouses, Favelas, Vororte, Hochhaussiedlungen…', types: { mix: 'Gemischt: berühmt & Alltag', where: 'Berühmte Gebäude: wo steht es? (Karten-Pin)', everydayregion: 'Alltagshäuser & Straßen: welcher Teil der Welt? (4 Optionen)' } },
@@ -184,7 +237,8 @@ window.I18N = (function () {
     Sinhala: 'Singhalesisch', Urdu: 'Urdu', Kazakh: 'Kasachisch', Mongolian: 'Mongolisch', 'Māori': 'Māori', Tuvaluan: 'Tuvaluisch', Zulu: 'Zulu', Xhosa: 'Xhosa',
     Afrikaans: 'Afrikaans', Swahili: 'Swahili', Hausa: 'Hausa', Yoruba: 'Yoruba', Igbo: 'Igbo', Akan: 'Akan', Wolof: 'Wolof', Arabic: 'Arabisch', Berber: 'Berberisch',
     Amharic: 'Amharisch', Kinyarwanda: 'Kinyarwanda', Tswana: 'Setswana', Hebrew: 'Hebräisch', Persian: 'Persisch', Kurdish: 'Kurdisch',
-    Kyrgyz: 'Kirgisisch', 'Scottish Gaelic': 'Schottisch-Gälisch', 'Haitian Creole': 'Haitianisch', Malagasy: 'Madagassisch', Bislama: 'Bislama'
+    Kyrgyz: 'Kirgisisch', 'Scottish Gaelic': 'Schottisch-Gälisch', 'Haitian Creole': 'Haitianisch', Malagasy: 'Madagassisch', Bislama: 'Bislama', Lao: 'Laotisch', Khmer: 'Khmer', Burmese: 'Birmanisch', Kannada: 'Kannada', Armenian: 'Armenisch', 'Filipino (Tagalog)': 'Filipino (Tagalog)', 'Persian (Farsi)': 'Persisch (Farsi)',
+    'Serbian (Cyrillic)': 'Serbisch (Kyrillisch)', 'Chinese (Simplified)': 'Chinesisch (Vereinfacht)', 'Chinese (Traditional)': 'Chinesisch (Traditionell)', 'Spanish (Spain)': 'Spanisch (Spanien)', 'Spanish (Latin America)': 'Spanisch (Lateinamerika)', 'Portuguese (Portugal)': 'Portugiesisch (Portugal)', 'Portuguese (Brazil)': 'Portugiesisch (Brasilien)'
   };
   // Country names on the map page (anything missing stays English).
   const COUNTRY_DE = {
@@ -210,6 +264,18 @@ window.I18N = (function () {
     Madagascar: 'Madagaskar', Mauritania: 'Mauretanien', Mozambique: 'Mosambik', Palestine: 'Palästina', 'Republic of the Congo': 'Republik Kongo', 'São Tomé and Príncipe': 'São Tomé und Príncipe', Seychelles: 'Seychellen',
     'South Sudan': 'Südsudan', Syria: 'Syrien', Yemen: 'Jemen', Zambia: 'Sambia', Zimbabwe: 'Simbabwe'
   };
+  // Cities, regions and former countries that have a German name of their own.
+  const PLACE_DE = {
+    'Czech Republic': 'Tschechien', 'East Germany': 'DDR', 'Soviet Union / Russia': 'Sowjetunion / Russland', 'Soviet Union': 'Sowjetunion', 'former USSR': 'ehemalige Sowjetunion', 'Russian Empire': 'Russisches Reich',
+    'Czechoslovakia': 'Tschechoslowakei', 'Yugoslavia': 'Jugoslawien', 'Vatican': 'Vatikan', 'Rome': 'Rom', 'Kyiv': 'Kyjiw', 'Moscow': 'Moskau', 'Warsaw': 'Warschau', 'Kraków': 'Krakau', 'Prague': 'Prag', 'Vienna': 'Wien',
+    'Munich': 'München', 'Cologne': 'Köln', 'Copenhagen': 'Kopenhagen', 'Copenhagen–Malmö': 'Kopenhagen–Malmö', 'Brussels': 'Brüssel', 'Antwerp': 'Antwerpen', 'Lisbon': 'Lissabon', 'Athens': 'Athen', 'Bucharest': 'Bukarest',
+    'Belgrade': 'Belgrad', 'Milan': 'Mailand', 'Naples': 'Neapel', 'Florence': 'Florenz', 'Sicily': 'Sizilien', 'Lombardy': 'Lombardei', 'Saint Petersburg': 'Sankt Petersburg', 'St Petersburg': 'Sankt Petersburg',
+    'Petrograd (St Petersburg)': 'Petrograd (Sankt Petersburg)', 'Gdańsk': 'Danzig', 'Dunkirk': 'Dünkirchen', 'Normandy': 'Normandie', 'East Berlin': 'Ost-Berlin', 'West Berlin': 'West-Berlin', 'Tokyo': 'Tokio', 'Kyoto': 'Kyōto',
+    'Beijing': 'Peking', 'Kolkata': 'Kalkutta', 'New Delhi': 'Neu-Delhi', 'Yangon': 'Rangun', 'Tehran': 'Teheran', 'Baghdad': 'Bagdad', 'Damascus': 'Damaskus', 'Cairo': 'Kairo', 'Aswan': 'Assuan', 'Algiers': 'Algier',
+    'Marrakech': 'Marrakesch', 'Fez': 'Fès', 'Cape Town': 'Kapstadt', 'Addis Ababa': 'Addis Abeba', 'Jeddah': 'Dschidda', 'Riyadh': 'Riad', 'Mecca': 'Mekka', 'Kuwait City': 'Kuwait-Stadt', 'Havana': 'Havanna',
+    'Mexico City': 'Mexiko-Stadt', 'Panama City': 'Panama-Stadt', 'Northern France': 'Nordfrankreich', 'Flanders': 'Flandern', 'Southern Iceland': 'Südisland', 'Northeast Japan': 'Nordost-Japan', 'Southern Turkey': 'Südtürkei',
+    'Thai coast': 'Küste Thailands', 'Sri Lanka coast': 'Küste Sri Lankas', 'West Germany': 'Westdeutschland', 'California': 'Kalifornien', 'Worldwide (Wuhan, Italy, New York…)': 'Weltweit (Wuhan, Italien, New York…)'
+  };
 
   // t('Round {r}', { r: 3 }): the German text if there is one, with {name} filled in.
   function t(s, vars) {
@@ -223,6 +289,8 @@ window.I18N = (function () {
     if (DE[s] != null) return DE[s];
     let m = /^Focus: (\d{4})s$/.exec(s); if (m) return `Fokus: ${m[1]}er`;
     m = /^Whole century: (.+) only$/.exec(s); if (m) return `Ganzes Jahrhundert: nur ${t(m[1])}`;
+    m = /^Everyday: (.+)$/.exec(s); if (m) return `Alltag: ${t(m[1])}`;
+    m = /^Style: (.+)$/.exec(s); if (m) return `Stil: ${t(m[1])}`;
     m = /^(.+) \(today's flags\)$/.exec(s); if (m) return `${t(m[1])} (heutige Flaggen)`;
     return s;
   }
@@ -250,8 +318,14 @@ window.I18N = (function () {
   // Pick the language of a bilingual data field: { en, de } or a plain string.
   const pickL = o => o == null ? '' : typeof o === 'string' ? o : (o[lang] || o.en || '');
   const langName = s => lang === 'de' && LANG_DE[s] ? LANG_DE[s] : s;
-  const countryName = s => lang === 'de' && COUNTRY_DE[s] ? COUNTRY_DE[s] : s;
+  const countryName = s => lang === 'de' ? COUNTRY_DE[s] || PLACE_DE[s] || s : s;
+  // A place as the data writes it: "Rome, Italy", "Germany & Austria", "Rome (EUR)". Each part is translated if it has a German name.
+  function place(s) {
+    if (lang !== 'de' || !s) return s;
+    const one = countryName(s); if (one !== s || COUNTRY_DE[s]) return one;
+    return s.split(/(, | & | \/ | \()/).map(countryName).join('');
+  }
   const locale = lang === 'de' ? 'de-DE' : 'en';
   document.documentElement.lang = lang;
-  return { lang, t, label, prompt, modes, set, pick: pickL, langName, countryName, locale, LANG_DE };
+  return { lang, t, label, prompt, modes, set, pick: pickL, langName, countryName, place, locale, LANG_DE };
 })();

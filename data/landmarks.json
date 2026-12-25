@@ -1,6 +1,7 @@
 {
   "title": "Landmarks",
   "about": "A landmark in the picture sets the earliest possible year: the photo can't be older than the building. Watch for cranes and half-built towers too, and for buildings that are gone (Twin Towers). Pre-1900 icons (Eiffel Tower 1889, Tower Bridge 1894, Statue of Liberty 1886) don't narrow anything down.",
+  "about_de": "Ein Wahrzeichen im Bild bestimmt das frühestmögliche Jahr: Das Foto kann nicht älter sein als das Bauwerk. Achte auch auf Kräne und halbfertige Türme und auf Gebäude, die es nicht mehr gibt (Twin Towers). Ikonen von vor 1900 (Eiffelturm 1889, Tower Bridge 1894, Freiheitsstatue 1886) grenzen nichts ein.",
   "regions": ["Europe", "North America", "Latin America", "Asia & Oceania", "Middle East & Africa"],
   "items": [
     {"n": "Atomium", "w": "Atomium", "lat": 50.8947, "lon": 4.3411, "y": 1958, "city": "Brussels", "g": "Europe", "tell": "Built for Expo 58; the spheres were reclad in shiny steel in 2006 (dull aluminium before)", "tell_de": "Für die Expo 58 gebaut; die Kugeln bekamen 2006 eine neue Hülle aus glänzendem Stahl (vorher mattes Aluminium)", "cats": ["Atomium"]},

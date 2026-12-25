@@ -1,6 +1,7 @@
 {
  "title": "Cars",
  "about": "Production years are for the generation shown. In TimeGuessr a car proves the photo is AFTER its launch year; old cars stay on the road for decades (especially in Cuba, South America, Eastern Europe, Africa and India), so the NEWEST car in the picture is the one that matters.",
+ "about_de": "Die Baujahre gelten für die gezeigte Generation. In TimeGuessr beweist ein Auto, dass das Foto NACH seiner Markteinführung entstand; alte Autos fahren noch jahrzehntelang (vor allem auf Kuba, in Südamerika, Osteuropa, Afrika und Indien). Entscheidend ist deshalb das NEUESTE Auto im Bild.",
  "items": [
   {
    "n": "Oldsmobile Curved Dash",

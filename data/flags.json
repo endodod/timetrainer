@@ -1,9 +1,11 @@
 {
  "title": "Historic flags",
  "about": "Old flags on buildings, cars, stamps and uniforms date a photo: the Soviet red flag means before 1992, the DDR flag 1959–1990, the 48-star US flag 1912–1959, Canada's Red Ensign before 1965.",
+ "about_de": "Alte Flaggen an Gebäuden, Autos, Briefmarken und Uniformen datieren ein Foto: Die rote Sowjetflagge heißt vor 1992, die DDR-Flagge 1959–1990, die US-Flagge mit 48 Sternen 1912–1959, Kanadas Red Ensign vor 1965.",
  "items": [
   {
    "n": "Soviet Union",
+   "n_de": "Sowjetunion",
    "file": "Flag of the Soviet Union.svg",
    "f": 1922,
    "t": 1991,
@@ -18,6 +20,7 @@
   },
   {
    "n": "Ukrainian SSR",
+   "n_de": "Ukrainische SSR",
    "file": "Flag of the Ukrainian Soviet Socialist Republic.svg",
    "f": 1949,
    "t": 1991,
@@ -32,6 +35,7 @@
   },
   {
    "n": "Estonian SSR",
+   "n_de": "Estnische SSR",
    "file": "Flag of the Estonian Soviet Socialist Republic.svg",
    "f": 1953,
    "t": 1990,
@@ -46,6 +50,7 @@
   },
   {
    "n": "East Germany (DDR)",
+   "n_de": "DDR",
    "file": "Flag of East Germany.svg",
    "f": 1959,
    "t": 1990,
@@ -60,6 +65,7 @@
   },
   {
    "n": "German Empire",
+   "n_de": "Deutsches Kaiserreich",
    "file": "Flag of the German Empire.svg",
    "f": 1871,
    "t": 1918,
@@ -74,6 +80,7 @@
   },
   {
    "n": "Yugoslavia",
+   "n_de": "Jugoslawien",
    "file": "Flag of Yugoslavia (1946–1992).svg",
    "f": 1946,
    "t": 1992,
@@ -88,6 +95,7 @@
   },
   {
    "n": "Serbia and Montenegro (FR Yugoslavia)",
+   "n_de": "Serbien und Montenegro (BR Jugoslawien)",
    "file": "Flag of Serbia and Montenegro.svg",
    "f": 1992,
    "t": 2006,
@@ -102,6 +110,7 @@
   },
   {
    "n": "Socialist Romania",
+   "n_de": "Sozialistische Republik Rumänien",
    "file": "Flag of Romania (1965–1989).svg",
    "f": 1965,
    "t": 1989,
@@ -116,6 +125,7 @@
   },
   {
    "n": "People's Republic of Bulgaria",
+   "n_de": "Volksrepublik Bulgarien",
    "file": "Flag of Bulgaria (1971–1990).svg",
    "f": 1971,
    "t": 1990,
@@ -130,6 +140,7 @@
   },
   {
    "n": "Communist Albania",
+   "n_de": "Sozialistisches Albanien",
    "file": "Flag of Albania (1946–1992).svg",
    "f": 1946,
    "t": 1992,
@@ -144,6 +155,7 @@
   },
   {
    "n": "Belarus (first independence flag)",
+   "n_de": "Belarus (erste Flagge nach der Unabhängigkeit)",
    "file": "Flag of Belarus (1918, 1991–1995).svg",
    "f": 1991,
    "t": 1995,
@@ -158,6 +170,7 @@
   },
   {
    "n": "Georgia (1990–2004)",
+   "n_de": "Georgien (1990–2004)",
    "file": "Flag of Georgia (1990–2004).svg",
    "f": 1990,
    "t": 2004,
@@ -172,6 +185,7 @@
   },
   {
    "n": "Francoist Spain",
+   "n_de": "Spanien unter Franco",
    "file": "Flag of Spain (1945–1977).svg",
    "f": 1945,
    "t": 1977,
@@ -186,6 +200,7 @@
   },
   {
    "n": "Kingdom of Portugal",
+   "n_de": "Königreich Portugal",
    "file": "Flag of Portugal (1830–1910).svg",
    "f": 1830,
    "t": 1910,
@@ -200,6 +215,7 @@
   },
   {
    "n": "Canada (Red Ensign)",
+   "n_de": "Kanada (Red Ensign)",
    "file": "Canadian Red Ensign (1957–1965).svg",
    "f": 1957,
    "t": 1965,
@@ -214,6 +230,7 @@
   },
   {
    "n": "United States (48 stars)",
+   "n_de": "USA (48 Sterne)",
    "file": "Flag of the United States (1912–1959).svg",
    "f": 1912,
    "t": 1959,
@@ -228,6 +245,7 @@
   },
   {
    "n": "Venezuela (seven stars)",
+   "n_de": "Venezuela (sieben Sterne)",
    "file": "Flag of Venezuela (1930–2006).svg",
    "f": 1930,
    "t": 2006,
@@ -242,6 +260,7 @@
   },
   {
    "n": "Ottoman Empire",
+   "n_de": "Osmanisches Reich",
    "file": "Flag of the Ottoman Empire (1844–1922).svg",
    "f": 1844,
    "t": 1922,
@@ -256,6 +275,7 @@
   },
   {
    "n": "Kingdom of Egypt",
+   "n_de": "Königreich Ägypten",
    "file": "Flag of Egypt (1922–1958).svg",
    "f": 1922,
    "t": 1958,
@@ -270,6 +290,7 @@
   },
   {
    "n": "Libya under Gaddafi",
+   "n_de": "Libyen unter Gaddafi",
    "file": "Flag of Libya (1977–2011).svg",
    "f": 1977,
    "t": 2011,
@@ -284,6 +305,7 @@
   },
   {
    "n": "Zaire",
+   "n_de": "Zaire",
    "file": "Flag of Zaire.svg",
    "f": 1971,
    "t": 1997,
@@ -298,6 +320,7 @@
   },
   {
    "n": "Rhodesia",
+   "n_de": "Rhodesien",
    "file": "Flag of Rhodesia.svg",
    "f": 1968,
    "t": 1979,
@@ -312,6 +335,7 @@
   },
   {
    "n": "Upper Volta",
+   "n_de": "Obervolta",
    "file": "Flag of Upper Volta.svg",
    "f": 1959,
    "t": 1984,
@@ -326,6 +350,7 @@
   },
   {
    "n": "Rwanda (1962–2001)",
+   "n_de": "Ruanda (1962–2001)",
    "file": "Flag of Rwanda (1962–2001).svg",
    "f": 1962,
    "t": 2001,
@@ -340,6 +365,7 @@
   },
   {
    "n": "Imperial State of Iran",
+   "n_de": "Kaiserreich Iran",
    "file": "State flag of Iran (1964–1980).svg",
    "f": 1964,
    "t": 1980,
@@ -354,6 +380,7 @@
   },
   {
    "n": "Iraq under Saddam (1991–2004)",
+   "n_de": "Irak unter Saddam (1991–2004)",
    "file": "Flag of Iraq (1991–2004).svg",
    "f": 1991,
    "t": 2004,
@@ -368,6 +395,7 @@
   },
   {
    "n": "Afghanistan (Islamic Republic)",
+   "n_de": "Afghanistan (Islamische Republik)",
    "file": "Flag of Afghanistan (2004–2021).svg",
    "f": 2004,
    "t": 2021,
@@ -382,6 +410,7 @@
   },
   {
    "n": "Burma (socialist era)",
+   "n_de": "Birma (sozialistische Zeit)",
    "file": "Flag of Myanmar (1974–2010).svg",
    "f": 1974,
    "t": 2010,
@@ -396,6 +425,7 @@
   },
   {
    "n": "British Hong Kong",
+   "n_de": "Britisch-Hongkong",
    "file": "Flag of Hong Kong (1959–1997).svg",
    "f": 1959,
    "t": 1997,
@@ -410,6 +440,7 @@
   },
   {
    "n": "South Vietnam",
+   "n_de": "Südvietnam",
    "file": "Flag of South Vietnam.svg",
    "f": 1948,
    "t": 1975,
@@ -424,6 +455,7 @@
   },
   {
    "n": "Manchukuo",
+   "n_de": "Mandschukuo",
    "file": "Flag of Manchukuo.svg",
    "f": 1932,
    "t": 1945,
@@ -438,6 +470,7 @@
   },
   {
    "n": "Kingdom of Laos",
+   "n_de": "Königreich Laos",
    "file": "Flag of Laos (1952–1975).svg",
    "f": 1952,
    "t": 1975,

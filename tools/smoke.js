@@ -199,6 +199,15 @@ async function playToEnd(p, hash, answer) {
     if (!(await p.$('.foot a[href="https://pastvu.com"]'))) throw new Error('no PastVu notice');
   });
 
+  await check('outfits: checked photos from archives without a Commons file name', async () => {
+    await ctx.route(/pastvu\.com|fortepan\.download|loc\.gov|europeana\.eu/, r => r.fulfill({ contentType: 'image/png', body: Buffer.from(PIXEL.split(',')[1], 'base64') }));
+    await p.goto(BASE + '#/'); await p.reload();
+    const n = await p.evaluate(() => { const c = window.TT_DATA.checked; c.outfits.splice(0, c.outfits.length, ...c.outfits.filter(x => !x.img.file)); return c.outfits.length; });
+    if (n < 50) throw new Error('only ' + n + ' such photos');
+    await playToEnd(p, '#/play/outfits?n=3', p => p.click('#go'));
+    await p.reload();
+  });
+
   await check('map questions without a map: the round can still be answered', async () => {
     await ctx.route(/pastvu\.com|fortepan\.download|loc\.gov|wikimedia\.org/, r => r.fulfill({ contentType: 'image/png', body: Buffer.from(PIXEL.split(',')[1], 'base64') }));
     for (const m of ['round', 'flags']) {
@@ -239,6 +248,23 @@ async function playToEnd(p, hash, answer) {
     if (!await p.evaluate(() => { const c = window.TT_DATA.cars.items[0]; return c.tell === c.tell_de; })) throw new Error('clue texts are not German');
     await playToEnd(p, '#/play/domains?type=which&filter=all&n=2', p => p.click('.choice'));
     if (!/Nochmal spielen/.test(await p.textContent('.result'))) throw new Error('results screen is not German');
+    // Every learn page and focus menu: no English left from the interface (words that only occur in English sentences).
+    const english = /\b(the|and|with|from|Click|Learn|styles|Everyday|Women|Loading)\b/;
+    for (const id of learn) {
+      await p.goto(BASE + '#/learn/' + id);
+      const head = await p.$$eval('h1, .chip, .tab, .dechead, section > .sub', els => els.map(e => e.textContent)), left = head.find(x => english.test(x));
+      if (left) throw new Error(`#/learn/${id} has English text: ${left.slice(0, 120)}`);
+    }
+    for (const id of modes) {
+      await p.goto(BASE + '#/mode/' + id);
+      const left = (await p.$$eval('select[name=filter] option', os => os.map(o => o.textContent))).find(x => english.test(x));
+      if (left) throw new Error(`the focus menu of ${id} has English text: ${left}`);
+    }
+    // Typed languages: German names count, and a name that is only one or two letters off another language is not that language.
+    await p.goto(BASE + '#/play/languages?type=type&n=1');
+    await p.waitForSelector('#ta'); await p.fill('#ta', 'Span');
+    if (!/Spanisch/.test(await p.textContent('#acl'))) throw new Error('language suggestions are not German');
+    await p.click('#go'); await p.waitForSelector('#next');
     await p.evaluate(() => localStorage.setItem('tt_lang', 'en'));
     await p.reload();
   });
