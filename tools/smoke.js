@@ -53,7 +53,7 @@ async function playToEnd(p, hash, answer) {
   await p.goto(BASE);
   const modes = await p.$$eval('.card.mode', as => as.map(a => a.getAttribute('href').split('/').pop()));
   if (modes.length < 10) fail(`home page lists only ${modes.length} modes`);
-  const learn = ['cars', 'outfits', 'plates', 'landmarks', 'architecture', 'houses', 'people', 'events', 'tech', 'hair', 'domains', 'flags', 'languages'];
+  const learn = ['cars', 'outfits', 'plates', 'landmarks', 'architecture', 'houses', 'people', 'events', 'tech', 'hair', 'domains', 'flags', 'languages', 'traffic'];
   const pages = ['#/', '#/sheets/zeitstrahl', '#/sheets/karte', '#/sheets/orte', '#/sheets/kleidung', '#/sheets/autos', '#/sheets/technik', '#/sheets/eras', '#/stats', '#/mode/review'].concat(modes.map(m => '#/mode/' + m), learn.map(m => '#/learn/' + m));
   for (const h of pages) {
     await check(h, async () => {
@@ -90,6 +90,14 @@ async function playToEnd(p, hash, answer) {
     if (!(await p.$('.lightbox .explain')) || !(await p.$('.lightbox .sign'))) throw new Error('the round does not open again');
     await p.keyboard.press('Escape');
     if (await p.$('.lightbox')) throw new Error('Escape does not close it');
+  });
+
+  await check('page titles, traffic gallery and checked plates without a network', async () => {
+    await p.goto(BASE + '#/mode/cars'); if ((await p.title()) !== 'Cars · TimeTrainer') throw new Error('title is ' + await p.title());
+    await p.goto(BASE + '#/sheets/fakten'); if ((await p.title()) !== 'Facts · TimeTrainer') throw new Error('title is ' + await p.title());
+    await p.goto(BASE + '#/learn/traffic');
+    if ((await p.$$('.card.plate')).length < 39 || (await p.$$('.card.plate .strip a')).length < 60) throw new Error('countries or pictures missing from the traffic gallery');
+    await p.goto(BASE + '#/learn/plates'); await p.waitForSelector('.card.plate .strip a', { timeout: 3000 });
   });
 
   await check('missed-photos pile', async () => {

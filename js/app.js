@@ -381,6 +381,7 @@
   /* Checked pictures (data/checked.json): each one was looked at and confirmed to show its item and fit its mode.
    * Items that have some come up more often and only use those; everything else is still looked up live. */
   const checked = D.checked || {};
+  const withChecked = (own, more) => { const seen = new Set(own.map(im => normFile(im.file) || im.src)); return own.concat(more.filter(im => !seen.has(normFile(im.file) || im.src))); };
   const checkedFor = (mode, id) => (checked[mode] || []).filter(x => x.id === id && !Wiki.blocked(x.img)).map(x => x.img);
   // While Wikipedia doesn't answer, practically only the items with a checked picture are asked.
   // A challenge link asks only those too: live lookups differ from one browser to the next, checked pictures don't.
@@ -1001,7 +1002,7 @@
       }
     },
     traffic: {
-      icon: '🚦', title: 'Traffic', hue: 4, cover: 'Stop sign', noLearn: true,
+      icon: '🚦', title: 'Traffic', hue: 4, cover: 'Stop sign',
       blurb: 'Road signs, road markings, stop signs and traffic lights: yellow or white centre lines, ALTO or PARE, mph or km/h. Which country is it?',
       types: [{ id: 'mix', label: 'Mixed: choices & map' }, { id: 'which', label: 'Which country? (4 choices)' }, { id: 'where', label: 'Where is it? (pin the country on the map)' }],
       filters: [{ id: 'all', label: 'Whole world' }].concat(CO.regions.map(g => ({ id: g, label: g }))),
@@ -1046,6 +1047,7 @@
   /* ------------------------------------------------------------ views */
   function setNav(id) {
     $$('header nav:not(.subnav) a').forEach(a => a.classList.toggle('on', a.dataset.nav === id));
+    $$('header nav:not(.subnav) a').forEach(a => a.dataset.nav === id ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
     if (id !== 'sheets') { const sn = $('#subnav'); if (sn && !sn.hidden) { sn.hidden = true; setTimeout(() => window.dispatchEvent(new Event('resize'))); } }
     const s2 = $('#subnav2'); if (s2 && !s2.hidden) { s2.hidden = true; s2.innerHTML = ''; } // timeline chapters: only the timeline sets them
   }
@@ -1690,7 +1692,7 @@
     closeLB(); lbFrom = document.activeElement;
     const el = document.createElement('div'); el.className = 'lightbox';
     el.innerHTML = `<div class="lbbox" role="dialog" aria-modal="true" aria-label="${esc(o.title.replace(/<[^>]+>/g, ''))}"><button class="lbx" aria-label="Close">✕</button>
-      ${o.src ? `<div class="lbimg"><img src="${esc(o.src)}" alt=""></div>` : ''}<div class="lbtext"><h2>${o.title}</h2>${o.body}${o.file ? `<div class="credits">${credit({ file: o.file })}</div>` : ''}</div></div>`;
+      ${o.src ? `<div class="lbimg"><img src="${esc(o.src)}" alt=""></div>` : ''}<div class="lbtext"><h2>${o.title}</h2>${o.body}${o.file || o.by ? `<div class="credits">${credit(o.by || { file: o.file })}</div>` : ''}</div></div>`;
     el.onclick = e => { if (e.target === el || e.target.closest('.lbx')) closeLB(); };
     document.body.appendChild(el); document.body.classList.add('noscroll');
     $('.lbx', el).focus();
@@ -1722,7 +1724,7 @@
   }));
   // Grid of Commons pictures with a "show all" button; body(img) gives the lightbox explanation.
   function picGrid(el, list, cap, body, first = 12) {
-    const card = img => `<div class="card pic" tabindex="0" data-lb="${lb(() => Object.assign({ file: img.file }, body(img)))}"><img src="${esc(thumb(img.src, 330))}" data-full="${esc(img.src)}" alt="" loading="lazy" decoding="async"><div class="cap">${cap(img)}</div></div>`;
+    const card = img => `<div class="card pic" tabindex="0" data-lb="${lb(() => Object.assign({ file: img.file, by: img }, body(img)))}"><img src="${esc(thumb(img.src, 330))}" data-full="${esc(img.src)}" alt="" loading="lazy" decoding="async"><div class="cap">${cap(img)}</div></div>`;
     if (!list.length) { el.innerHTML = '<p class="sub">No pictures found (Wikimedia may be busy; try again later).</p>'; return; }
     el.innerHTML = list.slice(0, first).map(card).join('') + (list.length > first ? `<button class="btn sm ghost more">Show all ${list.length} ▾</button>` : '');
     const more = $('.more', el); if (more) more.onclick = () => { more.remove(); el.insertAdjacentHTML('beforeend', list.slice(first).map(card).join('')); };
@@ -1736,10 +1738,10 @@
         ${yearSpan('d' + e.d).map(y => `<h3 class="yearhead">${y}</h3><div class="grid gallery small" data-year="${y}"><div class="loading">Loading ${y}…</div></div>`).join('')}`).join('')}</section>`;
     $$('[data-jump]').forEach(a => a.onclick = ev => { ev.preventDefault(); document.getElementById(a.dataset.jump).scrollIntoView({ behavior: 'smooth' }); });
     $$('[data-year]').forEach(el => lazy(el, async () => {
-      const y = +el.dataset.year;
+      const y = +el.dataset.year, own = (checked[id] || []).filter(x => x.f === y && x.t === y && !Wiki.blocked(x.img)).map(x => x.img);
       const lists = await Promise.all(YEAR_CATS[id](y).map(c => Wiki.category(c, { pages: 2 })));
-      const seen = new Set(); const list = [].concat(...lists).filter(x => !seen.has(x.file) && seen.add(x.file));
-      picGrid(el, list, img => `<em>${esc(img.desc || img.file.replace(/^File:/, ''))}</em>`, img => ({ title: `${y}`, body: why(y, y, fields, { pic: picDesc(img), lead: id === 'outfits' ? decadeNote(eraOf(y)) : '' }) }));
+      const seen = new Set(); const list = withChecked(own, [].concat(...lists).filter(x => !seen.has(x.file) && seen.add(x.file)));
+      picGrid(el, list, img => `<em>${esc(img.desc || String(img.file || '').replace(/^File:/, ''))}</em>`, img => ({ title: `${y}`, body: why(y, y, fields, { pic: picDesc(img), lead: id === 'outfits' ? decadeNote(eraOf(y)) : '' }) }));
     }));
   }
   // Overview map on the landmark / architecture learn pages.
@@ -1830,7 +1832,7 @@
       $$('[data-jump]').forEach(a => a.onclick = ev => { ev.preventDefault(); document.getElementById(a.dataset.jump).scrollIntoView({ behavior: 'smooth' }); });
       $$('[data-house]').forEach(el => lazy(el, async () => {
         const h = houses.find(x => x.id === el.dataset.house);
-        picGrid(el, await housePics(h), img => `<em>${esc(img.desc || normFile(img.file))}</em>`, img => ({ title: `${esc(h.n)} <small>${houseRange(h)}</small>`, body: houseExplain(h, img) }), 8);
+        picGrid(el, withChecked(checkedFor('houses', h.id), await housePics(h)), img => `<em>${esc(img.desc || normFile(img.file))}</em>`, img => ({ title: `${esc(h.n)} <small>${houseRange(h)}</small>`, body: houseExplain(h, img) }), 8);
       }));
     } else if (id === 'architecture') {
       app.innerHTML = `<section>${head('Famous buildings by style', `${archTabs('architecture')}<p class="sub">${esc(A.about)} Click any picture for the explanation.</p>`)}
@@ -1846,12 +1848,19 @@
         const st = styleById[el.dataset.style];
         picGrid(el, await styleImages(st), img => `<em>${esc(img.desc || img.file.replace(/^File:/, ''))}</em>`, img => ({ title: esc(st.n), body: `${picDesc(img) ? `<p class="thispic"><b>${t('This picture:')}</b> ${esc(picDesc(img))}</p>` : ''}${styleBlock(st)}` }));
       }));
+    } else if (id === 'traffic') {
+      app.innerHTML = `<section>${head('Road signs & traffic by country', `<p class="sub">${esc(I.pick(D.traffic.about))}</p>`)}
+        ${CO.regions.map(g => `<h2 class="dechead">${esc(t(g))}</h2><div class="grid plates">${traffic.filter(x => x.co && x.co.g === g).map(x => { const pics = checkedFor('traffic', x.c);
+          return `<div class="card plate"><h3>${esc(I.countryName(x.c))}</h3><p class="tell">${esc(x.tell)}</p>${pics.length ? `<div class="strip">${pics.map(img => `<a href="${esc(Wiki.fileUrl(img.file))}" data-lb="${lb(() => ({ src: thumb(img.src, 960), title: esc(I.countryName(x.c)), body: `<p class="tell">${esc(x.tell)}</p>`, file: img.file }))}"><img src="${esc(thumb(img.src, 330))}" data-full="${esc(img.src)}" alt="" loading="lazy"></a>`).join('')}</div>` : ''}</div>`; }).join('')}</div>`).join('')}</section>`;
     } else if (id === 'plates') {
       app.innerHTML = `<section>${head('Plates by country', `<p class="sub">${D.plates.about}</p>`)}
-        ${plateGroups.map(gr => `<h2 class="dechead">${esc(gr)}</h2><div class="grid plates">${plates.filter(p => p.g === gr).map(p => `<div class="card plate" data-w="${esc(p.w)}"><h3>${esc(p.c)}</h3><p class="now">${esc(p.now)}</p><p class="tell">${esc(p.tell)}</p><div class="strip"><div class="loading">…</div></div></div>`).join('')}</div>`).join('')}</section>`;
+        ${plateGroups.map(gr => `<h2 class="dechead">${esc(gr)}</h2><div class="grid plates">${plates.filter(p => p.g === gr).map(p => `<div class="card plate" data-w="${esc(p.w)}" data-c="${esc(p.c)}"><h3>${esc(p.c)}</h3><p class="now">${esc(p.now)}</p><p class="tell">${esc(p.tell)}</p><div class="strip"><div class="loading">…</div></div></div>`).join('')}</div>`).join('')}</section>`;
+      // The checked pictures come first and show at once; the article's others follow when Wikipedia answers.
       $$('.plate[data-w]').forEach(el => lazy(el, async () => {
-        const list = await Wiki.gallery(el.dataset.w, { allowSvg: true });
-        el.querySelector('.strip').innerHTML = list.slice(0, 8).map(img => `<a href="${esc(Wiki.fileUrl(img.file))}" target="_blank" rel="noopener" title="${esc(img.desc || img.file)}"><img src="${esc(img.src)}" alt="" loading="lazy">${img.year ? `<span>${img.year}</span>` : ''}</a>`).join('') || '<span class="sub">no images</span>';
+        const own = checkedFor('plates', el.dataset.c), strip = el.querySelector('.strip');
+        const show = list => { strip.innerHTML = list.slice(0, 8).map(img => `<a href="${esc(Wiki.fileUrl(img.file))}" target="_blank" rel="noopener" title="${esc(img.desc || img.file)}"><img src="${esc(img.src)}" alt="" loading="lazy">${img.year ? `<span>${img.year}</span>` : ''}</a>`).join('') || `<span class="sub">${t('no images')}</span>`; };
+        if (own.length) show(own);
+        show(withChecked(own, await Wiki.gallery(el.dataset.w, { allowSvg: true })));
       }));
     } else if (id === 'languages') {
       const rng = rngFrom('learn');
@@ -2362,7 +2371,14 @@
   }
 
   /* ------------------------------------------------------------ router */
-  function route() {
+  function route() { show(); setTitle(); }
+  // The tab, the history and bookmarks say which page it is.
+  function setTitle() {
+    const [view, id] = location.hash.slice(1).split('?')[0].split('/').filter(Boolean), h = $('h1', app);
+    const name = (view === 'mode' || view === 'play') && MODES[id] ? MODES[id].title : view && h ? h.textContent.replace(/^[^\p{L}\p{N}]+/u, '') : '';
+    document.title = name ? `${name} · TimeTrainer` : 'TimeTrainer';
+  }
+  function show() {
     if (game) { game.token = Symbol(); clearInterval(game.timerId); dropMap(game); } // cancel pending loads, the round timer and the map
     if (learnMap) { const lm = { map: learnMap }; learnMap = null; dropMap(lm); }
     closeLB();
