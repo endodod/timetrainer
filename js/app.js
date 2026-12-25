@@ -866,7 +866,7 @@
       }
     },
     people: {
-      icon: '🧑‍💼', title: 'People', hue: 28, cover: 'Winston Churchill',
+      icon: '🧑‍💼', title: 'People', hue: 28, cover: 'Winston Churchill', coverY: '9%',
       blurb: 'Leaders, royals, revolutionaries and icons: a face on a poster or at a rally dates a photo to a few years and pins the country. Who is it, when were they in power, and where?',
       types: [{ id: 'mix', label: 'Mixed: who, when & where' }, { id: 'who', label: 'Who is this? (4 choices)' }, { id: 'when', label: 'When were they in power? (slider)' }, { id: 'where', label: 'Which country? (pin it on the map)' }],
       filters: [{ id: 'all', label: 'Everyone' }, { id: 'must', label: 'Must know (Stalin, Churchill, JFK…)' }, { id: 'us', label: 'US presidents' }].concat(PE.kinds.map(k => ({ id: 'k:' + k, label: { Revolutionary: 'Revolutionaries' }[k] || k + 's' }))),
@@ -1072,7 +1072,7 @@
 
   /* Cover art for a mode: a Wikimedia photo over the mode's colour (the colour shows while it loads). */
   function cover(m) {
-    return `<div ${coverAttrs('cover', m.cover)}><span class="cv-icon">${m.icon}</span></div>`;
+    return `<div ${coverAttrs('cover', m.cover).replace('style="', m.coverY ? `style="--cvy:${m.coverY};` : 'style="')}>${m.cover ? '' : `<span class="cv-tlds" aria-hidden="true">${['.de', '.jp', '.br', '.fr', '.co.uk', '.pl', '.it', '.ch', '.mx'].map(x => `<b>${x}</b>`).join('')}</span>`}</div>`;
   }
   // Covers with a copy in img/fixed/ are there at once; the others are filled in by loadCovers.
   function coverAttrs(cls, title) {
@@ -1125,10 +1125,28 @@
 
   // Home page: Full round on top, then the modes in categories.
   const HOME_GROUPS = [
-    { icon: '⭐', title: 'Must know', sub: 'The tells that come up in almost every round', ids: ['cars', 'flags', 'languages', 'events'] },
-    { icon: '🌟', title: 'Famous', sub: 'Faces and landmarks that give away the year and the place', ids: ['people', 'landmarks'] },
-    { icon: '📅', title: 'Dating', sub: 'Get the year from clothes, hair, gadgets and the whole picture', ids: ['era', 'outfits', 'hair', 'tech'] },
-    { icon: '📍', title: 'Places', sub: 'Pin the country and the city', ids: ['traffic', 'architecture', 'plates', 'domains'] }
+    { title: 'Must know', sub: 'The tells that come up in almost every round', ids: ['cars', 'flags', 'languages', 'events'] },
+    { title: 'Famous', sub: 'Faces and landmarks that give away the year and the place', ids: ['people', 'landmarks'] },
+    { title: 'Dating', sub: 'Get the year from clothes, hair, gadgets and the whole picture', ids: ['era', 'outfits', 'hair', 'tech'] },
+    { title: 'Places', sub: 'Pin the country and the city', ids: ['traffic', 'architecture', 'plates', 'domains'] }
+  ];
+  // The film strip: photos with a known year (from img/fixed/, credited in CREDITS.md), oldest first; true = upright format.
+  const FILM = [
+    [1900, 'Telephone operator, Tekoa, Washington, circa 1900 - DPLA - 7d8d288e2fdaf588a61306c205bb62ea.jpg'],
+    [1916, 'Royal Irish Rifles ration party Somme July 1916.jpg'],
+    [1929, 'Crowd outside nyse.jpg', true],
+    [1930, 'Marche sel.jpg'],
+    [1948, '(52nd Street, New York, N.Y., ca. 1948) (LOC) (5268916237) (cropped).jpg', true],
+    [1958, 'Family watching television 1958.jpg'],
+    [1964, 'Aankomst Beatles op Schiphol, de Beatles op de vliegtuigtrap met aan hun voeten , Bestanddeelnr 916-5123.jpg'],
+    [1968, 'Carnaby Street, London in 1968.jpg'],
+    [1969, 'Woodstock redmond stage.JPG'],
+    [1976, 'CN Tower 1976.jpg', true],
+    [1986, 'Irish girls 1986.jpg'],
+    [1989, 'Praha 1989-11-25, Letná, dav (01).jpg'],
+    [2000, 'Fireworks, Sydney Harbour Bridge, 2000 Summer Olympics closing ceremony.jpg'],
+    [2015, 'Le Tour de France 2015 Stage 21 (19992590510).jpg'],
+    [2021, '20210206 171157 (2) Fashion in 2021.jpg', true]
   ];
   function viewHome() {
     setNav('home');
@@ -1137,18 +1155,19 @@
       const m = MODES[id]; const ms = st.modes[id];
       const avg = ms && ms.rounds ? Math.round(ms.pts / ms.rounds) : null;
       return `<a class="card mode" href="#/mode/${id}" style="--h:${m.hue}">${cover(m)}
-        <div class="body"><h3>${m.title}</h3><p>${m.blurb}</p>
-        <div class="meta">${ms ? `<span>${t('{n} rounds', { n: ms.rounds })}</span><span class="meter"><i style="width:${avg / 10}%"></i></span><b>${avg}</b>` : `<span>${t('Not played yet')}</span>`}</div></div></a>`;
+        <div class="body"><h3>${m.icon} ${m.title}</h3><p>${m.blurb}</p>
+        ${ms ? `<div class="meta"><span>${t('{n} rounds', { n: ms.rounds })}</span><span class="meter"><i style="width:${avg / 10}%"></i></span><b>${avg}</b></div>` : ''}</div></a>`;
     };
     const all = Object.values(st.modes); const rounds = all.reduce((a, m) => a + m.rounds, 0);
     const avg = rounds ? Math.round(all.reduce((a, m) => a + m.pts, 0) / rounds) : 0;
     const perfect = all.reduce((a, m) => a + m.perfect, 0);
-    const decs = Array.from({ length: Math.floor((NOW - 1900) / 10) + 1 }, (_, i) => 1900 + i * 10);
     app.innerHTML = `
       <section class="hero">
-        <div class="hero-text">
+        <div>
           <p class="eyebrow">${t('Training ground for TimeGuessr')}</p>
           <h1>${t('Read any photo for <em>when</em> and <em>where</em>.')}</h1>
+        </div>
+        <div>
           <p class="lede">${t('Picture-first drills for the tells that win rounds: buildings and streets, cars, trams and buses, clothes, landmarks, signs, plates and flags. Every round ends with a <b>💡 Why this date?</b> breakdown, and the pictures you miss come back more often.')}</p>
           <div class="row">
             <a class="btn primary big" href="#/play/round?type=full&filter=all&n=5">${t('🌍 Full round ▶')}</a>
@@ -1157,18 +1176,16 @@
           </div>
           <p class="sub small">${t('Playing 2v2? Open a mode, press <b>Challenge link</b> and send it: you both get the same rounds.')}</p>
         </div>
-        <div class="hero-art" aria-hidden="true">
-          <div class="film">${['Migrant Mother', 'Ford Model T', '1920s in Western fashion', 'Golden Gate Bridge', 'Fagus Factory', 'Times Square'].map((t, i) => `<div ${coverAttrs('frame f' + i, t)}><span>${['1936', '1925', '1920s', '1937', '1913', 'today'][i]}</span></div>`).join('')}</div>
-        </div>
       </section>
-      <div class="ribbon" aria-hidden="true">${decs.map(d => `<span>${d}</span>`).join('')}</div>
+      <div class="film"><div class="film-track">${FILM.map(([y, file, tall]) => { const pic = Wiki.localFile(file); return pic ? `<a class="shot${tall ? ' tall' : ''}" href="#/sheets/zeitstrahl" aria-label="${t('Timeline')}: ${y}"><img src="${esc(pic.src)}" alt="" decoding="async"><span class="stamp" aria-hidden="true">${y}</span></a>` : ''; }).join('')}</div></div>
       ${reviewList().length ? pileBar(reviewList()) : ''}
       ${rounds ? `<div class="statline"><div><b>${rounds}</b><span>${t('rounds played')}</span></div><div><b>${avg}</b><span>${t('average points')}</span></div><div><b>${perfect}</b><span>${t('spot on')}</span></div><div><b>${st.games.length}</b><span>${t('games finished')}</span></div><a class="btn sm ghost" href="#/stats">${t('Progress →')}</a></div>` : ''}
       <section class="modegroup featured"><a class="card mode feature" href="#/mode/round" style="--h:${MODES.round.hue}">${cover(MODES.round)}
         <div class="body"><p class="eyebrow">${t('The real thing')}</p><h3>${MODES.round.title}</h3><p>${MODES.round.blurb}</p>
         <div class="row"><span class="btn primary">${t('🌍 Full round ▶')}</span>${st.modes.round ? `<span class="sub small">${t('{n} rounds', { n: st.modes.round.rounds })}</span>` : ''}</div></div></a></section>
-      ${HOME_GROUPS.map(gr => { const ids = gr.ids.filter(k => MODES[k] && !MODES[k].hidden); return ids.length ? `<section class="modegroup"><h2 class="grouphead">${gr.icon} ${t(gr.title)}<small>${t(gr.sub)}</small></h2>
+      ${HOME_GROUPS.map(gr => { const ids = gr.ids.filter(k => MODES[k] && !MODES[k].hidden); return ids.length ? `<section class="modegroup"><h2 class="grouphead">${t(gr.title)}<small>${t(gr.sub)}</small></h2>
         <div class="grid modes">${ids.map(card).join('')}</div></section>` : ''; }).join('')}`;
+    dragSideways($('.film'));
     loadCovers();
   }
 
@@ -1768,7 +1785,7 @@
   function fillPlaceMap(list) {
     const el = $('#lmap'); if (!el || !hasMap()) return;
     const map = learnMap = newMap(el, { scrollWheelZoom: false });
-    list.forEach(x => L.circleMarker([x.lat, x.lon], { radius: 6, color: '#fff', weight: 1.5, fillColor: '#e8a33d', fillOpacity: 1 }).addTo(map)
+    list.forEach(x => L.circleMarker([x.lat, x.lon], { radius: 6, color: '#fff', weight: 1.5, fillColor: '#ff8b3d', fillOpacity: 1 }).addTo(map)
       .bindPopup(`<b>${esc(x.n)}</b><br>${esc(x.sub)}`));
     if (list.length) map.fitBounds(L.latLngBounds(list.map(x => [x.lat, x.lon])).pad(0.08));
   }
